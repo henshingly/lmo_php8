@@ -1,3 +1,9 @@
+<?php
+// Matchday for the links: not set yet if no league has been loaded (e.g. login page)
+if (!isset($st)) {
+    $st = $stx ?? 1;
+}
+?>
 <table class="lmoSubmenu" width="99%" cellspacing="0" cellpadding="0" border="0">
   <tr>
     <td class="nobr" align="left"><?php

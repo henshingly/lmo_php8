@@ -116,6 +116,8 @@ if ($file != '') {
                     } ?></td>
 <?php
                     for ($n = 0; $n < $modus[$j]; $n++) {
+                        $dumn1 = '';
+                        $dumn2 = '';
                         if ($datm == 1) {
                             if (is_numeric($mterm[$j][$i][$n])) {
                                 $dt = new DateTime();
