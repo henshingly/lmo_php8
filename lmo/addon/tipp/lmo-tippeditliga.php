@@ -360,5 +360,8 @@ if ($mnote[$st - 1][$i] != '' || $msieg[$st - 1][$i] > 0 || $mtipp[$st - 1][$i] 
 } else {
     echo '&nbsp;';
 }
+if (is_file(PATH_TO_ADDONDIR . '/stats/lmo-tippeditliga.inc.php')) {
+    include(PATH_TO_ADDONDIR . '/stats/lmo-tippeditliga.inc.php');
+}
 ?></td>
           </tr>

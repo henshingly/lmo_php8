@@ -49,6 +49,9 @@ if ($file != '') {
                         if ($schl == 'urlB') {
                             $urlb0 = $wert;
                         }
+                        if ($schl == 'stats') {
+                            $stats0 = $wert;
+                        }
                         if ($schl == 'Type') {
                             $lmtype0 = stripslashes($wert);
                         }
@@ -218,6 +221,7 @@ if ($file != '') {
                         array_push($datum2, $datum20);
                         array_push($spiel, $spiel0);
                         array_push($urlb, $urlb0);
+                        array_push($stats, $stats0 ?? 0);
                         array_push($goalfaktor, $goalfaktor0);
                         if ($favteam == $teama0) {
                             $teama0 = '<strong>' . $teams[$teama0] . '</strong>';

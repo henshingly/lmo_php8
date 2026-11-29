@@ -73,6 +73,7 @@ if ($tipp_viewertipp == 1 && $viewermode == 1) {
     $mtipp = [];
     $mnote = [];
     $urlb = [];
+    $stats = [];
     $mberi = [];
     $msieg = [];
     $mterm = [];
@@ -666,6 +667,9 @@ if ($tipp_viewertipp == 1 && $viewermode == 1) {
             $lmo_spielnotiz = '';
         } else {
             echo '&nbsp;';
+        }
+        if (is_file(PATH_TO_ADDONDIR . '/stats/lmo-tippviewer.inc.php')) {
+            include(PATH_TO_ADDONDIR . '/stats/lmo-tippviewer.inc.php');
         }
         ?></td>
         </tr>
