@@ -20,6 +20,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * ICS-Kalender-Addon: Optionale Anbindung im Kern (Liga-Option `icsT`, Link in der Tabelle, Schalter in den Grundeinstellungen). Sie ist nur aktiv, wenn `addon/ics/lmo-ics.php` vorhanden ist.
 * Teamvergleich-Addon: Der Kern enthält jetzt die Anbindung (Liga-Option `stats`, Schalter in den Grundeinstellungen, Adminmenü-Punkt und `todo=stats`). Sie ist nur aktiv, wenn `addon/stats/` vorhanden ist; das Addon muss keine Kerndateien mehr ersetzen. Auch im Tippspiel (Tipp-Viewer, Ligaansicht) erscheint das Symbol.
 * Tippspiel: Die Wertung der ganzen Saison zeigt jetzt Pfeile für die Platzänderung seit dem letzten Spieltag (bisher nur bei gewähltem Spieltag) (`lmo-tippwert.php`).
+* Vereinsplan-Addon: Der Kern enthält jetzt die Anbindung (Adminmenü-Punkt, `todo=vereinsplanoptions`, Abschnitt im Formular der Liga-Bearbeitung und Planerstellung beim Speichern einer Liga). Sie ist nur aktiv, wenn `addon/vereinsplan/` vorhanden ist; das Addon (ab Version 1.4.0) läuft mit PHP 8 und muss keine Kerndateien mehr ersetzen.
 
 ### Changed
 * Adminbereich: Liegt nach einem Update per FTP noch der Ordner `install/`, erscheint unter der Warnung für den Voll-Admin der Button "Start update installation", der `install/install.php` startet.

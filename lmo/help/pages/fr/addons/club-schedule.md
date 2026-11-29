@@ -27,10 +27,8 @@ L'addon Calendrier du club crée un calendrier global de ton club à partir de t
 
 ## 1. Configuration requise
 
-> **Attention :** L'addon Calendrier du club n'est pas encore adapté à PHP 8 (il utilise notamment la fonction PHP supprimée `split()` et l'ancienne classe PDF `class.ezpdf.php`) et ne fonctionne donc actuellement pas avec le LMO actuel. L'adaptation est en attente.
-
-- Un LMO 4 fonctionnel
-- Addon Classlib de Tim Schumacher installé (disponible dans l'archive des addons), y compris la classe PDF de [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (contenue dans la Classlib)
+- Un LMO 4.2.0 ou supérieur fonctionnel (PHP 8). L'intégration dans l'interface d'administration fait déjà partie du LMO, des modifications manuelles de fichiers du LMO ne sont plus nécessaires.
+- L'export PDF utilise la bibliothèque de classes PDF incluse dans le LMO (Classlib avec la classe PDF de [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)).
 
 ---
 
@@ -50,7 +48,7 @@ L'addon **Calendrier du club** se gère via l'interface d'administration du LMO.
 
 ## 4. Téléchargement
 
-- [Calendrier du club version 1.3](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?f=18&t=10473&start=43)
+- [Calendrier du club version 1.4](https://github.com/henshingly/lmo_addons/tree/main/vereinsplan)
 - [Derniers ajustements (GitHub)](https://github.com/henshingly/lmo_addons/commits/main/vereinsplan)
 
 ---
@@ -78,3 +76,10 @@ L'addon **Calendrier du club** se gère via l'interface d'administration du LMO.
 - Prend en charge de nombreuses variables de sortie du LMO dans le modèle
 - Corrections de bogues issues du forum du LMO
 - Et bien plus
+
+**1.4.0**
+
+- Adaptation au LMO 4.2.0 et à PHP 8
+- Intégration dans l'interface d'administration via des hooks dans le noyau du LMO
+- Export PDF via la Classlib PDF propre au LMO (Cezpdf)
+- Nombreuses corrections de bogues

@@ -27,10 +27,8 @@ The Club schedule add-on creates an overall schedule of your club from all LMO l
 
 ## 1. System requirements
 
-> **Warning:** The club schedule add-on has not yet been adapted to PHP 8 (among other things it uses the removed PHP function `split()` and the old PDF class `class.ezpdf.php`) and therefore does not currently run with the current LMO. An update is pending.
-
-- A working LMO 4
-- Installed Classlib add-on by Tim Schumacher (available in the add-on archive), including the PDF class by [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (contained in the Classlib)
+- A working LMO 4.2.0 or later (PHP 8). The integration into the admin interface is already part of LMO, so no manual changes to LMO files are needed any more.
+- PDF export uses the PDF class library included in LMO (Classlib with the PDF class by [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)).
 
 ---
 
@@ -50,7 +48,7 @@ The **Club schedule** add-on is managed via the LMO admin interface.
 
 ## 4. Download
 
-- [Club schedule version 1.3](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?f=18&t=10473&start=43)
+- [Club schedule version 1.4](https://github.com/henshingly/lmo_addons/tree/main/vereinsplan)
 - [Latest adjustments (GitHub)](https://github.com/henshingly/lmo_addons/commits/main/vereinsplan)
 
 ---
@@ -78,3 +76,10 @@ The **Club schedule** add-on is managed via the LMO admin interface.
 - Supports many LMO output variables in the template
 - Bug fixes from the LMO forum
 - And a lot more
+
+**1.4.0**
+
+- Adapted to LMO 4.2.0 and PHP 8
+- Integration into the admin interface via hooks in the LMO core
+- PDF export via the LMO's own PDF Classlib (Cezpdf)
+- Numerous bug fixes

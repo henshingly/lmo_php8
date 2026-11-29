@@ -250,6 +250,11 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
                     unlink(PATH_TO_LMO . '/' . $diroutput . '/viewer_' . substr($file, 0, -4) . '_count.txt');
                 }
                 fclose($datei);
+                /* Vereinsplan-Addon */
+                if (is_file(PATH_TO_ADDONDIR . '/vereinsplan/lmo-savefile.inc.php')) {
+                    include(PATH_TO_ADDONDIR . '/vereinsplan/lmo-savefile.inc.php');
+                }
+                /* Vereinsplan-Addon */
             } else {
                 echo getMessage($text[283], true);
             }

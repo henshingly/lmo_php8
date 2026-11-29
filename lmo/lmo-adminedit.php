@@ -1024,6 +1024,11 @@ if ($file != '') {
                     } ?></textarea>
                   </td>
                 </tr>
+<?php
+        if (is_file(PATH_TO_ADDONDIR . '/vereinsplan/lmo-adminedit1.inc.php')) {
+            include(PATH_TO_ADDONDIR . '/vereinsplan/lmo-adminedit1.inc.php');
+        }
+?>
                 <tr>
                   <th style="text-align:center" colspan="<?php echo $breite; ?>" align="center">
                     <input title="<?php echo $text[114]; ?>" tabindex="<?php echo $i; ?>016" class="lmo-formular-button" type="submit" name="best" value="<?php echo $text[103]; ?>">

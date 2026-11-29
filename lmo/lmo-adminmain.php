@@ -146,6 +146,11 @@ if ($action == 'admin') {
             }
         }
         /*PDF-Addon*/
+        /*Vereinsplan-Addon*/
+        if (is_file(PATH_TO_ADDONDIR . '/vereinsplan/lmo-adminmain.inc.php')) {
+            include(PATH_TO_ADDONDIR . '/vereinsplan/lmo-adminmain.inc.php');
+        }
+        /*Vereinsplan-Addon*/
     } elseif ($_SESSION['lmouserok'] == 1) {
         if ($todo != 'open') {
             echo '      <a href="' . $adda . 'open" onclick="return chklmolink();" title="' . $text[81] . '">' . $text[80] . '</a>';
@@ -202,6 +207,9 @@ if ($action == 'admin') {
             /*PDF-Addon*/
             $pdf_addr_optionen = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=pdfoptions';
             /*PDF-Addon*/
+            /*Vereinsplan-Addon*/
+            $vereinsplan_addr_optionen = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=vereinsplanoptions';
+            /*Vereinsplan-Addon*/
             if ($todo == 'new') {
                 require(PATH_TO_LMO . '/lmo-adminnew.php');
             } elseif ($todo == 'open') {
@@ -261,6 +269,9 @@ if ($action == 'admin') {
             } elseif ($todo == 'pdfoptions' && file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-adminpdfoptions.inc.php')) {
                 /*PDF-Addon*/
                 require(PATH_TO_ADDONDIR . '/pdf/lmo-adminpdfoptions.inc.php');
+            } elseif ($todo == 'vereinsplanoptions' && is_file(PATH_TO_ADDONDIR . '/vereinsplan/lmo-adminvereinsplanoptions.php')) {
+                /*Vereinsplan-Addon*/
+                require(PATH_TO_ADDONDIR . '/vereinsplan/lmo-adminvereinsplanoptions.php');
             } elseif ($todo == '') {
                 require(PATH_TO_LMO . '/lmo-adminpad.php');
             } elseif ($todo == 'update') {

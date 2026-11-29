@@ -26,10 +26,8 @@ Das Addon Vereinsplan erstellt aus allen LMO-Ligen einen Gesamtspielplan deines 
 
 ## 1. Systemvoraussetzung
 
-> **Achtung:** Das Addon Vereinsplan ist noch nicht an PHP 8 angepasst (es verwendet u. a. die entfernte PHP-Funktion `split()` und die alte PDF-Klasse `class.ezpdf.php`) und läuft deshalb derzeit nicht mit dem aktuellen LMO. Eine Anpassung steht aus.
-
-- Lauffähiger LMO 4
-- Installiertes Classlib-Addon von Tim Schumacher (im Addon-Archiv erhältlich), inklusive PDF-Class von [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (in der Classlib enthalten)
+- Lauffähiger LMO ab Version 4.2.0 (PHP 8). Die Einbindung in die Admin-Oberfläche ist im LMO bereits enthalten, manuelle Änderungen an LMO-Dateien sind nicht mehr nötig.
+- Für den PDF-Export wird die im LMO enthaltene PDF-Klassenbibliothek (Classlib mit der PDF-Class von [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)) verwendet.
 
 ---
 
@@ -49,7 +47,7 @@ Die Verwaltung des **Vereinsplan**-Addons erfolgt über die LMO-Admin-Oberfläch
 
 ## 4. Download
 
-- [Vereinsplan Version 1.3](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?f=18&t=10473&start=43)
+- [Vereinsplan Version 1.4](https://github.com/henshingly/lmo_addons/tree/main/vereinsplan)
 - [Aktuellste Anpassungen (GitHub)](https://github.com/henshingly/lmo_addons/commits/main/vereinsplan)
 
 ---
@@ -74,5 +72,11 @@ Die Verwaltung des **Vereinsplan**-Addons erfolgt über die LMO-Admin-Oberfläch
 - Unterstützt viele LMO-Ausgabevariablen im Template
 - Bugfixes aus dem LMO-Forum
 - Und einiges mehr
+
+**1.4.0**
+- Anpassung an LMO 4.2.0 und PHP 8
+- Einbindung in die Admin-Oberfläche über Hooks im LMO-Kern
+- PDF-Export über die LMO-eigene PDF-Classlib (Cezpdf)
+- Zahlreiche Fehlerkorrekturen
 
 ---

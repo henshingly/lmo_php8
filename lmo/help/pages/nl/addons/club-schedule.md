@@ -27,10 +27,8 @@ De Clubschema-add-on maakt uit alle LMO-competities een totaalschema van je club
 
 ## 1. Systeemeisen
 
-> **Let op:** De add-on Clubschema is nog niet aangepast aan PHP 8 (hij gebruikt onder meer de verwijderde PHP-functie `split()` en de oude PDF-class `class.ezpdf.php`) en werkt daarom momenteel niet met de huidige LMO. Een aanpassing is nog niet gedaan.
-
-- Een werkende LMO 4
-- Geïnstalleerde Classlib-add-on van Tim Schumacher (verkrijgbaar in het add-onarchief), inclusief de PDF-class van [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (in de Classlib opgenomen)
+- Een werkende LMO vanaf versie 4.2.0 (PHP 8). De integratie in de beheerinterface is al onderdeel van LMO, handmatige wijzigingen in LMO-bestanden zijn niet meer nodig.
+- Voor de PDF-export wordt de in LMO opgenomen PDF-klassenbibliotheek gebruikt (Classlib met de PDF-class van [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)).
 
 ---
 
@@ -50,7 +48,7 @@ De **Clubschema**-add-on wordt beheerd via de LMO-beheerinterface.
 
 ## 4. Download
 
-- [Clubschema versie 1.3](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?f=18&t=10473&start=43)
+- [Clubschema versie 1.4](https://github.com/henshingly/lmo_addons/tree/main/vereinsplan)
 - [Laatste aanpassingen (GitHub)](https://github.com/henshingly/lmo_addons/commits/main/vereinsplan)
 
 ---
@@ -78,3 +76,10 @@ De **Clubschema**-add-on wordt beheerd via de LMO-beheerinterface.
 - Ondersteunt veel LMO-uitvoervariabelen in het template
 - Bugfixes uit het LMO-forum
 - En nog veel meer
+
+**1.4.0**
+
+- Aangepast aan LMO 4.2.0 en PHP 8
+- Integratie in de beheerinterface via hooks in de LMO-kern
+- PDF-export via de eigen PDF-Classlib van LMO (Cezpdf)
+- Talrijke bugfixes
