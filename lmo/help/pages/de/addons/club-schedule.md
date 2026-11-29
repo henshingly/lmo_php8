@@ -47,8 +47,8 @@ Die Verwaltung des **Vereinsplan**-Addons erfolgt über die LMO-Admin-Oberfläch
 
 ## 4. Download
 
-- [Vereinsplan Version 1.4](https://github.com/henshingly/lmo_addons/tree/main/vereinsplan)
-- [Aktuellste Anpassungen (GitHub)](https://github.com/henshingly/lmo_addons/commits/main/vereinsplan)
+- [Vereinsplan Version 1.4](https://github.com/henshingly/lmo-vereinsplan)
+- [Aktuellste Anpassungen (GitHub)](https://github.com/henshingly/lmo-vereinsplan/commits/main)
 
 ---
 

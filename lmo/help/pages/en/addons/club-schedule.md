@@ -48,8 +48,8 @@ The **Club schedule** add-on is managed via the LMO admin interface.
 
 ## 4. Download
 
-- [Club schedule version 1.4](https://github.com/henshingly/lmo_addons/tree/main/vereinsplan)
-- [Latest adjustments (GitHub)](https://github.com/henshingly/lmo_addons/commits/main/vereinsplan)
+- [Club schedule version 1.4](https://github.com/henshingly/lmo-vereinsplan)
+- [Latest adjustments (GitHub)](https://github.com/henshingly/lmo-vereinsplan/commits/main)
 
 ---
 
