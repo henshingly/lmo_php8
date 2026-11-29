@@ -14,59 +14,38 @@ De add-on maakt het mogelijk het speelschema van een gekozen team als PDF-docume
 
 ## 1. Systeemeisen
 
-- Een werkende LMO 4
-- Geïnstalleerde Classlib-add-on van Tim Schumacher (verkrijgbaar in het add-onarchief), inclusief de PDF-class van [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (in de Classlib opgenomen)
+- LMO vanaf versie 4.2.0
+- Het teamschema is onderdeel van de [PDF-add-on](#addon-pdf-schedule) en wordt daarmee geïnstalleerd. Aan LMO-bestanden hoeft niets te worden gewijzigd.
 
 ---
 
 ## 2. Configuratie
 
-De Teamschema-add-on wordt via het add-onbeheer van de LMO geconfigureerd.
+Alle instellingen staan op één pagina in het beheermenu onder „PDF design" (alleen volledige beheerder). Voor het teamschema gelden:
 
-### Add-onbeheer
-
-Klik in het add-onbeheer op het item **pdf**. De volgende parameters zijn beschikbaar:
-
-| Parameter | Beschrijving |
+| Instelling | Beschrijving |
 |---|---|
-| `linktarget` | Opent de PDF in een nieuw venster (bijv. `_blank`) |
-| `show_adobe_link` | Verwijzing naar de PDF-lezer met afbeelding: **0** = uit / **1** = aan |
-| `homepage` | Toont een tekst in de marge, bijv. je homepageadres |
-| `anzeige` | Sortering op speeldag / datum: **0** / **1** |
-| `format` | Uitvoerformaat A4 liggend / staand: **0** / **1** |
-| `teamfett` | Gekozen team markeren: **0** = uit / **1** = aan |
-| `teamnamen` | Teamnaam lang / kort / middel: **0** / **1** / **2** |
-| `serie` | Heen-/terugronde op 1 pagina / 2 pagina's: **0** / **1** |
+| Teamnaam | lang / middel / kort |
+| Gekozen team markeren | uit / aan |
+| Sortering | op speelronde of op datum |
+| Formaat | A4 liggend of staand |
+| Heen- en terugronde | op 1 pagina of op 2 pagina's |
+
+Het ontwerp („Modern" of „Klassiek"), lettertype, kleuren en iconen gelden voor alle PDF-uitvoer, zie [PDF-speelschema](#addon-pdf-schedule).
 
 ---
 
 ## 3. Opnemen
 
-### In de LMO opnemen
+Na installatie van de PDF-add-on verschijnt onder de keuze „Speelschema's" de knop **Match Schedule as pdf-document**. Die toont alle wedstrijden van het hele seizoen van het gekozen team.
 
-> Stel de toegangsrechten (chmod) in:
-> **Bestanden:** `666` voor alle `cfg.txt`-bestanden in de map `config` en de submappen
-
-Open het bestand `lmo-showprogram.php` en voeg onder de laatste regel (`} ?>`) de volgende code in:
-
-```php
-<?
-// Teamplan ADDON BEGIN
-if (file_exists(PATH_TO_ADDONDIR.'/pdf/lmo-showprogram.inc.php'))
-    include(PATH_TO_ADDONDIR.'/pdf/lmo-showprogram.inc.php');
-// Teamplan ADDON END
-?>
-```
-
-Na de installatie verschijnt onder het keuzevenster „Speelschema's" de nieuwe link **Speelschema als PDF-document**.
-
-> **Opmerking:** De copyrightvermelding met versie-informatie mag **niet** worden gewijzigd of verwijderd!
+> **Let op:** De copyrightvermelding met versie-informatie mag **niet** worden gewijzigd of verwijderd!
 
 ---
 
 ## 4. Download
 
-- [Teamschema](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?t=5489)
+- [PDF-add-on op GitHub](https://github.com/henshingly/lmo-pdf-addon/releases/latest)
 
 ---
 

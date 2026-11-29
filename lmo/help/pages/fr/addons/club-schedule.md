@@ -27,6 +27,8 @@ L'addon Calendrier du club crée un calendrier global de ton club à partir de t
 
 ## 1. Configuration requise
 
+> **Attention :** L'addon Calendrier du club n'est pas encore adapté à PHP 8 (il utilise notamment la fonction PHP supprimée `split()` et l'ancienne classe PDF `class.ezpdf.php`) et ne fonctionne donc actuellement pas avec le LMO actuel. L'adaptation est en attente.
+
 - Un LMO 4 fonctionnel
 - Addon Classlib de Tim Schumacher installé (disponible dans l'archive des addons), y compris la classe PDF de [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (contenue dans la Classlib)
 

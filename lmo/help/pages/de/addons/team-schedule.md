@@ -14,57 +14,30 @@ Das Addon ermöglicht die Ausgabe des Spielplans einer ausgewählten Mannschaft 
 
 ## 1. Systemvoraussetzung
 
-- Lauffähiger LMO 4
-- Installiertes Classlib-Addon von Tim Schumacher (im Addon-Archiv erhältlich), inklusive PDF-Class von [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (in der Classlib enthalten)
+- LMO ab Version 4.2.0
+- Der Teamplan ist Teil des [PDF-Addons](#addon-pdf-schedule) und wird mit diesem installiert. Am LMO müssen keine Dateien mehr geändert werden.
 
 ---
 
 ## 2. Konfiguration
 
-Das TeamPlan-Addon wird über die Addonverwaltung des LMO konfiguriert.
+Alle Einstellungen stehen im Adminmenü unter „PDF-Design" (nur Voll-Admin) auf einer Seite. Für den Teamplan gelten:
 
-### Addonverwaltung
-
-Klicke in der Addonverwaltung auf den Punkt **pdf**. Folgende Parameter stehen zur Verfügung:
-
-| Parameter | Beschreibung |
+| Einstellung | Beschreibung |
 |---|---|
-| `linktarget` | Öffnet das PDF in einem neuen Fenster (z. B. `_blank`) |
-| `show_adobe_link` | Hinweis auf den PDF-Reader mit Bild: **0** = aus / **1** = an |
-| `homepage` | Zeigt einen Text am Rand an, z. B. deine Homepage-Adresse |
-| `anzeige` | Sortierung nach Spieltag / Datum: **0** / **1** |
-| `format` | Ausgabeformat A4 Quer- / Hochformat: **0** / **1** |
-| `teamfett` | Ausgewählte Mannschaft hervorheben: **0** = aus / **1** = an |
-| `teamnamen` | Teamname lang / kurz / mittel: **0** / **1** / **2** |
-| `serie` | Hin-/Rückrunde auf 1 Seite / 2 Seiten: **0** / **1** |
+| Mannschaftsname | lang / mittel / kurz |
+| Ausgewählte Mannschaft hervorheben | aus / an |
+| Sortierung | nach Spieltag oder nach Datum |
+| Format | A4 quer oder hoch |
+| Hin- und Rückrunde | auf 1 Seite oder auf 2 Seiten |
+
+Das Design („Modern" oder „Klassisch"), Schrift, Farben und Icons gelten für alle PDF-Ausgaben, siehe [PDF Spielplan](#addon-pdf-schedule).
 
 ---
 
 ## 3. Einbindung
 
-### In den LMO einbinden
-
-> Zugriffsrechte (chmod) setzen:
-> **Dateien:** `666` – alle `cfg.txt`-Dateien im Verzeichnis `config` und dessen Unterverzeichnissen
-
-Öffne die Datei `lmo-showprogram.php` und füge unter der letzten Zeile
-
-```php
-} ?>
-```
-
-folgenden Code ein:
-
-```php
-<?
-// Teamplan ADDON BEGIN
-if (file_exists(PATH_TO_ADDONDIR.'/pdf/lmo-showprogram.inc.php'))
-    include(PATH_TO_ADDONDIR.'/pdf/lmo-showprogram.inc.php');
-// Teamplan ADDON END
-?>
-```
-
-Nach der Installation erscheint unterhalb des Auswahlfensters „Spielpläne" der neue Link **Spielplan als PDF-Dokument**.
+Nach der Installation des PDF-Addons erscheint unterhalb der Auswahl „Spielpläne" die Schaltfläche **Spielplan als PDF-Dokument**. Sie zeigt alle Partien der ganzen Saison der gewählten Mannschaft.
 
 > **Hinweis:** Der Copyrighthinweis mit Versionsinformationen darf **nicht** geändert oder entfernt werden!
 
@@ -72,7 +45,7 @@ Nach der Installation erscheint unterhalb des Auswahlfensters „Spielpläne" de
 
 ## 4. Download
 
-- [Teamplan](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?t=5489)
+- [PDF-Addon auf GitHub](https://github.com/henshingly/lmo-pdf-addon/releases/latest)
 
 ---
 

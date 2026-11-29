@@ -26,6 +26,8 @@ Das Addon Vereinsplan erstellt aus allen LMO-Ligen einen Gesamtspielplan deines 
 
 ## 1. Systemvoraussetzung
 
+> **Achtung:** Das Addon Vereinsplan ist noch nicht an PHP 8 angepasst (es verwendet u. a. die entfernte PHP-Funktion `split()` und die alte PDF-Klasse `class.ezpdf.php`) und läuft deshalb derzeit nicht mit dem aktuellen LMO. Eine Anpassung steht aus.
+
 - Lauffähiger LMO 4
 - Installiertes Classlib-Addon von Tim Schumacher (im Addon-Archiv erhältlich), inklusive PDF-Class von [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (in der Classlib enthalten)
 

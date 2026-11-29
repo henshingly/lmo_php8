@@ -14,51 +14,31 @@ L'addon permet de sortir le calendrier d'une équipe choisie sous forme de docum
 
 ## 1. Configuration requise
 
-- Un LMO 4 fonctionnel
-- Addon Classlib de Tim Schumacher installé (disponible dans l'archive des addons), y compris la classe PDF de [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (contenue dans la Classlib)
+- LMO version 4.2.0 ou supérieure
+- Le calendrier d'équipe fait partie de l'[addon PDF](#addon-pdf-schedule) et s'installe avec lui. Aucun fichier du LMO n'a besoin d'être modifié.
 
 ---
 
 ## 2. Configuration
 
-L'addon Calendrier de l'équipe se configure via la gestion des addons du LMO.
-
-### Gestion des addons
-
-Dans la gestion des addons, clique sur **pdf**. Les paramètres suivants sont disponibles :
+Tous les paramètres se trouvent sur une seule page du menu d'administration, sous « PDF design » (administrateur complet uniquement). Pour le calendrier d'équipe :
 
 | Paramètre | Description |
 |---|---|
-| `linktarget` | Ouvre le PDF dans une nouvelle fenêtre (p. ex. `_blank`) |
-| `show_adobe_link` | Indication sur le lecteur PDF avec image : **0** = désactivé / **1** = activé |
-| `homepage` | Affiche un texte dans la marge, p. ex. l'adresse de ton site |
-| `anzeige` | Tri par journée / date : **0** / **1** |
-| `format` | Format de sortie A4 paysage / portrait : **0** / **1** |
-| `teamfett` | Mettre en gras l'équipe choisie : **0** = désactivé / **1** = activé |
-| `teamnamen` | Nom d'équipe long / court / moyen : **0** / **1** / **2** |
-| `serie` | Aller/retour sur 1 page / 2 pages : **0** / **1** |
+| Nom de l'équipe | long / moyen / court |
+| Mettre en évidence l'équipe choisie | non / oui |
+| Tri | par journée ou par date |
+| Format | A4 paysage ou portrait |
+| Matchs aller et retour | sur 1 page ou sur 2 pages |
+| Page d'accueil | Texte en marge, p. ex. l'adresse de ta page d'accueil |
+
+Le design (« Moderne » ou « Classique »), la police, les couleurs et les icônes valent pour toutes les sorties PDF, voir [Calendrier PDF](#addon-pdf-schedule).
 
 ---
 
 ## 3. Intégration
 
-### Intégrer dans le LMO
-
-> Définis les droits d'accès (chmod) :
-> **Fichiers :** `666` pour tous les fichiers `cfg.txt` du répertoire `config` et de ses sous-répertoires
-
-Ouvre le fichier `lmo-showprogram.php` et insère le code suivant sous la dernière ligne (`} ?>`) :
-
-```php
-<?
-// Teamplan ADDON BEGIN
-if (file_exists(PATH_TO_ADDONDIR.'/pdf/lmo-showprogram.inc.php'))
-    include(PATH_TO_ADDONDIR.'/pdf/lmo-showprogram.inc.php');
-// Teamplan ADDON END
-?>
-```
-
-Après l'installation, le nouveau lien **Calendrier en document PDF** apparaît sous la fenêtre de sélection « Calendriers ».
+Après l'installation de l'addon PDF, le bouton **Match Schedule as pdf-document** apparaît sous la sélection « Calendriers ». Il affiche toutes les rencontres de la saison de l'équipe choisie.
 
 > **Remarque :** La mention de copyright avec les informations de version ne doit **pas** être modifiée ni supprimée !
 
@@ -66,7 +46,7 @@ Après l'installation, le nouveau lien **Calendrier en document PDF** apparaît 
 
 ## 4. Téléchargement
 
-- [Calendrier de l'équipe](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?t=5489)
+- [Addon PDF sur GitHub](https://github.com/henshingly/lmo-pdf-addon/releases/latest)
 
 ---
 

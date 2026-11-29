@@ -27,6 +27,8 @@ El addon Calendario del club crea un calendario global de tu club a partir de to
 
 ## 1. Requisitos del sistema
 
+> **Atención:** El addon Plan del club todavía no está adaptado a PHP 8 (usa, entre otras cosas, la función PHP eliminada `split()` y la antigua clase PDF `class.ezpdf.php`) y por eso actualmente no funciona con el LMO actual. La adaptación está pendiente.
+
 - Un LMO 4 funcionando
 - Addon Classlib de Tim Schumacher instalado (disponible en el archivo de addons), incluida la clase PDF de [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (contenida en la Classlib)
 

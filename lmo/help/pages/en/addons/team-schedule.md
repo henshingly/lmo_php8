@@ -14,51 +14,30 @@ The add-on makes it possible to output the schedule of a selected team as a PDF 
 
 ## 1. System requirements
 
-- A working LMO 4
-- Installed Classlib add-on by Tim Schumacher (available in the add-on archive), including the PDF class by [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (contained in the Classlib)
+- LMO 4.2.0 or newer
+- The team schedule is part of the [PDF add-on](#addon-pdf-schedule) and is installed with it. No LMO files need to be changed.
 
 ---
 
 ## 2. Configuration
 
-The Team schedule add-on is configured via the LMO's add-on management.
+All settings are on one page in the admin menu under "PDF design" (full admin only). For the team schedule these apply:
 
-### Add-on management
-
-In the add-on management click the item **pdf**. The following parameters are available:
-
-| Parameter | Description |
+| Setting | Description |
 |---|---|
-| `linktarget` | Opens the PDF in a new window (e.g. `_blank`) |
-| `show_adobe_link` | Hint to the PDF reader with image: **0** = off / **1** = on |
-| `homepage` | Shows a text in the margin, e.g. your homepage address |
-| `anzeige` | Sorting by match day / date: **0** / **1** |
-| `format` | Output format A4 landscape / portrait: **0** / **1** |
-| `teamfett` | Highlight the selected team: **0** = off / **1** = on |
-| `teamnamen` | Team name long / short / medium: **0** / **1** / **2** |
-| `serie` | First/second leg on 1 page / 2 pages: **0** / **1** |
+| Team name | long / medium / short |
+| Highlight the selected team | off / on |
+| Sorting | by match day or by date |
+| Format | A4 landscape or portrait |
+| First and second half | on 1 page or on 2 pages |
+
+The design ("Modern" or "Classic"), font, colours and icons apply to all PDF outputs, see [PDF schedule](#addon-pdf-schedule).
 
 ---
 
 ## 3. Integration
 
-### Including it in the LMO
-
-> Set the access rights (chmod):
-> **Files:** `666` for all `cfg.txt` files in the directory `config` and its subdirectories
-
-Open the file `lmo-showprogram.php` and insert the following code below the last line (`} ?>`):
-
-```php
-<?
-// Teamplan ADDON BEGIN
-if (file_exists(PATH_TO_ADDONDIR.'/pdf/lmo-showprogram.inc.php'))
-    include(PATH_TO_ADDONDIR.'/pdf/lmo-showprogram.inc.php');
-// Teamplan ADDON END
-?>
-```
-
-After installation the new link **Schedule as PDF document** appears below the "Schedules" selection window.
+After installing the PDF add-on, the button **Match Schedule as pdf-document** appears below the "Schedules" selection. It shows all games of the whole season of the selected team.
 
 > **Note:** The copyright notice with version information must **not** be changed or removed!
 
@@ -66,7 +45,7 @@ After installation the new link **Schedule as PDF document** appears below the "
 
 ## 4. Download
 
-- [Team schedule](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?t=5489)
+- [PDF add-on on GitHub](https://github.com/henshingly/lmo-pdf-addon/releases/latest)
 
 ---
 

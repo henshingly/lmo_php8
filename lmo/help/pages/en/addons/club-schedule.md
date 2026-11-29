@@ -27,6 +27,8 @@ The Club schedule add-on creates an overall schedule of your club from all LMO l
 
 ## 1. System requirements
 
+> **Warning:** The club schedule add-on has not yet been adapted to PHP 8 (among other things it uses the removed PHP function `split()` and the old PDF class `class.ezpdf.php`) and therefore does not currently run with the current LMO. An update is pending.
+
 - A working LMO 4
 - Installed Classlib add-on by Tim Schumacher (available in the add-on archive), including the PDF class by [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (contained in the Classlib)
 

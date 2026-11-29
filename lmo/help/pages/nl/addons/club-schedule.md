@@ -27,6 +27,8 @@ De Clubschema-add-on maakt uit alle LMO-competities een totaalschema van je club
 
 ## 1. Systeemeisen
 
+> **Let op:** De add-on Clubschema is nog niet aangepast aan PHP 8 (hij gebruikt onder meer de verwijderde PHP-functie `split()` en de oude PDF-class `class.ezpdf.php`) en werkt daarom momenteel niet met de huidige LMO. Een aanpassing is nog niet gedaan.
+
 - Een werkende LMO 4
 - Geïnstalleerde Classlib-add-on van Tim Schumacher (verkrijgbaar in het add-onarchief), inclusief de PDF-class van [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf) (in de Classlib opgenomen)
 
