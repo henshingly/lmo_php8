@@ -1,25 +1,55 @@
 # PDF Spielplan
 
 1. [Systemvoraussetzung](#1-systemvoraussetzung)
-2. [Download](#2-download)
+2. [Installation](#2-installation)
+3. [Die PDF-Ausgaben](#3-die-pdf-ausgaben)
+4. [Einstellungen](#4-einstellungen)
+5. [Download](#5-download)
 
 ![Spielplan-Ansicht](./assets/media/spielplan.png)
 
-Mit diesem Addon kannst du den Spielplan deiner Liga als PDF-Dokument erstellen. Nach der Installation erscheint unterhalb des Links „LigaSpielplan drucken" ein weiterer Link, der das PDF direkt im Browser erzeugt und anzeigt.
+Mit diesem Addon erstellst du Tabelle, Spieltag, Spielplan der Liga und den Spielplan einer Mannschaft als PDF-Dokument. Die PDF-Datei wird direkt im Browser erzeugt und angezeigt.
 
 ---
 
 ## 1. Systemvoraussetzung
 
-- Ab LMO 4.0+: Das Addon benötigt zwingend das Classlib-Addon mit PDF-Class für LMO 4 von Tim Schumacher (im Addon-Archiv erhältlich). Zusätzliche PHP-Bibliotheken sind nicht erforderlich.
+- LMO ab Version 4.2.0. Der LMO bringt die Anbindung für das Addon mit, an den LMO-Dateien muss nichts geändert werden.
+- PHP 8.2 oder neuer mit den Erweiterungen `mbstring` und `iconv`. Die PDF-Klasse (R&OS) liegt dem Addon bei.
 
 ---
 
-## 2. Download
+## 2. Installation
 
-- [PDF Spielplan](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?t=2876)
+Lade das Paket herunter, entpacke es und kopiere die Ordner `addon`, `config`, `img` und `lang` in das Hauptverzeichnis des LMO. Vorhandene LMO-Dateien werden nicht überschrieben. Danach erscheinen die Links zur PDF-Ausgabe in den Ligaansichten und im Adminmenü der Punkt „PDF-Addon". Zum Entfernen löschst du den Ordner `addon/pdf`.
 
-> Eine ausführliche Installationsanleitung liegt jeder Version bei.
+---
+
+## 3. Die PDF-Ausgaben
+
+- **Tabelle und Spieltag:** Link „Spieltag als PDF-Dokument" unter „Aktuellen Spieltag drucken"
+- **Spielplan der Liga:** Link „Ligaspielplan als PDF-Dokument" unter „Ligaspielplan drucken"
+- **Spielplan einer Mannschaft:** Link „Spielplan als PDF-Dokument" unter der Auswahl „Spielpläne"
+
+Ligen im KO-Format können nicht als PDF ausgegeben werden. Ist die Ligadatei ungültig oder fehlt sie, erscheint eine Fehlerseite.
+
+---
+
+## 4. Einstellungen
+
+Im Adminmenü findest du unter „PDF-Addon" (nur Voll-Admin) alle Einstellungen auf einer Seite. Die Eingaben werden vor dem Speichern geprüft.
+
+- **Design:** „Modern" (Standard) mit Kopf- und Fußzeile auf jeder Seite, Seitenzahl und ruhigen Tabellen in der Akzentfarbe, oder „Klassisch" mit farbigen Seitenleisten wie bisher.
+- Schrift, Icons der Mannschaften, Farben und Linien der Tabellen.
+- „Standardwerte" setzt alles zurück. Über die Links zur Testausgabe siehst du das Ergebnis sofort mit einer Liga (vorher speichern).
+
+---
+
+## 5. Download
+
+- [PDF-Addon auf GitHub](https://github.com/henshingly/lmo-pdf-addon/releases/latest)
+
+> Die Datei `readme.pdf` im Paket enthält eine ausführliche Anleitung.
 
 ---
 

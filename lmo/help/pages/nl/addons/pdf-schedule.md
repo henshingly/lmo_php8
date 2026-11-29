@@ -1,22 +1,52 @@
 # PDF-speelschema
 
 1. [Systeemeisen](#1-systeemeisen)
-2. [Download](#2-download)
+2. [Installatie](#2-installatie)
+3. [De PDF-uitvoer](#3-de-pdf-uitvoer)
+4. [Instellingen](#4-instellingen)
+5. [Download](#5-download)
 
 ![Weergave van het speelschema](./assets/media/spielplan.png)
 
-Met deze add-on kun je het speelschema van je competitie als PDF-document maken. Na de installatie verschijnt onder de link „Competitieschema afdrukken" een extra link die de PDF rechtstreeks in de browser aanmaakt en toont.
+Met deze add-on maak je de stand, een speelronde, het schema van de competitie en het schema van een team als PDF-document. Het PDF-bestand wordt rechtstreeks in de browser aangemaakt en getoond.
 
 ---
 
 ## 1. Systeemeisen
 
-- Vanaf LMO 4.0+: De add-on vereist de Classlib-add-on met PDF-class voor LMO 4 van Tim Schumacher (verkrijgbaar in het add-onarchief). Extra PHP-bibliotheken zijn niet nodig.
+- LMO vanaf versie 4.2.0. De LMO bevat de koppeling voor de add-on, aan de LMO-bestanden hoeft niets te worden gewijzigd.
+- PHP 8.2 of nieuwer met de extensies `mbstring` en `iconv`. De PDF-class (R&OS) zit bij de add-on.
 
 ---
 
-## 2. Download
+## 2. Installatie
 
-- [PDF-speelschema](http://www.liga-manager-online.de/lmo-forum/viewtopic.php?t=2876)
+Download het pakket, pak het uit en kopieer de mappen `addon`, `config`, `img` en `lang` naar de hoofdmap van de LMO. Bestaande LMO-bestanden worden niet overschreven. Daarna verschijnen de links naar de PDF-uitvoer in de competitieweergaven en het item „PDF-add-on" in het beheermenu. Om de add-on te verwijderen, verwijder je de map `addon/pdf`.
 
-> Bij elke versie hoort een uitgebreide installatiehandleiding.
+---
+
+## 3. De PDF-uitvoer
+
+- **Stand en speelronde:** link „Speelronde als PDF-document" onder „Huidige speelronde afdrukken"
+- **Schema van de competitie:** link „Competitieschema als PDF-document" onder „Competitieschema afdrukken"
+- **Schema van een team:** link „Speelschema als PDF-document" onder de keuze „Speelschema's"
+
+Competities in knock-outformaat kunnen niet als PDF worden uitgevoerd. Is het competitiebestand ongeldig of ontbreekt het, dan verschijnt een foutpagina.
+
+---
+
+## 4. Instellingen
+
+In het beheermenu vind je alle instellingen op één pagina onder „PDF-add-on" (alleen volledige beheerder). De invoer wordt gecontroleerd voordat hij wordt opgeslagen.
+
+- **Ontwerp:** „Modern" (standaard) met kop- en voettekst op elke pagina, paginanummer en rustige tabellen in de accentkleur, of „Klassiek" met gekleurde zijbalken zoals voorheen.
+- Lettertype, teamiconen, kleuren en lijnen van de tabellen.
+- „Standaardwaarden" zet alles terug. Met de links naar de testuitvoer zie je het resultaat meteen met een competitie (eerst opslaan).
+
+---
+
+## 5. Download
+
+- [PDF-add-on op GitHub](https://github.com/henshingly/lmo-pdf-addon/releases/latest)
+
+> Het bestand `readme.pdf` in het pakket bevat een uitgebreide handleiding (in het Duits).
