@@ -89,6 +89,9 @@ if ($file != '') {
                     if (is_file(PATH_TO_ADDONDIR . '/ics/lmo-ics.php')) {
                         $icst = isset($_POST['xicst']) ? 1 : 0;
                     }
+                    if (is_file(PATH_TO_ADDONDIR . '/stats/stats.php')) {
+                        $stats = isset($_POST['xstats']) ? 1 : 0;
+                    }
                 }
                 break;
             case 3:
@@ -508,6 +511,14 @@ if ($file != '') {
                             echo ' checked';
                         }?>></td>
                         <td class="nobr" align="left"><acronym title="<?php echo $text['ics'][23] ?? ''; ?>"><?php echo $text['ics'][22] ?? 'ICS'; ?></acronym></td>
+                      </tr>
+<?php } ?>
+<?php if (is_file(PATH_TO_ADDONDIR . '/stats/stats.php')) { ?>
+                      <tr>
+                        <td class="nobr" align="right"><input type="checkbox" class="lmo-formular-input" name="xstats" onChange="dolmoedit()"<?php if (!empty($stats)) {
+                            echo ' checked';
+                        }?>></td>
+                        <td class="nobr" align="left"><acronym title="<?php echo $text['stats'][1] ?? ''; ?>"><?php echo $text['stats'][0] ?? 'Teamvergleich'; ?></acronym></td>
                       </tr>
 <?php } ?>
 <?php

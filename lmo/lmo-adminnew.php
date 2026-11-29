@@ -122,6 +122,7 @@ if ($newpage == 3) {
     $urlt = '1';
     $urlb = '1';
     $icst = '1';
+    $stats = '1';
     $favteam = '0';
     $selteam = '0';
     $mittore = '1';

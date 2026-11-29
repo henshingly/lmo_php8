@@ -126,6 +126,16 @@ if ($action == 'admin') {
             echo '      ' . $text['viewer'][20];
         }
         /*Viewer-Addon*/
+        /*Stats-Addon*/
+        if (is_file(PATH_TO_ADDONDIR . '/stats/createstats.php')) {
+            echo '&nbsp;' . "\n";
+            if ($todo != 'stats') {
+                echo '      <a href="' . $adda . 'stats" onclick="return chklmolink();" title="' . $text['stats'][0] . '">' . $text['stats'][0] . '</a>';
+            } else {
+                echo '      ' . $text['stats'][0];
+            }
+        }
+        /*Stats-Addon*/
         /*PDF-Addon*/
         if (file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-adminpdfoptions.inc.php')) {
             echo '&nbsp;' . "\n";
@@ -246,6 +256,8 @@ if ($action == 'admin') {
             } elseif ($todo == 'vieweroptions') {
                 /*Viewer-Addon*/
                 require(PATH_TO_ADDONDIR . '/viewer/lmo-adminvieweroptions.php');
+            } elseif ($todo == 'stats' && is_file(PATH_TO_ADDONDIR . '/stats/createstats.php')) {
+                require(PATH_TO_ADDONDIR . '/stats/createstats.php');
             } elseif ($todo == 'pdfoptions' && file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-adminpdfoptions.inc.php')) {
                 /*PDF-Addon*/
                 require(PATH_TO_ADDONDIR . '/pdf/lmo-adminpdfoptions.inc.php');
