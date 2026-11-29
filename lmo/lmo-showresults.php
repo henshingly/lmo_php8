@@ -164,9 +164,9 @@ foreach ($datsort as $key => $val) {
         }
 
         /** bisherige Ergebnisse (AddOn Team Vergleich) */
-        if (file_exists(PATH_TO_ADDONDIR . '/stats/lmo-showprogram.inc.php')) {
+        if (file_exists(PATH_TO_ADDONDIR . '/stats/lmo-showresults.inc.php')) {
             echo '&nbsp;';
-            include(PATH_TO_ADDONDIR . '/stats/lmo-showprogram.inc.php');
+            include(PATH_TO_ADDONDIR . '/stats/lmo-showresults.inc.php');
         } ?></td>
 
   </tr><?php

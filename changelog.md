@@ -53,6 +53,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * `includes/Lite.php` und `includes/LiteOutput.php` (Cache_Lite): wurden nirgends eingebunden und laufen mit PHP 8 nicht (entfernte Funktion `set_magic_quotes_runtime`).
 
 ### Fixed
+* Teamvergleich-Addon: In der Ergebnisansicht (`lmo-showresults.php`) wurde die Include-Datei des Spielplans geladen, dadurch fehlten die Teamnamen im Link. Es wird jetzt `lmo-showresults.inc.php` eingebunden.
 * Tippspiel: Auf der Gesamtwertung ("Gesamt" unter "Punktestände anschauen") fehlte die Navigationsleiste mit dem Link zurück zur Übersicht, weil `$todo` ohne Liga-Datei zurückgesetzt wurde (`lmo-tippmain.php`, `lmo-tippauth.php`, `lmo-tippmenu.php`).
 * Admin-Passwörter werden beim Login automatisch auf Argon2id/BCrypt umgestellt und in der Userverwaltung gehasht. Tipper-Passwörter werden als Hash gespeichert; der Platzhalter `[pass]` in Mails verschickt einen Link zum Zurücksetzen.
 * Tippspiel: undefinierte Variablen in den Fieberkurven (`$anztipper`, `$tippernick`) und in Tabellen ohne Tipper (`$tab0`); die Schutzzeile der Tipperdatei wird in E-Mail, Auswertung und Teams übersprungen; ungültige Ligen führen nicht mehr zu Warnungen.
@@ -115,6 +116,7 @@ _Hier hätten wir die Changelogs für 4.1.4._
 
 
 ### Fixed
+* Team comparison addon: the results view (`lmo-showresults.php`) loaded the include file of the schedule, so the team names were missing in the link. It now loads `lmo-showresults.inc.php`.
 * Fehler in der Ligastatistik [gefixt](https://github.com/henshingly/lmo_php8/issues/18). Thx DwB
 * null-Zugriff vermeiden [#9](https://github.com/henshingly/lmo_php8/pull/9) (thx tombrain)
 * Vermeinden von outOfIndex-Zugriff in liga.class mit Handsortierung [#10](https://github.com/henshingly/lmo_php8/pull/10) (thx tombrain)
