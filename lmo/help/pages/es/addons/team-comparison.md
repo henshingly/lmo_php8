@@ -13,8 +13,8 @@ La comparación de equipos es un addon para LMO 4. Compara los partidos de la te
 
 ## 1. Requisitos del sistema
 
-- Un LMO 4 funcionando
-- Addon Classlib con clase PDF para LMO 4 de Tim Schumacher instalado (disponible en el archivo de addons)
+- LMO 4.2.0 o superior. El LMO incluye la conexión para el addon, no hace falta modificar archivos del LMO.
+- PHP 8.2 o superior. Para la salida PDF, las extensiones PHP `mbstring` e `iconv`. La biblioteca PDF se incluye en el addon.
 
 ---
 
@@ -22,17 +22,25 @@ La comparación de equipos es un addon para LMO 4. Compara los partidos de la te
 
 Igual que con el LMO, puedes adaptar libremente la estructura y el diseño de la comparación de equipos. Tras la instalación encontrarás ejemplos en el subdirectorio `stats` de la carpeta de plantillas `template`. Puedes crear tantas plantillas como quieras (extensión `.tpl.php`).
 
-> Con cada versión se incluyen instrucciones de instalación detalladas.
+> Copia el contenido de la carpeta `lmo/` en el directorio principal del LMO. En el menú de administración configuras la comparación de equipos por liga en «Team Vergleich»; se activa en los ajustes básicos de la liga, en *Enlaces*. El ajuste «Visualización» (superposición, ventana emergente o pestaña nueva) está en *Ajustes generales*. El paquete incluye también un `README.md`.
 
 ---
 
 ## 3. Descarga
 
-- [Comparación de equipos 1.6](https://www.liga-manager-online.org/forum/viewtopic.php?p=1139#p1139)
+- [Comparación de equipos en GitHub](https://github.com/henshingly/lmo-teamvergleich/releases/latest)
 
 ---
 
 ## 4. Historial de versiones
+
+**Versión 2.0**
+
+- Funciona con PHP 8.2 y superior, el paquete ya no contiene archivos del núcleo (la conexión forma parte del LMO desde la 4.2.0)
+- Nueva plantilla predeterminada `modern` con esquema de color claro y oscuro, barra de balance y el aviso «Todavía no hay enfrentamientos previos»
+- Salida como superposición en la página (o ventana emergente o pestaña nueva), también en el móvil
+- Se admiten ligas en formato de eliminatorias
+- PDF con UTF-8 (diéresis y acentos)
 
 **Versión 1.1**
 

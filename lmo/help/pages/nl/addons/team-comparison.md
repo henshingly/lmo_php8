@@ -13,8 +13,8 @@ De teamvergelijking is een add-on voor LMO 4. Hij vergelijkt de wedstrijden van 
 
 ## 1. Systeemeisen
 
-- Een werkende LMO 4
-- Geïnstalleerde Classlib-add-on met PDF-class voor LMO 4 van Tim Schumacher (verkrijgbaar in het add-onarchief)
+- LMO vanaf versie 4.2.0. De LMO bevat de koppeling voor de add-on, aan LMO-bestanden hoeft niets te worden gewijzigd.
+- PHP 8.2 of nieuwer. Voor de PDF-uitvoer de PHP-extensies `mbstring` en `iconv`. De PDF-bibliotheek zit bij de add-on.
 
 ---
 
@@ -22,17 +22,25 @@ De teamvergelijking is een add-on voor LMO 4. Hij vergelijkt de wedstrijden van 
 
 Net als bij de LMO kun je structuur en vormgeving van de teamvergelijking vrij aanpassen. Na de installatie vind je voorbeelden in de submap `stats` van de templatemap `template`. Je kunt willekeurig veel templates (extensie `.tpl.php`) aanmaken.
 
-> Bij elke versie hoort een uitgebreide installatiehandleiding.
+> Kopieer de inhoud van de map `lmo/` naar de hoofdmap van de LMO. In het beheermenu stel je de teamvergelijking per competitie in onder „Team Vergleich"; ze wordt ingeschakeld in de basisinstellingen van de competitie onder *Koppelingen*. De instelling „Weergave" (overlay, pop-upvenster of nieuw tabblad) vind je onder *Algemene instellingen*. Het pakket bevat ook een `README.md`.
 
 ---
 
 ## 3. Download
 
-- [Teamvergelijking 1.6](https://www.liga-manager-online.org/forum/viewtopic.php?p=1139#p1139)
+- [Teamvergelijking op GitHub](https://github.com/henshingly/lmo-teamvergleich/releases/latest)
 
 ---
 
 ## 4. Versiegeschiedenis
+
+**Versie 2.0**
+
+- Werkt met PHP 8.2 en nieuwer, geen kernbestanden meer in het pakket (de koppeling is onderdeel van de LMO vanaf 4.2.0)
+- Nieuw standaardtemplate `modern` met licht en donker kleurenschema, balansbalk en de melding „Tot nu toe geen onderlinge ontmoeting"
+- Weergave als overlay op de pagina (of pop-up of nieuw tabblad), ook op mobiel
+- Competities in knock-outformaat worden ondersteund
+- PDF met UTF-8 (umlauts)
 
 **Versie 1.1**
 

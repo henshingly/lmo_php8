@@ -1,70 +1,68 @@
 # TopTipper
 
 1. [System requirements](#1-system-requirements)
-2. [Files explained](#2-files-explained)
+2. [Installation and files](#2-installation-and-files)
 3. [Download](#3-download)
 
-![TopTipper view](./assets/media/toptipper.png)
+![TopTipper](./assets/media/toptipper.png)
 
-The TopTipper add-on shows the current standings of the betting game in a compact and clear way.
+The TopTipper add-on shows a mini table of the best tipsters of the betting game of your LMO. You can include it on any page, for example on the home page of your club.
 
 ---
 
 ## 1. System requirements
 
-- A working LMO 4 from Beta 3 with the betting game activated
+- LMO 4.2.0 or newer with the betting game enabled and at least one evaluation
+- PHP 8.2 or newer
 
 ---
 
-## 2. Files explained
+## 2. Installation and files
 
-The download contains 4 files.
+Copy the contents of the folder `lmo/` from the package into the main directory of the LMO (existing files with the same name are overwritten, back them up first). Adjust `kal.tipp` and include `tipp.php`, or copy its contents into a page of your website.
 
-**`toptipper.php`**
-Located in the folder `addon/tipp/`.
+| File | Folder | Purpose |
+|---|---|---|
+| `toptipper.php` | `addon/tipp/` | The add-on itself |
+| `kal.tipp` | `config/tipp/` | Configuration, can be renamed |
+| `round.tpl.php`, `standard.tpl.php` | `template/tipp/` | Example templates |
+| `tipp.php` | LMO main directory | Example page that includes the add-on |
 
-**`kal.tip`**
-Located in the folder `config/tipp/`. This is the configuration file. You can rename it as long as the extension `*.tip` is kept and the new name is taken into account when including it.
+**Configuration** (`config/tipp/kal.tipp`)
 
-Content of the file:
+The file can be renamed. The extension `.tipp` must stay, and the new name must be entered in `tipp.php` at `$multi` (without extension).
 
-```
-[config]
-modus=1              // leave mode at 1, may still be useful
-anzahl_tipper=10     // number of tippers in the display
-all=0                // 0 or 1: 0 shows the file, 1 overall
-file=erg_dfb.l98     // your league
-template=standard    // template name without the extension *.tpl.php
-```
-
-**`standard.tpl.php`**
-Located in the folder `template/tipp/`. You can design the template freely. Available placeholders:
-
-| Placeholder | Meaning |
+| Entry | Meaning |
 |---|---|
-| `<!--Link-->` | Link to the betting game |
-| `<!--Lmo-->` | Link to the LMO |
-| `<!--Platz-->` | Position of the tippers |
-| `<!--Name-->` | Name of the tippers |
-| `<!--Punkte-->` | Points of the tippers |
+| `modus=1` | Leave at 1, reserved for later extensions |
+| `anzahl_tipper=5` | Number of tipsters shown |
+| `all=0` | `0` shows the ranking of one league (`file`), `1` the overall ranking over all leagues |
+| `file=1l_2023-24.l98` | Your league |
+| `template=round` | Name of the template without the extension `.tpl.php` |
 
-**`tipp.php`**
-Located directly in the root directory of your LMO. It serves to include the script; adapt the content accordingly.
-
-Example:
+**Including** (`tipp.php`)
 
 ```php
 <?php
-$multi="kal";  // Your adapted file kal.tip is included.
-require(dirname(__FILE__) . '/init.php');
-include(PATH_TO_ADDONDIR . "/tipp/toptipper.php");
-?>
+$multi = 'kal'; // config/tipp/kal.tipp
+require __DIR__ . '/init.php';
+include PATH_TO_ADDONDIR . '/tipp/toptipper.php';
 ```
+
+**Templates**
+
+The templates are in `template/tipp/`. The tipster rows are between `<!-- BEGIN Inhalt -->` and `<!-- END Inhalt -->`. `round.tpl.php` is a modern, rounded table with colour marks for places 1 to 3, `standard.tpl.php` a plain table.
+
+| Placeholder | Description |
+|---|---|
+| `<!--URLTipp-->`, `<!--gotoTipp-->` | Link and name of the link to the betting game |
+| `<!--URLLMO-->`, `<!--gotoLMO-->` | Link and name of the link to the LMO |
+| `<!--LetzteAuswertung-->` | Date of the last update of the league |
+| `<!--Platz-->`, `<!--Name-->`, `<!--Punkte-->` | Place, name and points of the tipsters (in the block `Inhalt`) |
+| `<!--Trend-->` | Arrow ▲ or ▼ if the place has changed since the last evaluated match day |
 
 ---
 
 ## 3. Download
 
-- [TopTipper](https://www.liga-manager-online.org/forum/viewtopic.php?t=94)
-
-> Detailed installation instructions are included with every version.
+- [TopTipper on GitHub](https://github.com/henshingly/toptipper/releases/latest)

@@ -1,72 +1,68 @@
 # TopTipper
 
 1. [Configuration requise](#1-configuration-requise)
-2. [Fichiers expliqués](#2-fichiers-expliques)
+2. [Installation et fichiers](#2-installation-et-fichiers)
 3. [Téléchargement](#3-telechargement)
 
-![Vue de TopTipper](./assets/media/toptipper.png)
+![TopTipper](./assets/media/toptipper.png)
 
-L'addon TopTipper affiche de façon compacte et claire le classement actuel du jeu de pronostics.
+L'addon TopTipper affiche un mini-classement des meilleurs pronostiqueurs du jeu de pronostics de ton LMO. Tu peux l'intégrer dans n'importe quelle page, par exemple sur la page d'accueil de ton club.
 
 ---
 
 ## 1. Configuration requise
 
-- Un LMO 4 fonctionnel, à partir de la Beta 3, avec le jeu de pronostics activé
+- LMO version 4.2.0 ou supérieure avec le jeu de pronostics activé et au moins une évaluation
+- PHP 8.2 ou supérieur
 
 ---
 
-## 2. Fichiers expliqués
+## 2. Installation et fichiers
 
-Le téléchargement contient 4 fichiers.
+Copie le contenu du dossier `lmo/` du paquet dans le répertoire principal du LMO (les fichiers de même nom sont écrasés, fais d'abord une sauvegarde). Adapte `kal.tipp` et intègre `tipp.php`, ou reprends son contenu dans une page de ton site.
 
-**`toptipper.php`**
-Se trouve dans le dossier `addon/tipp/`.
+| Fichier | Dossier | Rôle |
+|---|---|---|
+| `toptipper.php` | `addon/tipp/` | L'addon lui-même |
+| `kal.tipp` | `config/tipp/` | Configuration, peut être renommée |
+| `round.tpl.php`, `standard.tpl.php` | `template/tipp/` | Modèles d'exemple |
+| `tipp.php` | Répertoire principal du LMO | Page d'exemple qui intègre l'addon |
 
-**`kal.tip`**
-Se trouve dans le dossier `config/tipp/`. C'est le fichier de configuration. Tu peux le renommer tant que l'extension `*.tip` est conservée et que le nouveau nom est pris en compte lors de l'intégration.
+**Configuration** (`config/tipp/kal.tipp`)
 
-Contenu du fichier :
+Le fichier peut être renommé. L'extension `.tipp` doit rester, et le nouveau nom doit figurer dans `tipp.php` à `$multi` (sans extension).
 
-```
-[config]
-modus=1              // leave mode at 1, may still be useful
-anzahl_tipper=10     // number of tippers in the display
-all=0                // 0 or 1: 0 shows the file, 1 overall
-file=erg_dfb.l98     // your league
-template=standard    // template name without the extension *.tpl.php
-```
-
-(`modus` : laisse à 1 ; `anzahl_tipper` : nombre de participants affichés ; `all` : 0 affiche le fichier, 1 le classement général ; `file` : ta ligue ; `template` : nom du modèle sans l'extension `*.tpl.php`.)
-
-**`standard.tpl.php`**
-Se trouve dans le dossier `template/tipp/`. Tu peux concevoir le modèle librement. Espaces réservés disponibles :
-
-| Espace réservé | Signification |
+| Entrée | Signification |
 |---|---|
-| `<!--Link-->` | Lien vers le jeu de pronostics |
-| `<!--Lmo-->` | Lien vers le LMO |
-| `<!--Platz-->` | Place des participants |
-| `<!--Name-->` | Nom des participants |
-| `<!--Punkte-->` | Points des participants |
+| `modus=1` | Laisser à 1, réservé pour des extensions futures |
+| `anzahl_tipper=5` | Nombre de pronostiqueurs affichés |
+| `all=0` | `0` affiche le classement d'une ligue (`file`), `1` le classement général de toutes les ligues |
+| `file=1l_2023-24.l98` | Ta ligue |
+| `template=round` | Nom du modèle sans l'extension `.tpl.php` |
 
-**`tipp.php`**
-Se trouve directement dans le répertoire racine de ton LMO. Il sert à intégrer le script ; adapte le contenu en conséquence.
-
-Exemple :
+**Intégration** (`tipp.php`)
 
 ```php
 <?php
-$multi="kal";  // Ton fichier adapté kal.tip est intégré.
-require(dirname(__FILE__) . '/init.php');
-include(PATH_TO_ADDONDIR . "/tipp/toptipper.php");
-?>
+$multi = 'kal'; // config/tipp/kal.tipp
+require __DIR__ . '/init.php';
+include PATH_TO_ADDONDIR . '/tipp/toptipper.php';
 ```
+
+**Modèles**
+
+Les modèles se trouvent dans `template/tipp/`. Les lignes des pronostiqueurs sont entre `<!-- BEGIN Inhalt -->` et `<!-- END Inhalt -->`. `round.tpl.php` est un tableau moderne aux angles arrondis avec marques de couleur pour les places 1 à 3, `standard.tpl.php` un tableau simple.
+
+| Balise | Description |
+|---|---|
+| `<!--URLTipp-->`, `<!--gotoTipp-->` | Lien et nom du lien vers le jeu de pronostics |
+| `<!--URLLMO-->`, `<!--gotoLMO-->` | Lien et nom du lien vers le LMO |
+| `<!--LetzteAuswertung-->` | Date de la dernière mise à jour de la ligue |
+| `<!--Platz-->`, `<!--Name-->`, `<!--Punkte-->` | Place, nom et points des pronostiqueurs (dans le bloc `Inhalt`) |
+| `<!--Trend-->` | Flèche ▲ ou ▼ si la place a changé depuis la dernière journée évaluée |
 
 ---
 
 ## 3. Téléchargement
 
-- [TopTipper](https://www.liga-manager-online.org/forum/viewtopic.php?t=94)
-
-> Des instructions d'installation détaillées sont fournies avec chaque version.
+- [TopTipper sur GitHub](https://github.com/henshingly/toptipper/releases/latest)

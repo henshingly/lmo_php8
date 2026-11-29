@@ -13,8 +13,8 @@ Der TeamVergleich ist ein Addon für den LMO 4. Er vergleicht die Begegnungen de
 
 ## 1. Systemvoraussetzung
 
-- Lauffähiger LMO 4
-- Installiertes Classlib-Addon mit PDF-Class für LMO 4 von Tim Schumacher (im Addon-Archiv erhältlich)
+- LMO ab Version 4.2.0. Der LMO bringt die Anbindung für das Addon mit, es müssen keine LMO-Dateien geändert werden.
+- PHP 8.2 oder neuer. Für die PDF-Ausgabe die PHP-Erweiterungen `mbstring` und `iconv`. Die PDF-Bibliothek liegt dem Addon bei.
 
 ---
 
@@ -22,17 +22,25 @@ Der TeamVergleich ist ein Addon für den LMO 4. Er vergleicht die Begegnungen de
 
 Ähnlich wie beim LMO kannst du auch den TeamVergleich in Struktur und Design frei anpassen. Beispiele findest du nach der Installation im Unterverzeichnis `stats` des Template-Ordners `template`. Du kannst beliebig viele Templates (Endung `.tpl.php`) anlegen.
 
-> Eine ausführliche Installationsanleitung liegt jeder Version bei.
+> Kopiere den Inhalt des Ordners `lmo/` in das Hauptverzeichnis des LMO. Im Adminmenü richtest du den Teamvergleich unter „Team Vergleich" je Liga ein; aktiviert wird er in den Grundeinstellungen der Liga unter *Verlinkungen*. Die Einstellung „Anzeige" (Overlay, Popup-Fenster oder neuer Tab) findest du unter *Allgemeine Einstellungen*. Die Dateien liegen auch im Paket (`README.md`).
 
 ---
 
 ## 3. Download
 
-- [TeamVergleich 1.6](https://www.liga-manager-online.org/forum/viewtopic.php?p=1139#p1139)
+- [Teamvergleich auf GitHub](https://github.com/henshingly/lmo-teamvergleich/releases/latest)
 
 ---
 
 ## 4. Versionsverlauf
+
+**Version 2.0**
+
+- Läuft mit PHP 8.2 und neuer, keine Kerndateien mehr im Paket (die Anbindung ist im LMO ab 4.2.0 enthalten)
+- Neues Standard-Template `modern` mit hellem und dunklem Farbschema, Bilanzbalken und Hinweis „Bisher keine Begegnung"
+- Ausgabe als Overlay auf der Seite (alternativ Popup oder neuer Tab), auch mobil nutzbar
+- Ligen im KO-Format werden unterstützt
+- PDF mit UTF-8 (Umlaute)
 
 **Version 1.1**
 

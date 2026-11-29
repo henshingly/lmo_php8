@@ -1,74 +1,68 @@
 # TopTipper
 
 1. [Systemvoraussetzung](#1-systemvoraussetzung)
-2. [Dateien erklärt](#2-dateien-erklaert)
+2. [Installation und Dateien](#2-installation-und-dateien)
 3. [Download](#3-download)
 
-![TopTipper-Ansicht](./assets/media/toptipper.png)
+![TopTipper](./assets/media/toptipper.png)
 
-Das TopTipper-Addon zeigt den aktuellen Tabellenstand des Tippspiels kompakt und übersichtlich an.
+Das TopTipper-Addon zeigt eine Minitabelle der besten Tipper aus dem Tippspiel deines LMO. Du kannst sie auf jeder Seite einbinden, zum Beispiel auf der Startseite deines Vereins.
 
 ---
 
 ## 1. Systemvoraussetzung
 
-- Lauffähiger LMO 4 ab Beta 3 mit aktiviertem Tippspiel
+- LMO ab Version 4.2.0 mit aktivem Tippspiel und mindestens einer Auswertung
+- PHP 8.2 oder neuer
 
 ---
 
-## 2. Dateien erklärt
+## 2. Installation und Dateien
 
-Der Download enthält 4 Dateien.
+Kopiere den Inhalt des Ordners `lmo/` aus dem Paket in das Hauptverzeichnis des LMO (vorhandene Dateien mit gleichem Namen werden überschrieben, sichere sie vorher). Passe `kal.tipp` an und binde `tipp.php` ein oder übernimm den Inhalt in eine Seite deiner Webseite.
 
-**`toptipper.php`**
-Liegt im Ordner `addon/tipp/`.
+| Datei | Ordner | Zweck |
+|---|---|---|
+| `toptipper.php` | `addon/tipp/` | Das Addon selbst |
+| `kal.tipp` | `config/tipp/` | Konfiguration, beliebig umbenennbar |
+| `round.tpl.php`, `standard.tpl.php` | `template/tipp/` | Beispieltemplates |
+| `tipp.php` | LMO-Hauptverzeichnis | Beispielseite, die das Addon einbindet |
 
-**`kal.tip`**
-Liegt im Ordner `config/tipp/`. Das ist die Konfigurationsdatei – du kannst sie umbenennen, solange die Endung `*.tip` erhalten bleibt und der neue Name beim Einbinden berücksichtigt wird.
+**Konfiguration** (`config/tipp/kal.tipp`)
 
-Inhalt der Datei:
+Die Datei kann umbenannt werden. Die Endung `.tipp` muss bleiben, und der neue Name muss in `tipp.php` bei `$multi` stehen (ohne Endung).
 
-```
-[config]
-modus=1              // Modus auf 1 lassen, kann man vielleicht noch gebrauchen
-anzahl_tipper=10     // Anzahl der Tipper in der Anzeige
-all=0                // 0 oder 1: 0 zeigt das file, 1 gesamt
-file=erg_dfb.l98     // deine Liga
-template=standard    // Template-Name ohne die Endung *.tpl.php
-```
-
-**`standard.tpl.php`**
-Liegt im Ordner `template/tipp/`. Das Template kannst du frei gestalten. Verfügbare Platzhalter:
-
-| Platzhalter | Bedeutung |
+| Eintrag | Bedeutung |
 |---|---|
-| `<!--Link-->` | Link zum Tippspiel |
-| `<!--Lmo-->` | Link zum LMO |
-| `<!--Platz-->` | Platzierung der Tipper |
-| `<!--Name-->` | Name der Tipper |
-| `<!--Punkte-->` | Punkte der Tipper |
+| `modus=1` | Auf 1 lassen, für spätere Erweiterungen reserviert |
+| `anzahl_tipper=5` | Anzahl der Tipper in der Anzeige |
+| `all=0` | `0` zeigt die Wertung einer Liga (`file`), `1` die Gesamtwertung über alle Ligen |
+| `file=1l_2023-24.l98` | Deine Liga |
+| `template=round` | Name des Templates ohne die Endung `.tpl.php` |
 
-**`tipp.php`**
-Liegt direkt im Root-Verzeichnis deines LMO. Dient zum Einbinden des Skripts – passe den Inhalt entsprechend an.
-
-Beispiel:
+**Einbinden** (`tipp.php`)
 
 ```php
 <?php
-$multi="kal";  // Deine angepasste Datei kal.tip wird eingebunden.
-require(dirname(__FILE__) . '/init.php');
-include(PATH_TO_ADDONDIR . "/tipp/toptipper.php");
-?>
+$multi = 'kal'; // config/tipp/kal.tipp
+require __DIR__ . '/init.php';
+include PATH_TO_ADDONDIR . '/tipp/toptipper.php';
 ```
+
+**Templates**
+
+Die Templates liegen in `template/tipp/`. Die Zeilen der Tipper stehen zwischen `<!-- BEGIN Inhalt -->` und `<!-- END Inhalt -->`. `round.tpl.php` ist eine moderne, abgerundete Tabelle mit Farbmarkierung für die Plätze 1 bis 3, `standard.tpl.php` eine schlichte Tabelle.
+
+| Platzhalter | Beschreibung |
+|---|---|
+| `<!--URLTipp-->`, `<!--gotoTipp-->` | Link und Name für den Link zum Tippspiel |
+| `<!--URLLMO-->`, `<!--gotoLMO-->` | Link und Name für den Link zum LMO |
+| `<!--LetzteAuswertung-->` | Datum der letzten Aktualisierung der Liga |
+| `<!--Platz-->`, `<!--Name-->`, `<!--Punkte-->` | Platz, Name und Punkte der Tipper (im Block `Inhalt`) |
+| `<!--Trend-->` | Pfeil ▲ oder ▼, wenn sich der Platz seit dem letzten ausgewerteten Spieltag verändert hat |
 
 ---
 
 ## 3. Download
 
-- [TopTipper](https://www.liga-manager-online.org/forum/viewtopic.php?t=94)
-
-> Eine ausführliche Installationsanleitung liegt jeder Version bei.
-
----
-
-© 2026 [Liga Manager Online](https://www.liga-manager-online.org/lmo/)
+- [TopTipper auf GitHub](https://github.com/henshingly/toptipper/releases/latest)

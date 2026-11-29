@@ -13,8 +13,8 @@ La comparaison d'équipes est un addon pour LMO 4. Elle compare les matchs de la
 
 ## 1. Configuration requise
 
-- Un LMO 4 fonctionnel
-- Addon Classlib avec classe PDF pour LMO 4 de Tim Schumacher installé (disponible dans l'archive des addons)
+- LMO version 4.2.0 ou supérieure. Le LMO contient la liaison pour l'addon, aucun fichier du LMO n'a besoin d'être modifié.
+- PHP 8.2 ou supérieur. Pour la sortie PDF, les extensions PHP `mbstring` et `iconv`. La bibliothèque PDF est fournie avec l'addon.
 
 ---
 
@@ -22,17 +22,25 @@ La comparaison d'équipes est un addon pour LMO 4. Elle compare les matchs de la
 
 Comme pour le LMO, tu peux adapter librement la structure et le design de la comparaison d'équipes. Après l'installation, tu trouves des exemples dans le sous-répertoire `stats` du dossier de modèles `template`. Tu peux créer autant de modèles que tu veux (extension `.tpl.php`).
 
-> Des instructions d'installation détaillées sont fournies avec chaque version.
+> Copie le contenu du dossier `lmo/` dans le répertoire principal du LMO. Dans le menu d'administration, tu configures la comparaison d'équipes par ligue sous « Team Vergleich » ; elle est activée dans les paramètres de base de la ligue, sous *Liens*. Le paramètre « Affichage » (superposition, fenêtre popup ou nouvel onglet) se trouve sous *Paramètres généraux*. Le paquet contient aussi un `README.md`.
 
 ---
 
 ## 3. Téléchargement
 
-- [Comparaison d'équipes 1.6](https://www.liga-manager-online.org/forum/viewtopic.php?p=1139#p1139)
+- [Comparaison d'équipes sur GitHub](https://github.com/henshingly/lmo-teamvergleich/releases/latest)
 
 ---
 
 ## 4. Historique des versions
+
+**Version 2.0**
+
+- Fonctionne avec PHP 8.2 et supérieur, plus aucun fichier du noyau dans le paquet (la liaison fait partie du LMO à partir de la 4.2.0)
+- Nouveau modèle par défaut `modern` avec thème clair et sombre, barre de bilan et la mention « Aucune rencontre jusqu'à présent »
+- Affichage en superposition sur la page (ou popup, ou nouvel onglet), aussi sur mobile
+- Les ligues au format coupe sont prises en charge
+- PDF en UTF-8 (accents)
 
 **Version 1.1**
 
