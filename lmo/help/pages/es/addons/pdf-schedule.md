@@ -8,7 +8,7 @@
 
 ![Vista del calendario](./assets/media/spielplan.png)
 
-Con este addon creas la clasificación, una jornada, el calendario de la liga y el calendario de un equipo como documento PDF. El archivo PDF se crea y se muestra directamente en el navegador.
+Con este addon creas la clasificación, una jornada, el calendario de la liga y el calendario de un equipo como documento PDF. El archivo PDF se crea directamente en el navegador y se muestra en una ventana sobre la página.
 
 ---
 
@@ -21,15 +21,15 @@ Con este addon creas la clasificación, una jornada, el calendario de la liga y 
 
 ## 2. Instalación
 
-Descarga el paquete, descomprímelo y copia las carpetas `addon`, `config`, `img` y `lang` en el directorio principal del LMO. Los archivos existentes del LMO no se sobrescriben. Después aparecen los enlaces a la salida PDF en las vistas de la liga y el punto «Addon PDF» en el menú de administración. Para quitarlo, elimina la carpeta `addon/pdf`.
+Descarga el paquete, descomprímelo y copia las carpetas `addon`, `config`, `img` y `lang` en el directorio principal del LMO. Los archivos existentes del LMO no se sobrescriben. Después aparecen los botones de la salida PDF en las vistas de la liga y el punto «PDF design» en el menú de administración. Para quitarlo, elimina la carpeta `addon/pdf`.
 
 ---
 
 ## 3. Las salidas PDF
 
-- **Clasificación y jornada:** enlace «Jornada como documento PDF» debajo de «Imprimir jornada actual»
-- **Calendario de la liga:** enlace «Calendario de la liga como documento PDF» debajo de «Imprimir calendario de la liga»
-- **Calendario de un equipo:** enlace «Calendario como documento PDF» debajo de la selección «Calendarios»
+- **Clasificación y jornada:** botón «Matchday as pdf-document» junto a «Imprimir jornada actual»
+- **Calendario de la liga:** botón «Schedule as pdf-document» junto a «Imprimir calendario de la liga»
+- **Calendario de un equipo:** botón «Match Schedule as pdf-document» debajo de la selección «Calendarios»
 
 Las ligas en formato de eliminatorias no se pueden emitir como PDF. Si el archivo de la liga no es válido o falta, aparece una página de error.
 
@@ -37,7 +37,7 @@ Las ligas en formato de eliminatorias no se pueden emitir como PDF. Si el archiv
 
 ## 4. Ajustes
 
-En el menú de administración encuentras todos los ajustes en una sola página, en «Addon PDF» (solo administrador completo). Los datos se comprueban antes de guardar.
+En el menú de administración encuentras todos los ajustes en una sola página, en «PDF design» (solo administrador completo). Los datos se comprueban antes de guardar.
 
 - **Diseño:** «Moderno» (predeterminado) con encabezado y pie de página en cada hoja, número de página y tablas sobrias en el color de acento, o «Clásico» con barras laterales de colores como hasta ahora.
 - Fuente, iconos de los equipos, colores y líneas de las tablas.

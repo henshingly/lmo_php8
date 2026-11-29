@@ -8,7 +8,7 @@
 
 ![Weergave van het speelschema](./assets/media/spielplan.png)
 
-Met deze add-on maak je de stand, een speelronde, het schema van de competitie en het schema van een team als PDF-document. Het PDF-bestand wordt rechtstreeks in de browser aangemaakt en getoond.
+Met deze add-on maak je de stand, een speelronde, het schema van de competitie en het schema van een team als PDF-document. Het PDF-bestand wordt rechtstreeks in de browser aangemaakt en getoond in een venster boven de pagina.
 
 ---
 
@@ -21,15 +21,15 @@ Met deze add-on maak je de stand, een speelronde, het schema van de competitie e
 
 ## 2. Installatie
 
-Download het pakket, pak het uit en kopieer de mappen `addon`, `config`, `img` en `lang` naar de hoofdmap van de LMO. Bestaande LMO-bestanden worden niet overschreven. Daarna verschijnen de links naar de PDF-uitvoer in de competitieweergaven en het item „PDF-add-on" in het beheermenu. Om de add-on te verwijderen, verwijder je de map `addon/pdf`.
+Download het pakket, pak het uit en kopieer de mappen `addon`, `config`, `img` en `lang` naar de hoofdmap van de LMO. Bestaande LMO-bestanden worden niet overschreven. Daarna verschijnen de knoppen voor de PDF-uitvoer in de competitieweergaven en het item „PDF design" in het beheermenu. Om de add-on te verwijderen, verwijder je de map `addon/pdf`.
 
 ---
 
 ## 3. De PDF-uitvoer
 
-- **Stand en speelronde:** link „Speelronde als PDF-document" onder „Huidige speelronde afdrukken"
-- **Schema van de competitie:** link „Competitieschema als PDF-document" onder „Competitieschema afdrukken"
-- **Schema van een team:** link „Speelschema als PDF-document" onder de keuze „Speelschema's"
+- **Stand en speelronde:** knop „Matchday as pdf-document" naast „Huidige speelronde afdrukken"
+- **Schema van de competitie:** knop „Schedule as pdf-document" naast „Competitieschema afdrukken"
+- **Schema van een team:** knop „Match Schedule as pdf-document" onder de keuze „Speelschema's"
 
 Competities in knock-outformaat kunnen niet als PDF worden uitgevoerd. Is het competitiebestand ongeldig of ontbreekt het, dan verschijnt een foutpagina.
 
@@ -37,7 +37,7 @@ Competities in knock-outformaat kunnen niet als PDF worden uitgevoerd. Is het co
 
 ## 4. Instellingen
 
-In het beheermenu vind je alle instellingen op één pagina onder „PDF-add-on" (alleen volledige beheerder). De invoer wordt gecontroleerd voordat hij wordt opgeslagen.
+In het beheermenu vind je alle instellingen op één pagina onder „PDF design" (alleen volledige beheerder). De invoer wordt gecontroleerd voordat hij wordt opgeslagen.
 
 - **Ontwerp:** „Modern" (standaard) met kop- en voettekst op elke pagina, paginanummer en rustige tabellen in de accentkleur, of „Klassiek" met gekleurde zijbalken zoals voorheen.
 - Lettertype, teamiconen, kleuren en lijnen van de tabellen.

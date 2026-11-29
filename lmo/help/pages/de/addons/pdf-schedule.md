@@ -8,7 +8,7 @@
 
 ![Spielplan-Ansicht](./assets/media/spielplan.png)
 
-Mit diesem Addon erstellst du Tabelle, Spieltag, Spielplan der Liga und den Spielplan einer Mannschaft als PDF-Dokument. Die PDF-Datei wird direkt im Browser erzeugt und angezeigt.
+Mit diesem Addon erstellst du Tabelle, Spieltag, Spielplan der Liga und den Spielplan einer Mannschaft als PDF-Dokument. Die PDF-Datei wird direkt im Browser erzeugt und in einem Fenster über der Seite angezeigt.
 
 ---
 
@@ -21,15 +21,15 @@ Mit diesem Addon erstellst du Tabelle, Spieltag, Spielplan der Liga und den Spie
 
 ## 2. Installation
 
-Lade das Paket herunter, entpacke es und kopiere die Ordner `addon`, `config`, `img` und `lang` in das Hauptverzeichnis des LMO. Vorhandene LMO-Dateien werden nicht überschrieben. Danach erscheinen die Links zur PDF-Ausgabe in den Ligaansichten und im Adminmenü der Punkt „PDF-Addon". Zum Entfernen löschst du den Ordner `addon/pdf`.
+Lade das Paket herunter, entpacke es und kopiere die Ordner `addon`, `config`, `img` und `lang` in das Hauptverzeichnis des LMO. Vorhandene LMO-Dateien werden nicht überschrieben. Danach erscheinen die Schaltflächen zur PDF-Ausgabe in den Ligaansichten und im Adminmenü der Punkt „PDF-Design". Zum Entfernen löschst du den Ordner `addon/pdf`.
 
 ---
 
 ## 3. Die PDF-Ausgaben
 
-- **Tabelle und Spieltag:** Link „Spieltag als PDF-Dokument" unter „Aktuellen Spieltag drucken"
-- **Spielplan der Liga:** Link „Ligaspielplan als PDF-Dokument" unter „Ligaspielplan drucken"
-- **Spielplan einer Mannschaft:** Link „Spielplan als PDF-Dokument" unter der Auswahl „Spielpläne"
+- **Tabelle und Spieltag:** Schaltfläche „Spieltag als PDF-Dokument" neben „Aktuellen Spieltag drucken"
+- **Spielplan der Liga:** Schaltfläche „Ligaspielplan als PDF-Dokument" neben „Ligaspielplan drucken"
+- **Spielplan einer Mannschaft:** Schaltfläche „Spielplan als PDF-Dokument" unter der Auswahl „Spielpläne"
 
 Ligen im KO-Format können nicht als PDF ausgegeben werden. Ist die Ligadatei ungültig oder fehlt sie, erscheint eine Fehlerseite.
 
@@ -37,7 +37,7 @@ Ligen im KO-Format können nicht als PDF ausgegeben werden. Ist die Ligadatei un
 
 ## 4. Einstellungen
 
-Im Adminmenü findest du unter „PDF-Addon" (nur Voll-Admin) alle Einstellungen auf einer Seite. Die Eingaben werden vor dem Speichern geprüft.
+Im Adminmenü findest du unter „PDF-Design" (nur Voll-Admin) alle Einstellungen auf einer Seite. Die Eingaben werden vor dem Speichern geprüft.
 
 - **Design:** „Modern" (Standard) mit Kopf- und Fußzeile auf jeder Seite, Seitenzahl und ruhigen Tabellen in der Akzentfarbe, oder „Klassisch" mit farbigen Seitenleisten wie bisher.
 - Schrift, Icons der Mannschaften, Farben und Linien der Tabellen.

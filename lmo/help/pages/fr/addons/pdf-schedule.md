@@ -8,7 +8,7 @@
 
 ![Vue du calendrier](./assets/media/spielplan.png)
 
-Avec cet addon, tu crées le classement, une journée, le calendrier de la ligue et le calendrier d'une équipe sous forme de document PDF. Le fichier PDF est créé et affiché directement dans le navigateur.
+Avec cet addon, tu crées le classement, une journée, le calendrier de la ligue et le calendrier d'une équipe sous forme de document PDF. Le fichier PDF est créé directement dans le navigateur et affiché dans une fenêtre au-dessus de la page.
 
 ---
 
@@ -21,15 +21,15 @@ Avec cet addon, tu crées le classement, une journée, le calendrier de la ligue
 
 ## 2. Installation
 
-Télécharge le paquet, décompresse-le et copie les dossiers `addon`, `config`, `img` et `lang` dans le répertoire principal du LMO. Les fichiers existants du LMO ne sont pas écrasés. Les liens vers la sortie PDF apparaissent ensuite dans les vues de la ligue, et l'entrée « Addon PDF » dans le menu d'administration. Pour le retirer, supprime le dossier `addon/pdf`.
+Télécharge le paquet, décompresse-le et copie les dossiers `addon`, `config`, `img` et `lang` dans le répertoire principal du LMO. Les fichiers existants du LMO ne sont pas écrasés. Les boutons de la sortie PDF apparaissent ensuite dans les vues de la ligue, et l'entrée « PDF design » dans le menu d'administration. Pour le retirer, supprime le dossier `addon/pdf`.
 
 ---
 
 ## 3. Les sorties PDF
 
-- **Classement et journée :** lien « Journée en document PDF » sous « Imprimer la journée actuelle »
-- **Calendrier de la ligue :** lien « Calendrier de la ligue en document PDF » sous « Imprimer le calendrier de la ligue »
-- **Calendrier d'une équipe :** lien « Calendrier en document PDF » sous la sélection « Calendriers »
+- **Classement et journée :** bouton « Matchday as pdf-document » à côté de « Imprimer la journée actuelle »
+- **Calendrier de la ligue :** bouton « Schedule as pdf-document » à côté de « Imprimer le calendrier de la ligue »
+- **Calendrier d'une équipe :** bouton « Match Schedule as pdf-document » sous la sélection « Calendriers »
 
 Les ligues au format coupe ne peuvent pas être sorties en PDF. Si le fichier de ligue est invalide ou absent, une page d'erreur s'affiche.
 
@@ -37,7 +37,7 @@ Les ligues au format coupe ne peuvent pas être sorties en PDF. Si le fichier de
 
 ## 4. Paramètres
 
-Dans le menu d'administration, tous les paramètres se trouvent sur une seule page sous « Addon PDF » (administrateur complet uniquement). Les saisies sont vérifiées avant l'enregistrement.
+Dans le menu d'administration, tous les paramètres se trouvent sur une seule page sous « PDF design » (administrateur complet uniquement). Les saisies sont vérifiées avant l'enregistrement.
 
 - **Design :** « Moderne » (par défaut) avec en-tête et pied de page sur chaque page, numéro de page et tableaux sobres dans la couleur d'accent, ou « Classique » avec des barres latérales colorées comme auparavant.
 - Police, icônes des équipes, couleurs et lignes des tableaux.

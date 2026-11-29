@@ -8,7 +8,7 @@
 
 ![Schedule view](./assets/media/spielplan.png)
 
-With this add-on you create the table, a match day, the schedule of the league and the schedule of a team as a PDF document. The PDF file is created and shown directly in the browser.
+With this add-on you create the table, a match day, the schedule of the league and the schedule of a team as a PDF document. The PDF file is created directly in the browser and shown in a window above the page.
 
 ---
 
@@ -21,15 +21,15 @@ With this add-on you create the table, a match day, the schedule of the league a
 
 ## 2. Installation
 
-Download the package, unpack it and copy the folders `addon`, `config`, `img` and `lang` into the main directory of the LMO. Existing LMO files are not overwritten. The links to the PDF output then appear in the league views and the item "PDF add-on" in the admin menu. To remove it, delete the folder `addon/pdf`.
+Download the package, unpack it and copy the folders `addon`, `config`, `img` and `lang` into the main directory of the LMO. Existing LMO files are not overwritten. The buttons for the PDF output then appear in the league views and the item "PDF design" in the admin menu. To remove it, delete the folder `addon/pdf`.
 
 ---
 
 ## 3. The PDF outputs
 
-- **Table and match day:** link "Match day as PDF document" below "Print current match day"
-- **Schedule of the league:** link "League schedule as PDF document" below "Print league schedule"
-- **Schedule of a team:** link "Schedule as PDF document" below the "Schedules" selection
+- **Table and match day:** button "Matchday as pdf-document" next to "Print Actual Matchday"
+- **Schedule of the league:** button "Schedule as pdf-document" next to "Print Match Schedule"
+- **Schedule of a team:** button "Match Schedule as pdf-document" below the schedule selection
 
 Leagues in knockout format cannot be output as PDF. If the league file is invalid or missing, an error page is shown.
 
@@ -37,7 +37,7 @@ Leagues in knockout format cannot be output as PDF. If the league file is invali
 
 ## 4. Settings
 
-In the admin menu you find all settings on one page under "PDF add-on" (full admin only). The entries are checked before saving.
+In the admin menu you find all settings on one page under "PDF design" (full admin only). The entries are checked before saving.
 
 - **Design:** "Modern" (default) with header and footer on every page, page numbers and quiet tables in the accent colour, or "Classic" with coloured side bars as before.
 - Font, team icons, colours and table lines.
