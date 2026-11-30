@@ -98,6 +98,13 @@ $lang = [
             </ul>',
         'STEP4_TEXT5' => '<a href="https://paypal.me/LMOforum/"><input type="image" src="img/SpendiermirnenKaffee.svg"></a>',
         'STEP4_TEXT6' => 'Viel Spaß!',
+        'CHARSET_TITLE' => 'Kodierung der Ligadateien',
+        'CHARSET_TEXT' => 'Die folgenden Ligadateien sind nicht UTF-8-kodiert. Dadurch werden Umlaute und Sonderzeichen falsch angezeigt (z. B. ? statt Š). Sie können sie hier nach UTF-8 umwandeln. Von jeder Datei wird vorher eine Sicherung mit der Endung <code>.bak</code> angelegt.',
+        'CHARSET_SOURCE' => 'Ursprüngliche Kodierung',
+        'CHARSET_BUTTON' => 'Dateien jetzt nach UTF-8 umwandeln',
+        'CHARSET_RESULT' => 'Umgewandelt: %d Datei(en), Fehler: %d. Sicherungen (.bak) liegen neben den Originalen.',
+        'CHARSET_OK' => 'Alle Ligadateien sind UTF-8-kodiert.',
+        'CHARSET_MORE' => 'Weitere Dateien',
     ],
 
     'EN' => [
@@ -156,6 +163,13 @@ $lang = [
             </ul>',
         'STEP4_TEXT5' => '<a href="https://paypal.me/LMOforum/"><input type="image" src="img/Spendacoffee.svg"></a>',
         'STEP4_TEXT6' => 'Have fun!',
+        'CHARSET_TITLE' => 'Encoding of the league files',
+        'CHARSET_TEXT' => 'The following league files are not UTF-8 encoded, so umlauts and special characters are displayed incorrectly (e.g. ? instead of Š). You can convert them to UTF-8 here. A backup with the extension <code>.bak</code> is created for each file first.',
+        'CHARSET_SOURCE' => 'Original encoding',
+        'CHARSET_BUTTON' => 'Convert files to UTF-8 now',
+        'CHARSET_RESULT' => 'Converted: %d file(s), errors: %d. Backups (.bak) are stored next to the originals.',
+        'CHARSET_OK' => 'All league files are UTF-8 encoded.',
+        'CHARSET_MORE' => 'more files',
     ],
 
     'FR' => [
@@ -214,6 +228,13 @@ $lang = [
             </ul>',
         'STEP4_TEXT5' => '<a href="https://paypal.me/LMOforum/"><input type="image" src="img/Distribueuncafe.svg"></a>',
         'STEP4_TEXT6' => 'Bon courage!',
+        'CHARSET_TITLE' => 'Encodage des fichiers de ligue',
+        'CHARSET_TEXT' => 'Les fichiers de ligue suivants ne sont pas encodés en UTF-8, les caractères spéciaux sont donc mal affichés (p. ex. ? au lieu de Š). Vous pouvez les convertir ici en UTF-8. Une sauvegarde avec l\'extension <code>.bak</code> est créée au préalable pour chaque fichier.',
+        'CHARSET_SOURCE' => 'Encodage d\'origine',
+        'CHARSET_BUTTON' => 'Convertir maintenant les fichiers en UTF-8',
+        'CHARSET_RESULT' => 'Convertis : %d fichier(s), erreurs : %d. Les sauvegardes (.bak) se trouvent à côté des originaux.',
+        'CHARSET_OK' => 'Tous les fichiers de ligue sont encodés en UTF-8.',
+        'CHARSET_MORE' => 'autres fichiers',
     ],
 
     'ES' => [
@@ -272,6 +293,13 @@ $lang = [
             </ul>',
         'STEP4_TEXT5' => '<a href="https://paypal.me/LMOforum/"><input type="image" src="img/Tomaruncafe.svg"></a>',
         'STEP4_TEXT6' => 'Disfrútalo!',
+        'CHARSET_TITLE' => 'Codificación de los archivos de liga',
+        'CHARSET_TEXT' => 'Los siguientes archivos de liga no están codificados en UTF-8, por lo que los caracteres especiales se muestran mal (p. ej. ? en lugar de Š). Aquí puede convertirlos a UTF-8. Antes se crea una copia de seguridad con la extensión <code>.bak</code> de cada archivo.',
+        'CHARSET_SOURCE' => 'Codificación original',
+        'CHARSET_BUTTON' => 'Convertir ahora los archivos a UTF-8',
+        'CHARSET_RESULT' => 'Convertidos: %d archivo(s), errores: %d. Las copias (.bak) están junto a los originales.',
+        'CHARSET_OK' => 'Todos los archivos de liga están codificados en UTF-8.',
+        'CHARSET_MORE' => 'más archivos',
     ]
 ];
 /*    End of config area */
@@ -428,6 +456,49 @@ function lmo_install_remove_self($dir)
     return @chmod($real, 0) ? 'chmod' : 'failed';
 }
 
+/**
+ * Findet alle Ligadateien (*.l98, auch in Unterordnern), die kein gültiges UTF-8 enthalten.
+ *
+ * @return array<int,string> Pfade relativ zum Ligenordner
+ */
+function lmo_install_scan_charset($dir)
+{
+    $found = [];
+    if (!is_dir($dir)) {
+        return $found;
+    }
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS));
+    foreach ($it as $f) {
+        if ($f->isFile() && strtolower($f->getExtension()) === 'l98') {
+            $c = @file_get_contents($f->getPathname());
+            if ($c !== false && !mb_check_encoding($c, 'UTF-8')) {
+                $found[] = substr($f->getPathname(), strlen($dir) + 1);
+            }
+        }
+    }
+    sort($found);
+    return $found;
+}
+
+/**
+ * Wandelt eine Datei zeilenweise nach UTF-8 um: Gültige UTF-8-Zeilen bleiben unverändert (gemischte Dateien),
+ * alle anderen werden aus $from gelesen. Vorher wird eine Sicherung <datei>.bak angelegt.
+ */
+function lmo_install_convert_file($path, $from)
+{
+    $c = @file_get_contents($path);
+    if ($c === false || !@copy($path, $path . '.bak')) {
+        return false;
+    }
+    $lines = explode("\n", $c);
+    foreach ($lines as $k => $l) {
+        if (!mb_check_encoding($l, 'UTF-8')) {
+            $lines[$k] = mb_convert_encoding($l, 'UTF-8', $from);
+        }
+    }
+    return file_put_contents($path, implode("\n", $lines), LOCK_EX) !== false;
+}
+
 $lmo_install_step = isset($_REQUEST['lmo_install_step']) ? (int)$_REQUEST['lmo_install_step'] : 0;
 if (isset($_POST['check'])) {
     $lmo_install_step = 3;
@@ -442,7 +513,9 @@ $installed = is_file($lmo_dir . '/config/init-parameters.php');
 $is_admin = isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] == 2;
 $cleanup_ok = isset($_POST['lmo_cleanup'], $_SESSION['lmo_cleanup_token']) && is_string($_POST['lmo_cleanup'])
     && hash_equals($_SESSION['lmo_cleanup_token'], $_POST['lmo_cleanup']);
-if ($installed && empty($_SESSION['lmo_install_run']) && !$is_admin && !$cleanup_ok) {
+$charset_ok = isset($_POST['lmo_charset'], $_SESSION['lmo_charset_token']) && is_string($_POST['lmo_charset'])
+    && hash_equals($_SESSION['lmo_charset_token'], $_POST['lmo_charset']);
+if ($installed && empty($_SESSION['lmo_install_run']) && !$is_admin && !$cleanup_ok && !$charset_ok) {
     http_response_code(403);
     echo '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . $lang[$userlang]['HEADER'] . '</title></head><body><h1>' . $lang[$userlang]['HEADER'] . '</h1><p style="color:#a00">' . $lang[$userlang]['ERROR_INSTALLED'] . '</p></body></html>';
     exit();
@@ -453,6 +526,23 @@ if ($cleanup_ok) {
     $lmo_install_step = 5;
 } else {
     $_SESSION['lmo_install_run'] = true;
+}
+
+// Ligadateien nach UTF-8 umwandeln (nur nach Bestätigung, mit Sicherung)
+$charset_sources = ['Windows-1252', 'Windows-1250', 'ISO-8859-1', 'ISO-8859-2', 'Windows-1251'];
+$charset_result = '';
+if ($charset_ok) {
+    $from = isset($_POST['charset_from']) && in_array($_POST['charset_from'], $charset_sources, true) ? $_POST['charset_from'] : 'Windows-1252';
+    $ok = $bad = 0;
+    foreach (lmo_install_scan_charset($lmo_dir . '/ligen') as $rel) {
+        if (lmo_install_convert_file($lmo_dir . '/ligen/' . $rel, $from)) {
+            $ok++;
+        } else {
+            $bad++;
+        }
+    }
+    $charset_result = sprintf($lang[$userlang]['CHARSET_RESULT'], $ok, $bad);
+    $lmo_install_step = 4;
 }
 
 // Determine HTTP / HTTPS
@@ -699,6 +789,35 @@ if ($lmo_install_step == 4) {
     $_SESSION['lmo_cleanup_token'] = bin2hex(random_bytes(16));
     $u = isset($_SESSION['url1']) ? htmlspecialchars($_SESSION['url1']) : '';?>
     <h2><?php echo $lang[$userlang]['STEP4'];?></h2>
+    <?php
+    $charset_files = lmo_install_scan_charset($lmo_dir . '/ligen');
+    if ($charset_result !== '') {?>
+    <p><em><?php echo htmlspecialchars($charset_result);?></em></p><?php
+    }
+    if ($charset_files) {
+        $_SESSION['lmo_charset_token'] = bin2hex(random_bytes(16));?>
+    <dl>
+        <dt><?php echo $lang[$userlang]['CHARSET_TITLE'];?></dt>
+        <dd><?php echo $lang[$userlang]['CHARSET_TEXT'];?></dd>
+        <dd><ul style="font-weight:normal;font-size:90%;margin:0.5em 0"><?php
+        foreach (array_slice($charset_files, 0, 15) as $cf) {
+            echo '<li>' . htmlspecialchars($cf) . '</li>';
+        }
+        if (count($charset_files) > 15) {
+            echo '<li>… ' . (count($charset_files) - 15) . ' ' . $lang[$userlang]['CHARSET_MORE'] . '</li>';
+        }?></ul>
+            <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']);?>" method="post">
+                <input type="hidden" name="lmo_charset" value="<?php echo htmlspecialchars($_SESSION['lmo_charset_token']);?>">
+                <input type="hidden" name="lmo_install_step" value="4">
+                <label><?php echo $lang[$userlang]['CHARSET_SOURCE'];?>:
+                    <select name="charset_from"><?php
+        foreach ($charset_sources as $cs) {
+            echo '<option>' . $cs . '</option>';
+        }?></select></label>
+                <input type="submit" value="<?php echo $lang[$userlang]['CHARSET_BUTTON'];?>">
+            </form></dd>
+    </dl><?php
+    }?>
     <dl>
         <dt><?php echo $lang[$userlang]['STEP4_TEXT1'];?></dt>
         <dd><?php echo $lang[$userlang]['STEP4_TEXT2'];?></dd>
