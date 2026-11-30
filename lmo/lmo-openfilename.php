@@ -88,6 +88,12 @@ if ($file != '') {
             $titel = 'No Name';
         }
         if ($lmtype == 0) {
+            if (!isset($anzteams)) {
+                $anzteams = 18;
+            }
+            if (!isset($anzsp) || $anzsp < 1) {
+                $anzsp = max(1, floor($anzteams / 2));
+            }
             if (!isset($anzst)) {
                 $anzst = floor($anzteams * ($anzteams - 1) / $anzsp);
             }
