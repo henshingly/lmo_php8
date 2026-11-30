@@ -460,7 +460,7 @@ if ($newpage == 3) {?>
                 </tr>
                 <tr>
                   <td class="lmoFooter" colspan="3" align="left">
-                    <a href="<?php echo $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;st=-2&amp;file=' . $file; ?>" title="<?php echo $text[293]; ?>"><?php echo $text[292]; ?></a>
+                    <a href="<?php echo $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;st=-2&amp;file=' . lmo_url_path($file); ?>" title="<?php echo $text[293]; ?>"><?php echo $text[292]; ?></a>
                   </td>
                 </tr>
 <?php

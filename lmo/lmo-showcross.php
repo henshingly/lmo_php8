@@ -19,8 +19,8 @@
   */
 
 if (($file != '') && ($kreuz == 1)) {
-    $addc = $_SERVER['PHP_SELF'] . '?action=cross&amp;file=' . $file . '&amp;croteam=';
-    $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . $file . '&amp;st=';
+    $addc = $_SERVER['PHP_SELF'] . '?action=cross&amp;file=' . lmo_url_path($file) . '&amp;croteam=';
+    $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . lmo_url_path($file) . '&amp;st=';
     $croteam = !empty($_GET['croteam']) ? $_GET['croteam'] : 0;
     ?>
 <table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">

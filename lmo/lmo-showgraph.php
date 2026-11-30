@@ -23,7 +23,7 @@ if ($_SERVER['PHP_SELF'] == '/lmo-showgraph.php') {
 
 if (($file != '') && ($kurve == 1)) {
     $tension = '0.4';
-    $addp = $_SERVER['PHP_SELF'] . '?action=graph&amp;file=' . $file . '&amp;stat1=';
+    $addp = $_SERVER['PHP_SELF'] . '?action=graph&amp;file=' . lmo_url_path($file) . '&amp;stat1=';
     $show_stat1 = isset($_GET['stat1']) ? $_GET['stat1'] : $stat1;
     $show_stat2 = isset($_GET['stat2']) ? $_GET['stat2'] : $stat2;
     if ($show_stat1 == 0 && $show_stat2 != 0 || $show_stat1 == $show_stat2) {

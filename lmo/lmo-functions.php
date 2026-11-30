@@ -78,6 +78,15 @@ function magicQuotesRemove(&$array)
     }
 }
 
+/**
+ * Encodes a relative path (e.g. subfolder/league.l98) for use in a URL query string: every path segment is
+ * percent-encoded, the slashes are kept. Needed for file names with "+", "&", "#", "%" or non-ASCII characters.
+ */
+function lmo_url_path($path)
+{
+    return implode('/', array_map('rawurlencode', explode('/', (string)$path)));
+}
+
 function get_dir($verz)
 {
     $ret = [];

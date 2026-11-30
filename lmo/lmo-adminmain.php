@@ -85,7 +85,7 @@ if ($action == 'admin') {
         echo '&nbsp;' . "\n";
         if ($file != '') {
             if (($todo != 'edit') && ($todo != 'tabs')) {
-                echo '      <a href="' . $adda . 'edit&amp;file=' . $file . '" onclick="return chklmolink();" title="' . $text[91] . '">' . $text[90] . '</a>';
+                echo '      <a href="' . $adda . 'edit&amp;file=' . lmo_url_path($file) . '" onclick="return chklmolink();" title="' . $text[91] . '">' . $text[90] . '</a>';
             } else {
                 echo '      ' . $text[90];
             }
@@ -160,7 +160,7 @@ if ($action == 'admin') {
         echo '&nbsp;' . "\n";
         if ($file != '') {
             if (($todo != 'edit') && ($todo != 'tabs')) {
-                echo '      <a href="' . $adda . 'edit&amp;file=' . $file . '" onclick="return chklmolink();" title="' . $text[91] . '">' . $text[90] . '</a>';
+                echo '      <a href="' . $adda . 'edit&amp;file=' . lmo_url_path($file) . '" onclick="return chklmolink();" title="' . $text[91] . '">' . $text[90] . '</a>';
             } else {
                 echo '      ' . $text[90];
             }
@@ -318,7 +318,7 @@ if ($action == 'admin') {
   </tr>
   <tr>
     <td align="left">
-      <a href="<?php echo URL_TO_LMO . '/lmo.php?file=' . $file;?>" target="_blank" title="<?php echo $text[116]; ?>"><?php echo $text[5]; ?> <?php echo $text[115]; ?></a>
+      <a href="<?php echo URL_TO_LMO . '/lmo.php?file=' . lmo_url_path($file);?>" target="_blank" title="<?php echo $text[116]; ?>"><?php echo $text[5]; ?> <?php echo $text[115]; ?></a>
     </td>
     <td class="lmoFooter" align="right"><?php echo $text[471] . ': ' . number_format((getmicrotime() - $startzeit), 4, '.', ',') . ' ' . $text[799] . '.';?></td>
   </tr>

@@ -62,7 +62,7 @@ if (($action == 'admin') && ($todo == 'open')) {
     }
     if (str_contains($subdir, '/')) {
         ?>
-      <p><a href="<?php echo $adda; ?>open&amp;subdir=<?php echo dirname($subdir) . '/'; ?>"><?php echo $text[5]; ?> <?php echo $text[562]; ?></a></p><?php
+      <p><a href="<?php echo $adda; ?>open&amp;subdir=<?php echo lmo_url_path(dirname($subdir)) . '/'; ?>"><?php echo $text[5]; ?> <?php echo $text[562]; ?></a></p><?php
     }
     ?>
     </td>

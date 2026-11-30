@@ -19,8 +19,8 @@
   */
 
 if ($file != '') {
-    $addp = $_SERVER['PHP_SELF'] . '?action=program&amp;file=' . $file . '&amp;selteam=';
-    $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . $file . '&amp;st=';
+    $addp = $_SERVER['PHP_SELF'] . '?action=program&amp;file=' . lmo_url_path($file) . '&amp;selteam=';
+    $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . lmo_url_path($file) . '&amp;st=';
     $selteam = !empty($_GET['selteam']) ? $_GET['selteam'] : $selteam;
     ?>
 

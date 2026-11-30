@@ -25,8 +25,8 @@ if ($file != '') {
         $show_stat1 = $show_stat2;
         $show_stat2 = 0;
     }
-    $adds = $_SERVER['PHP_SELF'] . '?action=stats&amp;file=' . $file . '&amp;stat1=';
-    $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . $file . '&amp;st=';
+    $adds = $_SERVER['PHP_SELF'] . '?action=stats&amp;file=' . lmo_url_path($file) . '&amp;stat1=';
+    $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . lmo_url_path($file) . '&amp;st=';
     ?>
 
 <table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">

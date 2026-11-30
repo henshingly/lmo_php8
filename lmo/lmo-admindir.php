@@ -134,7 +134,7 @@ if (isset($_SESSION['liga_sort_direction']) && $_SESSION['liga_sort_direction'] 
 <dl>
 <?php
 foreach ($ligadatei as $liga) {?>
-  <dt><a href="<?php echo $addi . $dirliga . $liga['file_name']; ?>"><?php echo $liga['liga_name']; ?></a></dt>
+  <dt><a href="<?php echo $addi . lmo_url_path($dirliga . $liga['file_name']); ?>"><?php echo $liga['liga_name']; ?></a></dt>
   <dd><small><?php echo date('d.m.Y H:i', filemtime(PATH_TO_LMO . '/' . $dirliga . $liga['file_name'])) . ' / ' . $liga['rundenbezeichnung'] . ' ' . $liga['aktueller_spieltag']; ?></small></dd><?php
 }
 if ($liga_counter == 0) {

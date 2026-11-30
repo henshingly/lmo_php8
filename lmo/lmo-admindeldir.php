@@ -65,7 +65,7 @@ if ($ftype != '') {
                 $j++;
                 $t0 = $text[507] . " $j";
             }?>
-                    <li><a href="<?php echo $addi . $dirliga . $files; ?>" onclick="return dellmolink(this.href, <?php echo $t0; ?>"><?php echo $t0; ?></a></li>
+                    <li><a href="<?php echo $addi . lmo_url_path($dirliga . $files); ?>" onclick="return dellmolink(this.href, <?php echo $t0; ?>"><?php echo $t0; ?></a></li>
 <?php
         }
     if ($i == 0) {?>

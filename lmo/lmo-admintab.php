@@ -41,7 +41,7 @@ if ($file != '') {
         $x3 = intval(substr($tab2[$x], 34));
         $platz0[$x3] = $x + 1;
     }
-    $addt2 = $_SERVER['PHP_SELF'] . '?action=table&amp;file=' . $file . '&amp;tabtype=' . $tabtype . '&amp;endtab=';
+    $addt2 = $_SERVER['PHP_SELF'] . '?action=table&amp;file=' . lmo_url_path($file) . '&amp;tabtype=' . $tabtype . '&amp;endtab=';
     if (!isset($save)) {
         $save = 0;
     }
@@ -75,8 +75,8 @@ if ($file != '') {
             $handt[$i + 1] = $i + 1;
         }
     }
-    $addr = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;file=' . $file . '&amp;st=';
-    $addb = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tabs&amp;file=' . $file . '&amp;st=';
+    $addr = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;file=' . lmo_url_path($file) . '&amp;st=';
+    $addb = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tabs&amp;file=' . lmo_url_path($file) . '&amp;st=';
     $breite = 16;
     if ($spez == 1) {
         $breite = $breite + 2;

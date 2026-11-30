@@ -19,8 +19,8 @@
   */
 
 if ($file != '') {
-    $addk = $_SERVER['PHP_SELF'] . '?action=cal&amp;file=' . $file . '&amp;cal=';
-    $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . $file . '&amp;st=';
+    $addk = $_SERVER['PHP_SELF'] . '?action=cal&amp;file=' . lmo_url_path($file) . '&amp;cal=';
+    $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . lmo_url_path($file) . '&amp;st=';
     $me = ['0', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     $mb = date('mY', strtotime('now'));
     $cal = isset($_GET['cal']) ? $_GET['cal'] : null;

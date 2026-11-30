@@ -55,8 +55,8 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
         }
         require(PATH_TO_LMO . '/lmo-savefile.php');
     }
-    $addr = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;file=' . $file . '&amp;st=';
-    $addb = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tabs&amp;file=' . $file . '&amp;st=';
+    $addr = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;file=' . lmo_url_path($file) . '&amp;st=';
+    $addb = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tabs&amp;file=' . lmo_url_path($file) . '&amp;st=';
     ?>
       <table class="lmoSubmenu" width="100%" cellpadding="0" cellspacing="0">
         <tr>

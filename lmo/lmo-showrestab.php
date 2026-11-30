@@ -26,8 +26,8 @@ if (isset($file) && $file != '') {
     // Ursprünglichen Wert sichern: lmo-calctable.php kann $endtab bei Hin-/Rückrunden-Tabellen (tabtype 3/4) intern ueberschreiben, daher
     // reicht ein einfaches $endtab--/$endtab++ nicht aus, um ihn nach dem require() wieder zuverlaessig herzustellen.
     $endtab_original = $endtab;
-    $addp = $_SERVER['PHP_SELF'] . '?action=program&amp;file=' . $file . '&amp;selteam=';
-    $addr = $_SERVER['PHP_SELF'] . "?action=$action&amp;tabtype=$tabtype&amp;file=" . $file . '&amp;st=';
+    $addp = $_SERVER['PHP_SELF'] . '?action=program&amp;file=' . lmo_url_path($file) . '&amp;selteam=';
+    $addr = $_SERVER['PHP_SELF'] . "?action=$action&amp;tabtype=$tabtype&amp;file=" . lmo_url_path($file) . '&amp;st=';
     $breite = 10;
     if ($spez == 1) {
         $breite = $breite + 2;
@@ -93,11 +93,11 @@ if (isset($file) && $file != '') {
     }
     $endtab = $endtab_original;
     if ($tabdat == '') {
-        $addt1 = $_SERVER['PHP_SELF'] . "?action=$action&amp;file=" . $file . '&amp;endtab=' . $endtab . '&amp;st=' . $st . '&amp;tabtype=';
+        $addt1 = $_SERVER['PHP_SELF'] . "?action=$action&amp;file=" . lmo_url_path($file) . '&amp;endtab=' . $endtab . '&amp;st=' . $st . '&amp;tabtype=';
     } else {
-        $addt1 = $_SERVER['PHP_SELF'] . "?action=$action&amp;file=" . $file . '&amp;endtab=' . $endtab . '&amp;st=' . $st . '&amp;tabtype=';
+        $addt1 = $_SERVER['PHP_SELF'] . "?action=$action&amp;file=" . lmo_url_path($file) . '&amp;endtab=' . $endtab . '&amp;st=' . $st . '&amp;tabtype=';
     }
-    $addt2 = $_SERVER['PHP_SELF'] . "?action=$action&amp;file=" . $file . '&amp;tabtype=' . $tabtype . '&amp;st=' . $st . '&amp;endtab=';
+    $addt2 = $_SERVER['PHP_SELF'] . "?action=$action&amp;file=" . lmo_url_path($file) . '&amp;tabtype=' . $tabtype . '&amp;st=' . $st . '&amp;endtab=';
 
     ?>
 

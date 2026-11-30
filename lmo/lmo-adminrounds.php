@@ -25,9 +25,9 @@ if (($file != '') && ($_SESSION['lmouserok'] == 2)) {
     if (!isset($save)) {
         $save = 0;
     }
-    $addr = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;file=' . $file . '&amp;st=';
-    $addb = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tabs&amp;file=' . $file . '&amp;st=';
-    $addz = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;file=' . $file . '&amp;st=-2&amp;team=';
+    $addr = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;file=' . lmo_url_path($file) . '&amp;st=';
+    $addb = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tabs&amp;file=' . lmo_url_path($file) . '&amp;st=';
+    $addz = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;file=' . lmo_url_path($file) . '&amp;st=-2&amp;team=';
     $meldung = '';
     $rowMarker = [];
     ?>
