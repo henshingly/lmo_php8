@@ -98,13 +98,13 @@ $lang = [
             </ul>',
         'STEP4_TEXT5' => '<a href="https://paypal.me/LMOforum/"><input type="image" src="img/SpendiermirnenKaffee.svg"></a>',
         'STEP4_TEXT6' => 'Viel Spaß!',
-        'CHARSET_TITLE' => 'Kodierung der Ligadateien',
-        'CHARSET_TEXT' => 'Die folgenden Ligadateien sind nicht UTF-8-kodiert. Dadurch werden Umlaute und Sonderzeichen falsch angezeigt (z. B. ? statt Š). Sie können sie hier nach UTF-8 umwandeln. Von jeder Datei wird vorher eine Sicherung mit der Endung <code>.bak</code> angelegt.',
+        'CHARSET_TITLE' => 'Kodierung der Dateien',
+        'CHARSET_TEXT' => 'Die folgenden Dateien (Ligadateien, Tippspiel-Daten, Konfiguration) sind nicht UTF-8-kodiert. Dadurch werden Umlaute und Sonderzeichen falsch angezeigt (z. B. ? statt Š). Sie können sie hier nach UTF-8 umwandeln. Von jeder Datei wird vorher eine Sicherung mit der Endung <code>.bak</code> angelegt.',
         'CHARSET_SOURCE' => 'Ursprüngliche Kodierung',
         'CHARSET_BUTTON' => 'Dateien jetzt nach UTF-8 umwandeln',
         'CHARSET_RESULT' => 'Umgewandelt: %d Datei(en), Fehler: %d. Sicherungen (.bak) liegen neben den Originalen.',
-        'CHARSET_OK' => 'Alle Ligadateien sind UTF-8-kodiert.',
-        'CHARSET_MORE' => 'Weitere Dateien',
+        'CHARSET_OK' => 'Alle Dateien sind UTF-8-kodiert.',
+        'CHARSET_MORE' => 'weitere Dateien',
     ],
 
     'EN' => [
@@ -163,12 +163,12 @@ $lang = [
             </ul>',
         'STEP4_TEXT5' => '<a href="https://paypal.me/LMOforum/"><input type="image" src="img/Spendacoffee.svg"></a>',
         'STEP4_TEXT6' => 'Have fun!',
-        'CHARSET_TITLE' => 'Encoding of the league files',
-        'CHARSET_TEXT' => 'The following league files are not UTF-8 encoded, so umlauts and special characters are displayed incorrectly (e.g. ? instead of Š). You can convert them to UTF-8 here. A backup with the extension <code>.bak</code> is created for each file first.',
+        'CHARSET_TITLE' => 'Encoding of the files',
+        'CHARSET_TEXT' => 'The following files (league files, tip data, configuration) are not UTF-8 encoded, so umlauts and special characters are displayed incorrectly (e.g. ? instead of Š). You can convert them to UTF-8 here. A backup with the extension <code>.bak</code> is created for each file first.',
         'CHARSET_SOURCE' => 'Original encoding',
         'CHARSET_BUTTON' => 'Convert files to UTF-8 now',
         'CHARSET_RESULT' => 'Converted: %d file(s), errors: %d. Backups (.bak) are stored next to the originals.',
-        'CHARSET_OK' => 'All league files are UTF-8 encoded.',
+        'CHARSET_OK' => 'All files are UTF-8 encoded.',
         'CHARSET_MORE' => 'more files',
     ],
 
@@ -228,12 +228,12 @@ $lang = [
             </ul>',
         'STEP4_TEXT5' => '<a href="https://paypal.me/LMOforum/"><input type="image" src="img/Distribueuncafe.svg"></a>',
         'STEP4_TEXT6' => 'Bon courage!',
-        'CHARSET_TITLE' => 'Encodage des fichiers de ligue',
-        'CHARSET_TEXT' => 'Les fichiers de ligue suivants ne sont pas encodés en UTF-8, les caractères spéciaux sont donc mal affichés (p. ex. ? au lieu de Š). Vous pouvez les convertir ici en UTF-8. Une sauvegarde avec l\'extension <code>.bak</code> est créée au préalable pour chaque fichier.',
+        'CHARSET_TITLE' => 'Encodage des fichiers',
+        'CHARSET_TEXT' => 'Les fichiers suivants (fichiers de ligue, données de pronostics, configuration) ne sont pas encodés en UTF-8, les caractères spéciaux sont donc mal affichés (p. ex. ? au lieu de Š). Vous pouvez les convertir ici en UTF-8. Une sauvegarde avec l\'extension <code>.bak</code> est créée au préalable pour chaque fichier.',
         'CHARSET_SOURCE' => 'Encodage d\'origine',
         'CHARSET_BUTTON' => 'Convertir maintenant les fichiers en UTF-8',
         'CHARSET_RESULT' => 'Convertis : %d fichier(s), erreurs : %d. Les sauvegardes (.bak) se trouvent à côté des originaux.',
-        'CHARSET_OK' => 'Tous les fichiers de ligue sont encodés en UTF-8.',
+        'CHARSET_OK' => 'Tous les fichiers sont encodés en UTF-8.',
         'CHARSET_MORE' => 'autres fichiers',
     ],
 
@@ -293,12 +293,12 @@ $lang = [
             </ul>',
         'STEP4_TEXT5' => '<a href="https://paypal.me/LMOforum/"><input type="image" src="img/Tomaruncafe.svg"></a>',
         'STEP4_TEXT6' => 'Disfrútalo!',
-        'CHARSET_TITLE' => 'Codificación de los archivos de liga',
-        'CHARSET_TEXT' => 'Los siguientes archivos de liga no están codificados en UTF-8, por lo que los caracteres especiales se muestran mal (p. ej. ? en lugar de Š). Aquí puede convertirlos a UTF-8. Antes se crea una copia de seguridad con la extensión <code>.bak</code> de cada archivo.',
+        'CHARSET_TITLE' => 'Codificación de los archivos',
+        'CHARSET_TEXT' => 'Los siguientes archivos (archivos de liga, datos de pronósticos, configuración) no están codificados en UTF-8, por lo que los caracteres especiales se muestran mal (p. ej. ? en lugar de Š). Aquí puede convertirlos a UTF-8. Antes se crea una copia de seguridad con la extensión <code>.bak</code> de cada archivo.',
         'CHARSET_SOURCE' => 'Codificación original',
         'CHARSET_BUTTON' => 'Convertir ahora los archivos a UTF-8',
         'CHARSET_RESULT' => 'Convertidos: %d archivo(s), errores: %d. Las copias (.bak) están junto a los originales.',
-        'CHARSET_OK' => 'Todos los archivos de liga están codificados en UTF-8.',
+        'CHARSET_OK' => 'Todos los archivos están codificados en UTF-8.',
         'CHARSET_MORE' => 'más archivos',
     ]
 ];
@@ -457,27 +457,50 @@ function lmo_install_remove_self($dir)
 }
 
 /**
- * Findet alle Ligadateien (*.l98, auch in Unterordnern), die kein gültiges UTF-8 enthalten.
+ * Findet alle von Nutzern angelegten Textdateien, die kein gültiges UTF-8 enthalten:
+ * Ligadateien (*.l98), Tippspiel-Daten, Konfigurationsdateien und die Benutzerdateien.
  *
- * @return array<int,string> Pfade relativ zum Ligenordner
+ * @return array<int,string> Pfade relativ zum LMO-Verzeichnis
  */
-function lmo_install_scan_charset($dir)
+function lmo_install_scan_charset($lmo_dir)
 {
+    // Ordner => erlaubte Endungen (null = alle Dateien außer .bak/.dummy/.htaccess)
+    $targets = [
+        'ligen' => ['l98'],
+        'addon/tipp/tipps' => ['tip', 'tipp', 'aus', 'ein', 'txt'],
+        'addon/spieler/stats' => null,
+        'config' => ['txt', 'cfg', 'stats', 'generalcfg'],
+    ];
+    $files = ['config/lmo-auth.php', 'addon/tipp/lmo-tipperauth.php'];
     $found = [];
-    if (!is_dir($dir)) {
-        return $found;
+    foreach ($targets as $sub => $exts) {
+        $dir = $lmo_dir . '/' . $sub;
+        if (!is_dir($dir)) {
+            continue;
+        }
+        $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS));
+        foreach ($it as $f) {
+            $ext = strtolower($f->getExtension());
+            if (!$f->isFile() || $f->isLink() || $ext === 'bak' || $f->getFilename()[0] === '.') {
+                continue;
+            }
+            if ($exts !== null && !in_array($ext, $exts, true)) {
+                continue;
+            }
+            $files[] = substr($f->getPathname(), strlen($lmo_dir) + 1);
+        }
     }
-    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS));
-    foreach ($it as $f) {
-        if ($f->isFile() && strtolower($f->getExtension()) === 'l98') {
-            $c = @file_get_contents($f->getPathname());
+    foreach ($files as $rel) {
+        $path = $lmo_dir . '/' . $rel;
+        if (is_file($path) && !is_link($path)) {
+            $c = @file_get_contents($path);
             if ($c !== false && !mb_check_encoding($c, 'UTF-8')) {
-                $found[] = substr($f->getPathname(), strlen($dir) + 1);
+                $found[$rel] = $rel;
             }
         }
     }
     sort($found);
-    return $found;
+    return array_values($found);
 }
 
 /**
@@ -534,8 +557,8 @@ $charset_result = '';
 if ($charset_ok) {
     $from = isset($_POST['charset_from']) && in_array($_POST['charset_from'], $charset_sources, true) ? $_POST['charset_from'] : 'Windows-1252';
     $ok = $bad = 0;
-    foreach (lmo_install_scan_charset($lmo_dir . '/ligen') as $rel) {
-        if (lmo_install_convert_file($lmo_dir . '/ligen/' . $rel, $from)) {
+    foreach (lmo_install_scan_charset($lmo_dir) as $rel) {
+        if (lmo_install_convert_file($lmo_dir . '/' . $rel, $from)) {
             $ok++;
         } else {
             $bad++;
@@ -790,7 +813,7 @@ if ($lmo_install_step == 4) {
     $u = isset($_SESSION['url1']) ? htmlspecialchars($_SESSION['url1']) : '';?>
     <h2><?php echo $lang[$userlang]['STEP4'];?></h2>
     <?php
-    $charset_files = lmo_install_scan_charset($lmo_dir . '/ligen');
+    $charset_files = lmo_install_scan_charset($lmo_dir);
     if ($charset_result !== '') {?>
     <p><em><?php echo htmlspecialchars($charset_result);?></em></p><?php
     }
