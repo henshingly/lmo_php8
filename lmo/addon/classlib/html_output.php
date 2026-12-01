@@ -154,7 +154,7 @@ function HTML_bigSpielerIcon($spieler, $htmlParameter = '', $alternative_text = 
 function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text = '')
 {
     //$key = str_replace('/', '', isset($key));
-    $key = str_replace('/', '', $key);
+    $key = str_replace('/', '', (string)$key);
     if (!file_exists(PATH_TO_IMGDIR . $path . $key . $imgType)) {
         $key = preg_replace('/[^a-zA-Z0-9]/', '', $key);
         // echo $key;

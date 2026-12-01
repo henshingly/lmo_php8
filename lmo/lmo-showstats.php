@@ -19,8 +19,15 @@
   */
 
 if ($file != '') {
-    $show_stat1 = isset($_GET['stat1']) ? $_GET['stat1'] : $stat1;
-    $show_stat2 = isset($_GET['stat2']) ? $_GET['stat2'] : $stat2;
+    $show_stat1 = (int)(isset($_GET['stat1']) ? $_GET['stat1'] : ($stat1 ?? 0));
+    $show_stat2 = (int)(isset($_GET['stat2']) ? $_GET['stat2'] : ($stat2 ?? 0));
+    // only team numbers of this league are valid (e.g. crawler requests with arbitrary numbers)
+    if ($show_stat1 < 0 || $show_stat1 > $anzteams) {
+        $show_stat1 = 0;
+    }
+    if ($show_stat2 < 0 || $show_stat2 > $anzteams) {
+        $show_stat2 = 0;
+    }
     if ($show_stat1 == 0 && $show_stat2 != 0) {
         $show_stat1 = $show_stat2;
         $show_stat2 = 0;
