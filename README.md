@@ -33,6 +33,9 @@ Currently supported languages (_sorted alphabetically_)
 > Web server with at least PHP 8.2 - maximum PHP 8.4
 
 > [!NOTE]
+> PHP extensions: `mbstring`, `session` and `json` are required. Optional: `zip` (download of all leagues, zip attachments in e-mails) and `openssl` (SMTP with TLS/SSL). Add-ons may need more, see their READMEs.
+
+> [!NOTE]
 This LMO version is still a beta version. Please note this. Before copying over an existing LMO, make a backup first!
 
 As Joker has now removed the forum from the LMO project page (due to the General Data Protection Regulation, GDPR), I am offering a support forum for this LMO on my website (https://www.liga-manager-online.org/forum/).  
@@ -66,6 +69,9 @@ Momentan unterstützte Sprachen (_alphabetisch sortiert_)
 ### Systemvoraussetzung
 > [!IMPORTANT]
 > Webserver mit mindestens PHP 8.2  -  maximal PHP 8.4
+
+> [!NOTE]
+> PHP-Erweiterungen: `mbstring`, `session` und `json` sind nötig. Optional: `zip` (Download aller Ligen, Zip-Anhänge im Mailversand) und `openssl` (SMTP mit TLS/SSL). Addons können weitere brauchen, siehe deren README.
 
 > [!NOTE]
 Bei dieser LMO Version handelt es sich immer noch um eine Beta Version. Beachtet das bitte. Vor dem drüberkopieren über einen vorhandenen LMO macht zuerst eine Sicherung!
