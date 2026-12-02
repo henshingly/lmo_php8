@@ -32,6 +32,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * Mindestanforderung des Webservers ist jetzt PHP 8.2 (`composer.json`, Installer, README und Hilfe angepasst), da einige Funktionen im LMO erst ab dieser Version laufen.
 * Hilfe: Installation (Rechte), Installation (neue Verzeichnisse/Rechte), Optionen (E-Mail-Versand, Designeditor), Dateifunktionen, Tippspiel (Mailversand, Platzhalter `[pass]`, Tipperdatei) überarbeitet.
 * Seitenquelltextausgabe der beiden Datein lmo-savehtml.php und lmo-savehtml1.php verbessert. Außerdem den Tabellen der beiden Seiten runde Ecken verpasst.
+* Info-Seite: In der Linkzeile "[ Homepage | Support-Forum | Ligaliste ]" gibt es einen weiteren Link "Hilfe", der die LMO-Hilfe in einem neuen Tab öffnet.
 * Installer: Am Ende der Installation/Updateinstallation kann der Ordner `install/` per Button gelöscht werden (Fallback `chmod 0`). Der alte Hinweis "Delete install folder or set its chmod to 000!" im Adminbereich entfällt, der Button "Update-Installation starten" ist in allen 14 Sprachen vorhanden.
 * Statistik: Ungültige Mannschaftsnummern in `stat1`/`stat2` (z. B. von Crawlern) werden verworfen und erzeugen keine PHP-Warnungen mehr.
 * Ligen, deren Dateiname Zeichen wie `+`, `&`, `#`, `%` oder Sonderzeichen enthält, lassen sich jetzt öffnen (Liste im Admin, Besucheransicht, alle Links innerhalb der Liga). Die Dateinamen in den Links wurden bisher nicht URL-kodiert, ein `+` wurde dadurch als Leerzeichen gelesen ("keine passenden Ligen gefunden"). Neue Funktion `lmo_url_path()`.
@@ -191,6 +192,7 @@ _Here we write changelog notes for the next version._
 * The minimum web server requirement is now PHP 8.2 (`composer.json`, installer, README and help documentation updated), as some functions in LMO only work from this version onwards.
 * Help: Installation (permissions), Installation (new directories/permissions), Options (email sending, design editor), file functions, prediction game (email sending, `[pass]` placeholder, predictor file) have been revised.
 * Improved output of the source code for the two files `lmo-savehtml.php` and `lmo-savehtml1.php`. Rounded corners have also been added to the tables on both pages.
+* Info page: the link line "[ Homepage | Support-Forum | Ligaliste ]" has an additional "Help" link that opens the LMO help in a new tab.
 * Installer: at the end of the installation/update the `install/` folder can be deleted with a button (fallback `chmod 0`). The old notice "Delete install folder or set its chmod to 000!" in the admin area is gone; the "Start update installation" button is available in all 14 languages.
 * Statistics: Invalid team numbers in `stat1`/`stat2` (e.g. from crawlers) are discarded and no longer cause PHP warnings.
 * Leagues whose file name contains characters such as `+`, `&`, `#`, `%` or special characters can now be opened (admin list, visitor view, all links within the league). File names in links were previously not URL-encoded, so a `+` was read as a space ("no matching leagues found"). New function `lmo_url_path()`.

@@ -25,7 +25,13 @@
   <tr>
     <td align="center">
       <p><?php echo $text[55]; ?></p>
-      <p><?php echo $text[56]; ?></p>
+      <?php
+      $infoLinks = $text[56];
+      $helpLink = ' | <a href="' . URL_TO_LMO . '/help/index.html" target="_blank" rel="noopener" title="' . $text[313] . '">' . $text[312] . '</a>';
+      $infoEnd = strrpos($infoLinks, ' ]');
+      $infoLinks = ($infoEnd === false) ? $infoLinks . $helpLink : substr_replace($infoLinks, $helpLink, $infoEnd, 0);
+      ?>
+      <p><?php echo $infoLinks; ?></p>
     </td>
   </tr>
   <tr>
