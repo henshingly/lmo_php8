@@ -6,7 +6,7 @@
 
 L'extension API rend les données de tes ligues utilisables par d'autres sites et programmes : sous forme d'**interface JSON** (en lecture seule) et de **vue de ligue** toute prête, **générée côté serveur**, avec des designs interchangeables. Les deux utilisent la même logique de calcul que l'interface normale du LMO ; il n'y a pas de second calcul maintenu séparément.
 
-> **Remarque :** L'extension API ne fait pas partie du paquet LMO, c'est un **téléchargement séparé**. Décompresse-la dans ton répertoire LMO (elle crée `addon/api/` et `template/api/`).
+> **Remarque :** L'extension API ne fait pas partie du paquet LMO, c'est un **téléchargement séparé** ([GitHub](https://github.com/henshingly/lmo_json-api)). Décompresse-la dans ton répertoire LMO (elle crée `addon/api/` et `template/api/`).
 
 ---
 

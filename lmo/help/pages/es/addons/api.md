@@ -6,7 +6,7 @@
 
 La extensión API hace utilizables los datos de tus ligas para otras páginas y programas: como **interfaz JSON** (solo lectura) y como **vista de liga** ya preparada, **generada en el servidor**, con diseños intercambiables. Ambas usan la misma lógica de cálculo que la interfaz normal del LMO; no hay un segundo cálculo mantenido por separado.
 
-> **Nota:** La extensión API no forma parte del paquete del LMO, sino que es una **descarga aparte**. Descomprímela en tu directorio del LMO (crea `addon/api/` y `template/api/`).
+> **Nota:** La extensión API no forma parte del paquete del LMO, sino que es una **descarga aparte** ([GitHub](https://github.com/henshingly/lmo_json-api)). Descomprímela en tu directorio del LMO (crea `addon/api/` y `template/api/`).
 
 ---
 

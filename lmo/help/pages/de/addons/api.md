@@ -6,7 +6,7 @@
 
 Die API-Erweiterung macht die Daten deiner Ligen für andere Seiten und Programme nutzbar: als **JSON-Schnittstelle** (nur lesend) und als fertige, **serverseitig erzeugte Liga-Ansicht** mit wechselbaren Designs. Beide nutzen dieselbe Rechenlogik wie die normale LMO-Oberfläche, es gibt keine zweite, parallel gepflegte Berechnung.
 
-> **Hinweis:** Die API-Erweiterung ist nicht im LMO-Paket enthalten, sondern ein **separater Download**. Entpacke sie in dein LMO-Verzeichnis (sie legt `addon/api/` und `template/api/` an).
+> **Hinweis:** Die API-Erweiterung ist nicht im LMO-Paket enthalten, sondern ein **separater Download** ([GitHub](https://github.com/henshingly/lmo_json-api)). Entpacke sie in dein LMO-Verzeichnis (sie legt `addon/api/` und `template/api/` an).
 
 ---
 

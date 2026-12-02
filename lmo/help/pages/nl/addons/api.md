@@ -6,7 +6,7 @@
 
 De API-uitbreiding maakt de gegevens van je competities bruikbaar voor andere sites en programma's: als (alleen-lezen) **JSON-interface** en als kant-en-klare, **op de server gegenereerde competitieweergave** met wisselbare ontwerpen. Beide gebruiken dezelfde rekenlogica als de gewone LMO-interface; er is geen tweede, apart onderhouden berekening.
 
-> **Opmerking:** De API-uitbreiding zit niet in het LMO-pakket, maar is een **aparte download**. Pak haar uit in je LMO-map (ze maakt `addon/api/` en `template/api/` aan).
+> **Opmerking:** De API-uitbreiding zit niet in het LMO-pakket, maar is een **aparte download** ([GitHub](https://github.com/henshingly/lmo_json-api)). Pak haar uit in je LMO-map (ze maakt `addon/api/` en `template/api/` aan).
 
 ---
 

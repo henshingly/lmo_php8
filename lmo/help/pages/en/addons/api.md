@@ -6,7 +6,7 @@
 
 The API extension makes the data of your leagues usable for other sites and programs: as a (read-only) **JSON interface** and as a ready-made, **server-rendered league view** with switchable designs. Both use the same calculation logic as the regular LMO interface; there is no second, separately maintained calculation.
 
-> **Note:** The API extension is not part of the LMO package but a **separate download**. Unpack it into your LMO directory (it creates `addon/api/` and `template/api/`).
+> **Note:** The API extension is not part of the LMO package but a **separate download** ([GitHub](https://github.com/henshingly/lmo_json-api)). Unpack it into your LMO directory (it creates `addon/api/` and `template/api/`).
 
 ---
 
