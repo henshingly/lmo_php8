@@ -30,11 +30,21 @@
         "ext-json": "*"
     },
     "suggest": {
-        "ext-zip": "Download aller Ligen und Zip-Anhaenge im Mailversand",
-        "ext-openssl": "SMTP mit TLS/SSL"
+        "ext-zip": "Download of all leagues and zip attachments in e-mails",
+        "ext-openssl": "SMTP with TLS\/SSL"
     },
     "extra": {
         "display-name": "Liga Manager Online",
-        "check": "https:\/\/www.vest-sport.de\/check_version.json"
+        "check": "https:\/\/www.vest-sport.de\/check_version.json",
+        "suggest-i18n": {
+            "ext-zip": {
+                "en": "Download of all leagues and zip attachments in e-mails",
+                "de": "Download aller Ligen und Zip-Anhänge im Mailversand"
+            },
+            "ext-openssl": {
+                "en": "SMTP with TLS\/SSL",
+                "de": "SMTP mit TLS\/SSL"
+            }
+        }
     }
 }

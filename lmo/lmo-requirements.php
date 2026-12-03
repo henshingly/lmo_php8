@@ -66,12 +66,25 @@ function lmo_requirements_read($file, $fallbackName)
             }
         }
     }
+    global $deflang, $lmouserlang;
+    $langName = isset($lmouserlang) && is_string($lmouserlang) ? $lmouserlang : (isset($deflang) && is_string($deflang) ? $deflang : 'Deutsch');
+    $lang = ($langName === 'Deutsch') ? 'de' : 'en';
     if (isset($json['suggest']) && is_array($json['suggest'])) {
         foreach ($json['suggest'] as $key => $reason) {
             $key = strtolower((string)$key);
             if (strpos($key, 'ext-') === 0 && strlen($key) > 4) {
                 $ext = substr($key, 4);
-                $item['optional'][$ext] = ['loaded' => extension_loaded($ext), 'reason' => is_string($reason) ? $reason : ''];
+                $reason = is_string($reason) ? $reason : '';
+                // Übersetzte Begründung (extra.suggest-i18n.<ext-xyz>.<sprache>), sonst Englisch, sonst der Text aus "suggest"
+                if (isset($json['extra']['suggest-i18n'][$key]) && is_array($json['extra']['suggest-i18n'][$key])) {
+                    $i18n = $json['extra']['suggest-i18n'][$key];
+                    if (isset($i18n[$lang]) && is_string($i18n[$lang])) {
+                        $reason = $i18n[$lang];
+                    } elseif (isset($i18n['en']) && is_string($i18n['en'])) {
+                        $reason = $i18n['en'];
+                    }
+                }
+                $item['optional'][$ext] = ['loaded' => extension_loaded($ext), 'reason' => $reason];
             }
         }
     }
