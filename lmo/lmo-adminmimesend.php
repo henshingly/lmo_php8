@@ -28,6 +28,8 @@ $todo = isset($_GET['todo']) ? $_GET['todo'] : '';
 $down = isset($_GET['down']) ? $_GET['down'] : 0;
 $madr = isset($_GET['madr']) ? $_GET['madr'] : '';
 $ajax = isset($_GET['ajax']);
+$mtoken = isset($_GET['mtoken']) ? (string)$_GET['mtoken'] : '';
+$mtokenOk = !empty($_SESSION['lmo_csrf_mail']) && hash_equals($_SESSION['lmo_csrf_mail'], $mtoken);
 $sendDone = false;
 $sendOk = false;
 $sendMsg = '';
@@ -48,7 +50,7 @@ if ($ajax) {
 <div class="lmoMain">
 <?php }?>
 <?php
-if (($action == 'admin') && ($todo == 'email') && (($_SESSION['lmouserok'] == 1) || ($_SESSION['lmouserok'] == 2))) {
+if (($action == 'admin') && ($todo == 'email') && (($_SESSION['lmouserok'] == 1) || ($_SESSION['lmouserok'] == 2)) && $mtokenOk) {
     if (($down != 0) && ($madr != '')) {
         $array = [];
         $ftype = '.l98';
@@ -124,6 +126,7 @@ if (($action == 'admin') && ($todo == 'email') && (($_SESSION['lmouserok'] == 1)
     <label>Mailadresse: <input name="madr" type="text" class="lmo-formular-input" size="25" maxlength="128"></label>
     <input type="hidden" name="action" value="admin">
     <input type="hidden" name="todo" value="email">
+    <input type="hidden" name="mtoken" value="<?php echo htmlspecialchars($mtoken, ENT_QUOTES); ?>">
     <input type="hidden" name="down" value="<?php echo $down; ?>">
     <input type="submit" value="Senden">
   </form>

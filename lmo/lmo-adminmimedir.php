@@ -19,7 +19,10 @@
   */
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
-$addi = URL_TO_LMO . '/lmo-adminmimesend.php?action=admin&amp;todo=email&amp;down=';
+if (empty($_SESSION['lmo_csrf_mail'])) {
+    $_SESSION['lmo_csrf_mail'] = bin2hex(random_bytes(16));
+}
+$addi = URL_TO_LMO . '/lmo-adminmimesend.php?action=admin&amp;todo=email&amp;mtoken=' . $_SESSION['lmo_csrf_mail'] . '&amp;down=';
 if ($ftype != '') {
     $verz = opendir(substr($dirliga, 0, -1));
     $dummy = [''];
