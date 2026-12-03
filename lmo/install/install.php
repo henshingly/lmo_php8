@@ -25,7 +25,7 @@ if (file_exists('../composer.json')) {
 if (file_exists('./composer.json')) {
     $string_json = file_get_contents('./composer.json', false);
 }
-$json_a = json_decode($string_json, true, 4);
+$json_a = json_decode($string_json, true, 8);
 $lmo_version_search = ['<', '>', '='];
 $min_php_version = str_replace($lmo_version_search, '', $json_a['require']['php']);
 $error = '';

@@ -374,7 +374,7 @@ function url_check($url)
 };
 
 $string_json = file_get_contents(PATH_TO_LMO . '/composer.json', false);
-$json_a = json_decode($string_json, true, 4);
+$json_a = json_decode($string_json, true, 8);
 $lmo_version = $json_a['version'];
 $lmo_license = $json_a['license'];
 $lmo_version_search = ['<', '>', '='];
@@ -388,7 +388,7 @@ if (!empty($json_a['extra']['check'])) {
     $lmo_update_ctx = stream_context_create(['http' => ['timeout' => 3, 'ignore_errors' => false]]);
     $LMO_UPDATE = @file_get_contents($json_a['extra']['check'], false, $lmo_update_ctx);
     if ($LMO_UPDATE !== false) {
-        $json_update = json_decode($LMO_UPDATE, true, 4);
+        $json_update = json_decode($LMO_UPDATE, true, 8);
     }
 }
 if (is_array($json_update) && isset($json_update['stable']['current'])) {
