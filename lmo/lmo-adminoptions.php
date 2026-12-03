@@ -300,8 +300,8 @@ if ($show == 0) {?>
         if ($smtp_msg != '' || !lmo_is_https()) {?>
                 <tr>
                   <td></td>
-                  <td colspan="4"><?php echo $smtp_msg;
-            if (!lmo_is_https()) {?><div class="error"><?php echo $text['smtp'][19]; ?></div><?php }?></td>
+                  <td colspan="4"><div style="max-width:40em;"><?php echo $smtp_msg;
+            if (!lmo_is_https()) {?><div class="error"><?php echo $text['smtp'][19]; ?></div><?php }?></div></td>
                 </tr>
 <?php
         }?>
