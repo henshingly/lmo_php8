@@ -29,3 +29,5 @@
 028=Paramètres e-mail enregistrés.
 029=Le mot de passe est enregistré chiffré dans config/smtp/.
 030=Test en cours ...
+031=Nom de l'expéditeur
+032=Facultatif. Nom affiché de l'expéditeur dans tous les e-mails du LMO. Vide = nom par défaut.

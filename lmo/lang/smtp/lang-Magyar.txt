@@ -29,3 +29,5 @@
 028=E-mail-beállítások elmentve.
 029=A jelszó titkosítva kerül mentésre a config/smtp/ könyvtárban.
 030=Teszt folyamatban ...
+031=Feladó neve
+032=Opcionális. A feladó megjelenített neve az LMO összes e-mailjében. Üres = alapértelmezett név.

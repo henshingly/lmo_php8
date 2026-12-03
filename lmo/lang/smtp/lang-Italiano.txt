@@ -29,3 +29,5 @@
 028=Impostazioni e-mail salvate.
 029=La password viene salvata crittografata in config/smtp/.
 030=Test in corso ...
+031=Nome del mittente
+032=Facoltativo. Nome del mittente mostrato in tutte le e-mail dell'LMO. Vuoto = nome predefinito.

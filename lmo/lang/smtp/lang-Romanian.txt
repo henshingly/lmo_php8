@@ -29,3 +29,5 @@
 028=Setările de e-mail au fost salvate.
 029=Parola este salvată criptat în config/smtp/.
 030=Se testează ...
+031=Numele expeditorului
+032=Opțional. Numele afișat al expeditorului în toate e-mailurile LMO. Gol = nume implicit.

@@ -48,6 +48,7 @@ if ($smtp_isadmin && $save == 1 && $show == 0 && isset($_POST['smtp_mode'])) {
             'secure' => isset($_POST['smtp_secure']) ? $_POST['smtp_secure'] : '',
             'username' => isset($_POST['smtp_username']) ? $_POST['smtp_username'] : '',
             'from' => isset($_POST['smtp_from']) ? $_POST['smtp_from'] : '',
+            'from_name' => isset($_POST['smtp_from_name']) ? $_POST['smtp_from_name'] : '',
             'password' => isset($_POST['smtp_password']) ? $_POST['smtp_password'] : '',
         ];
         list($smtp_new, $smtp_err) = lmo_smtp_sanitize($smtp_in);
@@ -355,6 +356,10 @@ if ($show == 0) {?>
                 <tr class="smtp-row"<?php echo $smtp_style; ?>>
                   <td class="nobr" align="right"><acronym title="<?php echo $smtp_h($text['smtp'][13]); ?>"><?php echo $text['smtp'][12]; ?></acronym></td>
                   <td class="nobr" colspan="4"><input class="lmo-formular-input" type="text" name="smtp_from" size="40" maxlength="128" value="<?php echo $smtp_h($smtp_form['from']); ?>" onChange="dolmoedit()"></td>
+                </tr>
+                <tr class="smtp-row"<?php echo $smtp_style; ?>>
+                  <td class="nobr" align="right"><acronym title="<?php echo $smtp_h($text['smtp'][32]); ?>"><?php echo $text['smtp'][31]; ?></acronym></td>
+                  <td class="nobr" colspan="4"><input class="lmo-formular-input" type="text" name="smtp_from_name" size="40" maxlength="128" value="<?php echo $smtp_h($smtp_form['from_name']); ?>" onChange="dolmoedit()"></td>
                 </tr>
                 <tr class="smtp-row"<?php echo $smtp_style; ?>>
                   <td></td>

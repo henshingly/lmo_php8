@@ -29,3 +29,5 @@
 028=E-mailinstellingen opgeslagen.
 029=Het wachtwoord wordt versleuteld opgeslagen in config/smtp/.
 030=Test bezig ...
+031=Naam afzender
+032=Optioneel. Weergegeven naam van de afzender in alle e-mails van de LMO. Leeg = standaardnaam.

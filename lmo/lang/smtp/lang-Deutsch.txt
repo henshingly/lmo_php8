@@ -29,3 +29,5 @@
 028=E-Mail-Einstellungen gespeichert.
 029=Das Passwort wird verschlüsselt in config/smtp/ gespeichert.
 030=Test läuft ...
+031=Absendername
+032=Optional. Anzeigename des Absenders in allen E-Mails des LMO. Leer = Standardname.

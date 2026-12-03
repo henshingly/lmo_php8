@@ -29,3 +29,5 @@
 028=E-postinnstillinger lagret.
 029=Passordet lagres kryptert i config/smtp/.
 030=Tester ...
+031=Avsendernavn
+032=Valgfritt. Visningsnavn for avsenderen i alle e-poster fra LMO. Tomt = standardnavn.

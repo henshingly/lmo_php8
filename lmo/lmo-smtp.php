@@ -57,6 +57,7 @@ function lmo_smtp_defaults()
         'secure' => 'tls',    // 'tls' = STARTTLS, 'ssl' = SMTPS, '' = keine
         'username' => '',
         'from' => '',       // optional; leer = E-Mail des Webmasters
+        'from_name' => '',  // optional; Anzeigename des Absenders, leer = Standardname des Aufrufers
         'password' => '',       // nur im Speicher, auf der Platte verschlüsselt
     ];
 }
@@ -223,6 +224,7 @@ function lmo_smtp_sanitize($in)
     $s['secure'] = in_array($secure, ['tls', 'ssl'], true) ? $secure : '';
     $s['username'] = isset($in['username']) ? str_replace(["\r", "\n", "\0"], '', trim($in['username'])) : '';
     $s['from'] = isset($in['from']) ? trim($in['from']) : '';
+    $s['from_name'] = isset($in['from_name']) ? str_replace(["\r", "\n", "\0"], '', trim($in['from_name'])) : '';
     $s['password'] = isset($in['password']) ? (string)$in['password'] : '';
 
     if ($s['mode'] === 'smtp') {
@@ -274,6 +276,7 @@ function lmo_smtp_save($s, $newPassword = '', $clearPassword = false)
           . 'secure=' . $s['secure'] . "\n"
           . 'username=' . $s['username'] . "\n"
           . 'from=' . $s['from'] . "\n"
+          . 'from_name=' . $s['from_name'] . "\n"
           . 'password=' . $enc . "\n";
     $file = lmo_smtp_dir() . '/cfg.php';
     $ok = @file_put_contents($file, $data, LOCK_EX) === strlen($data);
@@ -357,6 +360,9 @@ function lmo_mail_create($fromName = '', $s = null)
         $mail->isMail();
     }
 
+    if (isset($s['from_name']) && $s['from_name'] !== '') {
+        $fromName = $s['from_name'];
+    }
     $mail->setFrom($from, $fromName);
     return $mail;
 }

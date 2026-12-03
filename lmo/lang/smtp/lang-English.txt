@@ -29,3 +29,5 @@
 028=E-mail settings saved.
 029=The password is stored encrypted in config/smtp/.
 030=Testing ...
+031=Sender name
+032=Optional. Display name of the sender in all e-mails of the LMO. Empty = default name.

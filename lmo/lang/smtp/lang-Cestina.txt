@@ -29,3 +29,5 @@
 028=Nastavení e-mailu uloženo.
 029=Heslo se ukládá šifrovaně do config/smtp/.
 030=Probíhá test ...
+031=Jméno odesílatele
+032=Volitelné. Zobrazené jméno odesílatele ve všech e-mailech LMO. Prázdné = výchozí jméno.

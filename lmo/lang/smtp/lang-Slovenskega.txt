@@ -29,3 +29,5 @@
 028=Nastavitve e-pošte shranjene.
 029=Geslo se shrani šifrirano v config/smtp/.
 030=Testiranje ...
+031=Ime pošiljatelja
+032=Neobvezno. Prikazano ime pošiljatelja v vseh e-poštnih sporočilih LMO. Prazno = privzeto ime.

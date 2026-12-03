@@ -29,3 +29,5 @@
 028=Definições de e-mail guardadas.
 029=A palavra-passe é guardada encriptada em config/smtp/.
 030=A testar ...
+031=Nome do remetente
+032=Opcional. Nome do remetente apresentado em todos os e-mails do LMO. Vazio = nome predefinido.

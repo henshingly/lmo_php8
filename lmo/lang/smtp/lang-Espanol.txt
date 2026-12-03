@@ -29,3 +29,5 @@
 028=Ajustes de correo guardados.
 029=La contraseña se guarda cifrada en config/smtp/.
 030=Prueba en curso ...
+031=Nombre del remitente
+032=Opcional. Nombre del remitente que se muestra en todos los correos del LMO. Vacío = nombre predeterminado.

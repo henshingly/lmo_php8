@@ -29,3 +29,5 @@
 028=Postavke e-pošte spremljene.
 029=Lozinka se sprema šifrirana u config/smtp/.
 030=Testiranje ...
+031=Ime pošiljaoca
+032=Opcionalno. Prikazano ime pošiljaoca u svim e-porukama LMO-a. Prazno = zadano ime.
