@@ -58,12 +58,40 @@ function siklmolink(adresse){
 function dellmolink(adresse,titel){
   return confirm("<?php echo $text[296] ?>:\n"+titel);
 }
-function emllmolink(adresse,emailaddi){
-  if (ema=prompt("<?php echo $text[346] ?>",emailaddi)){
-    if (ema!=""){
-      window.open(adresse+"&madr="+ema,"lmoelm","width=250,height=150,resizable=yes,dependent=yes");
-    }
+function emllmolink(adresse,emailaddi,el){
+  var ema=prompt("<?php echo $text[346] ?>",emailaddi);
+  if (!ema){
+    return;
   }
+  if (!el || !el.parentNode || !window.fetch){
+    window.open(adresse+"&madr="+encodeURIComponent(ema),"lmoelm","width=250,height=150,resizable=yes,dependent=yes");
+    return;
+  }
+  var li=el.parentNode;
+  var old=li.querySelector(".lmo-mailstate");
+  if (old){
+    li.removeChild(old);
+  }
+  var st=document.createElement("span");
+  st.className="lmo-mailstate";
+  st.setAttribute("role","status");
+  st.style.marginLeft="0.8em";
+  st.textContent="\u2026";
+  li.appendChild(st);
+  fetch(adresse+"&ajax=1&madr="+encodeURIComponent(ema),{credentials:"same-origin"})
+    .then(function(r){return r.json();})
+    .then(function(d){
+      st.style.color=d.ok?"#080":"#c00";
+      st.style.fontWeight=d.ok?"normal":"bold";
+      st.textContent=(d.ok?"\u2713 ":"\u2717 ")+d.message;
+      if (d.ok){
+        window.setTimeout(function(){if (st.parentNode){st.parentNode.removeChild(st);}},8000);
+      }
+    })
+    .catch(function(){
+      st.style.color="#c00";
+      st.textContent="\u2717 Error";
+    });
 }
 function dteamlmolink(adresse,team){
   return confirm("<?php echo $text[332] ?>:\n"+team);

@@ -27,7 +27,15 @@ $action = isset($_GET['action']) ? $_GET['action'] : '';
 $todo = isset($_GET['todo']) ? $_GET['todo'] : '';
 $down = isset($_GET['down']) ? $_GET['down'] : 0;
 $madr = isset($_GET['madr']) ? $_GET['madr'] : '';
+$ajax = isset($_GET['ajax']);
+$sendDone = false;
+$sendOk = false;
+$sendMsg = '';
+if ($ajax) {
+    ob_start();
+}
 ?>
+<?php if (!$ajax) {?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
                 "http://www.w3.org/TR/html4/loose.dtd">
 <html lang="<?php echo $text[798]; ?>">
@@ -38,6 +46,7 @@ $madr = isset($_GET['madr']) ? $_GET['madr'] : '';
 </head>
 <body>
 <div class="lmoMain">
+<?php }?>
 <?php
 if (($action == 'admin') && ($todo == 'email') && (($_SESSION['lmouserok'] == 1) || ($_SESSION['lmouserok'] == 2))) {
     if (($down != 0) && ($madr != '')) {
@@ -65,14 +74,18 @@ if (($action == 'admin') && ($todo == 'email') && (($_SESSION['lmouserok'] == 1)
                 $mail->Subject = $text[341];
                 $mail->Body = $text[342];
                 $mail->addAttachment($temp, $dummy[$down - 1] . '.zip');
+                $sendDone = true;
                 if (lmo_mail_send($mail)) {
-                    echo getMessage($text[348]);
+                    $sendOk = true;
+                    $sendMsg = $text[348];
                 } else {
-                    echo getMessage($text[550] . " Details: {$mail->ErrorInfo}", true);
+                    $sendMsg = $text[550] . " Details: {$mail->ErrorInfo}";
                 }
-                ?>
+                if (!$ajax) {
+                    echo getMessage($sendMsg, !$sendOk);?>
   <p><script type="text/javascript">document.write('<a href="#" onclick="self.close();"><?php echo $text[347]; ?><\/a>');</script></p>
 <?php
+                }
             }
         } elseif ($down == -1) {
             if (count($dummy) > 0) {
@@ -89,18 +102,24 @@ if (($action == 'admin') && ($todo == 'email') && (($_SESSION['lmouserok'] == 1)
                 $mail->Subject = $text[341];
                 $mail->Body = $text[330];
                 $mail->addAttachment($temp);
+                $sendDone = true;
                 if (lmo_mail_send($mail)) {
-                    echo getMessage($text[348]);
+                    $sendOk = true;
+                    $sendMsg = $text[348];
                 } else {
-                    echo getMessage($text[550] . " Details: {$mail->ErrorInfo}", true);
+                    $sendMsg = $text[550] . " Details: {$mail->ErrorInfo}";
                 }
-                ?>
+                if (!$ajax) {
+                    echo getMessage($sendMsg, !$sendOk);?>
   <p><script type="text/javascript">document.write('<a href="#" onclick="self.close();"><?php echo $text[347]; ?><\/a>');</script></p>
 <?php
+                }
             }
         }
-        unlink($temp);
-    } else {?>
+        if (is_file($temp)) {
+            unlink($temp);
+        }
+    } elseif (!$ajax) {?>
   <form action="<?php echo $_SERVER['PHP_SELF']; ?>">
     <label>Mailadresse: <input name="madr" type="text" class="lmo-formular-input" size="25" maxlength="128"></label>
     <input type="hidden" name="action" value="admin">
@@ -111,6 +130,16 @@ if (($action == 'admin') && ($todo == 'email') && (($_SESSION['lmouserok'] == 1)
   <p><script type="text/javascript">document.write('<a href="#" onclick="self.close();"><?php echo $text[347]; ?><\/a>');</script></p>
 <?php
     }
+}
+if ($ajax) {
+    ob_end_clean();
+    if (!$sendDone && $sendMsg === '') {
+        $sendMsg = $text[550];
+    }
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode(['ok' => $sendOk, 'message' => $sendMsg], JSON_UNESCAPED_UNICODE);
+    exit;
 }
 ?>
 </body>
