@@ -1,0 +1,8 @@
+001=PHP-utvidelsen «%2$s» som %1$s trenger, er ikke lastet. Installer den eller aktiver den i php.ini (extension=%2$s), eller spør webhotellet.
+002=%1$s krever PHP %2$s eller nyere. Serveren din bruker PHP %3$s.
+003=PHP-krav
+004=PHP-utvidelse
+005=Status
+006=lastet
+007=mangler
+008=valgfri, ikke lastet

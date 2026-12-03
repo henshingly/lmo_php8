@@ -48,6 +48,15 @@ if ($save == 1) {
         <tr>
           <td align="center" colspan="2"><?php echo getMessage($text[571], true); ?></td>
         </tr>
+<?php
+require_once(PATH_TO_LMO . '/lmo-requirements.php');
+$requirements_table = lmo_requirements_table();
+if ($requirements_table != '') {?>
+        <tr>
+          <td align="center" colspan="2"><?php echo $requirements_table; ?></td>
+        </tr>
+<?php
+}?>
         <tr>
           <td align="center" colspan="2"><h1><?php echo $text[498]; ?></h1></td>
         </tr>

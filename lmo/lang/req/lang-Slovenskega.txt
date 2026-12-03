@@ -1,0 +1,8 @@
+001=Razširitev PHP »%2$s«, ki jo potrebuje %1$s, ni naložena. Namestite jo ali jo omogočite v php.ini (extension=%2$s) oziroma vprašajte ponudnika gostovanja.
+002=%1$s zahteva PHP %2$s ali novejši. Vaš strežnik uporablja PHP %3$s.
+003=Zahteve PHP
+004=Razširitev PHP
+005=Stanje
+006=naložena
+007=manjka
+008=izbirno, ni naložena

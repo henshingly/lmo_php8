@@ -1,0 +1,8 @@
+001=PHP ekstenzija „%2$s“ koju zahtijeva %1$s nije učitana. Instalirajte je ili omogućite u php.ini (extension=%2$s), ili pitajte pružaoca hostinga.
+002=%1$s zahtijeva PHP %2$s ili noviji. Vaš server koristi PHP %3$s.
+003=PHP zahtjevi
+004=PHP ekstenzija
+005=Status
+006=učitana
+007=nedostaje
+008=opcionalno, nije učitana

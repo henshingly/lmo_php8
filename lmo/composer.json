@@ -24,7 +24,14 @@
         }
     ],
     "require": {
-        "php": ">=8.2.0"
+        "php": ">=8.2.0",
+        "ext-mbstring": "*",
+        "ext-session": "*",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "ext-zip": "Download aller Ligen und Zip-Anhaenge im Mailversand",
+        "ext-openssl": "SMTP mit TLS/SSL"
     },
     "extra": {
         "display-name": "Liga Manager Online",

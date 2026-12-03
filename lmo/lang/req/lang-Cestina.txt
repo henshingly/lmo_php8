@@ -1,0 +1,8 @@
+001=Rozšíření PHP „%2$s“, které vyžaduje %1$s, není načteno. Nainstalujte ho nebo ho povolte v php.ini (extension=%2$s), případně se zeptejte poskytovatele hostingu.
+002=%1$s vyžaduje PHP %2$s nebo novější. Server používá PHP %3$s.
+003=Požadavky PHP
+004=Rozšíření PHP
+005=Stav
+006=načteno
+007=chybí
+008=volitelné, nenačteno

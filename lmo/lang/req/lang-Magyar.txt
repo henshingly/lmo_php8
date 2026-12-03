@@ -1,0 +1,8 @@
+001=A(z) %1$s által igényelt „%2$s” PHP-bővítmény nincs betöltve. Telepítse vagy engedélyezze a php.ini-ben (extension=%2$s), vagy kérdezze a tárhelyszolgáltatót.
+002=A(z) %1$s PHP %2$s vagy újabb verziót igényel. A kiszolgáló PHP %3$s verziót használ.
+003=PHP-követelmények
+004=PHP-bővítmény
+005=Állapot
+006=betöltve
+007=hiányzik
+008=opcionális, nincs betöltve

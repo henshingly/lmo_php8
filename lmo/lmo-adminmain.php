@@ -54,6 +54,10 @@ if ($action == 'admin') {
             echo '<form action="' . URL_TO_LMO . '/install/install.php" method="get" style="margin:0.3em"><input type="submit" value="' . htmlspecialchars($install_button) . '"></form>';
         }
     }
+    require_once(PATH_TO_LMO . '/lmo-requirements.php');
+    foreach (lmo_requirements_errors() as $requirement_error) {
+        echo getMessage($requirement_error, $warning = $warning + 1, true);
+    }
     ?>
 <script type="text/javascript" src="<?php echo URL_TO_LMO;?>/js/admin.js.php"></script>
 <table class="lmoMain" cellspacing="0" cellpadding="0" border="0">

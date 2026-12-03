@@ -1,0 +1,8 @@
+001=Extensia PHP „%2$s” necesară pentru %1$s nu este încărcată. Instalați-o sau activați-o în php.ini (extension=%2$s) ori întrebați furnizorul de găzduire.
+002=%1$s necesită PHP %2$s sau mai nou. Serverul folosește PHP %3$s.
+003=Cerințe PHP
+004=Extensie PHP
+005=Stare
+006=încărcată
+007=lipsește
+008=opțională, neîncărcată

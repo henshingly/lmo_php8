@@ -1,0 +1,8 @@
+001=Die PHP-Erweiterung „%2$s“, die %1$s benötigt, ist nicht geladen. Bitte installieren bzw. in der php.ini freischalten (extension=%2$s) oder den Hoster fragen.
+002=%1$s benötigt PHP %2$s oder neuer. Der Server verwendet PHP %3$s.
+003=PHP-Anforderungen
+004=PHP-Erweiterung
+005=Status
+006=geladen
+007=fehlt
+008=optional, nicht geladen
