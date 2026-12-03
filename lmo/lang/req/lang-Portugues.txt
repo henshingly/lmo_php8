@@ -6,3 +6,4 @@
 006=carregada
 007=em falta
 008=opcional, não carregada
+009=Componente

@@ -6,3 +6,4 @@
 006=načteno
 007=chybí
 008=volitelné, nenačteno
+009=Komponenta

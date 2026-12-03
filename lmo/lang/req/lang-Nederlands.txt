@@ -6,3 +6,4 @@
 006=geladen
 007=ontbreekt
 008=optioneel, niet geladen
+009=Component

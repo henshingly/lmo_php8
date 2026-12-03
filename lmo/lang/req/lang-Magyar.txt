@@ -6,3 +6,4 @@
 006=betöltve
 007=hiányzik
 008=opcionális, nincs betöltve
+009=Összetevő

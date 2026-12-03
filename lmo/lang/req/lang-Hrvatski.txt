@@ -6,3 +6,4 @@
 006=učitana
 007=nedostaje
 008=neobavezno, nije učitana
+009=Komponenta

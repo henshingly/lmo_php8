@@ -6,3 +6,4 @@
 006=încărcată
 007=lipsește
 008=opțională, neîncărcată
+009=Componentă

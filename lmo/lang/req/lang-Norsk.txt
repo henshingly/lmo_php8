@@ -6,3 +6,4 @@
 006=lastet
 007=mangler
 008=valgfri, ikke lastet
+009=Komponent

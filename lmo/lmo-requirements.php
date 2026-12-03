@@ -112,6 +112,7 @@ function lmo_requirements_text($n)
         6 => 'loaded',
         7 => 'missing',
         8 => 'optional, not loaded',
+        9 => 'Component',
     ];
     if (isset($text['req'][$n]) && $text['req'][$n] !== '') {
         return $text['req'][$n];
@@ -137,7 +138,7 @@ function lmo_requirements_errors()
     return $errors;
 }
 
-/** Tabelle mit allen Anforderungen (HTML) für die Addon-Seite; leer, wenn es nichts zu zeigen gibt. */
+/** Tabelle mit allen Anforderungen (HTML) für die Optionen-Seite "PHP-Anforderungen"; leer, wenn es nichts zu zeigen gibt. */
 function lmo_requirements_table()
 {
     $items = lmo_requirements_collect();
@@ -158,5 +159,5 @@ function lmo_requirements_table()
     if ($rows === '') {
         return '';
     }
-    return '<table class="lmoInner" cellspacing="0" cellpadding="3" border="0" style="margin:0.5em auto"><tr><th colspan="3">' . htmlspecialchars(lmo_requirements_text(3)) . '</th></tr><tr><th>Addon</th><th>' . htmlspecialchars(lmo_requirements_text(4)) . '</th><th>' . htmlspecialchars(lmo_requirements_text(5)) . '</th></tr>' . $rows . '</table>';
+    return '<table cellspacing="0" cellpadding="3" border="0"><tr><th align="left">' . htmlspecialchars(lmo_requirements_text(9)) . '</th><th align="left">' . htmlspecialchars(lmo_requirements_text(4)) . '</th><th align="left">' . htmlspecialchars(lmo_requirements_text(5)) . '</th></tr>' . $rows . '</table>';
 }

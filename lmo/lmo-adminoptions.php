@@ -20,7 +20,8 @@
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
 isset($_POST['save']) ? $save = $_POST['save'] : $save = 0;
-isset($_REQUEST['show']) ? $show = $_REQUEST['show'] : $show = 0;
+isset($_REQUEST['show']) ? $show = (int)$_REQUEST['show'] : $show = 0;
+require_once(PATH_TO_LMO . '/lmo-requirements.php');
 
 // ---- E-Mail-Versand (SMTP): nur Voll-Admin -------------------------------------------------
 require_once(PATH_TO_LMO . '/lmo-smtp.php');
@@ -169,6 +170,8 @@ if ($save == 1) {
                   echo $text[226]; ?><?php } else {?> <a href="<?php echo $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=options&amp;show=1'; ?>"><?php echo $text[226]; ?></a><?php }?></td></tr>
               <tr><td align="right"><?php if ($show == 2) {
                   echo $text[250]; ?><?php } else {?> <a href="<?php echo $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=options&amp;show=2'; ?>"><?php echo $text[250]; ?></a><?php }?></td></tr>
+              <tr><td align="right"><?php if ($show == 3) {
+                  echo lmo_requirements_text(3); ?><?php } else {?> <a href="<?php echo $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=options&amp;show=3'; ?>"><?php echo lmo_requirements_text(3); ?></a><?php }?></td></tr>
             </table>
           </td>
           <td align="left" valign="top">
@@ -515,12 +518,23 @@ if ($show == 0) {?>
                   }?>>&nbsp;<?php echo $text[492]; ?></td>
                 </tr>
 <?php
-}?>
+} elseif ($show == 3) {?>
+                <tr>
+                  <td class="nobr" colspan="6"><?php
+    $requirements_table = lmo_requirements_table();
+    echo $requirements_table != '' ? $requirements_table : htmlspecialchars(lmo_requirements_text(3));
+                  ?></td>
+                </tr>
+<?php
+}
+if ($show != 3) {?>
                 <tr>
                   <td class="nobr" colspan="6" align="center">
                     <input title="<?php echo $text[114]; ?>" class="lmo-formular-button" type="submit" name="best" value="<?php echo $text[188]; ?>">
                   </td>
                 </tr>
+<?php
+}?>
               </table>
             </form>
           </td>

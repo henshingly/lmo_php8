@@ -6,3 +6,4 @@
 006=naložena
 007=manjka
 008=izbirno, ni naložena
+009=Komponenta

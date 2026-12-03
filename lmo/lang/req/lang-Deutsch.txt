@@ -6,3 +6,4 @@
 006=geladen
 007=fehlt
 008=optional, nicht geladen
+009=Komponente

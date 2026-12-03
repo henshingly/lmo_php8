@@ -6,3 +6,4 @@
 006=loaded
 007=missing
 008=optional, not loaded
+009=Component
