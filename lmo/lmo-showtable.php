@@ -198,7 +198,7 @@ for ($x = 1; $x <= $anzteams; $x++) {
     <td class="<?php echo $lmo_tabelle_class; ?>" align="left"><?php
     echo $dummy . $teams[$i] . $dumm2;
     if (($teamu[$i] != '') && ($urlt == 1)) { ?>
-        <a href="<?php echo $teamu[$i]; ?>" target="_blank"><img border="0" title="<?php echo $text[46]; ?>" width="11" src="<?php echo URL_TO_IMGDIR . '/url.svg'; ?>" alt="<?php echo $text[564]?>"></a><?php
+        <a href="<?php echo htmlspecialchars(lmo_team_url($teamu[$i])); ?>" target="_blank"><img border="0" title="<?php echo $text[46]; ?>" width="11" src="<?php echo URL_TO_IMGDIR . '/url.svg'; ?>" alt="<?php echo $text[564]?>"></a><?php
     }
     if (!empty($icst) && is_file(PATH_TO_ADDONDIR . '/ics/lmo-ics.php')) {
         $lmo_ics_lang = (isset($lmouserlang) && is_file(PATH_TO_LANGDIR . '/ics/lang-' . $lmouserlang . '.txt')) ? $lmouserlang : $deflang;

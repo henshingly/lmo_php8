@@ -359,6 +359,29 @@ if (!function_exists('is_a')) {
     }
 }
 
+/**
+ * Normalisiert die Vereins-URL einer Mannschaft: "www.beispiel.de" wird zu "https://www.beispiel.de".
+ * Vollständige http(s)-, mailto- und relative Adressen bleiben unverändert, gefährliche Schemata
+ * (javascript:, data: usw.) ergeben einen leeren String.
+ */
+function lmo_team_url($url)
+{
+    $url = trim((string)$url);
+    if ($url === '') {
+        return '';
+    }
+    if (preg_match('~^(https?://|mailto:|ftps?://|/|\./|\.\./|#|\?)~i', $url)) {
+        return $url;
+    }
+    if (preg_match('~^[^/:@\s]+:[0-9]+(/|$)~', $url)) {
+        return 'https://' . $url;
+    }
+    if (preg_match('~^[a-z][a-z0-9+.\-]*:~i', $url)) {
+        return '';
+    }
+    return 'https://' . $url;
+}
+
 // Redirect browser using the header function
 function redirect($location)
 {

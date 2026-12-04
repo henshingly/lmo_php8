@@ -243,7 +243,7 @@ if ($file != '' && $tipp_tipptabelle1 == 1) {
           <td class="<?php echo $lmo_tabelle_class; ?> nobr" align="left"> <?php
             echo $dummy . $teams[$i] . $dumm2;
             if (($teamu[$i] != '') && ($urlt == 1)) {
-                echo ' <a href="' . $teamu[$i] . '" target="_blank" title="' . $text[46] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $text[564] . '" title="' . $text[46] . '"></a> ';
+                echo ' <a href="' . htmlspecialchars(lmo_team_url($teamu[$i])) . '" target="_blank" title="' . $text[46] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $text[564] . '" title="' . $text[46] . '"></a> ';
             } ?></td>
           <td class="<?php echo $lmo_tabelle_class; ?>">&nbsp;</td>
           <td class="<?php echo $lmo_tabelle_class; ?>" align="center"><?php

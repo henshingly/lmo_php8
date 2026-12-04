@@ -226,7 +226,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
                     $pos = array_search($data[$j1][$j2], $teamu);
                     echo HTML_icon($data[$j1][$j2], 'teams', 'small') . str_replace(' ', '&nbsp;', $data[$j1][$j2]) . '&nbsp;</td>';
                     if (!empty($pos) && $teamu[$pos] != '' && $urlt == 1) {
-                        echo '<a href="' . $teamu[$pos] . '" target="_blank" title="' . $text[46] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $spalten[$i] . '" title="' . $text[46] . '"></a></td>';
+                        echo '<a href="' . htmlspecialchars(lmo_team_url($teamu[$pos])) . '" target="_blank" title="' . $text[46] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $spalten[$i] . '" title="' . $text[46] . '"></a></td>';
                     }
 
                     //Spielerlinks

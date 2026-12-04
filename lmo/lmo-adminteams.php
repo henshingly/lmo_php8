@@ -46,7 +46,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
             if ($teamk[$i] == '') {
                 $teamk[$i] = trim(substr($teamm[$i], 0, 5));
             }
-            $teamu[$i] = isset($_POST['xteamu' . $i]) ? trim($_POST['xteamu' . $i]) : '';
+            $teamu[$i] = isset($_POST['xteamu' . $i]) ? lmo_team_url($_POST['xteamu' . $i]) : '';
             $teamn[$i] = isset($_POST['xteamn' . $i]) ? trim($_POST['xteamn' . $i]) : '';
             if ($lmtype == 0) {
                 $strafp[$i] = (-1) * intval($_POST['xstrafp' . $i]);
