@@ -44,7 +44,27 @@ if (is_dir($nachtrag_dir)) {
     }
 }
 $nachtrag_ligen = array_keys($nachtrag_ligen);
-natcasesort($nachtrag_ligen);
+
+// Liganame (Zeile "Name=" im Abschnitt [Options]) für die Anzeige im Auswahlmenü lesen, sonst Dateiname
+$nachtrag_namen = [];
+foreach ($nachtrag_ligen as $nachtrag_l) {
+    $nachtrag_namen[$nachtrag_l] = $nachtrag_l;
+    $nachtrag_path = PATH_TO_LMO . '/' . $dirliga . $nachtrag_l;
+    if (is_file($nachtrag_path) && ($nachtrag_h = @fopen($nachtrag_path, 'r')) !== false) {
+        for ($nachtrag_i = 0; $nachtrag_i < 40 && ($nachtrag_line = fgets($nachtrag_h)) !== false; $nachtrag_i++) {
+            if (strpos($nachtrag_line, 'Name=') === 0) {
+                $nachtrag_name = trim(substr($nachtrag_line, 5));
+                if ($nachtrag_name !== '') {
+                    $nachtrag_namen[$nachtrag_l] = $nachtrag_name;
+                }
+                break;
+            }
+        }
+        fclose($nachtrag_h);
+    }
+}
+uasort($nachtrag_namen, 'strnatcasecmp');
+$nachtrag_ligen = array_keys($nachtrag_namen);
 
 include(PATH_TO_ADDONDIR . '/tipp/lmo-admintippmenu.php');
 ?>
@@ -64,7 +84,7 @@ include(PATH_TO_ADDONDIR . '/tipp/lmo-admintippmenu.php');
         <select name="nfile" onchange="this.form.submit()">
           <option value="">-</option><?php
 foreach ($nachtrag_ligen as $nachtrag_l) {
-    echo '<option value="' . htmlspecialchars($nachtrag_l) . '"' . ($nachtrag_l === $nachtrag_file ? ' selected' : '') . '>' . htmlspecialchars($nachtrag_l) . '</option>';
+    echo '<option value="' . htmlspecialchars($nachtrag_l) . '"' . ($nachtrag_l === $nachtrag_file ? ' selected' : '') . '>' . htmlspecialchars($nachtrag_namen[$nachtrag_l]) . '</option>';
 }?>
         </select>
         <noscript><input type="submit" value="OK"></noscript>
