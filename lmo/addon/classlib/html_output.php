@@ -152,6 +152,20 @@ function HTML_bigSpielerIcon($spieler, $htmlParameter = '', $alternative_text = 
 }
 
 /**
+ * Display height in pixels for SVG icons (config/cfg.txt: svg_height_small, svg_height_middle, svg_height_big)
+ *
+ * @param string $size small, middle or big
+ * @return int
+ */
+function svgIconHeight($size)
+{
+    $defaults = ['small' => 16, 'middle' => 32, 'big' => 64];
+    $size = isset($defaults[$size]) ? $size : 'small';
+    $height = isset($GLOBALS['svg_height_' . $size]) ? (int)$GLOBALS['svg_height_' . $size] : 0;
+    return ($height >= 1 && $height <= 1000) ? $height : $defaults[$size];
+}
+
+/**
  * Heuristic search for an image
  *
  * @param string $key
@@ -174,7 +188,7 @@ function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text
         $url = URL_TO_IMGDIR . $path . rawurlencode($candidate) . $imgType;
         if (strtolower($imgType) === '.svg') {
             // getimagesize() cannot read SVG: scale by height, width follows the aspect ratio
-            $height = ($displaySize ?? basename(rtrim($path, '/'))) === 'big' ? 64 : 16;
+            $height = svgIconHeight($displaySize ?? basename(rtrim($path, '/')));
             return "<img src='" . $url . "' height='" . $height . "' " . $htmlParameter . '> ';
         }
         $imgdata = getimagesize(PATH_TO_IMGDIR . $path . $candidate . $imgType);

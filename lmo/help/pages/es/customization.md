@@ -16,9 +16,25 @@ Con pequeños escudos de club das mejor aspecto al LMO. El LMO encuentra los arc
 - Copia los iconos en `img/teams/small/`.
 - El nombre de archivo debe coincidir con el nombre del equipo (también puntos o espacios). Solo el carácter `/` no está permitido; simplemente omítelo en el nombre de archivo.
 - Algunos addons muestran iconos ampliados. Colócalos en `img/teams/big/`.
-- Los formatos permitidos son PNG, GIF y JPG.
+- Los formatos permitidos son SVG, PNG, GIF y JPG. Se prefieren los [gráficos SVG](#customization/1-1-graficos-svg-como-iconos-de-equipo).
 
 > **Apache 2:** Quita todos los caracteres especiales de los nombres de archivo; solo se permiten letras y cifras.
+
+
+### 1.1 Gráficos SVG como iconos de equipo
+
+Los gráficos SVG se escalan a cualquier tamaño sin perder calidad, por eso basta **un** archivo por equipo para todos los tamaños:
+
+- **Carpeta:** Lo mejor es guardarlo en `img/teams/big/`. El LMO también lo usa donde se necesite un icono pequeño o mediano (orden de búsqueda: tamaño solicitado, luego `big`, `middle`, `small`). No hace falta una copia en `img/teams/small/`. Lo mismo vale para ligas (`img/liga/`) y jugadores (`img/spieler/`).
+- **Prioridad:** Un SVG tiene preferencia sobre un PNG, GIF o JPG con el mismo nombre.
+- **Nombre de archivo:** El nombre del equipo tal como aparece en la liga más `.svg`, por ejemplo `FC Schalke 04.svg`. El LMO prueba por orden:
+  1. el nombre del equipo sin el carácter `/`,
+  2. el nombre sin caracteres especiales. Solo se conservan las letras `a-z`, `A-Z` y las cifras `0-9`. Se eliminan espacios, puntos, guiones, apóstrofos **y letras con diéresis o acentos** (ä, ö, ü, ß, é, …). Ejemplos: `1. FC Köln` → `1FCKln.svg`, `M'gladbach` → `Mgladbach.svg`,
+  3. el nombre del paso 2 sin cifras finales ni los caracteres `I`, `(`, `A`, `)`. Así `Bayern II` o `Bayern 2` usa `Bayern.svg`.
+- **Recomendación:** Nombra los archivos como en el paso 2, solo con letras y cifras, por ejemplo `FCSchalke04.svg`. Funciona en cualquier servidor, también con Apache 2.
+- **Mayúsculas y minúsculas:** En servidores Linux cuentan. `fcschalke04.svg` no se encontrará.
+- **Tamaño:** El LMO solo fija la altura; el ancho resulta de la proporción. El SVG debe tener el atributo `viewBox`. Las alturas se ajustan en `config/cfg.txt`: `svg_height_small=16`, `svg_height_middle=32`, `svg_height_big=64` (píxeles). Si faltan o no son válidas, se usan estos valores.
+- **Seguridad:** Sube solo SVG de fuentes de confianza. El LMO los integra con `<img>`, por lo que los scripts del gráfico no se ejecutan.
 
 ---
 

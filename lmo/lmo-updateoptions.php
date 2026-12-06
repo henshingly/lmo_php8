@@ -29,6 +29,12 @@ if (!isset($lmo_fieber_color2)) {
 if (!isset($cfgarray['timezone'])) {
     $cfgarray['timezone'] = $timezone;
 }
+foreach (['small' => 16, 'middle' => 32, 'big' => 64] as $svg_size => $svg_default) {
+    if (!isset($cfgarray['svg_height_' . $svg_size])) {
+        $cfgarray['svg_height_' . $svg_size] = $svg_default;
+        ${'svg_height_' . $svg_size} = $svg_default;
+    }
+}
 if (isset($cfgarray['einhinrueck'])) {
     unset($cfgarray['einhinrueck']);
 }

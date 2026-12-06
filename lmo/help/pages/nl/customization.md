@@ -16,9 +16,25 @@ Met kleine clubwapens geef je de LMO een mooier uiterlijk. De LMO vindt de besta
 - Kopieer de iconen naar `img/teams/small/`.
 - De bestandsnaam moet overeenkomen met de teamnaam (ook punten of spaties). Alleen het teken `/` is niet toegestaan; laat het gewoon weg uit de bestandsnaam.
 - Sommige add-ons tonen vergrote iconen. Zet die in `img/teams/big/`.
-- Toegestane formaten zijn PNG, GIF en JPG.
+- Toegestane formaten zijn SVG, PNG, GIF en JPG. [SVG-afbeeldingen](#customization/1-1-svg-afbeeldingen-als-teamiconen) hebben voorrang.
 
 > **Apache 2:** Verwijder alle speciale tekens uit de bestandsnamen; alleen letters en cijfers zijn toegestaan.
+
+
+### 1.1 SVG-afbeeldingen als teamiconen
+
+SVG-afbeeldingen schalen zonder kwaliteitsverlies naar elke grootte, dus **één** bestand per team is genoeg voor alle formaten:
+
+- **Map:** het best sla je het op in `img/teams/big/`. De LMO gebruikt het ook waar een klein of middelgroot icoon nodig is (zoekvolgorde: gevraagd formaat, dan `big`, `middle`, `small`). Een kopie in `img/teams/small/` is niet nodig. Hetzelfde geldt voor competities (`img/liga/`) en spelers (`img/spieler/`).
+- **Voorrang:** een SVG gaat voor een PNG, GIF of JPG met dezelfde naam.
+- **Bestandsnaam:** de teamnaam zoals die in de competitie staat plus `.svg`, bijvoorbeeld `FC Schalke 04.svg`. De LMO probeert achtereenvolgens:
+  1. de teamnaam zonder het teken `/`,
+  2. de teamnaam zonder speciale tekens. Alleen de letters `a-z`, `A-Z` en de cijfers `0-9` blijven. Spaties, punten, koppeltekens, apostrofs **en letters met trema of accent** (ä, ö, ü, ß, é, …) vervallen. Voorbeelden: `1. FC Köln` → `1FCKln.svg`, `M'gladbach` → `Mgladbach.svg`,
+  3. de naam uit 2. zonder cijfers aan het einde of de tekens `I`, `(`, `A`, `)`. Zo gebruikt `Bayern II` of `Bayern 2` het icoon `Bayern.svg`.
+- **Aanbeveling:** noem de bestanden zoals in stap 2, alleen met letters en cijfers, bijvoorbeeld `FCSchalke04.svg`. Dat werkt op elke server, ook met Apache 2.
+- **Hoofdletters en kleine letters:** op Linux-servers tellen ze mee. `fcschalke04.svg` wordt niet gevonden.
+- **Grootte:** de LMO stelt alleen de hoogte in; de breedte volgt uit de beeldverhouding. De SVG moet daarom een `viewBox`-attribuut hebben. De hoogtes stel je in `config/cfg.txt` in: `svg_height_small=16`, `svg_height_middle=32`, `svg_height_big=64` (pixels). Ontbreken de regels of zijn ze ongeldig, dan gelden deze standaardwaarden.
+- **Veiligheid:** upload alleen SVG-bestanden uit betrouwbare bronnen. De LMO sluit ze in via `<img>`, waardoor scripts in de afbeelding niet worden uitgevoerd.
 
 ---
 

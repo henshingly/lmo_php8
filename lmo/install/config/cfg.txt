@@ -108,3 +108,6 @@ lmo_formular_border2=2px outset #eee
 lmo_fieber_color1=#900
 lmo_fieber_color2=#00C
 timezone=Europe/Berlin
+svg_height_small=16
+svg_height_middle=32
+svg_height_big=64

@@ -16,9 +16,25 @@ Small club crests make the LMO look better. The LMO finds the files automaticall
 - Copy the icons into `img/teams/small/`.
 - The file name must match the team name (including dots or spaces). Only the character `/` is not allowed; simply leave it out of the file name.
 - Some add-ons show enlarged icons. Put these into `img/teams/big/`.
-- Allowed formats are PNG, GIF and JPG.
+- Allowed formats are SVG, PNG, GIF and JPG. [SVG graphics](#customization/1-1-svg-graphics-as-team-icons) are preferred.
 
 > **Apache 2:** Remove all special characters from the file names; only letters and digits are allowed.
+
+
+### 1.1 SVG graphics as team icons
+
+SVG graphics scale to any size without loss of quality, so **one** file per team is enough for all sizes:
+
+- **Folder:** The best place is `img/teams/big/`. The LMO also uses the file wherever a small or medium icon is needed (search order: requested size, then `big`, `middle`, `small`). A copy in `img/teams/small/` is not necessary. The same applies to leagues (`img/liga/`) and players (`img/spieler/`).
+- **Priority:** An SVG takes precedence over a PNG, GIF or JPG with the same name. You can leave the old images as a fallback.
+- **File name:** The file name is the team name as it appears in the league, plus `.svg`, for example `FC Schalke 04.svg`. The LMO tries in turn:
+  1. the team name without the character `/`,
+  2. the team name without any special characters. Only the letters `a-z`, `A-Z` and the digits `0-9` are kept. Spaces, dots, hyphens, apostrophes **and umlauts or accented letters** (ä, ö, ü, ß, é, …) are dropped. Examples: `1. FC Köln` → `1FCKln.svg`, `M'gladbach` → `Mgladbach.svg`, `Bor. Mönchengladbach` → `BorMnchengladbach.svg`,
+  3. the name from 2. without trailing digits or the characters `I`, `(`, `A`, `)`. So `Bayern II` or `Bayern 2` uses the icon `Bayern.svg`.
+- **Recommendation:** Name the files as in step 2, using only letters and digits, for example `FCSchalke04.svg`. This works on every server, including Apache 2 and systems with a different character encoding.
+- **Upper and lower case:** On Linux servers case matters. `fcschalke04.svg` will not be found.
+- **Size:** The LMO only sets the height; the width follows from the aspect ratio. The SVG should therefore have a `viewBox` attribute. Set the heights in `config/cfg.txt`: `svg_height_small=16`, `svg_height_middle=32`, `svg_height_big=64` (pixels). If the lines are missing or invalid, these defaults apply.
+- **Security:** Only upload SVG files from trusted sources. The LMO embeds them with `<img>`, so scripts inside the graphic are not executed.
 
 ---
 
