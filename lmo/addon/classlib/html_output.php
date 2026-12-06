@@ -35,7 +35,10 @@
 function HTML_icon($img_name, $img_type, $img_size = 'small', $html = '', $alternative_text = '')
 {
     $subFolder = '/' . $img_type . '/' . $img_size . '/';
-    foreach (const_array(CLASSLIB_IMG_TYPES) as $extension) {
+    $extensions = const_array(CLASSLIB_IMG_TYPES);
+    // SVG first, so it takes precedence over older raster images
+    array_unshift($extensions, '.svg');
+    foreach (array_unique($extensions) as $extension) {
         if ($imgHTML = findImage($img_name, $subFolder, $extension, $html, $alternative_text)) {
             break;
         }
@@ -153,28 +156,23 @@ function HTML_bigSpielerIcon($spieler, $htmlParameter = '', $alternative_text = 
  */
 function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text = '')
 {
-    //$key = str_replace('/', '', isset($key));
     $key = str_replace('/', '', (string)$key);
-    if (!file_exists(PATH_TO_IMGDIR . $path . $key . $imgType)) {
-        $key = preg_replace('/[^a-zA-Z0-9]/', '', $key);
-        // echo $key;
-    } else {
-        $imgdata = getimagesize(PATH_TO_IMGDIR . $path . $key . $imgType);
-        return ("<img src='" . URL_TO_IMGDIR . $path . rawurlencode($key) . "$imgType' {$imgdata[3]} " . $htmlParameter . '> ');
+    // Candidates: original name, name without special characters, and without trailing numbers/(A)/I
+    $stripped = preg_replace('/[^a-zA-Z0-9]/', '', $key);
+    $candidates = [$key, $stripped, preg_replace('/[I(A)0-9]+$/', '', $stripped)];
+    foreach ($candidates as $candidate) {
+        if ($candidate === '' || !file_exists(PATH_TO_IMGDIR . $path . $candidate . $imgType)) {
+            continue;
+        }
+        $url = URL_TO_IMGDIR . $path . rawurlencode($candidate) . $imgType;
+        if (strtolower($imgType) === '.svg') {
+            // getimagesize() cannot read SVG: scale by height, width follows the aspect ratio
+            $height = (strpos($path, '/big/') !== false) ? 64 : 16;
+            return "<img src='" . $url . "' height='" . $height . "' " . $htmlParameter . '> ';
+        }
+        $imgdata = getimagesize(PATH_TO_IMGDIR . $path . $candidate . $imgType);
+        $size = $imgdata ? $imgdata[3] : '';
+        return "<img src='" . $url . "' " . $size . ' ' . $htmlParameter . '> ';
     }
-
-    if (!file_exists(PATH_TO_IMGDIR . $path . $key . $imgType)) {
-        $key = preg_replace('/[I(A)0-9]+$/', '', $key);
-        // echo $key;
-    } else {
-        $imgdata = getimagesize(PATH_TO_IMGDIR . $path . $key . $imgType);
-        return ("<img src='" . URL_TO_IMGDIR . $path . rawurlencode($key) . "$imgType' {$imgdata[3]} " . $htmlParameter . '> ');
-    }
-
-    if (!file_exists(PATH_TO_IMGDIR . $path . $key . $imgType)) {
-        return $alternative_text;
-    } else {
-        $imgdata = getimagesize(PATH_TO_IMGDIR . $path . $key . $imgType);
-        return ("<img src='" . URL_TO_IMGDIR . $path . rawurlencode($key) . "$imgType' {$imgdata[3]} " . $htmlParameter . '> ');
-    }
+    return $alternative_text;
 }

@@ -127,16 +127,7 @@ function filterZero($a)
 // Umstellung Classlib kann später mal weg
 function getSmallImage($team, $alternative_text = '')
 {
-    $team = str_replace('/', '', $team);
-    if (!file_exists(PATH_TO_IMGDIR . '/teams/small/' . $team . '.gif')) {
-        $team = preg_replace('/[^a-zA-Z0-9]/', '', $team);
-    }
-    if (!file_exists(PATH_TO_IMGDIR . '/teams/small/' . $team . '.gif')) {
-        return $alternative_text;
-    } else {
-        $imgdata = getimagesize(PATH_TO_IMGDIR . '/teams/small/' . $team . '.gif');
-        return ('<img border="0" src="' . URL_TO_IMGDIR . '/teams/small/' . rawurlencode($team) . '.gif" {$imgdata[3]} alt=""> ');
-    }
+    return HTML_icon($team, 'teams', 'small', '', $alternative_text);
 }
 
 /**
