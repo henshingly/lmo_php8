@@ -81,6 +81,7 @@ if (!function_exists('lmoTippTrend')) {
 }
 
 //$endtab        = isset($_REQUEST['endtab'])        ? $_REQUEST['endtab']                : '';
+$endtab = (int) $endtab; // an empty or non-numeric request value caused a TypeError in PHP 8
 if ($endtab == 0) {
     if (isset($anzst)) {
         $endtab = $anzst;

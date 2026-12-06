@@ -39,7 +39,7 @@ $wert = isset($_REQUEST['wert']) ? $_REQUEST['wert'] : '';
 $all = isset($_REQUEST['all']) ? ($_REQUEST['all'] == 'yes' ? 1 : '') : '';
 $viewermode = isset($_REQUEST['viewermode']) ? 1 : 0;
 $teamintern = isset($_REQUEST['teamintern']) ? $_REQUEST['teamintern'] : '';
-$endtab = isset($_REQUEST['endtab']) ? $_REQUEST['endtab'] : 0;
+$endtab = isset($_REQUEST['endtab']) ? (int) $_REQUEST['endtab'] : 0;
 if (!isset($tipp_tippeinsicht)) {
     $tipp_tippeinsicht = isset($_REQUEST['tipp_tippeinsicht']) ? $_REQUEST['tipp_tippeinsicht'] : 1;
 }
