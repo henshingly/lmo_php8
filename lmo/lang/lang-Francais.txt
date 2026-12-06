@@ -665,3 +665,8 @@
 5012=Ci-dessous
 5013=Le répertoire install existe encore. Après une mise à jour, lancez l'installation de la mise à jour puis supprimez le répertoire (ou mettez chmod 000).
 5014=Lancer l'installation de la mise à jour
+5015=Hauteur des icônes SVG (pixels)
+5016=Hauteur d'affichage des graphiques SVG (icônes d'équipes, de ligues et de joueurs). La largeur découle du rapport d'aspect. Ne s'applique pas aux PNG, GIF et JPG.
+5017=Petit
+5018=Moyen
+5019=Grand

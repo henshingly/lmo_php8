@@ -665,3 +665,8 @@
 5012=Níže
 5013=Složka install stále existuje. Po aktualizaci spusťte instalaci aktualizace a poté složku smažte (nebo nastavte chmod 000).
 5014=Spustit instalaci aktualizace
+5015=Výška SVG ikon (pixely)
+5016=Výška, v jaké se zobrazují SVG grafiky (ikony týmů, lig a hráčů). Šířka vyplývá z poměru stran. Neplatí pro PNG, GIF a JPG.
+5017=Malá
+5018=Střední
+5019=Velká

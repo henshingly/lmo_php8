@@ -144,6 +144,11 @@ if ($save == 1) {
             $einzutoretab = isset($_POST['xeinzutoretab']) ? 1 : 0;
             //$einhinrueck = isset($_POST['xeinhinrueck']) ? 1 : 0;
             $einzustats = isset($_POST['xeinzustats']) ? 1 : 0;
+            foreach (['small' => 16, 'middle' => 32, 'big' => 64] as $svg_size => $svg_default) {
+                $svg_value = isset($_POST['xsvg_height_' . $svg_size]) ? (int) $_POST['xsvg_height_' . $svg_size] : 0;
+                ${'svg_height_' . $svg_size} = ($svg_value >= 1 && $svg_value <= 1000) ? $svg_value : $svg_default;
+                $cfgarray['svg_height_' . $svg_size] = ${'svg_height_' . $svg_size};
+            }
             break;
     }
     require(PATH_TO_LMO . '/lmo-savecfg.php');
@@ -516,6 +521,13 @@ if ($show == 0) {?>
                   <td class="nobr" colspan="4"><input type="checkbox" class="lmo-formular-input" name="xeinzutore" onChange="dolmoedit()"<?php if ($einzutore == 1) {
                       echo ' checked';
                   }?>>&nbsp;<?php echo $text[492]; ?></td>
+                </tr>
+                <tr>
+                  <td class="nobr" align="right"><acronym title="<?php echo $text[5016]; ?>"><?php echo $text[5015]; ?></acronym></td>
+                  <td class="nobr" colspan="4"><?php
+    foreach (['small' => 5017, 'middle' => 5018, 'big' => 5019] as $svg_size => $svg_label) {
+        echo htmlspecialchars($text[$svg_label]) . ' <input type="text" class="lmo-formular-input" name="xsvg_height_' . $svg_size . '" size="3" maxlength="4" value="' . (int) ${'svg_height_' . $svg_size} . '" onChange="dolmoedit()">&nbsp;&nbsp;';
+    } ?></td>
                 </tr>
 <?php
 } elseif ($show == 3) {?>

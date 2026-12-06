@@ -665,3 +665,8 @@
 5012=Onderstaand
 5013=De map install bestaat nog. Start na een update de update-installatie en verwijder daarna de map (of zet chmod 000).
 5014=Update-installatie starten
+5015=Hoogte SVG-iconen (pixels)
+5016=Hoogte waarmee SVG-afbeeldingen (team-, competitie- en spelericonen) worden getoond. De breedte volgt uit de beeldverhouding. Geldt niet voor PNG, GIF en JPG.
+5017=Klein
+5018=Middel
+5019=Groot

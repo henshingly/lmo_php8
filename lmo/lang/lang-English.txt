@@ -665,3 +665,8 @@
 5012=Bottom
 5013=The install folder still exists. After an update, please start the update installation and then delete the folder (or set its chmod to 000).
 5014=Start update installation
+5015=SVG icon height (pixels)
+5016=Height at which SVG graphics (team, league and player icons) are displayed. The width follows from the aspect ratio. Does not apply to PNG, GIF and JPG.
+5017=Small
+5018=Medium
+5019=Large

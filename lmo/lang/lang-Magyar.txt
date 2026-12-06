@@ -665,3 +665,8 @@
 5012=Lent
 5013=Az install mappa még létezik. Frissítés után indítsa el a frissítési telepítést, majd törölje a mappát (vagy állítsa be a chmod 000 jogosultságot).
 5014=Frissítési telepítés indítása
+5015=SVG ikonok magassága (képpont)
+5016=Ekkora magasságban jelennek meg az SVG grafikák (csapat-, bajnokság- és játékosikonok). A szélesség a képarányból adódik. PNG, GIF és JPG esetén nem érvényes.
+5017=Kicsi
+5018=Közepes
+5019=Nagy

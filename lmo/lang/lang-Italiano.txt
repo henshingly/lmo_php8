@@ -665,3 +665,8 @@
 5012=Sotto
 5013=La cartella install esiste ancora. Dopo un aggiornamento avviare l'installazione dell'aggiornamento e poi eliminare la cartella (o impostare chmod 000).
 5014=Avvia l'installazione dell'aggiornamento
+5015=Altezza icone SVG (pixel)
+5016=Altezza con cui vengono mostrate le grafiche SVG (icone di squadre, campionati e giocatori). La larghezza deriva dalle proporzioni. Non vale per PNG, GIF e JPG.
+5017=Piccola
+5018=Media
+5019=Grande

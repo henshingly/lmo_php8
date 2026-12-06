@@ -665,3 +665,8 @@
 5012=Spodaj
 5013=Mapa install še obstaja. Po posodobitvi zaženite namestitev posodobitve in nato izbrišite mapo (ali nastavite chmod 000).
 5014=Zaženi namestitev posodobitve
+5015=Višina ikon SVG (slikovne pike)
+5016=Višina, pri kateri se prikažejo grafike SVG (ikone ekip, lig in igralcev). Širina izhaja iz razmerja stranic. Ne velja za PNG, GIF in JPG.
+5017=Majhna
+5018=Srednja
+5019=Velika

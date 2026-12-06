@@ -665,3 +665,8 @@
 5012=Dolje
 5013=Folder install još uvijek postoji. Nakon ažuriranja pokrenite instalaciju ažuriranja, a zatim izbrišite folder (ili postavite chmod 000).
 5014=Pokreni instalaciju ažuriranja
+5015=Visina SVG ikona (pikseli)
+5016=Visina na kojoj se prikazuju SVG grafike (ikone timova, liga i igrača). Širina proizlazi iz odnosa stranica. Ne vrijedi za PNG, GIF i JPG.
+5017=Mala
+5018=Srednja
+5019=Velika

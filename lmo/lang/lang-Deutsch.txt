@@ -665,3 +665,8 @@
 5012=Unten
 5013=Der Ordner install ist noch vorhanden. Nach einem Update bitte die Update-Installation starten und den Ordner danach löschen (oder chmod 000 setzen).
 5014=Update-Installation starten
+5015=SVG-Icon-Höhe (Pixel)
+5016=Höhe, in der SVG-Grafiken (Team-, Liga- und Spieler-Icons) angezeigt werden. Die Breite ergibt sich aus dem Seitenverhältnis. Gilt nicht für PNG, GIF und JPG.
+5017=Klein
+5018=Mittel
+5019=Groß

@@ -665,3 +665,8 @@
 5012=Under
 5013=Mappen install finnes fortsatt. Etter en oppdatering må du starte oppdateringsinstallasjonen og deretter slette mappen (eller sette chmod 000).
 5014=Start oppdateringsinstallasjon
+5015=Høyde på SVG-ikoner (piksler)
+5016=Høyden SVG-grafikk (lag-, liga- og spillerikoner) vises med. Bredden følger av sideforholdet. Gjelder ikke PNG, GIF og JPG.
+5017=Liten
+5018=Middels
+5019=Stor
