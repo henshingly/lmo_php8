@@ -25,6 +25,10 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
         $st = $stx;
     }
     require(PATH_TO_ADDONDIR . '/tipp/lmo-tippcalceinsicht.php');
+    if (!isset($anzsp)) {
+        // games per round, normally set by lmo-openfile.php
+        $anzsp = isset($anzteams) ? (int) floor($anzteams / 2) : 0;
+    }
 
     if (!isset($tipp_anzseite)) {
         $tipp_anzseite = 20;
