@@ -34,11 +34,18 @@
  */
 function HTML_icon($img_name, $img_type, $img_size = 'small', $html = '', $alternative_text = '')
 {
+    $imgHTML = '';
+    // SVG scales losslessly: one file in any size folder serves all sizes, requested size first
+    foreach (array_unique([$img_size, 'big', 'middle', 'small']) as $size) {
+        if ($imgHTML = findImage($img_name, '/' . $img_type . '/' . $size . '/', '.svg', $html, $alternative_text, $img_size)) {
+            if ($imgHTML !== $alternative_text) {
+                return $imgHTML;
+            }
+            $imgHTML = '';
+        }
+    }
     $subFolder = '/' . $img_type . '/' . $img_size . '/';
-    $extensions = const_array(CLASSLIB_IMG_TYPES);
-    // SVG first, so it takes precedence over older raster images
-    array_unshift($extensions, '.svg');
-    foreach (array_unique($extensions) as $extension) {
+    foreach (const_array(CLASSLIB_IMG_TYPES) as $extension) {
         if ($imgHTML = findImage($img_name, $subFolder, $extension, $html, $alternative_text)) {
             break;
         }
@@ -154,7 +161,7 @@ function HTML_bigSpielerIcon($spieler, $htmlParameter = '', $alternative_text = 
  * @param string $alternative_text
  * @return string
  */
-function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text = '')
+function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text = '', $displaySize = null)
 {
     $key = str_replace('/', '', (string)$key);
     // Candidates: original name, name without special characters, and without trailing numbers/(A)/I
@@ -167,7 +174,7 @@ function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text
         $url = URL_TO_IMGDIR . $path . rawurlencode($candidate) . $imgType;
         if (strtolower($imgType) === '.svg') {
             // getimagesize() cannot read SVG: scale by height, width follows the aspect ratio
-            $height = (strpos($path, '/big/') !== false) ? 64 : 16;
+            $height = ($displaySize ?? basename(rtrim($path, '/'))) === 'big' ? 64 : 16;
             return "<img src='" . $url . "' height='" . $height . "' " . $htmlParameter . '> ';
         }
         $imgdata = getimagesize(PATH_TO_IMGDIR . $path . $candidate . $imgType);
