@@ -33,7 +33,7 @@ SVG-afbeeldingen schalen zonder kwaliteitsverlies naar elke grootte, dus **één
   3. de naam uit 2. zonder cijfers aan het einde of de tekens `I`, `(`, `A`, `)`. Zo gebruikt `Bayern II` of `Bayern 2` het icoon `Bayern.svg`.
 - **Aanbeveling:** noem de bestanden zoals in stap 2, alleen met letters en cijfers, bijvoorbeeld `FCSchalke04.svg`. Dat werkt op elke server, ook met Apache 2.
 - **Hoofdletters en kleine letters:** op Linux-servers tellen ze mee. `fcschalke04.svg` wordt niet gevonden.
-- **Grootte:** de LMO stelt alleen de hoogte in; de breedte volgt uit de beeldverhouding. De SVG moet daarom een `viewBox`-attribuut hebben. De hoogtes stel je in `config/cfg.txt` in: `svg_height_small=16`, `svg_height_middle=32`, `svg_height_big=64` (pixels). Ontbreken de regels of zijn ze ongeldig, dan gelden deze standaardwaarden.
+- **Grootte:** de LMO stelt alleen de hoogte in; de breedte volgt uit de beeldverhouding. De SVG moet daarom een `viewBox`-attribuut hebben. De hoogtes stel je in het beheergedeelte in onder **Opties → Weergave/Uiterlijk → Hoogte SVG-iconen (pixels)**. Ze staan in `config/cfg.txt` als `svg_height_small=16`, `svg_height_middle=32` en `svg_height_big=64` (pixels). Ontbreken de regels of zijn ze ongeldig, dan gelden deze standaardwaarden.
 - **Veiligheid:** upload alleen SVG-bestanden uit betrouwbare bronnen. De LMO sluit ze in via `<img>`, waardoor scripts in de afbeelding niet worden uitgevoerd.
 
 ---

@@ -33,7 +33,7 @@ Les graphiques SVG se redimensionnent sans perte de qualité ; **un seul** fichi
   3. le nom de l'étape 2 sans chiffres finaux ni les caractères `I`, `(`, `A`, `)`. Ainsi `Bayern II` ou `Bayern 2` utilise `Bayern.svg`.
 - **Recommandation :** nomme les fichiers comme à l'étape 2, uniquement avec lettres et chiffres, par exemple `FCSchalke04.svg`. Cela fonctionne sur tous les serveurs, y compris Apache 2.
 - **Majuscules et minuscules :** sur les serveurs Linux, elles comptent. `fcschalke04.svg` ne sera pas trouvé.
-- **Taille :** le LMO ne fixe que la hauteur ; la largeur découle du rapport d'aspect. Le SVG doit donc avoir un attribut `viewBox`. Les hauteurs se règlent dans `config/cfg.txt` : `svg_height_small=16`, `svg_height_middle=32`, `svg_height_big=64` (pixels). Si les lignes manquent ou sont invalides, ces valeurs par défaut s'appliquent.
+- **Taille :** le LMO ne fixe que la hauteur ; la largeur découle du rapport d'aspect. Le SVG doit donc avoir un attribut `viewBox`. Les hauteurs se règlent dans l'espace d'administration sous **Options → Affichage/Apparence → Hauteur des icônes SVG (pixels)**. Elles sont enregistrées dans `config/cfg.txt` sous `svg_height_small=16`, `svg_height_middle=32` et `svg_height_big=64` (pixels). Si les lignes manquent ou sont invalides, ces valeurs par défaut s'appliquent.
 - **Sécurité :** ne charge que des SVG de sources fiables. Le LMO les intègre via `<img>`, les scripts du graphique ne sont donc pas exécutés.
 
 ---

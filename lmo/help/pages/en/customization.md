@@ -33,7 +33,7 @@ SVG graphics scale to any size without loss of quality, so **one** file per team
   3. the name from 2. without trailing digits or the characters `I`, `(`, `A`, `)`. So `Bayern II` or `Bayern 2` uses the icon `Bayern.svg`.
 - **Recommendation:** Name the files as in step 2, using only letters and digits, for example `FCSchalke04.svg`. This works on every server, including Apache 2 and systems with a different character encoding.
 - **Upper and lower case:** On Linux servers case matters. `fcschalke04.svg` will not be found.
-- **Size:** The LMO only sets the height; the width follows from the aspect ratio. The SVG should therefore have a `viewBox` attribute. Set the heights in `config/cfg.txt`: `svg_height_small=16`, `svg_height_middle=32`, `svg_height_big=64` (pixels). If the lines are missing or invalid, these defaults apply.
+- **Size:** The LMO only sets the height; the width follows from the aspect ratio. The SVG should therefore have a `viewBox` attribute. Set the heights in the admin area under **Options → Display/Appearance → SVG icon height (pixels)**. They are stored in `config/cfg.txt` as `svg_height_small=16`, `svg_height_middle=32` and `svg_height_big=64` (pixels). If the lines are missing or invalid, these defaults apply.
 - **Security:** Only upload SVG files from trusted sources. The LMO embeds them with `<img>`, so scripts inside the graphic are not executed.
 
 ---

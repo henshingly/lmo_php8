@@ -33,7 +33,7 @@ SVG-Grafiken lassen sich ohne Qualitätsverlust beliebig skalieren. Deshalb gen�
   3. den Namen aus 2. ohne angehängte Ziffern oder die Zeichen `I`, `(`, `A`, `)`. So verwendet `Bayern II` oder `Bayern 2` das Icon `Bayern.svg`.
 - **Empfehlung:** Benenne die Dateien nach Schritt 2, also nur mit Buchstaben und Ziffern, zum Beispiel `FCSchalke04.svg`. Das funktioniert auf jedem Server, auch bei Apache 2 und bei Systemen mit anderer Zeichenkodierung.
 - **Groß- und Kleinschreibung:** Auf Linux-Servern zählt sie. `fcschalke04.svg` wird nicht gefunden.
-- **Größe:** Der LMO setzt nur die Höhe, die Breite ergibt sich aus dem Seitenverhältnis. Das SVG sollte deshalb ein `viewBox`-Attribut haben. Die Höhen stellst du in `config/cfg.txt` ein: `svg_height_small=16`, `svg_height_middle=32`, `svg_height_big=64` (Pixel). Fehlen die Zeilen oder sind sie ungültig, gelten diese Standardwerte.
+- **Größe:** Der LMO setzt nur die Höhe, die Breite ergibt sich aus dem Seitenverhältnis. Das SVG sollte deshalb ein `viewBox`-Attribut haben. Die Höhen stellst du im Adminbereich unter **Optionen → Anzeigen/Darstellung → SVG-Icon-Höhe (Pixel)** ein. Sie stehen in `config/cfg.txt` als `svg_height_small=16`, `svg_height_middle=32` und `svg_height_big=64` (Pixel). Fehlen die Zeilen oder sind sie ungültig, gelten diese Standardwerte.
 - **Sicherheit:** Lade nur SVG-Dateien aus vertrauenswürdigen Quellen hoch. Der LMO bindet sie über `<img>` ein, dadurch werden Skripte in der Grafik nicht ausgeführt.
 
 ---
