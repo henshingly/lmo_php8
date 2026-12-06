@@ -52,7 +52,7 @@ if ($file != '') {
                     break;
                 case '6': $action = 'cal';
                     break;
-                case '7': $action = 'spieler';
+                case '7': $action = ($einspieler == 1 && $mittore == 1) ? 'spieler' : 'results';
                     break;
             }
         }
@@ -286,7 +286,7 @@ if ($file != '') {
         }
         // Spieler-Addon
         if ($action == 'spieler') {
-            if ($mittore == 1) {
+            if ($einspieler == 1 && $mittore == 1) {
                 require(PATH_TO_ADDONDIR . '/spieler/lmo-statshow.php');
             }
         }

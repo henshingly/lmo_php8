@@ -358,7 +358,7 @@ if ($file != '') {
                             } elseif ($onrun == 6) {
                                 echo ' selected';
                             }?>><?php echo $text[140]; ?></option>
-                            <option value="7"<?php if ($mittore == '0') {
+                            <option value="7"<?php if ($einspieler != 1 || $mittore == '0') {
                                 echo ' disabled';
                             } elseif ($onrun == 7) {
                                 echo ' selected';

@@ -125,7 +125,7 @@ if ($newpage == 3) {
     $stats = '1';
     $favteam = '0';
     $selteam = '0';
-    $mittore = '1';
+    $mittore = '0';
     $goalfaktor = '1';
     $pointsfaktor = '1';
     if ($xtype == 0) {
