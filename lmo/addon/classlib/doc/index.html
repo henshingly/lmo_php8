@@ -517,6 +517,7 @@ if ($liga-&gt;loadFromDb($pdo, 'archiv/bundesliga.l98')) {
   <tr><td><code>notiz</code></td><td>string</td><td>Notiz (<code>NT</code>)</td></tr>
   <tr><td><code>heim</code>, <code>gast</code></td><td>team</td><td>Referenzen auf die Teams</td></tr>
   <tr><td><code>hTore</code>, <code>gTore</code></td><td>int</td><td>Tore, siehe <a href="#sonderwerte">Sonderwerte</a></td></tr>
+  <tr><td><code>hPunkte</code>, <code>gPunkte</code></td><td>int</td><td>Punkte der Partie für Heim bzw. Gast (Konstruktor-Parameter <code>$n_hpunkte</code>/<code>$n_gpunkte</code>, Standard 0); die Tabelle berechnet die Punkte aus den Toren, diese Felder werden dafür nicht benötigt</td></tr>
   <tr><td><code>reportUrl</code></td><td>string|null</td><td>Link zum Spielbericht (<code>BE</code>)</td></tr>
   <tr><td><code>spielEnde</code></td><td>int</td><td>0 = regulär, 1 = Elfmeterschießen, 2 = Verlängerung (<code>SP</code>)</td></tr>
   <tr><td><code>otherParameter</code></td><td>array</td><td>Alle übrigen Werte der Partie (z.&nbsp;B. Sätze, Halbzeit)</td></tr>
