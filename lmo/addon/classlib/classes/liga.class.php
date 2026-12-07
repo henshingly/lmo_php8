@@ -102,30 +102,31 @@ class liga
     * die Funktion sucht den Parameter LigaType im Ligafile und gibt passend hierzu ein
     * Object der Klassen liga oder einer der Kindklassen zurück
     *
+    * Aufruf: $liga = liga::factory($datei); danach $liga->loadFile($datei);
+    *
     * @author markus Doerfling <markus@doerfling.net>
     * @since 2.8 RC2
     * @param file string Pfad zur Ligadatei (*.l98)
-    * @return object ein object passend zum Ligafile
+    * @return object ein object passend zum Ligafile, null wenn die Datei fehlt
     */
-    public function &factory($file)
+    public static function factory($file)
     {
-        if (file_exists($file)) {
-            $ligaFile = file($file);
-            foreach ($ligaFile as $configLine) {
-                if (preg_match("/^LigaType=([^\n]+)/", $configLine, $ligaType)) {
-                    break;
+        if (!is_file($file)) {
+            return null;
+        }
+        // FIX (PHP 8): statisch, damit liga::factory() keinen Fatal Error mehr auslöst.
+        // Klassenname der Kindklassen ist "liga<Typ>" (z. B. ligaFussball); die alte
+        // Schreibweise "<Typ>Liga" wird weiterhin geprüft. Fehlt LigaType, gibt es eine liga.
+        $content = (string)file_get_contents($file);
+        if (preg_match('/^LigaType=(\w+)/m', $content, $ligaType)) {
+            $typ = ucfirst(strtolower($ligaType[1]));
+            foreach (['liga' . $typ, $typ . 'Liga'] as $className) {
+                if (class_exists($className) && is_a($className, 'liga', true)) {
+                    return new $className();
                 }
             }
-            $ligaType[1] .= 'Liga';
-            if (class_exists($ligaType[1])) {
-                return new $ligaType[1]();
-            } else {
-                return new liga();
-            }
-        } else {
-            $null = null;
         }
-        return $null;
+        return new liga();
     }
 
     /**
@@ -257,8 +258,10 @@ class liga
     */
     public function &partieForTeams(&$heim, &$gast)
     {
-        $partie = $this->allPartieForTeams($heim, $gast, false);
-        return $partie[0];
+        $partien = $this->allPartieForTeams($heim, $gast, false);
+        // FIX (PHP 8): allPartieForTeams() liefert null, wenn es keine Partie gibt
+        $partie = is_array($partien) ? $partien[0] : null;
+        return $partie;
     }
 
     /**
@@ -441,11 +444,10 @@ class liga
     public function &aktuellerSpieltag()
     {
         $result = null;
-        if (array_key_exists('Actual', $this->options->keyValues)) {
-            $aktSpTagNr = $this->options->keyValues['Actual'];
-            if (isset($aktSpTagNr) && ($aktSpTagNr >= 0) && isset($this->spieltage[$aktSpTagNr])) {
-                $result = $this->spieltage[$aktSpTagNr];
-            }
+        // FIX: Actual ist die Spieltagsnummer (ab 1), nicht der Array-Index (ab 0).
+        $aktSpTagNr = (int)($this->options->keyValues['Actual'] ?? 0);
+        if ($aktSpTagNr >= 1) {
+            $result = &$this->spieltagForNumber($aktSpTagNr);
         }
         return $result;
     }
@@ -1230,6 +1232,31 @@ class liga
     }
 
     /**
+    * Punkte für Sieg, Unentschieden und Niederlage abhängig vom Spielende
+    *
+    * 2 = nach Verlängerung (XtraS/XtraU/XtraV), 1 = nach Elfmeterschießen (SpezS/SpezU/SpezV),
+    * sonst reguläres Spielende (PointsForWin/PointsForDraw/PointsForLost).
+    * Sonderpunkte gelten nur, wenn die Ligaoption Spez=1 gesetzt ist.
+    *
+    * @access protected
+    * @param integer spielEnde Art des Spielendes der Partie
+    * @return array [Sieg, Unentschieden, Niederlage]
+    */
+    public function punkteFuerSpielEnde($spielEnde)
+    {
+        $opt = $this->options->keyValues;
+        $punkte = [$opt['PointsForWin'] ?? 3, $opt['PointsForDraw'] ?? 1, $opt['PointsForLost'] ?? 0];
+        if (($opt['Spez'] ?? 0) == 1) {
+            if ($spielEnde == 2) {
+                $punkte = [$opt['XtraS'] ?? $punkte[0], $opt['XtraU'] ?? $punkte[1], $opt['XtraV'] ?? $punkte[2]];
+            } elseif ($spielEnde == 1) {
+                $punkte = [$opt['SpezS'] ?? $punkte[0], $opt['SpezU'] ?? $punkte[1], $opt['SpezV'] ?? $punkte[2]];
+            }
+        }
+        return $punkte;
+    }
+
+    /**
     * Berechnet den Tabellenstand für einen Spieltag
     *
     * Berechnet den Tabellenstand für einen Spieltag und gibt
@@ -1303,19 +1330,7 @@ class liga
                 $heimCount = -1;
                 $gastCount = -1;
                 $count = 0;
-                if ($partie->spielEnde == 2) {  // Nach Verlängerung
-                    $pointsForWin = $this->options->keyValues['XtraS'];
-                    $pointsForDraw = $this->options->keyValues['XtraU'];
-                    $pointsForLost = $this->options->keyValues['XtraV'];
-                } elseif ($partie->spielEnde == 1) {  // Nach Elfmetersch. oder nach Penalty
-                    $pointsForWin = $this->options->keyValues['SpezS'];
-                    $pointsForDraw = $this->options->keyValues['SpezU'];
-                    $pointsForLost = $this->options->keyValues['SpezV'];
-                } else {  // normales Spielende
-                    $pointsForWin = $this->options->keyValues['PointsForWin'];
-                    $pointsForDraw = $this->options->keyValues['PointsForDraw'];
-                    $pointsForLost = $this->options->keyValues['PointsForLost'];
-                }
+                [$pointsForWin, $pointsForDraw, $pointsForLost] = $this->punkteFuerSpielEnde($partie->spielEnde);
                 for ($count = 0; $count < count($tableArray) && ($heimCount == -1 || $gastCount == -1); $count++) {  // Teams der Partie finden
                     if ($tableArray[$count]['team'] === $partie->heim) {
                         $heimCount = $count;
@@ -1449,6 +1464,9 @@ class liga
     */
     public function sortTable($tableArray)
     {
+        if (empty($tableArray)) {
+            return $tableArray;
+        }
         foreach ($tableArray as $table) {
             $sort_pPkt[] = $table['pPkt'];
             $sort_mPkt[] = $this->options->keyValues['MinusPoints'] == 2 ? $table['mPkt'] : 0;
@@ -1467,8 +1485,11 @@ class liga
             $subteams = [];
             $pPkt = 0;
             $mPkt = 0;
-            for ($abc = 0; $abc < count($tableArray); $abc++) {
-                if ($pPkt == $tableArray[$abc]['pPkt'] && $mPkt == $tableArray[$abc]['mPkt']) {
+            // FIX: Schleife läuft einen Schritt weiter, damit auch die letzte Gruppe
+            // punktgleicher Teams (Tabellenende) per direktem Vergleich sortiert wird.
+            $anzahl = count($tableArray);
+            for ($abc = 0; $abc <= $anzahl; $abc++) {
+                if ($abc < $anzahl && $pPkt == $tableArray[$abc]['pPkt'] && $mPkt == $tableArray[$abc]['mPkt']) {
                     $subteams[$tableArray[$abc]['team']->nr] = $tableArray[$abc]['team'];
                 } else {
                     if (count($subteams) > 1) {
@@ -1483,6 +1504,9 @@ class liga
                             }
                         }
                     } // END if (count($subteams)>1)
+                    if ($abc == $anzahl) {
+                        break;
+                    }
                     $subteams = [];
                     $pPkt = $tableArray[$abc]['pPkt'];
                     $mPkt = $tableArray[$abc]['mPkt'];
@@ -1523,19 +1547,7 @@ class liga
         }
         foreach ($this->spieltage as $spieltag) {
             foreach ($spieltag->partien as $partie) {
-                if ($partie->spielEnde == 2) {  // Nach Verlängerung
-                    $pointsForWin = $this->options->keyValues['XtraS'];
-                    $pointsForDraw = $this->options->keyValues['XtraU'];
-                    $pointsForLost = $this->options->keyValues['XtraV'];
-                } elseif ($partie->spielEnde == 1) {  // Nach Elfmetersch. oder nach Penalty
-                    $pointsForWin = $this->options->keyValues['SpezS'];
-                    $pointsForDraw = $this->options->keyValues['SpezU'];
-                    $pointsForLost = $this->options->keyValues['SpezV'];
-                } else {  // normales Spielende
-                    $pointsForWin = $this->options->keyValues['PointsForWin'];
-                    $pointsForDraw = $this->options->keyValues['PointsForDraw'];
-                    $pointsForLost = $this->options->keyValues['PointsForLost'];
-                }
+                [$pointsForWin, $pointsForDraw, $pointsForLost] = $this->punkteFuerSpielEnde($partie->spielEnde);
                 $heimCount = -1;
                 $gastCount = -1;
                 for ($count = 0; $count < count($tableArray) && ($heimCount == -1 || $gastCount == -1); $count++) {  // Teams der Partie finden

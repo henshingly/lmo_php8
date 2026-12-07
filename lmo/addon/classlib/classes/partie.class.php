@@ -374,8 +374,9 @@ class partie
     */
     public function setSpielEnde($value)
     {
-        if (is_int($value)) {
-            $this->spielEnde = $value;
+        // FIX: loadFile() liefert SP als String ("1"/"2") – numerische Strings werden übernommen.
+        if (is_int($value) || (is_string($value) && ctype_digit($value))) {
+            $this->spielEnde = (int)$value;
         }
     }
 

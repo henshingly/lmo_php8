@@ -131,7 +131,8 @@ class pokalRunde
     */
     public function getBegin($format = '')
     {
-        if ($this->end != 0) {
+        // FIX: prüfte versehentlich $this->end statt $this->begin
+        if ($this->begin != 0) {
             if ($format == '') {
                 return $this->begin;
             } else {
@@ -188,11 +189,12 @@ class pokalRunde
         if (is_array($value)) {
             foreach ($value as $partie) {
                 if (is_a($partie, 'partie')) {
-                    $this->partien[$partie->spNr] = &$partie;
+                    // FIX: keine Referenz auf die Schleifenvariable, sonst zeigen alle Einträge auf die letzte Partie
+                    $this->partien[$partie->spNr] = $partie;
                 }
             }
         } elseif (is_a($value, 'partie')) {
-            $this->partien[$value->spNr] = &$value;
+            $this->partien[$value->spNr] = $value;
         }
     }
 
@@ -281,9 +283,12 @@ class pokalRunde
     {
         $spieltag = reset($this->spieltage);
         $gegner = [];
+        if (!is_object($spieltag)) {
+            return $gegner;
+        }
+        // FIX: ein Eintrag je Paarung (vorher getrennte Einträge für teamA und teamB)
         foreach ($spieltag->partien as $partie) {
-            $gegner[]['teamA'] = $partie->heim;
-            $gegner[]['teamB'] = $partie->gast;
+            $gegner[] = ['teamA' => $partie->heim, 'teamB' => $partie->gast];
         }
         return $gegner;
     }

@@ -22,6 +22,9 @@ class ligaHandball extends liga
     */
     public function sortTable($tableArray)
     {
+        if (empty($tableArray)) {
+            return $tableArray;
+        }
         foreach ($tableArray as $table) {
             $sort_pPkt[] = $table['pPkt'];
             $sort_spiele[] = $table['spiele'];
@@ -32,8 +35,11 @@ class ligaHandball extends liga
         $subteams = [];
         $pPkt = 0;
         $spiele = 0;
-        for ($position = 0; $position < count($tableArray); $position++) {
-            if ($pPkt == $tableArray[$position]['pPkt'] && $spiele == $tableArray[$position]['spiele']) {
+        // FIX: Schleife läuft einen Schritt weiter, damit auch die letzte Gruppe
+        // punktgleicher Teams (Tabellenende) per direktem Vergleich sortiert wird.
+        $anzahl = count($tableArray);
+        for ($position = 0; $position <= $anzahl; $position++) {
+            if ($position < $anzahl && $pPkt == $tableArray[$position]['pPkt'] && $spiele == $tableArray[$position]['spiele']) {
                 $subteams[$tableArray[$position]['team']->nr] = $tableArray[$position]['team'];
             } else {
                 if (count($subteams) > 1) {
@@ -48,6 +54,9 @@ class ligaHandball extends liga
                         }
                     }
                 }  // END if (count($subteams) > 1)
+                if ($position == $anzahl) {
+                    break;
+                }
                 $subteams = [];
                 $pPkt = $tableArray[$position]['pPkt'];
                 $spiele = $tableArray[$position]['spiele'];
@@ -71,6 +80,9 @@ class ligaHandball extends liga
     */
     public function sortDirectTable($tableArray)
     {
+        if (empty($tableArray)) {
+            return $tableArray;
+        }
         foreach ($tableArray as $table) {
             $sort_pPkt[] = $table['pPkt'];
             $sort_spiele[] = $table['spiele'];
