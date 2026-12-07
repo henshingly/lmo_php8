@@ -473,7 +473,7 @@ class stats
             if ($output != '') {
                 $output .= '<br>';
             }
-            $output = $serienArray['su'] . ' Spiele o. Niederlage';
+            $output .= $serienArray['su'] . ' Spiele o. Niederlage';  // FIX: anhängen statt überschreiben
         }
         return $output;
     }  // END SerieToHTML()
