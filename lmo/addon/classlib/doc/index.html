@@ -78,6 +78,7 @@ footer { margin-top: 60px; color: var(--muted); font-size: 13px; border-top: 1px
     <li><a href="#schnellstart">Schnellstart</a></li>
     <li><a href="#objektbaum">Objektbaum</a></li>
     <li><a href="#konstanten">Konstanten &amp; Konfiguration</a></li>
+    <li><a href="api/index.html">API-Referenz (Seiten pro Klasse, Quelltext)</a></li>
     <li class="grp">Klassen</li>
     <li><a href="#liga">liga</a>
       <ul>
@@ -773,6 +774,9 @@ echo HTML_icon(strBeforChar(basename($liga-&gt;fileName), '.'), 'liga', 'big');<
 
 <!-- ============================================================ -->
 <h2 id="hinweise">Hinweise</h2>
+<p>Eine ausführliche API-Referenz mit einer Seite pro Klasse, Quelltext-Ansicht und Klassendiagramm liegt unter <a href="api/index.html"><code>doc/api/</code></a> (erzeugt mit phpDocumentor aus den Kommentaren im Quelltext). Neu erzeugen, z.&nbsp;B. nach Änderungen an den Klassen:</p>
+<pre>php phpDocumentor.phar run -d lmo/addon/classlib --ignore "doc/**" --ignore "classes/pdf/**" -t lmo/addon/classlib/doc/api --title "LMO classlib" --defaultpackagename classLib --visibility public,protected,private</pre>
+
 <ul>
   <li><strong>Rückgabe per Referenz:</strong> Methoden mit <code>&amp;</code> liefern bei Misserfolg <code>null</code>. Vor dem Zugriff auf Eigenschaften immer prüfen.</li>
   <li><strong>Ausgabe:</strong> Die classlib maskiert keine Ausgaben. Team- und Liganamen vor der HTML-Ausgabe mit <code>htmlspecialchars()</code> behandeln.</li>
