@@ -29,7 +29,7 @@ Los gráficos SVG se escalan a cualquier tamaño sin perder calidad, por eso bas
 - **Prioridad:** Un SVG tiene preferencia sobre un PNG, GIF o JPG con el mismo nombre.
 - **Nombre de archivo:** El nombre del equipo tal como aparece en la liga más `.svg`, por ejemplo `FC Schalke 04.svg`. El LMO prueba por orden:
   1. el nombre del equipo sin el carácter `/`,
-  2. el nombre sin caracteres especiales. Solo se conservan las letras `a-z`, `A-Z` y las cifras `0-9`. Se eliminan espacios, puntos, guiones, apóstrofos **y letras con diéresis o acentos** (ä, ö, ü, ß, é, …). Ejemplos: `1. FC Köln` → `1FCKln.svg`, `M'gladbach` → `Mgladbach.svg`,
+  2. el nombre sin caracteres especiales. Solo se conservan las letras `a-z`, `A-Z` y las cifras `0-9`. Se eliminan espacios, puntos, guiones y apóstrofos. Las diéresis y los acentos se transcriben antes, de las dos formas: `ä`→`ae`, `ö`→`oe`, `ü`→`ue`, `ß`→`ss`, o simplificado `ä`→`a`, `ö`→`o`, `ü`→`u`, `é`→`e`. Ejemplos: `FC Bayern München` → `FCBayernMuenchen.svg` o `FCBayernMunchen.svg`, `1. FC Köln` → `1FCKoeln.svg` o `1FCKoln.svg`, `M'gladbach` → `Mgladbach.svg`. Las letras **no** se omiten sin más: `FCBayernMnchen.svg` o `1. FC Kln.svg` no se encontrarán,
   3. el nombre del paso 2 sin cifras finales ni los caracteres `I`, `(`, `A`, `)`. Así `Bayern II` o `Bayern 2` usa `Bayern.svg`.
 - **Recomendación:** Nombra los archivos como en el paso 2, solo con letras y cifras, por ejemplo `FCSchalke04.svg`. Funciona en cualquier servidor, también con Apache 2.
 - **Mayúsculas y minúsculas:** En servidores Linux cuentan. `fcschalke04.svg` no se encontrará.
