@@ -5,7 +5,7 @@
  *
  * @author Markus Dörfling <markus@doerfling.net>
  *
- * @package classlib
+ * @package classLib
  */
 
 class pokalRunde

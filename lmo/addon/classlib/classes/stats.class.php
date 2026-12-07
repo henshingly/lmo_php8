@@ -7,7 +7,7 @@
  * 04.11.2005 Marcus Schug  adding SerieToHTML Methode.
  *
  * @author Marcus Schug <lmo@marcus.schug.info>
- * @package classlib
+ * @package classLib
  *
  */
 class stats
