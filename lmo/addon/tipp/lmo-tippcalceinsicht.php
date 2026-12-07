@@ -18,6 +18,17 @@
   *
   */
 
+// Defaults if the league data was not loaded by lmo-openfile.php
+if (!isset($anzteams)) {
+    $anzteams = 0;
+}
+if (!isset($anzsp)) {
+    $anzsp = (int) floor($anzteams / 2);
+}
+if (!isset($anzst)) {
+    $anzst = ($anzsp > 0) ? (int) floor($anzteams * ($anzteams - 1) / $anzsp) : 0;
+}
+
 if ($lmtype != 0) {
     $anzsp = $anzteams;
     for ($i = 0; $i < $st; $i++) {
