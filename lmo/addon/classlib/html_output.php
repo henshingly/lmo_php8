@@ -198,7 +198,9 @@ function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text
         'ă' => 'a', 'ą' => 'a', 'ș' => 's', 'ş' => 's', 'ț' => 't', 'ţ' => 't', 'ğ' => 'g', 'ı' => 'i',
     ]);
     $stripped = [$strip($key), $strip($german), $strip($folded)];
-    $candidates = array_unique(array_merge([$key], $stripped, array_map(static function ($name) {
+    // names that only lost their umlauts/accents, spaces and dots kept (e.g. "FC Bayern Mnchen"), or were transliterated
+    $spaced = [$german, $folded, preg_replace('/[^\x00-\x7F]/u', '', $key)];
+    $candidates = array_unique(array_merge([$key], $spaced, $stripped, array_map(static function ($name) {
         return preg_replace('/[I(A)0-9]+$/', '', $name);
     }, $stripped)));
     foreach ($candidates as $candidate) {
