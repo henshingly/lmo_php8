@@ -58,7 +58,8 @@ function HTML_icon($img_name, $img_type, $img_size = 'small', $html = '', $alter
 
 /**
  * Returns HTML code for a small team logo (if  available in img/teams/small)
- * Deprecated! Use HTML_icon() instead
+ * Deprecated! Use HTML_icon($team, 'teams', 'small', $htmlParameter, $alternative_text) instead.
+ * $ligaFile is not used. The function is only kept for add-ons that still call it.
  *
  * @deprecated
  * @param string $ligaFile

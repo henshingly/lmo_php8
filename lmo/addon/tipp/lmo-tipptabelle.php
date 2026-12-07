@@ -239,7 +239,7 @@ if ($file != '' && $tipp_tipptabelle1 == 1) {
             } else {
                 echo '          <td class="' . $lmo_tabelle_class . '">&nbsp;</td>';
             } ?>
-          <td class="<?php echo $lmo_tabelle_class; ?>" align="center"><?php echo HTML_smallTeamIcon($file, $teams[$i], ' alt=""'); ?>&nbsp;</td>
+          <td class="<?php echo $lmo_tabelle_class; ?>" align="center"><?php echo HTML_icon($teams[$i], 'teams', 'small', ' alt=""'); ?>&nbsp;</td>
           <td class="<?php echo $lmo_tabelle_class; ?> nobr" align="left"> <?php
             echo $dummy . $teams[$i] . $dumm2;
             if (($teamu[$i] != '') && ($urlt == 1)) {
@@ -254,7 +254,7 @@ if ($file != '' && $tipp_tipptabelle1 == 1) {
                 * muss mit -1 multipliziert werden, um die Punkte/Tore richtig anzuzeigen
                 */
 
-                $lmo_tabellennotiz = ' <strong>' . HTML_smallTeamIcon($file, $teams[$i], ' alt=""') . $teams[$i] . '</strong>';
+                $lmo_tabellennotiz = ' <strong>' . HTML_icon($teams[$i], 'teams', 'small', ' alt=""') . $teams[$i] . '</strong>';
                 //Straf-/Bonuspunkte
                 if ($strafp[$i] != 0 || $strafm[$i] != 0) {
 

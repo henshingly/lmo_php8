@@ -40,7 +40,7 @@ if ($file != '') {
         } ?>
             </acronym>
           </td>
-          <td>&nbsp;<?php echo HTML_smallTeamIcon($file, $teams[$i], ' alt=""'); ?>&nbsp;</td>
+          <td>&nbsp;<?php echo HTML_icon($teams[$i], 'teams', 'small', ' alt=""'); ?>&nbsp;</td>
         </tr>
 <?php
     } ?>
@@ -90,7 +90,7 @@ if ($file != '') {
                     if ($selteam == $teama[$j][$i]) {
                         echo '</strong>';
                     }
-                    echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], ' alt=""');
+                    echo '&nbsp;' . HTML_icon($teams[$teama[$j][$i]], 'teams', 'small', ' alt=""');
                     if (($teamu[$teama[$j][$i]] != '') && ($urlt == 1)) {
                         echo ' <a href="' . htmlspecialchars(lmo_team_url($teamu[$teama[$j][$i]])) . '" target="_blank" title="' . $text[46] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $text[564] . '" title="' . $text[46] . '"></a>';
                     } ?></td>
@@ -103,7 +103,7 @@ if ($file != '') {
                     } else { ?>
           <td align="left" class="nobr"><?php
                     }
-                    echo HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], ' alt=""') . '&nbsp;';
+                    echo HTML_icon($teams[$teamb[$j][$i]], 'teams', 'small', ' alt=""') . '&nbsp;';
                     if ($selteam == $teamb[$j][$i]) {
                         echo '<strong>';
                     }
@@ -139,8 +139,8 @@ if ($file != '') {
                         $lmo_teamaicon = '';
                         $lmo_teambicon = '';
                         if ($urlb == 1 || $mnote[$j][$i][$n] != '') {
-                            $lmo_teamaicon = HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], ' alt=""');
-                            $lmo_teambicon = HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], ' alt=""');
+                            $lmo_teamaicon = HTML_icon($teams[$teama[$j][$i]], 'teams', 'small', ' alt=""');
+                            $lmo_teambicon = HTML_icon($teams[$teamb[$j][$i]], 'teams', 'small', ' alt=""');
                         }
                         /** Spielbericht verlinken **/
                         if ($urlb == 1) {
@@ -180,7 +180,7 @@ if ($file != '') {
       <table class="lmoMenu" cellspacing="0" cellpadding="0" border="0"><?php
     for ($i = ceil($anzteams / 2) + 1; $i <= $anzteams; $i++) { ?>
         <tr>
-          <td>&nbsp;<?php echo HTML_smallTeamIcon($file, $teams[$i], ' alt=""'); ?></td>
+          <td>&nbsp;<?php echo HTML_icon($teams[$i], 'teams', 'small', ' alt=""'); ?></td>
           <td align="left">
             <acronym title="<?php echo $text[23] . ' ' . $teams[$i]; ?>">
 <?php

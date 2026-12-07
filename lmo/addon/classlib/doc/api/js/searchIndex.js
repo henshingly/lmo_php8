@@ -823,7 +823,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\HTML_smallTeamIcon\u0028\u0029",
             "name": "HTML_smallTeamIcon",
-            "summary": "Returns\u0020HTML\u0020code\u0020for\u0020a\u0020small\u0020team\u0020logo\u0020\u0028if\u0020\u0020available\u0020in\u0020img\/teams\/small\u0029\nDeprecated\u0021\u0020Use\u0020HTML_icon\u0028\u0029\u0020instead",
+            "summary": "Returns\u0020HTML\u0020code\u0020for\u0020a\u0020small\u0020team\u0020logo\u0020\u0028if\u0020\u0020available\u0020in\u0020img\/teams\/small\u0029\nDeprecated\u0021\u0020Use\u0020HTML_icon\u0028\u0024team,\u0020\u0027teams\u0027,\u0020\u0027small\u0027,\u0020\u0024htmlParameter,\u0020\u0024alternative_text\u0029\u0020instead.",
             "url": "namespaces/default.html#function_HTML_smallTeamIcon"
         },                {
             "fqsen": "\\HTML_bigTeamIcon\u0028\u0029",

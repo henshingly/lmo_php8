@@ -219,7 +219,7 @@ ein Array geschrieben</dd>
                                 &nbsp;: string    </span>
 </dt>
 <dd>Returns HTML code for a small team logo (if  available in img/teams/small)
-Deprecated! Use HTML_icon() instead</dd>
+Deprecated! Use HTML_icon($team, &#039;teams&#039;, &#039;small&#039;, $htmlParameter, $alternative_text) instead.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -function -">
     <a class="-deprecated" href="namespaces/default.html#function_HTML_bigTeamIcon">HTML_bigTeamIcon()</a>
@@ -871,12 +871,12 @@ ein Array geschrieben</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="html_output.php"><a href="files/html-output.html">html_output.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">70</span>
+    <span class="phpdocumentor-element-found-in__line">71</span>
 
     </aside>
 
         <p class="phpdocumentor-summary">Returns HTML code for a small team logo (if  available in img/teams/small)
-Deprecated! Use HTML_icon() instead</p>
+Deprecated! Use HTML_icon($team, &#039;teams&#039;, &#039;small&#039;, $htmlParameter, $alternative_text) instead.</p>
 
                 <div class="phpdocumentor-admonition">
         <svg class="phpdocumentor-admonition__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
@@ -889,7 +889,9 @@ Deprecated! Use HTML_icon() instead</p>
     <span class="phpdocumentor-signature__visibility"></span>
                     <span class="phpdocumentor-signature__name">HTML_smallTeamIcon</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$ligaFile</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$team</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$htmlParameter</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">''</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$alternative_text</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">''</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
-    
+        <section class="phpdocumentor-description"><p>$ligaFile is not used. The function is only kept for add-ons that still call it.</p>
+</section>
+
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
@@ -939,7 +941,7 @@ Deprecated! Use HTML_icon() instead</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="html_output.php"><a href="files/html-output.html">html_output.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">86</span>
+    <span class="phpdocumentor-element-found-in__line">87</span>
 
     </aside>
 
@@ -1007,7 +1009,7 @@ Deprecated! Use HTML_icon() instead</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="html_output.php"><a href="files/html-output.html">html_output.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">101</span>
+    <span class="phpdocumentor-element-found-in__line">102</span>
 
     </aside>
 
@@ -1068,7 +1070,7 @@ Deprecated! Use HTML_icon() instead</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="html_output.php"><a href="files/html-output.html">html_output.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">117</span>
+    <span class="phpdocumentor-element-found-in__line">118</span>
 
     </aside>
 
@@ -1129,7 +1131,7 @@ Deprecated! Use HTML_icon() instead</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="html_output.php"><a href="files/html-output.html">html_output.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">134</span>
+    <span class="phpdocumentor-element-found-in__line">135</span>
 
     </aside>
 
@@ -1190,7 +1192,7 @@ Deprecated! Use HTML_icon() instead</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="html_output.php"><a href="files/html-output.html">html_output.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">149</span>
+    <span class="phpdocumentor-element-found-in__line">150</span>
 
     </aside>
 
@@ -1251,7 +1253,7 @@ Deprecated! Use HTML_icon() instead</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="html_output.php"><a href="files/html-output.html">html_output.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">160</span>
+    <span class="phpdocumentor-element-found-in__line">161</span>
 
     </aside>
 
@@ -1293,7 +1295,7 @@ Deprecated! Use HTML_icon() instead</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="html_output.php"><a href="files/html-output.html">html_output.php</a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">178</span>
+    <span class="phpdocumentor-element-found-in__line">179</span>
 
     </aside>
 

@@ -78,10 +78,10 @@ foreach ($datsort as $key => $val) {
         if ($plan == '1') {
             echo '</a>';
         }
-        echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], ' alt=""'); ?></td>
+        echo '&nbsp;' . HTML_icon($teams[$teama[$st - 1][$i]], 'teams', 'small', ' alt=""'); ?></td>
     <td align="center" width="10">-</td>
     <td class="nobr" align="left"><?php
-        echo HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], ' alt=""') . '&nbsp;';
+        echo HTML_icon($teams[$teamb[$st - 1][$i]], 'teams', 'small', ' alt=""') . '&nbsp;';
         if ($plan == '1') {
             echo '<a href="' . $addp . $teamb[$st - 1][$i] . '" title="' . $text[269] . '">';
         }
@@ -118,8 +118,8 @@ foreach ($datsort as $key => $val) {
         $lmo_teamaicon = '';
         $lmo_teambicon = '';
         if ($urlb == 1 || $mnote[$st - 1][$i] != '' || $msieg[$st - 1][$i] > 0) {
-            $lmo_teamaicon = HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], ' alt=""');
-            $lmo_teambicon = HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], ' alt=""');
+            $lmo_teamaicon = HTML_icon($teams[$teama[$st - 1][$i]], 'teams', 'small', ' alt=""');
+            $lmo_teambicon = HTML_icon($teams[$teamb[$st - 1][$i]], 'teams', 'small', ' alt=""');
         }
         /** Spielbericht verlinken **/
         if ($urlb == 1) {
@@ -212,7 +212,7 @@ if ($einspielfrei == 1) { ?>
             if ($plan == '1') {
                 echo '</a>';
             }
-            echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$hoy8], ' alt=""');
+            echo '&nbsp;' . HTML_icon($teams[$hoy8], 'teams', 'small', ' alt=""');
         }
     } ?></td>
   </tr>
