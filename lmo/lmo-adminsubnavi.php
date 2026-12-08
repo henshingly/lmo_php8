@@ -23,7 +23,7 @@
         <tr>
 <?php
 if ($st < 0 || $todo != 'edit') {?>
-          <td align="center"><a href='<?php echo $addr; ?>1' onClick="return chklmolink();" title="<?php echo $text[411]; ?>"><?php echo $text[10]; ?></a></td>
+          <td align="center"><a href='<?php echo $addr . ((isset($stx) && (int) $stx > 0) ? (int) $stx : 1); ?>' onClick="return chklmolink();" title="<?php echo $text[411]; ?>"><?php echo $text[10]; ?></a></td>
 <?php
 } else {?>
           <td align="center"><?php echo $text[10]; ?></td>
