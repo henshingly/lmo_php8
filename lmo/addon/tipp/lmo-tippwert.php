@@ -87,6 +87,11 @@ if ($endtab == 0) {
         $endtab = $anzst;
     }
     $tabdat = '';
+    // Default: evaluate up to the current round of the league ("Actual"), not up to the last one
+    if ((!isset($_REQUEST['all']) || $_REQUEST['all'] != 1) && isset($stx, $anzst) && (int) $stx > 0 && (int) $stx < (int) $anzst) {
+        $endtab = (int) $stx;
+        $tabdat = $endtab . '. ' . $text[2];
+    }
 } else {
     $tabdat = $endtab . '. ' . $text[2];
 }
