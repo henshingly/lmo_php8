@@ -162,3 +162,29 @@
     font-size: 0.7em;
   }
 }
+
+/* Cross table: full team names on larger screens, short names and a sticky first column on smartphones */
+.lmo-cr-short {
+  display: none;
+}
+@media (max-width: 40em) {
+  .lmo-layout .lmo-cr-full {
+    display: none;
+  }
+  .lmo-layout .lmo-cr-short {
+    display: inline;
+  }
+  .lmo-layout .lmo-cross {
+    font-size: 0.8em;
+  }
+  .lmo-layout .lmo-cross tr > th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+  }
+  .lmo-layout .lmo-cross td,
+  .lmo-layout .lmo-cross th {
+    padding-left: 0.2em;
+    padding-right: 0.2em;
+  }
+}

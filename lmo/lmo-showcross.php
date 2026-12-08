@@ -26,21 +26,23 @@ if (($file != '') && ($kreuz == 1)) {
 <table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">
 <tr>
 <td class="lmoKreuz">
-<table class="lmoInner" cellspacing="0" cellpadding="0" border="0">
+<table class="lmoInner lmo-cross" cellspacing="0" cellpadding="0" border="0">
 
 <?php
 for ($i = 0; $i <= ($anzteams + 1); $i++) {
     for ($j = 0; $j <= ($anzteams + 1); $j++) {
         $dummy = '';
+        // bottom row and right column repeat the headers, they are hidden on smartphones
+        $lmo_cr_hide = ($i == ($anzteams + 1) || $j == ($anzteams + 1)) ? " class='lmo-sm-hide'" : '';
         if ($j == 0) {
             echo '<tr>';
         }
         if ($j == 0) {
-            echo "<th align='right'>";
+            echo "<th align='right'$lmo_cr_hide>";
         } elseif ($j == ($anzteams + 1)) {
-            echo "<th align='left'>";
+            echo "<th align='left'$lmo_cr_hide>";
         } elseif ($i == 0 || $i == ($anzteams + 1)) {
-            echo "<th align='center'>";
+            echo "<th align='center'$lmo_cr_hide>";
         } elseif ($croteam != 0 && ($j == $croteam || $i == $croteam)) {
             echo "<td align='center' class='lmoBackMarkierung'>";
         } elseif ($j == $i) {
@@ -50,10 +52,12 @@ for ($i = 0; $i <= ($anzteams + 1); $i++) {
         }
 
         if (($j == 0) && ($i > 0) && ($i <= $anzteams)) {
+            // full name on larger screens, short name on smartphones
+            $lmo_cr_name = '<span class="lmo-cr-full">' . $teams[$i] . '</span><span class="lmo-cr-short">' . $teamk[$i] . '</span>';
             if (($croteam != 0) && (($j == $croteam) || ($i == $croteam))) {
-                echo $teams[$i];
+                echo $lmo_cr_name;
             } else {
-                echo '<a href="' . $addc . $i . '" title="' . $text[26] . '">' . $teams[$i] . '</a>';
+                echo '<a href="' . $addc . $i . '" title="' . $text[26] . '">' . $lmo_cr_name . '</a>';
             }
         }
         if ($i == 0 && $j > 0 && $j <= $anzteams) {
