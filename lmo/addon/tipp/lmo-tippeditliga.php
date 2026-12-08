@@ -75,7 +75,7 @@ if ($goaltippb[$i] == '-1') {
             <td>&nbsp;</td>
 <?php
 if ($tipp_showtendenzabs == 1) { ?>
-            <td align="center" class="nobr"><?php
+            <td align="center" class="lmo-sm-hide nobr"><?php
     if ($btip1 == false) {
         if (!isset($tendenz1[$i])) {
             $tendenz1[$i] = 0;
@@ -88,11 +88,11 @@ if ($tipp_showtendenzabs == 1) { ?>
         }
         echo $tendenz1[$i] . '-' . $tendenz0[$i] . '-' . $tendenz2[$i];
     } ?></td>
-            <td>&nbsp;</td>
+            <td class="lmo-sm-hide">&nbsp;</td>
 <?php
 }
 if ($tipp_showtendenzpro == 1) { ?>
-            <td align="center" class="nobr"><?php
+            <td align="center" class="lmo-sm-hide nobr"><?php
     if ($btip1 == false) {
         if (!isset($anzgetippt[$i])) {
             $anzgetippt[$i] = 0;
@@ -112,7 +112,7 @@ if ($tipp_showtendenzpro == 1) { ?>
             echo '&nbsp;';
         }
     } ?></td>
-            <td>&nbsp;</td>
+            <td class="lmo-sm-hide">&nbsp;</td>
 <?php
 }
 if ($btip[$i] == true) {
@@ -122,7 +122,7 @@ if ($btip[$i] == true) {
 /**ERGEBNISMODUS*/
 if ($tipp_tippmodus == 1) {
     if ($tipp_showdurchschntipp == 1) { ?>
-            <td align="center" class="nobr"><?php
+            <td align="center" class="lmo-sm-hide nobr"><?php
         if ($btip1 == false) {
             if (!isset($anzgetippt[$i])) {
                 $anzgetippt[$i] = 0;
@@ -144,7 +144,7 @@ if ($tipp_tippmodus == 1) {
                 echo '&nbsp;';
             }
         } ?></td>
-            <td>&nbsp;</td>
+            <td class="lmo-sm-hide">&nbsp;</td>
 <?php
     }
     if ($btip[$i] == true) { ?>
