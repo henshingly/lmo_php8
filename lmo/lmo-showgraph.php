@@ -92,6 +92,8 @@ if (($file != '') && ($kurve == 1)) {
                       <script src="<?php echo URL_TO_LMO; ?>/js/chart.js"></script>
                       <script>
                         const ctx = document.getElementById('myChart');
+                        // smartphones: taller chart, small legend and axis titles so that all teams fit
+                        const lmoSmall = window.matchMedia('(max-width: 40em)').matches;
                         new Chart(ctx, {
                           type: 'line',
                           data: {
@@ -99,6 +101,7 @@ if (($file != '') && ($kurve == 1)) {
                             datasets: [<?php echo $data; ?>]
                           },
                           options: {
+                            aspectRatio: lmoSmall ? 0.8 : 1.4,
                             scales: {
                               x: {
                                 grid: {
@@ -109,7 +112,7 @@ if (($file != '') && ($kurve == 1)) {
                                   text: '<?php echo $pgtext1; ?>',
                                   color: '<?php echo $axisColor; ?>',
                                   font: {
-                                    size: 24,
+                                    size: lmoSmall ? 14 : 24,
                                   },
                                 },
                                 ticks: {
@@ -125,7 +128,7 @@ if (($file != '') && ($kurve == 1)) {
                                   text: '<?php echo $pgtext2; ?>',
                                   color: '<?php echo $axisColor; ?>',
                                   font: {
-                                    size: 24,
+                                    size: lmoSmall ? 14 : 24,
                                   },
                                 },
                                 min: 1,
@@ -138,6 +141,16 @@ if (($file != '') && ($kurve == 1)) {
                               },
                             },
                             plugins: {
+                              legend: {
+                                labels: {
+                                  boxWidth: lmoSmall ? 12 : 40,
+                                  boxHeight: lmoSmall ? 8 : 12,
+                                  padding: lmoSmall ? 6 : 10,
+                                  font: {
+                                    size: lmoSmall ? 10 : 12,
+                                  },
+                                }
+                              },
                               tooltip: {
                                 displayColors: true,
                                 mode: 'index',
