@@ -293,3 +293,13 @@
     border-radius: 3px;
   }
 }
+
+/* Menu entries wrap even if lmo-showmain2.php is older than the template (no <wbr> between the links) */
+.lmo-layout .lmo-nav-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.lmo-layout .lmo-nav-main wbr {
+  display: none;
+}
