@@ -33,7 +33,7 @@ a:visited {
   color:black;
 }
 </style>
-<table class="viewer" cellspacing="1" cellpadding="1" border="0">
+<div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="viewer" cellspacing="1" cellpadding="1" border="0">
   <tr>
     <th><!--Anfangsdatum-->-<!--Enddatum--></th>
   </tr>
@@ -73,6 +73,6 @@ a:visited {
   <tr>
     <td><small><!--VERSION--></small></td>
   </tr>
-</table>
+</table></div>
 
 

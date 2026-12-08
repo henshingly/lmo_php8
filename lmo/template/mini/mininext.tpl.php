@@ -11,7 +11,7 @@
 .nextgame acronym { cursor:help;border-bottom:1px dotted;color:blue; }
 .nextgame small{font-size:11px;}
 </style>
-<table class="nextgame">
+<div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="nextgame">
   <tr>
     <td>
       <table width="100%">
@@ -89,4 +89,4 @@
       <!-- END previous -->
     </td>
   </tr>
-</table>
+</table></div>

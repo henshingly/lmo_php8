@@ -2,7 +2,7 @@
 p { font: bold 0.9em Helvetica, Arial, Sans-Serif; padding: 0.2em; margin: 0em; } #eins { color: white; text-shadow: 1px 1px grey, 1.5px 1.5px grey, 2px 2px grey; top: 0; left: 0; transition: all 0.3s ease-out; } #eins:hover { position: relative; top: -2px; left: -2px; text-shadow: 1px 1px grey, 1.5px 1.5px grey, 2px 2px grey, 2.5px 2.5px grey, 3px 3px grey, 3.5px 3.5px grey; }
 .separate { border-spacing: 0; border-collapse: separate; } .separate td, .separate th { padding: 5px 12px; border-bottom: 1px solid green; border-right: 1px solid blue; } .separate th { background: #00BFFF; color: white; } .separate tr:last-child td:first-child { border-bottom-left-radius:10px; } .separate tr:last-child td:last-child { border-bottom-right-radius:10px; } .separate tr th:first-child, .separate tr td:first-child { border-left: 1px solid blue; } .separate tr:first-child th, .separate tr:first-child td { border-top: 1px solid blue; } .separate tr:first-child th:first-child, .separate tr:first-child td:first-child { border-top-left-radius:10px } .separate tr:first-child th:last-child, .separate tr:first-child td:last-child { border-top-right-radius:10px }
 </style>
-<table class="separate">
+<div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="separate">
   <tr>
     <th colspan="10"><a href="<!--Link-->"><p id="eins"><!--Tabelle--></p></a></th>
   </tr>
@@ -33,4 +33,4 @@ p { font: bold 0.9em Helvetica, Arial, Sans-Serif; padding: 0.2em; margin: 0em; 
   <tr>
     <td colspan="10" align="right"><!--ligaDatum--></th>
   </tr>
-</table>
+</table></div>

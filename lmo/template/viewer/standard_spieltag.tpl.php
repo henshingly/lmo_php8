@@ -49,7 +49,7 @@
 }
 
 </style>
-<table class="viewer">
+<div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="viewer">
   <tr>
     <th>Aktueller Spieltag +<!--Anfangsdatum--><!--Spieltageplus--> / -<!--Enddatum--><!--Spieltageminus--></th>
   </tr>
@@ -92,4 +92,4 @@
   <tr>
     <td align="right"><small><!--VERSION--></small></td>
   </tr>
-</table>
+</table></div>
