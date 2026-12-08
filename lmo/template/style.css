@@ -68,3 +68,50 @@
     text-align: left;
   }
 }
+
+/* Tablet */
+@media (min-width: 40.01em) and (max-width: 60em) {
+  .lmoMain.lmo-layout {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* Smartphone: hide less important table columns (wins/draws/losses), let names wrap,
+   bigger touch targets for the round navigation */
+@media (max-width: 40em) {
+  .lmo-layout .lmo-sm-hide {
+    display: none;
+  }
+  .lmo-layout .nobr {
+    white-space: normal;
+  }
+  .lmo-layout .lmoInner td,
+  .lmo-layout .lmoInner th {
+    padding-left: 0.15em;
+    padding-right: 0.15em;
+  }
+  .lmo-layout .lmo-roundmenu {
+    display: block;
+  }
+  .lmo-layout .lmo-roundmenu tbody {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .lmo-layout .lmo-roundmenu tr {
+    display: contents;
+  }
+  .lmo-layout .lmo-roundmenu a {
+    display: inline-block;
+    min-width: 1.8em;
+    padding: 0.3em 0.2em;
+    text-align: center;
+  }
+}
+
+@media (max-width: 40em) {
+  .lmo-layout .lmoInner {
+    font-size: 0.88em;
+  }
+}

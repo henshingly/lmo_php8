@@ -1,4 +1,4 @@
-            <table class="lmoSubmenu" cellspacing="0" cellpadding="0" border="0">
+            <table class="lmoSubmenu lmo-roundmenu" cellspacing="0" cellpadding="0" border="0">
               <tr>
 <?php
 if (isset($anzst)) {
