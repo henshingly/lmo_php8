@@ -206,3 +206,11 @@
     max-width: 100%;
   }
 }
+
+/* Smartphone: charts scale with the screen */
+@media (max-width: 40em) {
+  .lmo-layout .lmo-content canvas {
+    max-width: 100%;
+    height: auto;
+  }
+}
