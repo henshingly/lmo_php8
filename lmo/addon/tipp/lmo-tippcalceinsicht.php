@@ -18,7 +18,14 @@
   *
   */
 
-// Defaults if the league data was not loaded by lmo-openfile.php
+// Visitors whose tipper level is not handled in lmo-tippmain.php/lmo-tippauth.php
+// reach this file without the league data being loaded
+if (!isset($anzteams) && !empty($file)) {
+    $lmo_only_st = true;
+    require(PATH_TO_LMO . '/lmo-openfile.php');
+}
+
+// Defaults if the league data still is not available
 if (!isset($anzteams)) {
     $anzteams = 0;
 }
