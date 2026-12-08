@@ -218,3 +218,78 @@
     height: auto;
   }
 }
+
+/* Dark mode (opt-in).
+   Add the class "lmo-darkmode" to the .lmoMain element of the template to follow the
+   visitor's system setting (prefers-color-scheme: dark), e.g.
+   class="lmoMain lmo-layout lmo-darkmode". Without that class nothing changes.
+   The colours chosen in the design editor are kept for the table rows
+   (champion, relegation, ...), everything else gets a dark scheme. */
+@media (prefers-color-scheme: dark) {
+  .lmo-darkmode.lmoMain,
+  .lmo-darkmode.lmoMain .lmoMiddle,
+  .lmo-darkmode.lmoMain .lmoMenu,
+  .lmo-darkmode.lmoMain .lmoSubmenu,
+  .lmo-darkmode.lmoMain .lmoInner,
+  .lmo-darkmode.lmoMain .lmoFooter {
+    background: #14171c;
+    color: #e2e5ea;
+    border-color: #3a4150;
+  }
+  .lmo-darkmode.lmoMain h1,
+  .lmo-darkmode.lmoMain .lmoMiddle h1 {
+    background: #1f3a5f;
+    color: #f2f5fa;
+  }
+  .lmo-darkmode.lmoMain .lmoInner th,
+  .lmo-darkmode.lmoMain .lmoInner th a,
+  .lmo-darkmode.lmoMain .lmoInner caption {
+    background: #26324a;
+    color: #f2f5fa;
+  }
+  .lmo-darkmode.lmoMain a,
+  .lmo-darkmode.lmoMain .lmoMiddle a,
+  .lmo-darkmode.lmoMain .lmoMenu a,
+  .lmo-darkmode.lmoMain .lmoSubmenu a,
+  .lmo-darkmode.lmoMain .lmoInner a,
+  .lmo-darkmode.lmoMain .lmoFooter a {
+    background: transparent;
+    color: #8ab4f8;
+  }
+  .lmo-darkmode.lmoMain a:hover,
+  .lmo-darkmode.lmoMain .lmoMiddle a:hover,
+  .lmo-darkmode.lmoMain .lmoMenu a:hover,
+  .lmo-darkmode.lmoMain .lmoSubmenu a:hover,
+  .lmo-darkmode.lmoMain .lmoInner a:hover,
+  .lmo-darkmode.lmoMain .lmoFooter a:hover {
+    background: #8ab4f8;
+    color: #14171c;
+  }
+  /* coloured table rows keep the design editor colours and their link colour */
+  .lmo-darkmode.lmoMain [class^="lmoTabelle"] a,
+  .lmo-darkmode.lmoMain [class^="lmoTurnier"] a,
+  .lmo-darkmode.lmoMain .lmoBackMarkierung a {
+    background: transparent;
+    color: inherit;
+  }
+  .lmo-darkmode.lmoMain .lmoKreuz td,
+  .lmo-darkmode.lmoMain .lmoKreuz th,
+  .lmo-darkmode.lmoMain .lmoKalender td,
+  .lmo-darkmode.lmoMain .lmoKalender th {
+    border-color: #3a4150;
+  }
+  .lmo-darkmode.lmoMain .lmo-formular-input,
+  .lmo-darkmode.lmoMain input,
+  .lmo-darkmode.lmoMain select,
+  .lmo-darkmode.lmoMain textarea {
+    background: #1d222b;
+    color: #e2e5ea;
+    border: 1px solid #3a4150;
+  }
+  /* black team icons / charts stay readable on the dark background */
+  .lmo-darkmode.lmoMain .lmoInner img,
+  .lmo-darkmode.lmoMain canvas {
+    background: #f4f5f7;
+    border-radius: 3px;
+  }
+}
