@@ -379,11 +379,17 @@ if ($file != '' && $nticker == 1) {
 $output_tippspiel = '';
 if ($eintippspiel == 1) {
     if ($tipp_immeralle == 1 || str_contains($tipp_ligenzutippen, substr(basename($file), 0, -4))) {
-        $output_tippspiel .= $action != 'tipp' ? '<a <a href="' . $addm . 'tipp" title="' . $text['tipp'][0] . '">' . $text['tipp'][0] : $text['tipp'][0];
+        $output_tippspiel .= $action != 'tipp' ? '<a href="' . $addm . 'tipp" title="' . $text['tipp'][0] . '">' . $text['tipp'][0] . '</a>' : $text['tipp'][0];
     }
 }
 d($template->toString());
 // Tippspiel-Addon
+
+// Allow the menu to wrap between the entries (the separators are non-breaking spaces)
+function lmo_menu_wrap($html)
+{
+    return str_replace('&nbsp;&nbsp;', '&nbsp;&nbsp;<wbr>', (string) $html);
+}
 
 // Template ausgeben
 $template->setVariable('Ligenuebersicht', $output_ligenuebersicht);
@@ -391,14 +397,14 @@ $template->setVariable('Berechnungszeit', $output_berechnungszeit);
 $template->setVariable('LetzteAuswertung', $output_letzteauswertung);
 $template->setVariable('Savehtml', $output_savehtml);
 $template->setVariable('Hauptteil', $output_hauptteil);
-$template->setVariable('Tabelle', $output_tabelle);
-$template->setVariable('Kreuztabelle', $output_kreuztabelle);
-$template->setVariable('Fieberkurve', $output_fieberkurve);
-$template->setVariable('Spielerstatistik', $output_spielerstatistik);
-$template->setVariable('Ligastatistik', $output_ligastatistik);
-$template->setVariable('Kalender', $output_kalender);
-$template->setVariable('Ergebnisse', $output_ergebnisse);
-$template->setVariable('Spielplan', $output_spielplan);
+$template->setVariable('Tabelle', lmo_menu_wrap($output_tabelle));
+$template->setVariable('Kreuztabelle', lmo_menu_wrap($output_kreuztabelle));
+$template->setVariable('Fieberkurve', lmo_menu_wrap($output_fieberkurve));
+$template->setVariable('Spielerstatistik', lmo_menu_wrap($output_spielerstatistik));
+$template->setVariable('Ligastatistik', lmo_menu_wrap($output_ligastatistik));
+$template->setVariable('Kalender', lmo_menu_wrap($output_kalender));
+$template->setVariable('Ergebnisse', lmo_menu_wrap($output_ergebnisse));
+$template->setVariable('Spielplan', lmo_menu_wrap($output_spielplan));
 $template->setVariable('Info', $output_info);
 $template->setVariable('HTML_LANG', $output_html_lang);
 $template->setVariable('Infolink', $p1);
@@ -407,7 +413,7 @@ $template->setVariable('Titel', $output_titel);
 $template->setVariable('Stylesheet', $output_stylesheet);
 $template->setVariable('Javascript', $output_javascript);
 $template->setVariable('Newsticker', $output_newsticker);  // Ticker-Addon
-$template->setVariable('Tippspiel', $output_tippspiel);    // Tippspiel-Addon
+$template->setVariable('Tippspiel', lmo_menu_wrap($output_tippspiel));    // Tippspiel-Addon
 $template->show();
 
 ?>

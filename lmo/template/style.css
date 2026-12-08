@@ -1,0 +1,70 @@
+/* Responsive layout of lmo-standard.tpl.php and lmo-standard-komplett.tpl.php.
+   Colours, fonts and borders still come from the design editor (.lmoMain, .lmoMenu, .lmoFooter). */
+.lmoMain.lmo-layout {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+}
+.lmo-layout .lmo-header,
+.lmo-layout .lmo-ticker,
+.lmo-layout .lmo-savehtml {
+  text-align: center;
+}
+.lmo-layout .lmo-header h1 {
+  overflow-wrap: anywhere;
+}
+.lmo-layout .lmo-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.2em 1em;
+  padding: 0.2em 0.4em;
+}
+.lmo-layout .lmo-nav-main {
+  text-align: left;
+}
+.lmo-layout .lmo-nav-info {
+  margin-left: auto;
+}
+.lmo-layout .lmo-content {
+  display: block;
+  text-align: center;
+  overflow-x: auto;
+}
+.lmo-layout .lmo-content table {
+  margin-left: auto;
+  margin-right: auto;
+}
+.lmo-layout .lmo-lang {
+  text-align: left;
+  padding: 0.4em 0;
+}
+.lmo-layout .lmo-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.5em 1em;
+}
+.lmo-layout .lmo-update {
+  margin-left: auto;
+  text-align: right;
+}
+@media (max-width: 40em) {
+  .lmoMain.lmo-layout {
+    width: 100%;
+    margin: 0;
+  }
+  .lmo-layout .lmo-nav-info {
+    margin-left: 0;
+  }
+  .lmo-layout .lmo-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lmo-layout .lmo-update {
+    margin-left: 0;
+    text-align: left;
+  }
+}

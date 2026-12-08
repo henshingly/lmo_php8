@@ -1,31 +1,18 @@
-<table class="lmoMain" cellspacing="0" cellpadding="0" border="0">
-  <tr>
-    <td colspan="2" align="center"><h1><!--Titel--></h1></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><!--Newsticker--></td>
-  </tr>
-  <tr>
-    <td class="lmoMenu" align="left"><!--Kalender--><!--Ergebnisse--><!--Tabelle--><!--Spielplan--><!--Kreuztabelle--><!--Fieberkurve--><!--Ligastatistik--><!--Spielerstatistik--><!--Tippspiel-->&nbsp;&nbsp;<td class="lmoMenu" align="right"><!--Info--></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><!--Hauptteil--></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><!--Savehtml--></td>
-  </tr>
-  <tr>
-  <td class="lmoFooter" colspan="2" align="left"><!--Sprachauswahl--></td>
-  </tr>
-  <tr>
-    <td colspan="2">
-      <table width="100%" cellspacing="0" cellpadding="0" border="0">
-        <tr>
-          <td valign="bottom" align="left"><!--Ligenuebersicht--></td>
-          <td class="lmoFooter" valign="bottom" align="right"><!--LetzteAuswertung--><br><!--Berechnungszeit--><!--Infolink--></td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>
+<div class="lmoMain lmo-layout">
+  <header class="lmo-header">
+    <h1><!--Titel--></h1>
+    <div class="lmo-ticker"><!--Newsticker--></div>
+  </header>
+  <nav class="lmoMenu lmo-nav">
+    <div class="lmo-nav-main"><!--Kalender--><!--Ergebnisse--><!--Tabelle--><!--Spielplan--><!--Kreuztabelle--><!--Fieberkurve--><!--Ligastatistik--><!--Spielerstatistik--><!--Tippspiel--></div>
+    <div class="lmo-nav-info"><!--Info--></div>
+  </nav>
+  <main class="lmo-content"><!--Hauptteil--></main>
+  <div class="lmo-savehtml"><!--Savehtml--></div>
+  <div class="lmoFooter lmo-lang"><!--Sprachauswahl--></div>
+  <footer class="lmo-footer">
+    <div class="lmo-leagues"><!--Ligenuebersicht--></div>
+    <div class="lmoFooter lmo-update"><!--LetzteAuswertung--><br><!--Berechnungszeit--><!--Infolink--></div>
+  </footer>
+</div>
 <!--Javascript-->
