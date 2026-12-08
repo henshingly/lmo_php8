@@ -193,6 +193,10 @@
 @media (max-width: 40em) {
   .lmo-layout .lmo-content img {
     max-width: 100%;
+  }
+  /* only images with a fixed width are scaled in height; icons (SVG with
+     height only) keep their size */
+  .lmo-layout .lmo-content img[width] {
     height: auto;
   }
 }
