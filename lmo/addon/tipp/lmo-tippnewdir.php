@@ -207,6 +207,14 @@ if ($ftype != '') {
                           }
                       }
 
+                                            if ($iptype == 'einsicht') {
+                                                // all rounds at once, e.g. after restoring tips of a tipper
+                                                echo '                <option value="0"';
+                                                if ($t1 == 0) {
+                                                    echo ' selected';
+                                                }
+                                                echo '>' . ($t2 == $text[2] ? $text['tipp'][228] : $text['tipp'][229]) . "</option>\n";
+                                            }
                                             if ($iptype == 'auswert') {
                                                 if ($t2 == $text[2]) {
                                                     echo '                <option value="0"';
