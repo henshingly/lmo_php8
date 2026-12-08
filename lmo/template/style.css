@@ -115,3 +115,50 @@
     font-size: 0.88em;
   }
 }
+
+/* Smartphone: team schedule (Spielplan) and calendar */
+@media (max-width: 40em) {
+  .lmo-layout .lmo-program,
+  .lmo-layout .lmo-program > tbody,
+  .lmo-layout .lmo-program > tbody > tr,
+  .lmo-layout .lmo-program > tbody > tr > td {
+    display: block;
+    width: auto;
+  }
+  .lmo-layout .lmo-teamlist {
+    display: block;
+    margin: 0 auto;
+  }
+  .lmo-layout .lmo-teamlist tbody {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2em 0.6em;
+    padding: 0.3em;
+  }
+  .lmo-layout .lmo-teamlist tr {
+    display: flex;
+    align-items: center;
+  }
+  .lmo-layout .lmoKalender .lmoInner {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .lmo-layout .lmoKalender .lmoInner th,
+  .lmo-layout .lmoKalender .lmoInner td {
+    width: auto;
+    padding: 0.1em;
+    overflow-wrap: anywhere;
+    font-size: 0.85em;
+  }
+  .lmo-layout .lmoKalender .lmoInner td[height] {
+    height: auto;
+    min-height: 3em;
+  }
+}
+
+@media (max-width: 40em) {
+  .lmo-layout .lmoKalender .lmoInner th {
+    font-size: 0.7em;
+  }
+}

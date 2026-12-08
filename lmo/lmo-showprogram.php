@@ -24,10 +24,10 @@ if ($file != '') {
     $selteam = !empty($_GET['selteam']) ? $_GET['selteam'] : $selteam;
     ?>
 
-<table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">
+<table class="lmoMiddle lmo-program" cellspacing="0" cellpadding="0" border="0">
   <tr>
     <td valign="top" align="center">
-      <table class="lmoMenu" cellspacing="0" cellpadding="0" border="0">
+      <table class="lmoMenu lmo-teamlist" cellspacing="0" cellpadding="0" border="0">
 <?php
         for ($i = 1; $i <= $anzteams; $i++) { ?>
         <tr>
