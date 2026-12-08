@@ -35,7 +35,7 @@ if ($file != '') {
     if (($klfin == 1) && ($st == $anzst)) {
         $anzsp = $anzsp + 1;
     }?>
-<table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">
+<table class="lmoMiddle lmo-program" cellspacing="0" cellpadding="0" border="0">
   <tr>
     <td align="center"><?php include(PATH_TO_LMO . '/lmo-spieltagsmenu.php'); ?></td>
   </tr>

@@ -23,10 +23,10 @@ if ($file != '') {
     $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . lmo_url_path($file) . '&amp;st=';
     $selteam = !empty($_GET['selteam']) ? $_GET['selteam'] : $selteam;?>
 
-<table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">
+<table class="lmoMiddle lmo-program" cellspacing="0" cellpadding="0" border="0">
   <tr>
     <td valign="top" align="center">
-      <table class="lmoMenu" cellspacing="0" cellpadding="0" border="0"><?php
+      <table class="lmoMenu lmo-teamlist" cellspacing="0" cellpadding="0" border="0"><?php
     for ($i = 1; $i <= floor($anzteams / 2); $i++) { ?>
         <tr>
           <td align="right">
@@ -177,7 +177,7 @@ if ($file != '') {
       </table>
     </td>
     <td valign="top" align="center">
-      <table class="lmoMenu" cellspacing="0" cellpadding="0" border="0"><?php
+      <table class="lmoMenu lmo-teamlist" cellspacing="0" cellpadding="0" border="0"><?php
     for ($i = ceil($anzteams / 2) + 1; $i <= $anzteams; $i++) { ?>
         <tr>
           <td>&nbsp;<?php echo HTML_icon($teams[$i], 'teams', 'small', ' alt=""'); ?></td>
