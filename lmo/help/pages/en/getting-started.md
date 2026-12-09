@@ -92,8 +92,8 @@ The LMO must be able to write to some folders and files. If it reports that some
 When updating an existing installation, your configuration files and leagues are not overwritten.
 
 1. Back up your entire LMO directory first (at least `ligen`, `config` and `addon/tipp/tipps`).
-2. Copy the new files over the existing ones. Your own customizations (e.g. in `template/` or `img/teams/`) are kept as long as you do not replace the same files.
-3. Open the admin area. The LMO reports **Update detected**. Click **Start update installation**.
+2. Upload the **complete new LMO including the `install` folder** to the web server and overwrite the existing files. Your own customizations (e.g. in `template/` or `img/teams/`) are kept as long as you do not replace the same files.
+3. Open the admin area. **The update installation with `install/install.php` is mandatory for every update**, even if the LMO looks unchanged afterwards. Without it, new files and settings are missing. The LMO reports **Update detected**. Click **Start update installation**.
 4. The update adjusts the configuration. Among other things, the passwords of the tippers in the betting game are converted to secure (hashed) storage.
 5. Afterwards, delete the `install` folder with the button **Delete installation folder now**.
 

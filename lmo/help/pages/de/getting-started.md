@@ -92,8 +92,8 @@ Der LMO muss in einige Ordner und Dateien schreiben dürfen. Meldet er, dass etw
 Beim Update einer vorhandenen Installation werden deine Konfigurationsdateien und Ligen nicht überschrieben.
 
 1. Sichere vorher dein gesamtes LMO-Verzeichnis (mindestens `ligen`, `config` und `addon/tipp/tipps`).
-2. Kopiere die neuen Dateien über die vorhandenen. Eigene Anpassungen (z.B. in `template/` oder `img/teams/`) bleiben erhalten, sofern du dieselben Dateien nicht ersetzt.
-3. Rufe den Adminbereich auf. Der LMO meldet **Update erkannt**. Klicke auf **Update-Installation starten**.
+2. Lade den **kompletten neuen LMO einschließlich des Ordners `install`** auf den Webserver und überschreibe die vorhandenen Dateien. Eigene Anpassungen (z.B. in `template/` oder `img/teams/`) bleiben erhalten, sofern du dieselben Dateien nicht ersetzt.
+3. Rufe den Adminbereich auf. **Die Update-Installation mit `install/install.php` ist bei jedem Update zwingend erforderlich**, auch wenn der LMO danach unverändert aussieht. Ohne sie fehlen neue Dateien und Einstellungen. Der LMO meldet **Update erkannt**. Klicke auf **Update-Installation starten**.
 4. Das Update passt die Konfiguration an. Dabei werden unter anderem die Passwörter der Tipper im Tippspiel auf eine sichere (gehashte) Speicherung umgestellt.
 5. Lösche danach über den Button **Installationsordner jetzt löschen** den Ordner `install`.
 

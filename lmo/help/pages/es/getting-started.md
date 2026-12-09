@@ -92,8 +92,8 @@ El LMO debe poder escribir en algunas carpetas y archivos. Si avisa de que algo 
 Al actualizar una instalación existente no se sobrescriben tus archivos de configuración ni tus ligas.
 
 1. Haz primero una copia de seguridad de todo tu directorio del LMO (al menos `ligen`, `config` y `addon/tipp/tipps`).
-2. Copia los archivos nuevos sobre los existentes. Tus personalizaciones (p. ej. en `template/` o `img/teams/`) se conservan mientras no sustituyas esos mismos archivos.
-3. Abre el área de administración. El LMO indica **Actualización detectada**. Pulsa **Iniciar instalación de actualización**.
+2. Sube al servidor web el **LMO nuevo completo, incluida la carpeta `install`**, y sobrescribe los archivos existentes. Tus personalizaciones (p. ej. en `template/` o `img/teams/`) se conservan mientras no sustituyas esos mismos archivos.
+3. Abre el área de administración. **La instalación de actualización con `install/install.php` es obligatoria en cada actualización**, aunque el LMO parezca igual después. Sin ella faltan archivos y ajustes nuevos. El LMO indica **Actualización detectada**. Pulsa **Iniciar instalación de actualización**.
 4. La actualización adapta la configuración. Entre otras cosas, las contraseñas de los participantes del juego de pronósticos se convierten a un almacenamiento seguro (con hash).
 5. Después elimina la carpeta `install` con el botón **Eliminar ahora la carpeta de instalación**.
 

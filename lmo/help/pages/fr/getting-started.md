@@ -92,8 +92,8 @@ Le LMO doit pouvoir écrire dans certains dossiers et fichiers. S'il signale que
 Lors de la mise à jour d'une installation existante, tes fichiers de configuration et tes ligues ne sont pas écrasés.
 
 1. Sauvegarde d'abord tout ton répertoire LMO (au minimum `ligen`, `config` et `addon/tipp/tipps`).
-2. Copie les nouveaux fichiers par-dessus les existants. Tes propres personnalisations (p. ex. dans `template/` ou `img/teams/`) sont conservées tant que tu ne remplaces pas les mêmes fichiers.
-3. Ouvre l'espace d'administration. Le LMO signale **Mise à jour détectée**. Clique sur **Lancer l'installation de la mise à jour**.
+2. Téléverse sur le serveur web le **nouveau LMO complet, y compris le dossier `install`**, et écrase les fichiers existants. Tes propres personnalisations (p. ex. dans `template/` ou `img/teams/`) sont conservées tant que tu ne remplaces pas les mêmes fichiers.
+3. Ouvre l'espace d'administration. **L'installation de la mise à jour avec `install/install.php` est obligatoire à chaque mise à jour**, même si le LMO semble inchangé ensuite. Sans elle, des fichiers et des réglages nouveaux manquent. Le LMO signale **Mise à jour détectée**. Clique sur **Lancer l'installation de la mise à jour**.
 4. La mise à jour adapte la configuration. Entre autres, les mots de passe des pronostiqueurs du jeu de pronostics sont convertis vers un stockage sécurisé (haché).
 5. Ensuite, supprime le dossier `install` avec le bouton **Supprimer maintenant le dossier d'installation**.
 

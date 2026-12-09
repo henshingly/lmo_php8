@@ -92,8 +92,8 @@ De LMO moet naar enkele mappen en bestanden kunnen schrijven. Meldt hij dat iets
 Bij het updaten van een bestaande installatie worden je configuratiebestanden en competities niet overschreven.
 
 1. Maak eerst een back-up van je hele LMO-map (minstens `ligen`, `config` en `addon/tipp/tipps`).
-2. Kopieer de nieuwe bestanden over de bestaande. Eigen aanpassingen (bijv. in `template/` of `img/teams/`) blijven behouden zolang je dezelfde bestanden niet vervangt.
-3. Open het beheergedeelte. De LMO meldt **Update gevonden**. Klik op **Update-installatie starten**.
+2. Upload de **complete nieuwe LMO inclusief de map `install`** naar de webserver en overschrijf de bestaande bestanden. Eigen aanpassingen (bijv. in `template/` of `img/teams/`) blijven behouden zolang je dezelfde bestanden niet vervangt.
+3. Open het beheergedeelte. **De update-installatie met `install/install.php` is bij elke update verplicht**, ook als de LMO daarna ongewijzigd lijkt. Zonder die installatie ontbreken nieuwe bestanden en instellingen. De LMO meldt **Update gevonden**. Klik op **Update-installatie starten**.
 4. De update past de configuratie aan. Daarbij worden onder meer de wachtwoorden van de voorspellers in het voorspellingsspel omgezet naar veilige (gehashte) opslag.
 5. Verwijder daarna met de knop **Installatiemap nu verwijderen** de map `install`.
 
