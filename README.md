@@ -36,7 +36,7 @@ Currently supported languages (_sorted alphabetically_)
 > PHP extensions: `mbstring`, `session` and `json` are required. Optional: `zip` (download of all leagues, zip attachments in e-mails) and `openssl` (SMTP with TLS/SSL). Add-ons may need more, see their READMEs.
 
 > [!NOTE]
-This LMO version is still a beta version. Please note this. Before copying over an existing LMO, make a backup first!
+This LMO version is still a beta version. Please note this. Before copying over an existing LMO, make a backup first! For an update, upload the **complete new LMO including the `install` folder** and run the update installation (`install/install.php`, started automatically when you open the admin area). It is required for every update.
 
 As Joker has now removed the forum from the LMO project page (due to the General Data Protection Regulation, GDPR), I am offering a support forum for this LMO on my website (https://www.liga-manager-online.org/forum/).  
 Joker has not only removed the forum software, but also the entire content of the website. He has also stated that the “**Liga Manager Online**” project has come to an end.  
@@ -74,7 +74,7 @@ Momentan unterstützte Sprachen (_alphabetisch sortiert_)
 > PHP-Erweiterungen: `mbstring`, `session` und `json` sind nötig. Optional: `zip` (Download aller Ligen, Zip-Anhänge im Mailversand) und `openssl` (SMTP mit TLS/SSL). Addons können weitere brauchen, siehe deren README.
 
 > [!NOTE]
-Bei dieser LMO Version handelt es sich immer noch um eine Beta Version. Beachtet das bitte. Vor dem drüberkopieren über einen vorhandenen LMO macht zuerst eine Sicherung!
+Bei dieser LMO Version handelt es sich immer noch um eine Beta Version. Beachtet das bitte. Vor dem drüberkopieren über einen vorhandenen LMO macht zuerst eine Sicherung! Für ein Update ladet ihr den **kompletten neuen LMO einschließlich des Ordners `install`** hoch und führt die Update-Installation (`install/install.php`, wird beim Aufruf des Adminbereichs automatisch angeboten) durch. Sie ist bei jedem Update erforderlich.
 
 Da Joker das Forum nun von der LMO-Projektseite entfernt hat (aufgrund der Datenschutz-Grundverordnung, DSGVO), biete ich auf meiner Website (https://www.liga-manager-online.org/forum/) ein Support-Forum für dieses LMO an.  
 Joker hat ja nun nicht nur die Forensoftware entfernt, sondern auch den gesamten Inhalt der Website. Außerdem hat er erklärt, dass das Projekt „**Liga Manager Online**“ beendet sei.  
