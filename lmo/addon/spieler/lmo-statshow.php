@@ -98,7 +98,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
     }
     ?>
 
-<table class="lmoMiddle">
+<table class="lmoMiddle lmo-stats">
   <tr>
 <?php
         if ($spieler_vereinsweise_anzeigen == 1) { ?>
@@ -134,7 +134,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
       </table>
     </td><?php
         }?>
-    <td  valign="top">
+    <td valign="top" class="lmo-stats-main">
       <table id="stats" class="lmoInner" cellpadding="0" cellspacing="1" border="0">
         <thead>
           <tr>

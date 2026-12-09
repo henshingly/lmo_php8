@@ -332,3 +332,28 @@
     padding: 0.2em 0.4em;
   }
 }
+
+/* Player statistics: club list, table and sort menu are stacked on smartphones,
+   the table scrolls sideways instead of widening the page */
+@media (max-width: 40em) {
+  .lmo-layout .lmo-stats,
+  .lmo-layout .lmo-stats > tbody,
+  .lmo-layout .lmo-stats > tbody > tr,
+  .lmo-layout .lmo-stats > tbody > tr > td {
+    display: block;
+    width: auto;
+    box-sizing: border-box;
+  }
+  .lmo-layout .lmo-stats > tbody > tr > td.lmo-stats-main {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    order: 0;
+  }
+  .lmo-layout .lmo-stats > tbody > tr > td > table.lmoMenu {
+    margin: 0.4em auto;
+  }
+  .lmo-layout .lmo-stats #stats th,
+  .lmo-layout .lmo-stats #stats td {
+    padding: 0.2em 0.3em;
+  }
+}
