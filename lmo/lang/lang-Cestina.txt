@@ -45,8 +45,8 @@
 044=K tabulce dalšího kola
 045=K tabulce tohoto kola
 046=Zde vstoupíte na stránky klubů. Ty se otevřou v novém okně.
-047=Tento skript pracuje s programem Liga Manager 98 Free. Pomocí tohoto programu aktualizujete výsledky a lehce je přesunete na internet.
-048=Tento skript může pracovat pouze na serveru, který podporuje PHP. Výsledky a tabulky se ukládají do txt souboru. Není tedy nutné, aby server podporoval databáze.
+047=Tento skript původně vychází z programu pro Windows "LigaManager '98 Free" od Franka Hollwitze. <strong>Liga Manager Online</strong> je jeho výrazně rozvinutá verze. Je napsán v PHP a běží na téměř každém webovém serveru, ovládá se pohodlně v prohlížeči. Doplňky (addony), například tipovací hra, statistiky hráčů, newsticker, viewer a mini tabulky, ho lze flexibilně rozšiřovat.
+048=S LMO spravujete <strong>ligy</strong> a <strong>pohárové soutěže</strong> různých sportů a zveřejňujete tabulky, rozpisy a výsledky přímo na webu. Zobrazení se přizpůsobí počítači, tabletu i chytrému telefonu.
 049=Pro administrativu výsledků a statistik je nutný zaheslovaný přístup. Pokud máte zájem vést na těchto stránkách svoji ligu, dejte vědět autorovi těchto stránek. Děkuji autorovi těchto skriptů i výborného programu za možnost je používat zcela zdarma.
 050=<br><small><strong>LMO 3</strong> by Frank Hollwitz<br><strong>LMO 4</strong> by Rene Marth/LMO-Group</small>
 051=Dummy

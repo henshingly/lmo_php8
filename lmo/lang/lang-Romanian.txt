@@ -45,8 +45,8 @@
 044=clasament etapa urmatoare
 045=clasament etapa actuala
 046=Siteul echipei (se deschide in fereastra noua)
-047=Aceasta aplicatie este bazata pe "LigaManager '98 Free", Autor Frank Hollwitz.<strong>Liga Manager Online</strong>, dezvoltat tot de Frank Hollwitz, este o versiune inbunatatita al acestui program. Deoarece este scris in PHP, LMO poate fi folosit pe diferite sisteme de operare iar setarile se pot face cu orice bowser pentru internet. Durch verschiedene  Deoarece Frank Hollwitz nu a mai dorit sa dezvolte acest script in continuare, un grup de programatori si-au propus sa continue cu dezvoltarea si inbunatatirea acestui script.
-048=Cu acest script pot fi administrate atat <strong>campionate</strong> in diferite sporturi, cat si <strong>Cupe</strong>. De asemenea se pot folosi optional <strong>un concurs de pronosticuri</strong>, <strong>o administrare a jucatorilor</strong>,(<strong>WAP</strong>) si <strong>Statistici</strong> pentru campionate. Astfel LMO e o solutie optima pentru toti  care doresc sa administreze rezultatele si clasamentele unor campionate sportive.
+047=Acest script se bazeaza initial pe programul Windows "LigaManager '98 Free" al lui Frank Hollwitz. <strong>Liga Manager Online</strong> este o versiune mult dezvoltata a acestui program. Este scris in PHP si ruleaza pe aproape orice server web, iar utilizarea se face comod din browser. Cu extensii (addons) precum concursul de pronosticuri, statisticile jucatorilor, newsticker, viewer si mini-tabele poate fi extins flexibil.
+048=Cu LMO administrezi <strong>campionate</strong> si <strong>cupe</strong> din diferite sporturi si publici clasamente, programe de meciuri si rezultate direct pe web. Afisarea se adapteaza la desktop, tableta si smartphone.
 049=Acest script se află sub GPL, deci poate fi folosit și modificat liber. <strong>Cu toate acestea, eliminarea sau modificarea notificărilor privind drepturile de autor nu este permisă!</strong>
 050=<br><small><strong>LMO 3</strong> by Frank Hollwitz<br><strong>LMO 4</strong> by Rene Marth/LMO-Group</small>
 051=Dummy

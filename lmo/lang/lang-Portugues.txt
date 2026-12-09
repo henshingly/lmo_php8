@@ -45,8 +45,8 @@
 044=Ver classificações depois da próxima jornada
 045=Ver classificações da próxima jornada
 046=Ao clicar aqui, será redireccionado para a página do clube (o site abrirá numa nova janela)
-047=Este script é baseado no Software "LigaManager '98 Free" von Frank Hollwitz. A <strong>Liga Manager Online</strong>, foi desenvolvida igualmente por Frank Hollwitz, tornando-se numa versão fortemente melhorada. Baseado na linguagem PHP, a LMO pode ser usado em diferentes plataformas e gerido por um simples webmaster. Com pequenos programas associados (add-on) o programa tornou-se cada vez mais versátil e poderoso. Desde a altura em que o autor Frank Hollwitz deixou de desenvolver a LMO, um grupo de entusiastas juntou-se com o objectivo de melhorar cada vez mais o software.
-048=Pode utilizar a LMO para diferentes tipos de desporto e competições. Além disso pode consultar a LMO através do telemóvel (se configurado), bem como muitas estatísticas. Assim, a LMO é o software ideal para publicar on-line resultados e estatísticas das competições que desejar.
+047=Este script baseia-se originalmente no software para Windows "LigaManager '98 Free" de Frank Hollwitz. O <strong>Liga Manager Online</strong> é uma versão muito desenvolvida deste programa. Está escrito em PHP e funciona em quase todos os servidores web, sendo operado comodamente no navegador. Com addons como o jogo de prognósticos, as estatísticas de jogadores, o newsticker, o viewer e as mini-tabelas pode ser alargado de forma flexível.
+048=Com o LMO geres <strong>ligas</strong> e <strong>taças</strong> de diferentes desportos e publicas classificações, calendários e resultados diretamente na web. A apresentação adapta-se a computador, tablet e smartphone.
 049=Este script funciona em vários browsers. O browser terá que suportar CSS, de modo a garantir a funcionalidade do script. Se o webmaster utilizar as notas, estas só funcionarão se o javascript estiver activo.
 050=<br><small><strong>LMO 3</strong> by Frank Hollwitz<br><strong>LMO 4</strong> by Rene Marth/LMO-Group</small>
 051=Vazio

@@ -45,8 +45,8 @@
 044=Montrer le classement de la prochaine journée
 045=Montrer le classement de cette journée
 046=Aller sur le site web de cette équipe (ouverture dans une nouvelle fenêtre)
-047=Ce Script est basé sur le programme pour Windows "LigaManager '98 Free" de Frank Hollwitz. <strong>Liga Manager Online</strong> est une version améliorée du programme. Étant basé sur PHP, LMO est utilisabe sur différentes plate-formes, la navigation se fait aisément depuis un navigateur web. Grâce à différentes extentions (Addons) le programme est devenu de plus en plus polyvalent.
-048=Avec ce script on peut tout aussi bien éditer des <strong>championnats</strong> de différentes activités sportives, que gérer des <strong>compétitions à élimination directe</strong> (coupes). Un grand nombre d'extensions font de LMO <strong>la solution complète</strong> pour tous ceux qui veulent administrer et publier les résultats de ligues sportives.
+047=Ce script est basé à l'origine sur le logiciel Windows "LigaManager '98 Free" de Frank Hollwitz. <strong>Liga Manager Online</strong> en est une version considérablement développée. Il fonctionne avec PHP, donc sur presque tous les serveurs web, et se commande confortablement depuis le navigateur. Des extensions (addons) comme le jeu de pronostics, les statistiques des joueurs, le bandeau d'actualités, le viewer et les mini-classements permettent de l'étendre avec souplesse.
+048=Avec LMO, vous gérez des <strong>championnats</strong> et des <strong>coupes</strong> de différents sports et publiez classements, calendriers et résultats directement sur le web. L'affichage s'adapte à l'ordinateur, à la tablette et au smartphone.
 049=Ce script est sous license GPL, il peut être utilisé librement et être modifié. <strong>La suppression ou la modification des notes de droits d'auteur (copyright) est cependant interdite !</strong>
 050=<br><small><strong>LMO 3</strong> par Frank Hollwitz<br><strong>LMO 4</strong> par Rene Marth/LMO-Group</small>
 051=VIDE

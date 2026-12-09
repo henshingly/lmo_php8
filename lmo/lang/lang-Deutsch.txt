@@ -45,8 +45,8 @@
 044=zur Tabelle des nächsten Spieltags blättern
 045=zur Tabelle dieses Spieltags wechseln
 046=Hier gelangen Sie zur Homepage der Mannschaft (wird in einem neuen Fenster geöffnet)
-047=Dieses Script basiert ursprünglich auf der Windows-Software "LigaManager '98 Free" von Frank Hollwitz. Der <strong>Liga Manager Online</strong> ist eine stark verbesserte Version dieses Programms. Da PHP-basiert, ist der LMO auf sehr vielen verschiedenen Plattformen benutzbar, die Bedienung erfolgt bequem über einen normalen Webbrowser. Durch verschiedene Erweiterungen (Addons) ist der LMO mit der Zeit immer vielseitiger geworden.
-048=Man kann mit diesem Skript sowohl <strong>normale Ligen</strong> verschiedener Sportarten, als auch <strong>Pokalwettbewerbe</strong> verwalten. Eine große Anzahl verschiedener Addons machen den LMO zur <strong>Komplettlösung</strong> für alle, die Spielergebnisse von Sportligen verwalten und öffentlich zugänglich machen wollen.
+047=Dieses Script basiert ursprünglich auf der Windows-Software "LigaManager '98 Free" von Frank Hollwitz. Der <strong>Liga Manager Online</strong> ist eine stark weiterentwickelte Version dieses Programms. Er läuft auf PHP und damit auf nahezu jedem Webserver, die Bedienung erfolgt bequem im Browser. Mit Addons wie Tippspiel, Spielerstatistik, Newsticker, Viewer und Mini-Tabellen lässt er sich flexibel erweitern.
+048=Mit dem LMO verwaltest du <strong>Ligen</strong> und <strong>Pokalwettbewerbe</strong> verschiedener Sportarten und veröffentlichst Tabellen, Spielpläne und Ergebnisse direkt im Web. Die Ausgabe passt sich an Desktop, Tablet und Smartphone an.
 049=Dieses Script steht unter der GPL, es kann also frei benutzt und geändert werden. <strong>Das Entfernen oder Ändern von Copyrightnotizen ist jedoch nicht erlaubt!</strong>
 050=<br><small><strong>LMO 3</strong> by Frank Hollwitz<br><strong>LMO 4</strong> by Rene Marth/LMO-Group</small>
 051=Dummy

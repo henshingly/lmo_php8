@@ -45,8 +45,8 @@
 044=naar de stand van de volgende speelronde
 045=naar de stand van deze speelronde
 046=Klik voor de website van deze vereniging (opent in een nieuw venster)
-047=Dit script is gebaseerd op mijn Windows-Sortware "LigaManager '98 Free". Omdat er voor Windows ontelbare competitieprogramma's zijn, wil ik met dit PHP-script nieuwe wegen inslaan.
-048=De LigaManager Online is volledig compatibel met LigaManager '98 Free, zowel qua functies en bediening. Een aantal minder belangrijke mogelijkheden zijn weggelaten (o.a. de optie voor beginwaarden). In plaats daarvan zijn enkele functies verbeterd (bijv. het direct vergelijken) en zijn nieuwe mogelijkheden toegevoegd (bijv. z.B. tendensen in de stand en de kalender). En er is nu eindelijk de mogelijkheid om KO-toernooien (bijv. PlayOffs, Beker) te beheren.
+047=Dit script is oorspronkelijk gebaseerd op de Windows-software "LigaManager '98 Free" van Frank Hollwitz. De <strong>Liga Manager Online</strong> is een sterk doorontwikkelde versie van dit programma. Hij is geschreven in PHP en draait op vrijwel elke webserver; het beheer gebeurt gemakkelijk in de browser. Met addons zoals het voorspellingsspel, spelersstatistieken, nieuwsticker, viewer en minitabellen is hij flexibel uit te breiden.
+048=Met de LMO beheer je <strong>competities</strong> en <strong>bekertoernooien</strong> van verschillende sporten en publiceer je standen, speelschema's en uitslagen direct op het web. De weergave past zich aan op desktop, tablet en smartphone.
 049=De berekeningen (stand/statistiek) zijn gebaseerd op speelronden. Daarom wordt er niet gekeken naar verschoven wedstrijden. Deze worden aan die speelronde toegeschreven, waaraan deze ingevoerd is.
 050=Dit script is browseronafhankelijk omdat het op de server uitgevoerd wordt. Uw browser moet wel CSS ondersteunen om een optimale opmaak te bewerkstelligen. Wanneer de Webmaster de ingebouwde nieuwsbanner gebruikt, wordt deze alleen bij een geactiveerd JavaScript getoond.<br>De Nederlandse vertaling is van de hand van <a href="http://www.dzt62.nl/" target="_blank" title="Homepage van de vertaler">DZT'62</a>.
 051=Dummy

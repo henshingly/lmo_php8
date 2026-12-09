@@ -45,8 +45,8 @@
 044=Pregledajte tablicu za sljedeće kolo
 045=Idite na tabelu od ovoga kola
 046=Odavde se dolazi na web stranicu od momčadi (otvara se u novom prozoru)
-047=Ovaj skript bazira na Windows Software "LigaManager '98 Free"od Frank Hollwitz.  <strong>Liga Manager Online</strong>, je jako poboljšana verzija tog programa. Posto se bazira na PHP, LMO se na različitim platformama može koristiti, a to se odvija ugodno preko normalnog servera. Kroz različita proširenja (Addons), LMO je sa vremenom postao raznovrstan.
-048=Sa ovim se skriptama mogu  i <strong>normalne lige</strong> različite sportske vrste, kao i <strong>pokalska natjecanja</strong> administrirati. Veliki broj različitih Addons (Dodaci) čine LMO <strong>kompletnim riješenjem</strong>, za sve <strong>koji žele administrirati sportske lige i prikazati ih javnosti.
+047=Ova skripta izvorno se temelji na Windows programu "LigaManager '98 Free" autora Franka Hollwitza. <strong>Liga Manager Online</strong> je znatno dograđena verzija tog programa. Napisan je u PHP-u i radi na gotovo svakom web poslužitelju, a upravlja se ugodno preko preglednika. Dodacima (addons) poput igre predviđanja, statistike igrača, newstickera, viewera i mini tablica može se fleksibilno proširiti.
+048=Pomoću LMO-a upravljate <strong>ligama</strong> i <strong>pokalnim natjecanjima</strong> različitih sportova te objavljujete tablice, rasporede i rezultate izravno na webu. Prikaz se prilagođava računaru, tabletu i pametnom telefonu.
 049=Ovaj skript stoji u GPL, sto znači da se može izmijenjivati i slobodno koristiti.<strong> Ali se nesmiju brisati ili mijenjati bilješke autorskog prava.
 050=<br><small><strong>LMO 3</strong> by Frank Hollwitz<br><strong>LMO 4</strong> by Rene Marth/LMO-Group</small>
 051=Dummy
