@@ -201,7 +201,7 @@ if ($file != '') {
         <input type="hidden" name="asnick" value="<?php echo htmlspecialchars($tipp_adminnick); ?>">
         <input type="hidden" name="asv" value="<?php echo htmlspecialchars($_SESSION['lmo_tipp_adm_token']); ?>"><?php
     } ?>
-        <table class="lmoInner" cellspacing="0" cellpadding="0" border="0">
+        <table class="lmoInner lmo-tippedit" cellspacing="0" cellpadding="0" border="0">
           <tr><?php
       if ($datum1[$st - 1] != '') {
           $datum = explode('.', $datum1[$st - 1]);

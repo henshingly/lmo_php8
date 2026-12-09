@@ -303,3 +303,32 @@
 .lmo-layout .lmo-nav-main wbr {
   display: none;
 }
+
+/* Tippspiel: tipper selection of the fever curve fits the screen */
+@media (max-width: 40em) {
+  .lmo-tippform {
+    width: 100%;
+    table-layout: fixed;
+  }
+  .lmo-tippform select,
+  .lmo-tippform input[type="submit"] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: 0.8em;
+  }
+}
+
+/* Tippspiel: tip entry table is a bit more compact on smartphones */
+@media (max-width: 40em) {
+  .lmo-layout .lmo-tippedit {
+    font-size: 0.82em;
+  }
+  .lmo-layout .lmo-tippedit input.lmo-formular-input[size="2"] {
+    width: 1.9em;
+  }
+  .lmo-layout .lmo-tippedit input[type="submit"] {
+    font-size: 1em;
+    padding: 0.2em 0.4em;
+  }
+}

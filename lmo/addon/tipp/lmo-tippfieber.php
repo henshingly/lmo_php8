@@ -48,7 +48,7 @@ if ($file != '' && $tipp_tippfieber == 1) {
   <input type="hidden" name="todo" value="fieber">
   <input type="hidden" name="file" value="<?php echo $file; ?>">
   <input type="hidden" name="save" value="1">
-  <table class="lmoInner" cellspacing="0" cellpadding="0" border="0">
+  <table class="lmoInner lmo-tippform" cellspacing="0" cellpadding="0" border="0">
     <tr>
       <th align="left"><?php echo $text['tipp'][164] . ' 1';?></th>
       <th align="left"><?php echo $text['tipp'][164] . ' 2';?></th>
