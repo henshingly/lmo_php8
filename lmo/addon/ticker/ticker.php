@@ -128,6 +128,6 @@ $ticker_formnumber = 't' . substr(md5(microtime()), 3, 4);
 $file = $file2;
 ?>
 
-            <div data-duration="<?php echo $ticker_geschwindigkeit;?>" class="marquee" style="width: <?php echo $ticker_breite;?>em; overflow: hidden; background-color: var(--bs-secondary-bg-subtle);"><?php echo $ticker_text;?></div>
+            <div data-duration="<?php echo $ticker_geschwindigkeit;?>" class="marquee" style="width: <?php echo $ticker_breite;?>em; max-width: 100%; box-sizing: border-box; overflow: hidden; background-color: var(--bs-secondary-bg-subtle);"><?php echo $ticker_text;?></div>
           </div>
         
