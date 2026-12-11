@@ -292,6 +292,12 @@
     background: #f4f5f7;
     border-radius: 3px;
   }
+  /* position arrows reach the corners of the icon: no rounded light background that cuts the tips */
+  .lmo-darkmode.lmoMain .lmoInner img[src*="lmo-tab"] {
+    background: transparent;
+    border-radius: 0;
+    filter: drop-shadow(0 0 0.5px #e2e5ea);
+  }
 }
 
 /* Menu entries wrap even if lmo-showmain2.php is older than the template (no <wbr> between the links) */
