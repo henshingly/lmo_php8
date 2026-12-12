@@ -236,6 +236,13 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
             }
             if (!isset($datf)) {
                 $datf = $defdateformat;
+            } elseif (strpos($datf, '%') !== false) {
+                // Old league files may store a strftime() format (e.g. "%a, %d.%m.%Y"); convert it to the date() syntax
+                $datf = strtr($datf, [
+                    '%%' => '\\%', '%a' => 'D', '%A' => 'l', '%d' => 'd', '%e' => 'j', '%m' => 'm',
+                    '%b' => 'M', '%B' => 'F', '%y' => 'y', '%Y' => 'Y', '%H' => 'H', '%I' => 'h',
+                    '%M' => 'i', '%S' => 's', '%p' => 'A', '%R' => 'H:i', '%T' => 'H:i:s', '%D' => 'm/d/y',
+                ]);
             }
             if (!isset($urlt)) {
                 $urlt = 1;
