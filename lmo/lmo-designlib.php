@@ -25,6 +25,12 @@
   * auch nach dem Loeschen des install-Ordners "Standardwerte" anbieten kann). */
 function lmo_design_defaults()
 {
+    return array_merge(lmo_design_light_defaults(), lmo_design_dark_defaults());
+}
+
+/** Standardwerte der hellen Darstellung */
+function lmo_design_light_defaults()
+{
     return [
         'main_background1' => '#dde0fF',
         'main_color1' => '#000',
@@ -114,6 +120,85 @@ function lmo_design_defaults()
         'formular_color2' => '#006',
         'formular_border2' => '2px outset #eee',
     ];
+}
+
+
+/** Standardwerte der dunklen Darstellung (Dark Mode, Templates mit der Klasse lmo-darkmode).
+  * Die Tabellen- und Turnierfarben sind leer: dann gelten die Farben der hellen Darstellung. */
+function lmo_design_dark_defaults()
+{
+    $d = [
+        'dark_main_background1' => '#14171c',
+        'dark_main_color1' => '#e2e5ea',
+        'dark_line_color1' => '#3a4150',
+        'dark_head_background1' => '#1f3a5f',
+        'dark_head_color1' => '#f2f5fa',
+        'dark_th_background1' => '#26324a',
+        'dark_th_color1' => '#f2f5fa',
+        'dark_link_color1' => '#8ab4f8',
+        'dark_form_background1' => '#1d222b',
+        'dark_form_color1' => '#e2e5ea',
+        'dark_icon_background1' => '#f4f5f7',
+    ];
+    for ($i = 1; $i <= 8; $i++) {
+        $d['dark_tabelle_background' . $i] = '';
+        $d['dark_tabelle_color' . $i] = '';
+    }
+    for ($i = 1; $i <= 2; $i++) {
+        $d['dark_turnier_background' . $i] = '';
+        $d['dark_turnier_color' . $i] = '';
+    }
+    return $d;
+}
+
+/** Stylesheet der dunklen Darstellung aus den Werten $lmo_dark_* (Designeditor, Reiter "Dunkel").
+  * Gilt nur fuer Templates mit der Klasse lmo-darkmode am Element .lmoMain:
+  * automatisch nach der Systemeinstellung (ausser bei lmo-theme-light) und erzwungen bei lmo-theme-dark. */
+function lmo_design_dark_css()
+{
+    $d = lmo_design_dark_defaults();
+    $v = function ($k) use ($d) {
+        $x = $GLOBALS['lmo_' . $k] ?? null;
+        return is_string($x) && lmo_design_valid($k, $x) ? $x : $d[$k];
+    };
+    $bg = $v('dark_main_background1');
+    $fg = $v('dark_main_color1');
+    $line = $v('dark_line_color1');
+    $link = $v('dark_link_color1');
+    $block = function ($s) use ($v, $bg, $fg, $line, $link) {
+        $o = "$s,\n$s .lmoMiddle,\n$s .lmoMenu,\n$s .lmoSubmenu,\n$s .lmoInner,\n$s .lmoFooter {\n  background: $bg;\n  color: $fg;\n  border-color: $line;\n}\n";
+        $o .= "$s h1,\n$s .lmoMiddle h1 {\n  background: " . $v('dark_head_background1') . ";\n  color: " . $v('dark_head_color1') . ";\n}\n";
+        $o .= "$s .lmoInner th,\n$s .lmoInner th a,\n$s .lmoInner caption {\n  background: " . $v('dark_th_background1') . ";\n  color: " . $v('dark_th_color1') . ";\n}\n";
+        $o .= "$s a,\n$s .lmoMiddle a,\n$s .lmoMenu a,\n$s .lmoSubmenu a,\n$s .lmoInner a,\n$s .lmoFooter a {\n  background: transparent;\n  color: $link;\n}\n";
+        $o .= "$s a:hover,\n$s .lmoMiddle a:hover,\n$s .lmoMenu a:hover,\n$s .lmoSubmenu a:hover,\n$s .lmoInner a:hover,\n$s .lmoFooter a:hover {\n  background: $link;\n  color: $bg;\n}\n";
+        $o .= "/* coloured table rows keep their own colours and link colour */\n";
+        $o .= "$s [class^=\"lmoTabelle\"] a,\n$s [class^=\"lmoTurnier\"] a,\n$s .lmoBackMarkierung a {\n  background: transparent;\n  color: inherit;\n}\n";
+        $o .= "$s .lmoKreuz td,\n$s .lmoKreuz th,\n$s .lmoKalender td,\n$s .lmoKalender th {\n  border-color: $line;\n}\n";
+        $o .= "$s .lmo-formular-input,\n$s input,\n$s select,\n$s textarea {\n  background: " . $v('dark_form_background1') . ";\n  color: " . $v('dark_form_color1') . ";\n  border: 1px solid $line;\n}\n";
+        $o .= "/* black team icons / charts stay readable on the dark background */\n";
+        $o .= "$s .lmoInner img,\n$s canvas {\n  background: " . $v('dark_icon_background1') . ";\n  border-radius: 3px;\n}\n";
+        $o .= "/* position arrows reach the corners of the icon: no rounded background that cuts the tips */\n";
+        $o .= "$s .lmoInner img[src*=\"lmo-tab\"] {\n  background: transparent;\n  border-radius: 0;\n  filter: drop-shadow(0 0 0.5px $fg);\n}\n";
+        $rows = [];
+        $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz'];
+        foreach ($cls as $i => $c) {
+            $rows['.lmoTabelle' . $c] = ['dark_tabelle_background' . $i, 'dark_tabelle_color' . $i];
+        }
+        $rows['.lmoTurnierSieger'] = ['dark_turnier_background1', 'dark_turnier_color1'];
+        $rows['.lmoTurnierVerlierer'] = ['dark_turnier_background2', 'dark_turnier_color2'];
+        foreach ($rows as $sel => $keys) {
+            $b = $v($keys[0]);
+            $c = $v($keys[1]);
+            if ($b !== '' || $c !== '') {
+                $o .= "$s $sel {\n" . ($b !== '' ? "  background: $b;\n" : '') . ($c !== '' ? "  color: $c;\n" : '') . "}\n";
+            }
+        }
+        return $o;
+    };
+    $css = "\n/* Dark mode colours (design editor, tab Dark) */\n";
+    $css .= "@media (prefers-color-scheme: dark) {\n" . preg_replace('/^(?=.)/m', '  ', $block('.lmo-darkmode.lmoMain:not(.lmo-theme-light)')) . "}\n";
+    $css .= "/* forced dark, independent of the system setting */\n" . $block('.lmo-darkmode.lmoMain.lmo-theme-dark');
+    return $css;
 }
 
 /** Namen aller Designvariablen (ohne Praefix "lmo_") */
@@ -269,6 +354,23 @@ function lmo_design_groups()
         ['c', ['formular_background2', 'formular_color2'], $text[449] . ': ' . $bgfg],
         ['t', 'formular_border2', 25, 25, $text[449] . ': ' . $border],
     ]];
+    $dk = $text['design'];
+    $g['dark'] = ['title' => $dk[60], 'rows' => [
+        ['h', $dk[61]],
+        ['c', ['dark_main_background1', 'dark_main_color1'], $dk[62] . ': ' . $bgfg],
+        ['c', ['dark_line_color1'], $dk[63] . ': ' . $fg],
+        ['c', ['dark_head_background1', 'dark_head_color1'], $dk[64] . ': ' . $bgfg],
+        ['c', ['dark_th_background1', 'dark_th_color1'], $dk[65] . ': ' . $bgfg],
+        ['c', ['dark_link_color1'], $dk[66] . ': ' . $fg],
+        ['c', ['dark_form_background1', 'dark_form_color1'], $text[462] . ': ' . $bgfg],
+        ['c', ['dark_icon_background1'], $dk[67] . ': ' . $bg],
+        ['h', $dk[68]],
+    ]];
+    foreach ([1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458] as $i => $t) {
+        $g['dark']['rows'][] = ['c', ['dark_tabelle_background' . $i, 'dark_tabelle_color' . $i], $text[$t]];
+    }
+    $g['dark']['rows'][] = ['c', ['dark_turnier_background1', 'dark_turnier_color1'], $text[459] . ': ' . $text[460]];
+    $g['dark']['rows'][] = ['c', ['dark_turnier_background2', 'dark_turnier_color2'], $text[459] . ': ' . $text[461]];
     return $g;
 }
 
@@ -303,5 +405,27 @@ function lmo_design_hotspots()
         $h[] = [$q . ' .lmoMenu', $p, $p . '_background4', $text[$t] . ': ' . $text[539]];
         $h[] = [$q, $p, $p . '_background1', $text[$t]];
     }
+    return $h;
+}
+
+/** Klickbare Bereiche der Vorschau in der dunklen Ansicht (Reiter "Dunkel") */
+function lmo_design_dark_hotspots()
+{
+    global $text;
+    $dk = $text['design'];
+    $h = [];
+    $names = [1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458];
+    $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz'];
+    foreach ($cls as $i => $c) {
+        $h[] = ['.lmoTabelle' . $c, 'dark', 'dark_tabelle_background' . $i, $dk[60] . ': ' . $text[$names[$i]]];
+    }
+    $h[] = ['.lmoTurnierSieger', 'dark', 'dark_turnier_background1', $dk[60] . ': ' . $text[460]];
+    $h[] = ['.lmoTurnierVerlierer', 'dark', 'dark_turnier_background2', $dk[60] . ': ' . $text[461]];
+    $h[] = ['.lmo-formular-button, .lmo-formular-input, input, select, textarea', 'dark', 'dark_form_background1', $dk[60] . ': ' . $text[462]];
+    $h[] = ['.lmoInner img, canvas', 'dark', 'dark_icon_background1', $dk[60] . ': ' . $dk[67]];
+    $h[] = ['.lmoInner th, .lmoInner caption', 'dark', 'dark_th_background1', $dk[60] . ': ' . $dk[65]];
+    $h[] = ['.lmoMain a', 'dark', 'dark_link_color1', $dk[60] . ': ' . $dk[66]];
+    $h[] = ['h1', 'dark', 'dark_head_background1', $dk[60] . ': ' . $dk[64]];
+    $h[] = ['.lmoMain', 'dark', 'dark_main_background1', $dk[60] . ': ' . $dk[62]];
     return $h;
 }

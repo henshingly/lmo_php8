@@ -334,4 +334,6 @@ th.bottom {
     height: 500px;
 }
 <?php
+require_once(__DIR__ . '/lmo-designlib.php');
+echo lmo_design_dark_css();    // Farben der dunklen Darstellung aus dem Designeditor (Reiter Dunkel)
 @include(PATH_TO_TEMPLATEDIR . '/style.css');?>

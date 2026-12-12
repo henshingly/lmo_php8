@@ -128,10 +128,25 @@
       .catch(function () { cssFailed = true; say(C.msg.css_error, true); });
   }
 
+  /* ---------- Ansicht der Vorschau: hell oder dunkel ---------- */
+  function darkView() { var t = $('lmo-de-theme'); return !!t && t.value === 'dark'; }
+  function applyTheme() {
+    var doc;
+    try { doc = frame && frame.contentDocument; } catch (e) { doc = null; }
+    if (!doc || !doc.body) { return; }
+    var dark = darkView();
+    Array.prototype.forEach.call(doc.querySelectorAll('.lmoMain'), function (m) {
+      m.classList.remove('lmo-theme-auto', 'lmo-theme-light', 'lmo-theme-dark');
+      m.classList.add(dark ? 'lmo-theme-dark' : 'lmo-theme-light');
+      if (dark) { m.classList.add('lmo-darkmode'); }
+    });
+  }
+
   function matchHot(el) {
+    var list = darkView() && C.hotspotsDark ? C.hotspotsDark.concat(C.hotspots) : C.hotspots;
     for (; el && el.nodeType === 1; el = el.parentElement) {
-      for (var i = 0; i < C.hotspots.length; i++) {
-        var h = C.hotspots[i];
+      for (var i = 0; i < list.length; i++) {
+        var h = list[i];
         try { if (el.matches(h.sel)) { return { el: el, h: h }; } } catch (e) { /* ungueltiger Selektor */ }
       }
     }
@@ -450,9 +465,17 @@
       if (wd) { wd.addEventListener('change', function () { frame.style.width = wd.value; }); }
       lg.addEventListener('change', loadPreview);
       vw.addEventListener('change', loadPreview);
+      var th = $('lmo-de-theme');
+      if (th) {
+        th.addEventListener('change', function () {
+          applyTheme();
+          if (th.value === 'dark') { showGroup('dark'); }
+        });
+      }
       frame.addEventListener('load', function () {
         if (!frame.contentDocument || !frame.contentDocument.body || frame.src === 'about:blank') { return; }
         attachHotspots();
+        applyTheme();
         say(C.msg.ready);
         schedule(0);
       });

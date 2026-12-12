@@ -53,3 +53,15 @@
 057=Smartphone (390 px)
 058=Beliebige Farbe mit dem Farbwähler des Browsers wählen
 059=Hex-Farbwert eingeben, z.B. #1b6b2f
+060=Dunkel
+061=Dark Mode (nur bei Templates mit der Klasse lmo-darkmode, siehe Optionen)
+062=Außenbereich, Menü, Mitte und Innenbereich
+063=Rahmen und Linien
+064=Überschrift
+065=Tabellenkopf und Titelzeilen
+066=Links
+067=Teamicons und Diagramme (Hintergrund)
+068=Tabellen- und Turnierfarben (leer = Farbe der hellen Darstellung)
+069=Ansicht
+070=Hell
+071=Dunkel

@@ -35,6 +35,15 @@ foreach (['small' => 16, 'middle' => 32, 'big' => 64] as $svg_size => $svg_defau
         ${'svg_height_' . $svg_size} = $svg_default;
     }
 }
+// Farben der dunklen Darstellung (Designeditor, Reiter Dunkel)
+require_once(__DIR__ . '/lmo-designlib.php');
+foreach (lmo_design_dark_defaults() as $dark_key => $dark_value) {
+    if (!isset($cfgarray['lmo_' . $dark_key])) {
+        $cfgarray['lmo_' . $dark_key] = $dark_value;
+        ${'lmo_' . $dark_key} = $dark_value;
+    }
+}
+unset($dark_key, $dark_value);
 if (!isset($cfgarray['darkmode_enabled'])) {
     $cfgarray['darkmode_enabled'] = 0;      // 1 = Templates mit Dark Mode (lmo-darkmode*.tpl.php) statt der Standard-Templates
     $darkmode_enabled = 0;

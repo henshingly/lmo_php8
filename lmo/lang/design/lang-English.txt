@@ -53,3 +53,15 @@
 057=Smartphone (390 px)
 058=Pick any color with the browser's color picker
 059=Enter a hex color, e.g. #1b6b2f
+060=Dark
+061=Dark mode (only for templates with the class lmo-darkmode, see options)
+062=Outer area, menu, middle and inner area
+063=Borders and lines
+064=Heading
+065=Table header and title rows
+066=Links
+067=Team icons and charts (background)
+068=Table and tournament colors (empty = color of the light view)
+069=View
+070=Light
+071=Dark

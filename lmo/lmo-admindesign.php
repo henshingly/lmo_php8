@@ -57,10 +57,15 @@ $de_hot = [];
 foreach (lmo_design_hotspots() as $h) {
     $de_hot[] = ['sel' => $h[0], 'group' => $h[1], 'field' => $h[2], 'label' => $h[3]];
 }
+$de_hotd = [];
+foreach (lmo_design_dark_hotspots() as $h) {
+    $de_hotd[] = ['sel' => $h[0], 'group' => $h[1], 'field' => $h[2], 'label' => $h[3]];
+}
 $de_cfg = [
     'groups' => $gkeys,
     'defaults' => lmo_design_defaults(),
     'hotspots' => $de_hot,
+    'hotspotsDark' => $de_hotd,
     'css' => 'lmo-designcss.php',
     'store' => 'lmo-designstore.php',
     'token' => $_SESSION['lmo_de_token'],
@@ -266,6 +271,12 @@ foreach ($gkeys as $i => $gk) { ?>
 <?php foreach ($de_views as $v => $name) { ?>
                       <option value="<?php echo $v; ?>"><?php echo $name; ?></option>
 <?php } ?>
+                    </select>
+                  </label>
+                  <label><?php echo $text['design'][69]; ?>
+                    <select id="lmo-de-theme">
+                      <option value="light"><?php echo $text['design'][70]; ?></option>
+                      <option value="dark"><?php echo $text['design'][71]; ?></option>
                     </select>
                   </label>
                   <label><?php echo $text['design'][52]; ?>
