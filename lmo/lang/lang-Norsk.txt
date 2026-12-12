@@ -670,3 +670,13 @@
 5017=Liten
 5018=Middels
 5019=Stor
+5020=Dark mode
+5021=Switches the output from the standard templates to the templates with dark mode (lmo-darkmode.tpl.php, lmo-darkmode-komplett.tpl.php). A template set in the embedding page (LMO_TEMPLATE) and league templates take precedence.
+5022=Enable dark mode
+5023=Applies as long as a visitor has not made a choice.
+5024=Automatic (system setting)
+5025=Light
+5026=Dark
+5027=Appearance
+5028=Default appearance
+5029=Show switch to visitors (header, behind "Info")

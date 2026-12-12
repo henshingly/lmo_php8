@@ -149,6 +149,12 @@ if ($save == 1) {
                 ${'svg_height_' . $svg_size} = ($svg_value >= 1 && $svg_value <= 1000) ? $svg_value : $svg_default;
                 $cfgarray['svg_height_' . $svg_size] = ${'svg_height_' . $svg_size};
             }
+            $darkmode_enabled = isset($_POST['xdarkmode_enabled']) ? 1 : 0;
+            $cfgarray['darkmode_enabled'] = $darkmode_enabled;
+            $darkmode_switch = isset($_POST['xdarkmode_switch']) ? 1 : 0;
+            $cfgarray['darkmode_switch'] = $darkmode_switch;
+            $darkmode_default = (isset($_POST['xdarkmode_default']) && in_array($_POST['xdarkmode_default'], ['auto', 'light', 'dark'], true)) ? $_POST['xdarkmode_default'] : 'auto';
+            $cfgarray['darkmode_default'] = $darkmode_default;
             break;
     }
     require(PATH_TO_LMO . '/lmo-savecfg.php');
@@ -528,6 +534,29 @@ if ($show == 0) {?>
     foreach (['small' => 5017, 'middle' => 5018, 'big' => 5019] as $svg_size => $svg_label) {
         echo htmlspecialchars($text[$svg_label]) . ' <input type="text" class="lmo-formular-input" name="xsvg_height_' . $svg_size . '" size="3" maxlength="4" value="' . (int) ${'svg_height_' . $svg_size} . '" onChange="dolmoedit()">&nbsp;&nbsp;';
     } ?></td>
+                </tr>
+                <tr>
+                  <td class="nobr" align="right"><acronym title="<?php echo $text[5021]; ?>"><?php echo $text[5020]; ?></acronym></td>
+                  <td class="nobr" colspan="4"><input type="checkbox" class="lmo-formular-input" name="xdarkmode_enabled" onChange="dolmoedit()"<?php if ($darkmode_enabled == 1) {
+                      echo ' checked';
+                  }?>>&nbsp;<?php echo $text[5022]; ?></td>
+                </tr>
+                <tr>
+                  <td>&nbsp;</td>
+                  <td class="nobr" colspan="4"><input type="checkbox" class="lmo-formular-input" name="xdarkmode_switch" onChange="dolmoedit()"<?php if ($darkmode_switch == 1) {
+                      echo ' checked';
+                  }?>>&nbsp;<?php echo $text[5029]; ?></td>
+                </tr>
+                <tr>
+                  <td class="nobr" align="right"><acronym title="<?php echo $text[5023]; ?>"><?php echo $text[5028]; ?></acronym></td>
+                  <td class="nobr" colspan="4">
+                    <select class="lmo-formular-input" name="xdarkmode_default" onchange="dolmoedit()">
+<?php
+    foreach (['auto' => 5024, 'light' => 5025, 'dark' => 5026] as $darkmode_value => $darkmode_label) {
+        echo '                      <option value="' . $darkmode_value . '"' . ($darkmode_default == $darkmode_value ? ' selected' : '') . '>' . htmlspecialchars($text[$darkmode_label]) . '</option>' . "\n";
+    } ?>
+                    </select>
+                  </td>
                 </tr>
 <?php
 } elseif ($show == 3) {?>

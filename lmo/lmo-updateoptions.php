@@ -35,6 +35,18 @@ foreach (['small' => 16, 'middle' => 32, 'big' => 64] as $svg_size => $svg_defau
         ${'svg_height_' . $svg_size} = $svg_default;
     }
 }
+if (!isset($cfgarray['darkmode_enabled'])) {
+    $cfgarray['darkmode_enabled'] = 0;      // 1 = Templates mit Dark Mode (lmo-darkmode*.tpl.php) statt der Standard-Templates
+    $darkmode_enabled = 0;
+}
+if (!isset($cfgarray['darkmode_switch'])) {
+    $cfgarray['darkmode_switch'] = 1;       // Schalter für Hell/Dunkel im Kopfbereich anzeigen (Templates mit lmo-darkmode)
+    $darkmode_switch = 1;
+}
+if (!isset($cfgarray['darkmode_default'])) {
+    $cfgarray['darkmode_default'] = 'auto'; // Standard-Darstellung: auto (Systemeinstellung), light oder dark
+    $darkmode_default = 'auto';
+}
 if (isset($cfgarray['einhinrueck'])) {
     unset($cfgarray['einhinrueck']);
 }

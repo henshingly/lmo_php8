@@ -87,11 +87,17 @@ if (!defined('LMO_TEMPLATE')) {
 
 // Wenn ein Template der Form [liganame].tpl.php existiert, wird dieses benutzt. Das ermöglicht
 // die Nutzung verschiedener Templates für unterschiedliche Ligen
+$lmo_template = LMO_TEMPLATE;
+// Option "Dark Mode aktivieren": die Standard-Templates werden durch die Templates mit Dark Mode ersetzt.
+// Ein selbst gesetztes LMO_TEMPLATE oder ein Liga-Template hat Vorrang.
+if (!empty($darkmode_enabled)) {
+    $lmo_template = strtr($lmo_template, ['lmo-standard.tpl.php' => 'lmo-darkmode.tpl.php', 'lmo-standard-komplett.tpl.php' => 'lmo-darkmode-komplett.tpl.php']);
+}
 $template = new HTML_Template_IT(PATH_TO_TEMPLATEDIR);
 if (file_exists(PATH_TO_TEMPLATEDIR . '/' . basename($file) . '.tpl.php')) {
     $template->loadTemplatefile(basename($file) . '.tpl.php');
 } else {
-    $template->loadTemplatefile(LMO_TEMPLATE);
+    $template->loadTemplatefile($lmo_template);
 }
 
 // Titel
@@ -414,6 +420,27 @@ $template->setVariable('Stylesheet', $output_stylesheet);
 $template->setVariable('Javascript', $output_javascript);
 $template->setVariable('Newsticker', $output_newsticker);  // Ticker-Addon
 $template->setVariable('Tippspiel', lmo_menu_wrap($output_tippspiel));    // Tippspiel-Addon
+// Hell/Dunkel-Schalter (nur in Templates mit der Klasse lmo-darkmode und den Platzhaltern Themeklasse/Themeschalter)
+$lmo_theme_switch = !isset($darkmode_switch) || (int)$darkmode_switch === 1;
+$lmo_theme = (isset($darkmode_default) && in_array($darkmode_default, ['auto', 'light', 'dark'], true)) ? $darkmode_default : 'auto';
+if ($lmo_theme_switch && isset($_COOKIE['lmo_theme']) && in_array($_COOKIE['lmo_theme'], ['auto', 'light', 'dark'], true)) {
+    $lmo_theme = $_COOKIE['lmo_theme'];
+}
+$output_themeschalter = '';
+if ($lmo_theme_switch) {
+    $lmo_theme_titles = ['auto' => $text[5024], 'light' => $text[5025], 'dark' => $text[5026]];
+    $output_themeschalter = '<span class="lmo-theme-switch"><button type="button" class="lmo-theme-btn" id="lmo-theme-btn"></button></span>'
+        . '<script>(function(){var m=document.querySelector(".lmoMain.lmo-darkmode"),b=document.getElementById("lmo-theme-btn");if(!m||!b){return;}'
+        . 'var order=["auto","light","dark"],icons={auto:"◐",light:"☀",dark:"☾"},titles=' . json_encode($lmo_theme_titles, JSON_UNESCAPED_UNICODE) . ','
+        . 'label=' . json_encode($text[5027], JSON_UNESCAPED_UNICODE) . ',cur=' . json_encode($lmo_theme) . ';'
+        . 'var c=document.cookie.match(/(?:^|; )lmo_theme=(auto|light|dark)/);if(c){cur=c[1];}'
+        . 'function apply(){m.classList.remove("lmo-theme-auto","lmo-theme-light","lmo-theme-dark");m.classList.add("lmo-theme-"+cur);'
+        . 'b.textContent=icons[cur];b.title=label+": "+titles[cur];b.setAttribute("aria-label",b.title);}'
+        . 'b.addEventListener("click",function(){cur=order[(order.indexOf(cur)+1)%3];'
+        . 'document.cookie="lmo_theme="+cur+"; path=/; max-age=31536000; SameSite=Lax";apply();});apply();})();</script>';
+}
+$template->setVariable('Themeklasse', 'lmo-theme-' . $lmo_theme);
+$template->setVariable('Themeschalter', $output_themeschalter);
 $template->show();
 
 ?>

@@ -8,14 +8,14 @@
 <!--Stylesheet-->
 </head>
 <body>
-<div class="lmoMain lmo-layout lmo-darkmode">
+<div class="lmoMain lmo-layout lmo-darkmode <!--Themeklasse-->">
   <header class="lmo-header">
     <h1><!--Titel--></h1>
     <div class="lmo-ticker"><!--Newsticker--></div>
   </header>
   <nav class="lmoMenu lmo-nav">
     <div class="lmo-nav-main"><!--Kalender--><!--Ergebnisse--><!--Tabelle--><!--Spielplan--><!--Kreuztabelle--><!--Fieberkurve--><!--Ligastatistik--><!--Spielerstatistik--><!--Tippspiel--></div>
-    <div class="lmo-nav-info"><!--Info--></div>
+    <div class="lmo-nav-info"><!--Info--><!--Themeschalter--></div>
   </nav>
   <main class="lmo-content"><!--Hauptteil--></main>
   <div class="lmo-savehtml"><!--Savehtml--></div>

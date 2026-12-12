@@ -111,3 +111,6 @@ timezone=Europe/Berlin
 svg_height_small=16
 svg_height_middle=32
 svg_height_big=64
+darkmode_enabled=0
+darkmode_switch=1
+darkmode_default=auto

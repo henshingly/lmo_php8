@@ -220,84 +220,181 @@
 }
 
 /* Dark mode (opt-in).
-   Add the class "lmo-darkmode" to the .lmoMain element of the template to follow the
-   visitor's system setting (prefers-color-scheme: dark), e.g.
-   class="lmoMain lmo-layout lmo-darkmode". Without that class nothing changes.
+   Add the class "lmo-darkmode" to the .lmoMain element of the template, e.g.
+   class="lmoMain lmo-layout lmo-darkmode <!--Themeklasse-->". Without the class nothing changes.
+   The class lmo-theme-auto (default) follows the visitor's system setting (prefers-color-scheme: dark),
+   lmo-theme-light always shows the light and lmo-theme-dark always the dark scheme. The classes are set
+   from the admin default and the visitor's switch (cookie lmo_theme, <!--Themeschalter-->).
    The colours chosen in the design editor are kept for the table rows
    (champion, relegation, ...), everything else gets a dark scheme. */
+/* automatic (system setting) and not forced to light */
 @media (prefers-color-scheme: dark) {
-  .lmo-darkmode.lmoMain,
-  .lmo-darkmode.lmoMain .lmoMiddle,
-  .lmo-darkmode.lmoMain .lmoMenu,
-  .lmo-darkmode.lmoMain .lmoSubmenu,
-  .lmo-darkmode.lmoMain .lmoInner,
-  .lmo-darkmode.lmoMain .lmoFooter {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light),
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoMiddle,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoMenu,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoSubmenu,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoInner,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoFooter {
     background: #14171c;
     color: #e2e5ea;
     border-color: #3a4150;
   }
-  .lmo-darkmode.lmoMain h1,
-  .lmo-darkmode.lmoMain .lmoMiddle h1 {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) h1,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoMiddle h1 {
     background: #1f3a5f;
     color: #f2f5fa;
   }
-  .lmo-darkmode.lmoMain .lmoInner th,
-  .lmo-darkmode.lmoMain .lmoInner th a,
-  .lmo-darkmode.lmoMain .lmoInner caption {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoInner th,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoInner th a,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoInner caption {
     background: #26324a;
     color: #f2f5fa;
   }
-  .lmo-darkmode.lmoMain a,
-  .lmo-darkmode.lmoMain .lmoMiddle a,
-  .lmo-darkmode.lmoMain .lmoMenu a,
-  .lmo-darkmode.lmoMain .lmoSubmenu a,
-  .lmo-darkmode.lmoMain .lmoInner a,
-  .lmo-darkmode.lmoMain .lmoFooter a {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) a,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoMiddle a,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoMenu a,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoSubmenu a,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoInner a,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoFooter a {
     background: transparent;
     color: #8ab4f8;
   }
-  .lmo-darkmode.lmoMain a:hover,
-  .lmo-darkmode.lmoMain .lmoMiddle a:hover,
-  .lmo-darkmode.lmoMain .lmoMenu a:hover,
-  .lmo-darkmode.lmoMain .lmoSubmenu a:hover,
-  .lmo-darkmode.lmoMain .lmoInner a:hover,
-  .lmo-darkmode.lmoMain .lmoFooter a:hover {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) a:hover,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoMiddle a:hover,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoMenu a:hover,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoSubmenu a:hover,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoInner a:hover,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoFooter a:hover {
     background: #8ab4f8;
     color: #14171c;
   }
   /* coloured table rows keep the design editor colours and their link colour */
-  .lmo-darkmode.lmoMain [class^="lmoTabelle"] a,
-  .lmo-darkmode.lmoMain [class^="lmoTurnier"] a,
-  .lmo-darkmode.lmoMain .lmoBackMarkierung a {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) [class^="lmoTabelle"] a,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) [class^="lmoTurnier"] a,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoBackMarkierung a {
     background: transparent;
     color: inherit;
   }
-  .lmo-darkmode.lmoMain .lmoKreuz td,
-  .lmo-darkmode.lmoMain .lmoKreuz th,
-  .lmo-darkmode.lmoMain .lmoKalender td,
-  .lmo-darkmode.lmoMain .lmoKalender th {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoKreuz td,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoKreuz th,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoKalender td,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoKalender th {
     border-color: #3a4150;
   }
-  .lmo-darkmode.lmoMain .lmo-formular-input,
-  .lmo-darkmode.lmoMain input,
-  .lmo-darkmode.lmoMain select,
-  .lmo-darkmode.lmoMain textarea {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmo-formular-input,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) input,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) select,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) textarea {
     background: #1d222b;
     color: #e2e5ea;
     border: 1px solid #3a4150;
   }
   /* black team icons / charts stay readable on the dark background */
-  .lmo-darkmode.lmoMain .lmoInner img,
-  .lmo-darkmode.lmoMain canvas {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoInner img,
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) canvas {
     background: #f4f5f7;
     border-radius: 3px;
   }
   /* position arrows reach the corners of the icon: no rounded light background that cuts the tips */
-  .lmo-darkmode.lmoMain .lmoInner img[src*="lmo-tab"] {
+  .lmo-darkmode.lmoMain:not(.lmo-theme-light) .lmoInner img[src*="lmo-tab"] {
     background: transparent;
     border-radius: 0;
     filter: drop-shadow(0 0 0.5px #e2e5ea);
   }
+}
+
+/* forced dark, independent of the system setting */
+.lmo-darkmode.lmoMain.lmo-theme-dark,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoMiddle,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoMenu,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoSubmenu,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoInner,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoFooter {
+  background: #14171c;
+  color: #e2e5ea;
+  border-color: #3a4150;
+}
+.lmo-darkmode.lmoMain.lmo-theme-dark h1,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoMiddle h1 {
+  background: #1f3a5f;
+  color: #f2f5fa;
+}
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoInner th,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoInner th a,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoInner caption {
+  background: #26324a;
+  color: #f2f5fa;
+}
+.lmo-darkmode.lmoMain.lmo-theme-dark a,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoMiddle a,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoMenu a,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoSubmenu a,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoInner a,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoFooter a {
+  background: transparent;
+  color: #8ab4f8;
+}
+.lmo-darkmode.lmoMain.lmo-theme-dark a:hover,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoMiddle a:hover,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoMenu a:hover,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoSubmenu a:hover,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoInner a:hover,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoFooter a:hover {
+  background: #8ab4f8;
+  color: #14171c;
+}
+/* coloured table rows keep the design editor colours and their link colour */
+.lmo-darkmode.lmoMain.lmo-theme-dark [class^="lmoTabelle"] a,
+.lmo-darkmode.lmoMain.lmo-theme-dark [class^="lmoTurnier"] a,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoBackMarkierung a {
+  background: transparent;
+  color: inherit;
+}
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoKreuz td,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoKreuz th,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoKalender td,
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoKalender th {
+  border-color: #3a4150;
+}
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmo-formular-input,
+.lmo-darkmode.lmoMain.lmo-theme-dark input,
+.lmo-darkmode.lmoMain.lmo-theme-dark select,
+.lmo-darkmode.lmoMain.lmo-theme-dark textarea {
+  background: #1d222b;
+  color: #e2e5ea;
+  border: 1px solid #3a4150;
+}
+/* black team icons / charts stay readable on the dark background */
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoInner img,
+.lmo-darkmode.lmoMain.lmo-theme-dark canvas {
+  background: #f4f5f7;
+  border-radius: 3px;
+}
+/* position arrows reach the corners of the icon: no rounded light background that cuts the tips */
+.lmo-darkmode.lmoMain.lmo-theme-dark .lmoInner img[src*="lmo-tab"] {
+  background: transparent;
+  border-radius: 0;
+  filter: drop-shadow(0 0 0.5px #e2e5ea);
+}
+
+/* Light/dark switch in the header, behind the Info link */
+.lmo-theme-switch {
+  display: inline-block;
+  margin-left: 0.6em;
+}
+.lmo-theme-btn {
+  font: inherit;
+  line-height: 1;
+  padding: 0.15em 0.5em;
+  border: 1px solid currentColor;
+  border-radius: 1em;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.lmo-theme-btn:hover,
+.lmo-theme-btn:focus {
+  opacity: 0.75;
 }
 
 /* Menu entries wrap even if lmo-showmain2.php is older than the template (no <wbr> between the links) */

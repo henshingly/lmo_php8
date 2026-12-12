@@ -670,3 +670,13 @@
 5017=Klein
 5018=Mittel
 5019=Groß
+5020=Dark Mode
+5021=Schaltet die Ausgabe von den Standard-Templates auf die Templates mit Dark Mode um (lmo-darkmode.tpl.php, lmo-darkmode-komplett.tpl.php). Ein in der Einbindung gesetztes Template (LMO_TEMPLATE) und Liga-Templates haben Vorrang.
+5022=Dark Mode aktivieren
+5023=Gilt, solange ein Besucher noch keine eigene Auswahl getroffen hat.
+5024=Automatisch (Systemeinstellung)
+5025=Hell
+5026=Dunkel
+5027=Darstellung
+5028=Standard-Darstellung
+5029=Schalter für Besucher anzeigen (Kopfbereich, hinter "Info")
