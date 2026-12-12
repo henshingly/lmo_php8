@@ -886,7 +886,8 @@ if ($lmo_install_step == 5) {
         <div class="w3cbutton3">
         <a href="<?php echo $_SERVER['PHP_SELF'];?>"><span class="w3c">RE</span>
         <span class="spec">START</span></a></div>
-         © René Marth/<a href="https://www.liga-manager-online.de/">LMO Group</a>
+         © René Marth/LMO Group<br>
+         <a href="https://www.liga-manager-online.org/lmo/" target="_blank" rel="noopener">Henshingly</a>
     </div>
     </body>
 </html>
