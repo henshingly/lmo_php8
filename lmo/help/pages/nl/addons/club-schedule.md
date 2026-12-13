@@ -28,7 +28,7 @@ De Clubschema-add-on maakt uit alle LMO-competities een totaalschema van je club
 ## 1. Systeemeisen
 
 - Een werkende LMO vanaf versie 4.2.0 (PHP 8). De integratie in de beheerinterface is al onderdeel van LMO, handmatige wijzigingen in LMO-bestanden zijn niet meer nodig.
-- Voor de PDF-export wordt de in LMO opgenomen PDF-klassenbibliotheek gebruikt (Classlib met de PDF-class van [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)).
+- Voor de PDF-export is de PDF-klassenbibliotheek nodig (`addon/classlib/classes/pdf` met de PDF-class van [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)). Ze maakt geen deel uit van de LMO-kern, maar wordt met de PDF-add-on geïnstalleerd.
 
 ---
 
