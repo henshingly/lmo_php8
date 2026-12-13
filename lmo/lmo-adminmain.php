@@ -184,7 +184,7 @@ if ($action == 'admin') {
         echo '      <a href="' . $adda . 'update" onclick="return chklmolink();" class="lmopUpdate" title="' . $text[590] . '">' . $text[593] . '</a>' . "\n";
         echo '&nbsp;' . "\n";
     }
-    echo '      <a href="' . URL_TO_LMO . '/help/index.html" target="_blank" title="' . $text[313] . '">' . $text[312] . '</a>' . "\n";
+    echo '      <a href="https://liga-manager-online.github.io/" target="_blank" title="' . $text[313] . '">' . $text[312] . '</a>' . "\n";
     echo '      <a href="' . $adda . 'logout" onclick="return chklmolink();" title="' . $text[89] . '">' . $text[88] . '</a>&nbsp;' . "\n";
     ?>
     </td>

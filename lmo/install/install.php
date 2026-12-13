@@ -849,7 +849,7 @@ if ($lmo_install_step == 4) {
                 <input type="hidden" name="lmo_cleanup" value="<?php echo htmlspecialchars($_SESSION['lmo_cleanup_token']);?>">
                 <input type="submit" value="<?php echo $lang[$userlang]['CLEAN_BUTTON'];?>">
             </form></dd>
-        <dd><?php echo sprintf($lang[$userlang]['STEP4_TEXT4'], $u . '/lmo.php', $u . '/lmo.php', $u . '/lmoadmin.php', $u . '/lmoadmin.php', $u . '/help/index.html', $u . '/help/Deutsch/index.html'); ?></dd>
+        <dd><?php echo sprintf($lang[$userlang]['STEP4_TEXT4'], $u . '/lmo.php', $u . '/lmo.php', $u . '/lmoadmin.php', $u . '/lmoadmin.php', 'https://liga-manager-online.github.io/', 'https://liga-manager-online.github.io/'); ?></dd>
         <dd class="error"><?php echo $lang[$userlang]['STEP4_TEXT5'];?></dd>
         <dt><?php echo $lang[$userlang]['STEP4_TEXT6'];?></dt>
     </dl><?php
