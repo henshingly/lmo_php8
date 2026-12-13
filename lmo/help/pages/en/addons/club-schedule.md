@@ -28,7 +28,7 @@ The Club schedule add-on creates an overall schedule of your club from all LMO l
 ## 1. System requirements
 
 - A working LMO 4.2.0 or later (PHP 8). The integration into the admin interface is already part of LMO, so no manual changes to LMO files are needed any more.
-- PDF export needs the PDF class library (`addon/classlib/classes/pdf` with the PDF class by [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)). It is not part of the LMO core but is installed with the PDF add-on.
+- PDF export needs the PDF class library (`addon/classlib/classes/pdf` with the PDF class by [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)). It ships with the LMO from 4.2.0; the PDF add-on is not needed.
 
 ---
 

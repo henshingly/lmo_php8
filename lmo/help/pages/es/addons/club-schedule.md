@@ -28,7 +28,7 @@ El addon Calendario del club crea un calendario global de tu club a partir de to
 ## 1. Requisitos del sistema
 
 - Un LMO 4.2.0 o posterior funcionando (PHP 8). La integración en la interfaz de administración ya forma parte del LMO, por lo que ya no son necesarios cambios manuales en archivos del LMO.
-- La exportación a PDF necesita la biblioteca de clases PDF (`addon/classlib/classes/pdf` con la clase PDF de [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)). No forma parte del núcleo del LMO, sino que se instala con el complemento PDF.
+- La exportación a PDF necesita la biblioteca de clases PDF (`addon/classlib/classes/pdf` con la clase PDF de [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)). Se entrega con el LMO a partir de la versión 4.2.0; el complemento PDF no es necesario.
 
 ---
 

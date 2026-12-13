@@ -27,7 +27,7 @@ Das Addon Vereinsplan erstellt aus allen LMO-Ligen einen Gesamtspielplan deines 
 ## 1. Systemvoraussetzung
 
 - Lauffähiger LMO ab Version 4.2.0 (PHP 8). Die Einbindung in die Admin-Oberfläche ist im LMO bereits enthalten, manuelle Änderungen an LMO-Dateien sind nicht mehr nötig.
-- Für den PDF-Export wird die PDF-Klassenbibliothek (`addon/classlib/classes/pdf` mit der PDF-Class von [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)) benötigt. Sie ist nicht im LMO-Kern enthalten, sondern wird mit dem PDF-Addon installiert.
+- Für den PDF-Export wird die PDF-Klassenbibliothek (`addon/classlib/classes/pdf` mit der PDF-Class von [Wayne Munro, R&OS Ltd](http://www.ros.co.nz/pdf)) benötigt. Sie wird ab LMO 4.2.0 mit dem LMO ausgeliefert, das PDF-Addon ist nicht nötig.
 
 ---
 
