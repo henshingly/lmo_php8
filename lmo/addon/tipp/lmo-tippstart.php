@@ -1,7 +1,7 @@
 <?php
 /** Liga Manager Online 4
   *
-  * http://lmo.sourceforge.net/
+  * https://github.com/henshingly/lmo_php8/
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
