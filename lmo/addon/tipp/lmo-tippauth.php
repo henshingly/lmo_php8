@@ -110,7 +110,8 @@ if ($action == 'tipp') {
         // $todo muss hier ebenfalls zurückgesetzt werden, sonst würde der nachgelagerte Block unten trotzdem die content-spezifische Datei
         // (z.B. lmo-tipptabelle.php) mit undefinierten Variablen aufrufen.
         // Gesamtwertung (all=1) braucht bewusst keine Liga-Datei
-        if (in_array($todo, ['edit', 'einsicht', 'tabelle', 'wert', 'fieber'], true) && empty($file) && !($todo == 'wert' && isset($_REQUEST['all']) && $_REQUEST['all'] == 1)) {
+        // Bei 'tabelle' wird lmo-openfile.php nur per require_once geladen: war es schon (ohne Erfolg) eingebunden, ist $file wieder gesetzt, aber $anzteams fehlt.
+        if (in_array($todo, ['edit', 'einsicht', 'tabelle', 'wert', 'fieber'], true) && (empty($file) || ($todo == 'tabelle' && !isset($anzteams))) && !($todo == 'wert' && isset($_REQUEST['all']) && $_REQUEST['all'] == 1)) {
             $todo = '';
         }
 

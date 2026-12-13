@@ -37,7 +37,8 @@ if ($action == 'tipp') {
             require(PATH_TO_LMO . '/lmo-openfilename.php');
         } elseif ($todo == 'wert' && $all == 1) {
         }
-        if (in_array($todo, ['edit', 'einsicht', 'tabelle', 'wert', 'fieber'], true) && empty($file) && !($todo == 'wert' && isset($_REQUEST['all']) && $_REQUEST['all'] == 1)) {
+        // Bei 'tabelle' wird lmo-openfile.php nur per require_once geladen: war es schon (ohne Erfolg) eingebunden, ist $file wieder gesetzt, aber $anzteams fehlt.
+        if (in_array($todo, ['edit', 'einsicht', 'tabelle', 'wert', 'fieber'], true) && (empty($file) || ($todo == 'tabelle' && !isset($anzteams))) && !($todo == 'wert' && isset($_REQUEST['all']) && $_REQUEST['all'] == 1)) {
             $todo = '';
         }
     }
