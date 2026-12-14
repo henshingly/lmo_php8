@@ -1453,6 +1453,14 @@ class liga
     }
 
     /**
+    * Tiefe der Schachtelung des direkten Vergleichs (verhindert endlose Rekursion)
+    *
+    * @access private
+    * @var int
+    */
+    private $directDepth = 0;
+
+    /**
     * Sortiert die errechnete Tabelle und gibt diese als Array zurück
     * Reihenfolge :
     * ->keyValues['Kegel'] = 0 -> PlusPunkte - NegativPunkte - Tor Differenz - erziehlte Tore - Gegentore
@@ -1492,8 +1500,13 @@ class liga
                 if ($abc < $anzahl && $pPkt == $tableArray[$abc]['pPkt'] && $mPkt == $tableArray[$abc]['mPkt']) {
                     $subteams[$tableArray[$abc]['team']->nr] = $tableArray[$abc]['team'];
                 } else {
-                    if (count($subteams) > 1) {
+                    // FIX: Im direkten Vergleich sind manchmal alle verglichenen Teams wieder gleichauf
+                    // (z.B. alle Spiele unentschieden oder noch keine Ergebnisse). Dann würde derselbe
+                    // Vergleich endlos erneut gestartet (Fatal error: Maximum call stack size reached).
+                    if (count($subteams) > 1 && !($this->directDepth > 0 && count($subteams) == $anzahl)) {
+                        $this->directDepth++;
                         $tmp_table = $this->calcTableforTeams($subteams);
+                        $this->directDepth--;
                         $tmp_tablearray = $tableArray;
                         $nextpos = $abc - count($tmp_table);
                         for ($b = 0; $b < count($tmp_table); $b++) {
