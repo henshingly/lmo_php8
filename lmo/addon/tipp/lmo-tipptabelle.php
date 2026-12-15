@@ -18,6 +18,12 @@
   *
   */
 
+// Without loaded league data (league file not found, empty or being written, so $anzteams is missing) there is no table to show.
+// Leave the whole file, the blocks further down use the same variables.
+if ($file == '' || !isset($anzteams)) {
+    return;
+}
+
 if ($file != '' && $tipp_tipptabelle1 == 1) {
     $endtab = $st;
     if ($endtab == 0) {
