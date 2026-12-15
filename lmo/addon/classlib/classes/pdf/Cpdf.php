@@ -3522,7 +3522,7 @@ class Cpdf
                         $tmpfile_alpha = tempnam($this->tempPath, 'ezImg');
 
                         imagepng($imgalpha, $tmpfile_alpha);
-                        imagedestroy($imgalpha);
+                        unset($imgalpha); // GD-Objekt wird freigegeben (imagedestroy() ist seit PHP 8.0 wirkungslos, ab PHP 8.5 veraltet)
 
                         $alphaData = file_get_contents($tmpfile_alpha);
                         // nested method call to receive info on alpha image
@@ -3536,7 +3536,7 @@ class Cpdf
                         $imgplain = imagecreatetruecolor($default['info']['width'], $default['info']['height']);
                         imagecopy($imgplain, $img, 0, 0, 0, 0, $default['info']['width'], $default['info']['height']);
                         imagepng($imgplain, $tmpfile_tt);
-                        imagedestroy($imgplain);
+                        unset($imgplain, $img);
 
                         $ttData = file_get_contents($tmpfile_tt);
                         $ttImg = $this->readPngChunks($ttData);
