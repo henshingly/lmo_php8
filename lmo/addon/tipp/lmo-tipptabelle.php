@@ -216,6 +216,9 @@ if ($file != '' && $tipp_tipptabelle1 == 1) {
                 if (($x >= $j + $anzcl + $anzck) && ($x < $j + $anzcl + $anzck + $anzuc) && ($anzuc > 0)) {
                     $lmo_tabelle_class = 'lmoTabelleUefa nobr';
                 }
+                if (isset($anzec) && ($x >= $j + $anzcl + $anzck + $anzuc) && ($x < $j + $anzcl + $anzck + $anzuc + $anzec) && ($anzec > 0)) {
+                    $lmo_tabelle_class = 'lmoTabelleConference nobr';
+                }
                 if (($x <= $anzteams) && ($x > $anzteams - $anzab) && ($anzab > 0)) {
                     $lmo_tabelle_class = 'lmoTabelleAbsteiger nobr';
                 }

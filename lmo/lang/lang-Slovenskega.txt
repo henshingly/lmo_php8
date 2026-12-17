@@ -383,8 +383,8 @@
 382=Tukaj vpiši število sodelujočih v UEFA-Ligi prvakov (poleg prvaka)
 383=Kvalifikanti za UEFA-Ligo prvakov
 384=Tukaj vpiši število moštev, ki bodo sodelovala v kvalifikacijskem krogu Lige prvakov
-385=Sodelujočih v UEFA-pokalu
-386=Tukaj vpiši število moštev, ki bodo sodelovala(tudi v kvalifikacijskih krogih) v UEFA-pokalu
+385=Sodelujočih v Evropski ligi
+386=Tukaj vpiši število moštev, ki bodo sodelovala (tudi v kvalifikacijskih krogih) v Evropski ligi
 387=Število mest za garantirano sodelovanje
 388=Vpiši število moštev, ki imajo sodelovanje zagarantirano
 389=Pokaži povezavo na skupen pregled vseh lig
@@ -452,7 +452,7 @@
 451=Prvak
 452=sodeluje v Ligi prvakov
 453=sodeluje v kvalifikacijah za ligo prvakov
-454=sodeluje v UEFA pokalu
+454=sodeluje v Evropski ligi
 455=sodeluje v kvalifikacijskem krogu
 456=definiraj kvalifikante
 457=Lestvica Doma (samo pod rezultati)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Sodelujoči v Konferenčni ligi/dodatne kvalifikacije
+5031=Tukaj vpiši število moštev, ki igrajo v Konferenčni ligi (ali njenih dodatnih kvalifikacijah)
+5032=Prikaži legendo pod tabelo
+5033=Pod tabelo prikaže uporabljene oznake z njihovimi imeni
+5035=Lastno ime za legendo (prazno = privzeto besedilo)
+5036=Sodelujoči v Konferenčni ligi

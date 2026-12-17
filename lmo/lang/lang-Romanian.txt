@@ -383,8 +383,8 @@
 382=Introdu numărul de participanți la Liga Campionilor aici (excluzând campionul)
 383=Champions-League-Calificări
 384=Introduceți aici numărul de echipe care participă la Champions-League-Calificare
-385=Participant la Euroliga
-386=Introduceți aici numărul de participanți la Euroliga
+385=Participant la Europa League
+386=Introduceți aici numărul de participanți la Europa League
 387=Retrogradate
 388=Introduceți aici numărul de echipe retrogradate
 389=Permite selectarea ligii
@@ -452,7 +452,7 @@
 451=Campion
 452=Champions-League-Participanți/alpiniști
 453=Champions-League-Calificări
-454=Participant la Euroleague
+454=Participant la Europa League
 455=Retrogradarea participanților
 456=Retrogradata
 457=Tabelul principal (numai pentru rezultatele de mai jos)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Participanți la Conference League/play-off
+5031=Introduceți aici numărul de echipe care joacă în Conference League (sau în play-off-ul acesteia)
+5032=Afișează legenda sub clasament
+5033=Afișează sub clasament marcajele folosite, cu numele lor
+5035=Nume propriu pentru legendă (gol = text standard)
+5036=Participant la Conference League

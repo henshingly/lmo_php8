@@ -122,6 +122,11 @@ if ($file != '') {
                     $anzcl = isset($_POST['xanzcl']) ? trim($_POST['xanzcl']) : $anzcl;
                     $anzck = isset($_POST['xanzck']) ? trim($_POST['xanzck']) : $anzck;
                     $anzuc = isset($_POST['xanzuc']) ? trim($_POST['xanzuc']) : $anzuc;
+                    $anzec = isset($_POST['xanzec']) ? max(0, (int)$_POST['xanzec']) : ($anzec ?? 0);
+                    $tablegend = isset($_POST['xtablegend']) ? 1 : 0;
+                    foreach (['Ch', 'CL', 'CK', 'UC', 'EC', 'AR', 'AB'] as $lmo_mk) {
+                        $markname[$lmo_mk] = isset($_POST['xmark' . $lmo_mk]) ? mb_substr(trim(str_replace(["\r", "\n"], ' ', (string)$_POST['xmark' . $lmo_mk])), 0, 60) : ($markname[$lmo_mk] ?? '');
+                    }
                     $anzar = isset($_POST['xanzar']) ? trim($_POST['xanzar']) : $anzar;
                     $anzab = isset($_POST['xanzab']) ? trim($_POST['xanzab']) : $anzab;
                 }
@@ -673,7 +678,7 @@ if ($file != '') {
                         <td class="nobr" align="right">&nbsp;<input type="checkbox" class="lmo-formular-input" name="xchamp" onChange="dolmoedit()"<?php if ($champ == 1) {
                             echo ' checked';
                         }?>>&nbsp;</td>
-                        <td class="lmoTabelleMeister" align="left">&nbsp;<acronym title="<?php echo $text[380]; ?>"><?php echo $text[379]; ?></acronym></td>
+                        <td class="lmoTabelleMeister" align="left">&nbsp;<acronym title="<?php echo $text[380]; ?>"><?php echo $text[379]; ?></acronym><br>&nbsp;<input type="text" class="lmo-formular-input" name="xmarkCh" size="30" maxlength="60" onChange="dolmoedit()" title="<?php echo $text[5035]; ?>" placeholder="<?php echo htmlspecialchars($text[451], ENT_QUOTES, 'UTF-8'); ?>" value="<?php echo htmlspecialchars($markname['Ch'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"></td>
                       </tr>
                       <tr>
                         <td class="nobr" align="right">
@@ -687,7 +692,7 @@ if ($file != '') {
             }?>
                           </select>&nbsp;
                         </td>
-                        <td class="lmoTabelleCleague" align="left"><acronym title="<?php echo $text[382]; ?>"><?php echo $text[381]; ?></acronym></td>
+                        <td class="lmoTabelleCleague" align="left">&nbsp;<acronym title="<?php echo $text[382]; ?>"><?php echo $text[381]; ?></acronym><br>&nbsp;<input type="text" class="lmo-formular-input" name="xmarkCL" size="30" maxlength="60" onChange="dolmoedit()" title="<?php echo $text[5035]; ?>" placeholder="<?php echo htmlspecialchars($text[452], ENT_QUOTES, 'UTF-8'); ?>" value="<?php echo htmlspecialchars($markname['CL'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"></td>
                       </tr>
                       <tr>
                         <td class="nobr" align="right">
@@ -701,7 +706,7 @@ if ($file != '') {
             }?>
                           </select>&nbsp;
                         </td>
-                        <td class="lmoTabelleCleaguequali" align="left">&nbsp;<acronym title="<?php echo $text[384]; ?>"><?php echo $text[383]; ?></acronym>
+                        <td class="lmoTabelleCleaguequali" align="left">&nbsp;<acronym title="<?php echo $text[384]; ?>"><?php echo $text[383]; ?></acronym><br>&nbsp;<input type="text" class="lmo-formular-input" name="xmarkCK" size="30" maxlength="60" onChange="dolmoedit()" title="<?php echo $text[5035]; ?>" placeholder="<?php echo htmlspecialchars($text[453], ENT_QUOTES, 'UTF-8'); ?>" value="<?php echo htmlspecialchars($markname['CK'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"></td>
                       </tr>
                       <tr>
                         <td class="nobr" align="right">
@@ -715,7 +720,21 @@ if ($file != '') {
             }?>
                           </select>&nbsp;
                         </td>
-                        <td class="lmoTabelleUefa" align="left">&nbsp;<acronym title="<?php echo $text[386]; ?>"><?php echo $text[385]; ?></acronym></td>
+                        <td class="lmoTabelleUefa" align="left">&nbsp;<acronym title="<?php echo $text[386]; ?>"><?php echo $text[385]; ?></acronym><br>&nbsp;<input type="text" class="lmo-formular-input" name="xmarkUC" size="30" maxlength="60" onChange="dolmoedit()" title="<?php echo $text[5035]; ?>" placeholder="<?php echo htmlspecialchars($text[454], ENT_QUOTES, 'UTF-8'); ?>" value="<?php echo htmlspecialchars($markname['UC'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"></td>
+                      </tr>
+                      <tr>
+                        <td class="nobr" align="right">
+                          <select class="lmo-formular-input" name="xanzec" onChange="dolmoedit()">
+<?php
+            for ($i = 0; $i <= $anzteams; $i++) { ?>
+                            <option value="<?php echo $i; ?>"<?php if (($anzec ?? 0) == $i) {
+                                echo ' selected';
+                            }?>><?php echo $i; ?></option>
+<?php
+            }?>
+                          </select>&nbsp;
+                        </td>
+                        <td class="lmoTabelleConference" align="left">&nbsp;<acronym title="<?php echo $text[5031]; ?>"><?php echo $text[5030]; ?></acronym><br>&nbsp;<input type="text" class="lmo-formular-input" name="xmarkEC" size="30" maxlength="60" onChange="dolmoedit()" title="<?php echo $text[5035]; ?>" placeholder="<?php echo htmlspecialchars($text[5036], ENT_QUOTES, 'UTF-8'); ?>" value="<?php echo htmlspecialchars($markname['EC'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"></td>
                       </tr>
                       <tr>
                         <td class="nobr" align="right">
@@ -729,7 +748,7 @@ if ($file != '') {
             }?>
                           </select>&nbsp;
                         </td>
-                        <td class="lmoTabelleRelegation" align="left">&nbsp;<acronym title="<?php echo $text[394]; ?>"><?php echo $text[393]; ?></acronym></td>
+                        <td class="lmoTabelleRelegation" align="left">&nbsp;<acronym title="<?php echo $text[394]; ?>"><?php echo $text[393]; ?></acronym><br>&nbsp;<input type="text" class="lmo-formular-input" name="xmarkAR" size="30" maxlength="60" onChange="dolmoedit()" title="<?php echo $text[5035]; ?>" placeholder="<?php echo htmlspecialchars($text[455], ENT_QUOTES, 'UTF-8'); ?>" value="<?php echo htmlspecialchars($markname['AR'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"></td>
                       </tr>
                       <tr>
                         <td class="nobr" align="right">
@@ -743,7 +762,13 @@ if ($file != '') {
             }?>
                           </select>&nbsp;
                         </td>
-                        <td class="lmoTabelleAbsteiger" align="left">&nbsp;<acronym title="<?php echo $text[388]; ?>"><?php echo $text[387]; ?></acronym></td>
+                        <td class="lmoTabelleAbsteiger" align="left">&nbsp;<acronym title="<?php echo $text[388]; ?>"><?php echo $text[387]; ?></acronym><br>&nbsp;<input type="text" class="lmo-formular-input" name="xmarkAB" size="30" maxlength="60" onChange="dolmoedit()" title="<?php echo $text[5035]; ?>" placeholder="<?php echo htmlspecialchars($text[456], ENT_QUOTES, 'UTF-8'); ?>" value="<?php echo htmlspecialchars($markname['AB'] ?? '', ENT_QUOTES, 'UTF-8'); ?>"></td>
+                      </tr>
+                      <tr>
+                        <td class="nobr" align="right">&nbsp;<input type="checkbox" class="lmo-formular-input" name="xtablegend" onChange="dolmoedit()"<?php if (!empty($tablegend)) {
+                            echo ' checked';
+                        }?>>&nbsp;</td>
+                        <td align="left">&nbsp;<acronym title="<?php echo $text[5033]; ?>"><?php echo $text[5032]; ?></acronym></td>
                       </tr>
 <?php
         }

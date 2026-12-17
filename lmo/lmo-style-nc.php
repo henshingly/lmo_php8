@@ -231,6 +231,17 @@ require_once(__DIR__ . '/init.php');
   <?php echo empty($lmo_tabelle_color5) ? '' : "color: $lmo_tabelle_color5;";?>
 }
 
+.lmoTabelleConference {
+  background: <?php echo $lmo_tabelle_background9 ?? '#8df'?> repeat;
+  <?php $lmo_c9 = $lmo_tabelle_color9 ?? '#000'; echo empty($lmo_c9) ? '' : "color: $lmo_c9;";?>
+}
+
+.lmoTabelleConference a {
+  background: <?php echo $lmo_tabelle_background9 ?? '#8df'?> repeat;
+  <?php echo empty($lmo_c9) ? '' : "color: $lmo_c9;";?>
+  text-decoration: none;
+}
+
 .lmoTabelleRelegation a {
   background: <?php echo $lmo_tabelle_background5?> repeat;
   <?php echo empty($lmo_tabelle_color5) ? '' : "color: $lmo_tabelle_color5;";?>

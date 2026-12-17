@@ -175,6 +175,9 @@ for ($x = 1; $x <= $anzteams; $x++) {
         if (($x >= $j + $anzcl + $anzck) && ($x < $j + $anzcl + $anzck + $anzuc) && ($anzuc > 0)) {
             $lmo_tabelle_class = 'lmoTabelleUefa nobr';
         }
+        if (($x >= $j + $anzcl + $anzck + $anzuc) && ($x < $j + $anzcl + $anzck + $anzuc + $anzec) && ($anzec > 0)) {
+            $lmo_tabelle_class = 'lmoTabelleConference nobr';
+        }
         if (($x <= $anzteams - $anzab) && ($x > $anzteams - $anzab - $anzar) && ($anzar > 0)) {
             $lmo_tabelle_class = 'lmoTabelleRelegation nobr';
         }
@@ -362,6 +365,31 @@ for ($x = 1; $x <= $anzteams; $x++) {
   </tr>
 <?php
 }/*for*/
+if ($tabtype == 0 && !empty($tablegend)) {
+    // Legende der Markierungen: nur die in dieser Liga verwendeten, mit eigenem Namen oder dem Standardtext
+    $lmo_legende = [
+        ['Ch', 'lmoTabelleMeister', $champ != 0 ? 1 : 0, 451],
+        ['CL', 'lmoTabelleCleague', $anzcl, 452],
+        ['CK', 'lmoTabelleCleaguequali', $anzck, 453],
+        ['UC', 'lmoTabelleUefa', $anzuc, 454],
+        ['EC', 'lmoTabelleConference', $anzec, 5036],
+        ['AR', 'lmoTabelleRelegation', $anzar, 455],
+        ['AB', 'lmoTabelleAbsteiger', $anzab, 456],
+    ];
+    $lmo_legende_html = '';
+    foreach ($lmo_legende as $lmo_l) {
+        if ($lmo_l[2] > 0) {
+            $lmo_legende_name = (isset($markname[$lmo_l[0]]) && $markname[$lmo_l[0]] !== '') ? $markname[$lmo_l[0]] : $text[$lmo_l[3]];
+            $lmo_legende_html .= '<span class="' . $lmo_l[1] . '" style="display:inline-block;padding:1px 8px;margin:2px 6px;white-space:nowrap">' . htmlspecialchars($lmo_legende_name, ENT_QUOTES, 'UTF-8') . '</span>';
+        }
+    }
+    if ($lmo_legende_html !== '') { ?>
+  <tr>
+    <td class="lmoFooter" align="center" colspan="<?php echo $gesamtbreite; ?>"><?php echo $lmo_legende_html; ?></td>
+  </tr>
+<?php
+    }
+}
 ?>
   <tr>
     <td class="lmoFooter" align="center" colspan="<?php echo $gesamtbreite; ?>">&nbsp;<?php

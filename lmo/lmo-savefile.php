@@ -74,8 +74,18 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
                     fputs($datei, 'CL=' . $anzcl . "\n");
                     fputs($datei, 'CK=' . $anzck . "\n");
                     fputs($datei, 'UC=' . $anzuc . "\n");
+                    fputs($datei, 'EC=' . (int)($anzec ?? 0) . "\n");
                     fputs($datei, 'AR=' . $anzar . "\n");
                     fputs($datei, 'AB=' . $anzab . "\n");
+                    if (!empty($tablegend)) {
+                        fputs($datei, 'TabLegend=1' . "\n");
+                    }
+                    foreach (['Ch', 'CL', 'CK', 'UC', 'EC', 'AR', 'AB'] as $lmo_mk) {
+                        $lmo_mn = trim(str_replace(["\r", "\n"], ' ', (string)($markname[$lmo_mk] ?? '')));
+                        if ($lmo_mn !== '') {
+                            fputs($datei, 'name' . $lmo_mk . '=' . $lmo_mn . "\n");
+                        }
+                    }
                     if (isset($namepkt)) {
                         fputs($datei, 'namePkt=' . $namepkt . "\n");
                     }

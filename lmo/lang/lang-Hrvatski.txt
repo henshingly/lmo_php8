@@ -383,8 +383,8 @@
 382=Unesi ovdje broj mjesta za dodijeliti za ulaz u Ligu Prvaka (bez pobjednika prvenstva)
 383=Kvalificirani/ili drugi naziv za Ligu Prvaka
 384=Unesi/utipkaj ovdje broj momcadi koje ce nastupati u kvalifikacijama/ili drugo ime za Ligu Prvaka
-385=Sudionici  Kupa UEFA
-386=Unesi/utipkaj broj sudionika UEFA Kupa, unaprijeđene/ili drugo ime ili sudionici za Play-off.
+385=Sudionici Europske lige
+386=Unesi broj sudionika Europske lige, unaprijeđenih ili sudionika play-offa.
 387=Ispadanje definitivno
 388=Upisi ovdje broj momčadi koje sigurno ispadaju u niži rang takmičenja
 389=Izaberi prvenstvo
@@ -452,7 +452,7 @@
 451=Prvak
 452=Sudionik Lige Prvaka/u viši rang
 453=Kvalifikacije za Ligu Prvaka
-454=Sudionika UEFA Kupa
+454=Sudionika Europske lige
 455=Sudionik razigravanja (Baraž)
 456=Sigurno ispadanje
 457=Ljestvica sa domaćim susretima
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Sudionici Konferencijske lige/play-off
+5031=Unesi broj momčadi koje igraju u Konferencijskoj ligi (ili njezinu play-offu)
+5032=Prikaži legendu ispod tablice
+5033=Prikazuje ispod tablice korištene oznake s njihovim nazivima
+5035=Vlastiti naziv za legendu (prazno = standardni tekst)
+5036=Sudionik Konferencijske lige

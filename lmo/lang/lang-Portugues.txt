@@ -383,8 +383,8 @@
 382=Enter the number of participants of the UEFA-Champions League (except the champion)
 383=Champions-League-Qualifiers
 384=Enter the number of teams that participate in the qualifying round of the Champions Leauge
-385=UEFA-CUP-participants or promoters respectivlely.
-386=Enter the number of UEFA-Cup-Participants, promoters or playoff-participants respectively
+385=Participantes na Liga Europa
+386=Introduza o número de participantes na Liga Europa, promovidos ou participantes nos play-offs
 387=Number of places for definitive relegation
 388=Enter the number of teams that will definitively have to relegate
 389=Lista das competições
@@ -452,7 +452,7 @@
 451=Campeão
 452=Champions-League-participant
 453=Champions-League-qualifying stage participant
-454=Promoter/UEFA-Cup-participant
+454=Promovido/Participante na Liga Europa
 455=Participant of relegation matches
 456=Definitive relegators
 457=Classificação em casa (only for underneath the results)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Participantes na Liga Conferência/play-offs
+5031=Introduza o número de equipas que jogam a Liga Conferência (ou os seus play-offs)
+5032=Mostrar a legenda por baixo da tabela
+5033=Mostra por baixo da tabela as marcações utilizadas com os seus nomes
+5035=Nome próprio para a legenda (vazio = texto padrão)
+5036=Participante na Liga Conferência

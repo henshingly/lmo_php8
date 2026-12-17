@@ -383,8 +383,8 @@
 382=Donner ici le nombre d'équipes qualifiées pour la Ligue des Champions (excepté le Champion)
 383=Qualification tour préliminaire C1
 384=Donner ici le nombre d'équipes qui participeront au tour préliminaire de la Ligue des Champions
-385=Qualification Coupe de l'UEFA / Barrage de promotions
-386=Donner ici le nombre d'équipes qui participeront à la coupe de l'UEFA ou aux barrages pour être promus.
+385=Qualification Ligue Europa / Barrage de promotions
+386=Donner ici le nombre d'équipes qui participeront à la Ligue Europa ou aux barrages pour être promues
 387=Relegués
 388=Donner ici le nombre de relegués
 389=Sélection de la ligue
@@ -452,7 +452,7 @@
 451=Champion
 452=Ligues des Champions
 453=Qualifier pour le tour préliminaire de la Ligue des Champions
-454=Promus/Coupe de l'UEFA
+454=Promus/Ligue Europa
 455=Barrages pour la relégation
 456=Relegués
 457=Classement à domicile (seulement sous les résultats)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Participants à la Ligue Conférence/barrages
+5031=Donner ici le nombre d'équipes qui jouent la Ligue Conférence (ou ses barrages)
+5032=Afficher la légende sous le classement
+5033=Affiche sous le classement les marquages utilisés avec leurs noms
+5035=Nom personnalisé pour la légende (vide = texte standard)
+5036=Participant à la Ligue Conférence

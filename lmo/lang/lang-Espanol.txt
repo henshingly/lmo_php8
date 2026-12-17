@@ -383,8 +383,8 @@
 382=Introduce el número de participantes en la UEFA-Champions League (excepto el campeón)
 383=Clasificados para Champions-League
 384=Introduce el número de equipos que participan en las rondas clasificatorias de la Champions Leauge
-385=Participantes o promocionantes (respectivamente) en la Copa de la UEFA.
-386=Introduce el número de participantes en la Copa de la huefa, cuantos promocionan o cuantos juegan playoff respectivamente
+385=Participantes en la Europa League
+386=Introduce el número de participantes en la Europa League, cuántos promocionan o cuántos juegan play-off
 387=Numero de plazas para descenso automatico
 388=Introduce el número de equipos que descenderán automáticamente
 389=Enlace a selección de ligas
@@ -452,7 +452,7 @@
 451=Campeón
 452=Participantes en la Champions-League
 453=Participantes en la fase previa de la Champions-League
-454=Promocionantes / Participantes en la Copa de la UEFA
+454=Promocionantes / Participantes en la Europa League
 455=Promocionan para descenso
 456=Descenso directo
 457=Clasificación local (solo para debajo de los resultados)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Participantes en la Conference League / play-offs
+5031=Introduce el número de equipos que juegan la Conference League (o su play-off)
+5032=Mostrar la leyenda debajo de la tabla
+5033=Muestra debajo de la tabla las marcas usadas con sus nombres
+5035=Nombre propio para la leyenda (vacío = texto estándar)
+5036=Participante en la Conference League

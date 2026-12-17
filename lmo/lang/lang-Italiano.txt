@@ -383,8 +383,8 @@
 382=Digita qui il numero di posti da assegnare per accedere alla Champions-League (senza il vincitore del campionato)
 383=I qualificati per la Champions-League
 384=Digita qui il numero delle squadre che prenderanno parte alla qualificazione della Champions-League
-385=Prtecipanti per la coppa UEFA
-386=Digita qui il numero delle partecipanti alla coppa UEFA, promosse o partecipanti per le PlayOff
+385=Partecipanti all'Europa League
+386=Digita qui il numero delle partecipanti all'Europa League, promosse o partecipanti per i playoff
 387=Retrocessioni definitive
 388=Digita qui il numero delle retrocessioni sicure
 389=Selezione campionato
@@ -452,7 +452,7 @@
 451=Campione
 452=Partecipante Champions-League/promossa
 453=Qualificante Champions-League
-454=Partecipante coppa UEFA
+454=Partecipante Europa League
 455=Partecipante spareggio per retrocessione
 456=Retrocessioni sicure
 457=Classifica "in casa" (nur für unterhalb der Ergebnisse)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Partecipanti alla Conference League/playoff
+5031=Digita qui il numero delle squadre che giocano in Conference League (o nei suoi playoff)
+5032=Mostra la legenda sotto la tabella
+5033=Mostra sotto la tabella le evidenziazioni usate con i loro nomi
+5035=Nome personalizzato per la legenda (vuoto = testo standard)
+5036=Partecipante Conference League

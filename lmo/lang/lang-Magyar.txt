@@ -383,8 +383,8 @@
 382=Adja meg az UEFA-Bajnokok Ligájában indulhatók számát (a bajnokot nem számítva)
 383=Bajnokok Ligája selejtezőjének résztvevői
 384=Adja meg a Bajnokok Ligájának selejtezőjében indulhatók számát
-385=UEFA-Kupa résztvevők vagy feljutók
-386=Adja meg az UEFA-Kupában indulók, feljutók vagy rájátszás-résztvevők számát
+385=Európa-liga résztvevők vagy feljutók
+386=Adja meg az Európa-ligában indulók, feljutók vagy rájátszás-résztvevők számát
 387=Biztos kiesők száma
 388=Adja meg a biztosan kieső csapatok számát
 389=Bajnokság választó
@@ -452,7 +452,7 @@
 451=Bajnok
 452=Bajnokok-Ligája résztvevo
 453=Bajnokok-Ligája selejtezojében induló
-454=Feljutó/UEFA-Kupa résztvevo
+454=Feljutó/Európa-liga résztvevő
 455=Osztályozót játszó
 456=Biztos kieso
 457=Helyezések - otthoni meccsek (csak az eredmények alá)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Konferencialiga-résztvevők/rájátszás
+5031=Adja meg a Konferencialigában (vagy annak rájátszásában) induló csapatok számát
+5032=Jelmagyarázat megjelenítése a táblázat alatt
+5033=A táblázat alatt megjeleníti a használt jelöléseket a nevükkel
+5035=Saját név a jelmagyarázathoz (üres = alapértelmezett szöveg)
+5036=Konferencialiga-résztvevő

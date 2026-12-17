@@ -383,8 +383,8 @@
 382=Pro další počet postupujících, pokud je zatržen MISTR, bude vybarveno dalších x-mužstev jinou barvou v tabulce
 383=Další postupující
 384=Vložte sem počet mužstev, která mohou postoupit přes kvalifikace apod.
-385=Postupující (UEFA apod.)
-386=Vložte počet mužstev navazujících na předcházející nastavení, dalších postupujících
+385=Postupující (Evropská liga apod.)
+386=Vložte počet mužstev v Evropské lize, dalších postupujících
 387=Sestupující
 388=Počet sestupujících mužstev
 389=Výběr ligy
@@ -452,7 +452,7 @@
 451=Mistr
 452=Champions-League-účastník
 453=Champions-League-kvalifikace
-454=Postupující/UEFA-Cup
+454=Postupující/Evropská liga
 455=účastník baráže
 456=sestupující
 457=Tabulka DOMA (jen pro unterhalb výsledků)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Účastníci Konferenční ligy/play-off
+5031=Zadejte počet týmů, které hrají Konferenční ligu (nebo její play-off)
+5032=Zobrazit legendu pod tabulkou
+5033=Zobrazí pod tabulkou použitá označení s jejich názvy
+5035=Vlastní název pro legendu (prázdné = standardní text)
+5036=Účastník Konferenční ligy

@@ -383,8 +383,8 @@
 382=Enter the number of Teams that can qualify for the Champions League (or similar)
 383=Champions League Qualification
 384=Enter the number of Teams that can participate in the Champions League Qualification (or similar)
-385=Euro League Participants
-386=Enter the number of Euroleague, UEFA Cup, Play-off or similar teams
+385=Europa League Participants
+386=Enter the number of Europa League, Play-off or similar teams
 387=Teams Relegated
 388=Enter here the number of Teams that are Relegated
 389=League Selection
@@ -452,7 +452,7 @@
 451=Master
 452=Champions League Participant
 453=Champions League Qualification
-454=Promotion/Euroleague Participant
+454=Promotion/Europa League Participant
 455=Relegation
 456=Relegated
 457=Home Tables (only for underneath the Results)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Conference League Participants/Play-offs
+5031=Enter the number of teams that play in the Conference League (or its play-offs)
+5032=Show legend below the table
+5033=Shows the markings used in this league with their names below the table
+5035=Own name for the legend (leave empty = default text)
+5036=Conference League Participant

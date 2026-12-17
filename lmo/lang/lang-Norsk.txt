@@ -383,8 +383,8 @@
 382=Angi her antall Champions-League-deltakere (utenom seriemesteren)
 383=Champions-League-kvalifisering
 384=Skriv inn antall lag som deltar i Champions League-kvalifiseringen her
-385=UEFA-Cup-deltakere
-386=Angi her antall deltakere i UEFA cupen, lag som rykker opp eller deltar i play-off
+385=Europa League-deltakere
+386=Angi her antall deltakere i Europa League, lag som rykker opp eller deltar i play-off
 387=Nedrykk
 388=Angi antall lag som rykker ned
 389=Ligautvalg
@@ -452,7 +452,7 @@
 451=Mester
 452=Champions-League-Deltaker
 453=Champions-League-Kvalifisering
-454=Opprykk/UEFA-Cup-Deltager
+454=Opprykk/Europa League-deltaker
 455=Nedrykkskvalifisering
 456=Nedrykk
 457=Hjemmetabell (bare for under resultatene)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Conference League-deltakere/play-off
+5031=Angi her antall lag som spiller i Conference League (eller play-off til den)
+5032=Vis forklaring under tabellen
+5033=Viser under tabellen markeringene som brukes, med navnene deres
+5035=Eget navn i forklaringen (tomt = standardtekst)
+5036=Conference League-deltaker

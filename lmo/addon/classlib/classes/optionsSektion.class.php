@@ -47,6 +47,7 @@ class optionsSektion extends sektion
       'CL' => 0,
       'CK' => 0,
       'UC' => 0,
+      'EC' => 0,
       'AR' => 0,
       'AB' => 2,
       'namePkt' => 'Pkt.',

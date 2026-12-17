@@ -200,6 +200,11 @@ if (empty($CacheOutput)) {
                     $css_class = isset($cfgarray['mini']['tabelle_classUEFA']) ? $cfgarray['mini']['tabelle_classUEFA'] : '';
                     $style = isset($cfgarray['lmo_tabelle_background4']) ? 'background: ' . $cfgarray['lmo_tabelle_background4'] . ' repeat;' : '';
                     $style .= isset($cfgarray['lmo_tabelle_color4']) ? 'color: ' . $cfgarray['lmo_tabelle_color4'] . ';' : '';
+                } elseif (!empty($liga->options->keyValues['EC']) && $LigaTabelle[$j]['pos'] <= ($liga->options->keyValues['Champ'] + $liga->options->keyValues['CL'] + $liga->options->keyValues['CK'] + $liga->options->keyValues['UC'] + $liga->options->keyValues['EC'])) {
+                    // Conference League
+                    $css_class = isset($cfgarray['mini']['tabelle_classConference']) ? $cfgarray['mini']['tabelle_classConference'] : '';
+                    $style = 'background: ' . ($cfgarray['lmo_tabelle_background9'] ?? '#8df') . ' repeat;';
+                    $style .= 'color: ' . ($cfgarray['lmo_tabelle_color9'] ?? '#000') . ';';
                 } elseif ($LigaTabelle[$j]['pos'] > ($AnzahlTeams - $liga->options->keyValues['AB'])) {
                     // Abstiegsplätze
                     $css_class = isset($cfgarray['mini']['tabelle_classAbsteiger']) ? $cfgarray['mini']['tabelle_classAbsteiger'] : '';

@@ -378,6 +378,16 @@ font-size:100%;
   <?php echo empty($lmo_tabelle_background4) ? '' : "color: $lmo_tabelle_background4;"; ?>
 }
 
+.lmoTabelleConference, .lmoTabelleConference a:link {
+  background: <?php echo $lmo_tabelle_background9 ?? '#8df'; ?> repeat;
+  <?php $lmo_c9 = $lmo_tabelle_color9 ?? '#000'; echo empty($lmo_c9) ? '' : "color: $lmo_c9;"; ?>
+}
+
+.lmoTabelleConference a:hover {
+  background: <?php echo $lmo_tabelle_color9 ?? '#000'; ?> repeat;
+  <?php $lmo_b9 = $lmo_tabelle_background9 ?? '#8df'; echo empty($lmo_b9) ? '' : "color: $lmo_b9;"; ?>
+}
+
 .lmoTabelleRelegation, .lmoTabelleRelegation a:link {
   background: <?php echo $lmo_tabelle_background5; ?> repeat;
   <?php echo empty($lmo_tabelle_color5) ? '' : "color: $lmo_tabelle_color5;"; ?>

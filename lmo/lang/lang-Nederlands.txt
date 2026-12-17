@@ -383,8 +383,8 @@
 382=Champions-League-Deelnemer? (alleen in de eredivisie)
 383=Champions-League-Kwalificaties
 384=Champions-League-Kwalificaties? (alleen in de eredivisie)
-385=UEFA-CUP-deelnemers of promovendi respectivelijk.
-386=Vul hier het aantal UEFA-Cup-deelnemers, Promovendi of PlayOff-Deelnemers in
+385=Europa League-deelnemers of promovendi respectievelijk.
+386=Vul hier het aantal Europa League-deelnemers, promovendi of playoff-deelnemers in
 387=Aantal degradanten
 388=Vul hier het aantal vaststaande degradanten in
 389=Link naar competitieoverzicht weergeven
@@ -452,7 +452,7 @@
 451=Kampioen
 452=Champions-League-deelnemers
 453=Champions-League-gekwalificeerden
-454=Promotie/UEFA-Cup-deelnemers
+454=Promotie/Europa League-deelnemers
 455=Deelnemers degradatieduels
 456=Degradant
 457=Thuisstand (alleen bij onder de uitslagen)
@@ -680,3 +680,9 @@
 5027=Appearance
 5028=Default appearance
 5029=Show switch to visitors (header, behind "Info")
+5030=Conference League-deelnemers/play-offs
+5031=Vul hier het aantal teams in dat in de Conference League (of de play-offs daarvan) speelt
+5032=Legenda onder de tabel tonen
+5033=Toont onder de tabel de gebruikte markeringen met hun namen
+5035=Eigen naam voor de legenda (leeg = standaardtekst)
+5036=Conference League-deelnemer

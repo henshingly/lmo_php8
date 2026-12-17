@@ -21,6 +21,9 @@ $titel = '';
 $ergebnis = $mittore = $ligastats1 = $kreuz = $plan = $kurve = 1;
 $datc = $nticker = $lmtype = 0;
 $spez = $direkt = 0;   // Optionen, die in älteren Ligadateien fehlen können
+$anzec = 0;            // Conference League (ab 4.2.0), fehlt in älteren Ligadateien
+$tablegend = 0;        // Legende unter der Tabelle (ab 4.2.0)
+$markname = [];        // eigene Namen der Tabellenmarkierungen (ab 4.2.0)
 if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_hilfsadmin($file)) {
     if (substr($file, -4) == '.l98') {
         $daten = [];
@@ -143,6 +146,18 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                                 case 'CK':                $anzck = $wert;
                                     break;
                                 case 'UC':                $anzuc = $wert;
+                                    break;
+                                case 'EC':                $anzec = (int)$wert;
+                                    break;
+                                case 'TabLegend':         $tablegend = (int)$wert;
+                                    break;
+                                case 'nameCh':
+                                case 'nameCL':
+                                case 'nameCK':
+                                case 'nameUC':
+                                case 'nameEC':
+                                case 'nameAR':
+                                case 'nameAB':            $markname[substr($schl, 4)] = $wert;
                                     break;
                                 case 'AR':                $anzar = $wert;
                                     break;

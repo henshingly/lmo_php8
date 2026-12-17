@@ -15,6 +15,7 @@ tabelle_classMeister=
 tabelle_classCLAufsteiger=
 tabelle_classCLQuali=
 tabelle_classUEFA=
+tabelle_classConference=
 tabelle_classAbstiegsRelegation=
 tabelle_classAbsteiger=
 classFavorit=

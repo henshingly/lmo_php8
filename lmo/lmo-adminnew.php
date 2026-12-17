@@ -102,6 +102,7 @@ if ($newpage == 3) {
         $anzcl = '1';
         $anzck = '1';
         $anzuc = '3';
+        $anzec = '0';
         $anzar = '0';
         $anzab = '3';
         $einhinrueck = '1';

@@ -99,6 +99,8 @@ function lmo_design_light_defaults()
         'tabelle_color7' => '#000',
         'tabelle_background8' => '#eee',
         'tabelle_color8' => '#000',
+        'tabelle_background9' => '#8df',
+        'tabelle_color9' => '#000',
         'turnier_background1' => '#cfc',
         'turnier_color1' => '#000',
         'turnier_background2' => '#fcb',
@@ -140,7 +142,7 @@ function lmo_design_dark_defaults()
         'dark_form_color1' => '#e2e5ea',
         'dark_icon_background1' => '#f4f5f7',
     ];
-    for ($i = 1; $i <= 8; $i++) {
+    for ($i = 1; $i <= 9; $i++) {
         $d['dark_tabelle_background' . $i] = '';
         $d['dark_tabelle_color' . $i] = '';
     }
@@ -180,7 +182,7 @@ function lmo_design_dark_css()
         $o .= "/* position arrows reach the corners of the icon: no rounded background that cuts the tips */\n";
         $o .= "$s .lmoInner img[src*=\"lmo-tab\"] {\n  background: transparent;\n  border-radius: 0;\n  filter: drop-shadow(0 0 0.5px $fg);\n}\n";
         $rows = [];
-        $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz'];
+        $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz', 9 => 'Conference'];
         foreach ($cls as $i => $c) {
             $rows['.lmoTabelle' . $c] = ['dark_tabelle_background' . $i, 'dark_tabelle_color' . $i];
         }
@@ -324,7 +326,7 @@ function lmo_design_groups()
         ['t', 'inner_fontsize1', 6, 6, '<acronym title="' . $text[438] . '">' . $text[437] . '</acronym>'],
     ]];
     $rows = [];
-    foreach ([1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458] as $i => $t) {
+    foreach ([1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458, 9 => 5036] as $i => $t) {
         $rows[] = ['c', ['tabelle_background' . $i, 'tabelle_color' . $i], $text[$t]];
     }
     $g['tabelle'] = ['title' => $text[16], 'rows' => $rows];
@@ -366,7 +368,7 @@ function lmo_design_groups()
         ['c', ['dark_icon_background1'], $dk[67] . ': ' . $bg],
         ['h', $dk[68]],
     ]];
-    foreach ([1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458] as $i => $t) {
+    foreach ([1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458, 9 => 5036] as $i => $t) {
         $g['dark']['rows'][] = ['c', ['dark_tabelle_background' . $i, 'dark_tabelle_color' . $i], $text[$t]];
     }
     $g['dark']['rows'][] = ['c', ['dark_turnier_background1', 'dark_turnier_color1'], $text[459] . ': ' . $text[460]];
@@ -380,8 +382,8 @@ function lmo_design_hotspots()
 {
     global $text;
     $h = [];
-    $names = [1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458];
-    $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz'];
+    $names = [1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458, 9 => 5036];
+    $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz', 9 => 'Conference'];
     foreach ($cls as $i => $c) {
         $h[] = ['.lmoTabelle' . $c, 'tabelle', 'tabelle_background' . $i, $text[16] . ': ' . $text[$names[$i]]];
     }
@@ -414,8 +416,8 @@ function lmo_design_dark_hotspots()
     global $text;
     $dk = $text['design'];
     $h = [];
-    $names = [1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458];
-    $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz'];
+    $names = [1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458, 9 => 5036];
+    $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz', 9 => 'Conference'];
     foreach ($cls as $i => $c) {
         $h[] = ['.lmoTabelle' . $c, 'dark', 'dark_tabelle_background' . $i, $dk[60] . ': ' . $text[$names[$i]]];
     }
