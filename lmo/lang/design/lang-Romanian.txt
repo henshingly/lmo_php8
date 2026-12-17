@@ -53,6 +53,18 @@
 057=Smartphone (390 px)
 058=Alegeți orice culoare cu selectorul de culori al browserului
 059=Introduceți o culoare hexazecimală, de ex. #1b6b2f
+060=Întunecat
+061=Mod întunecat (numai pentru șabloane cu clasa lmo-darkmode, vezi Opțiuni)
+062=Zona exterioară, meniu, zona din mijloc și cea interioară
+063=Chenare și linii
+064=Titlu
+065=Antetul tabelului și rândurile de titlu
+066=Linkuri
+067=Pictogramele echipelor și diagrame (fundal)
+068=Culorile clasamentului și ale turneului (gol = culoarea aspectului luminos)
+069=Mod
+070=Luminos
+071=Întunecat
 072=Fundalul paginii
 073=gol = neschimbat; nu se aplică dacă LMO este inclus într-o pagină proprie
 074=gol = automat

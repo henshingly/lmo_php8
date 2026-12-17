@@ -53,6 +53,18 @@
 057=Teléfono (390 px)
 058=Elegir cualquier color con el selector de color del navegador
 059=Introducir un color hexadecimal, p. ej. #1b6b2f
+060=Oscuro
+061=Modo oscuro (solo con plantillas con la clase lmo-darkmode, véase Opciones)
+062=Área exterior, menú, área central e interior
+063=Bordes y líneas
+064=Encabezado
+065=Cabecera de tabla y filas de título
+066=Enlaces
+067=Iconos de equipo y gráficos (fondo)
+068=Colores de tabla y torneo (vacío = color de la presentación clara)
+069=Modo
+070=Claro
+071=Oscuro
 072=Fondo de la página
 073=vacío = sin cambios; no se aplica si el LMO está integrado en una página propia
 074=vacío = automático

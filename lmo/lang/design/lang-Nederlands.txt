@@ -53,6 +53,18 @@
 057=Smartphone (390 px)
 058=Kies een willekeurige kleur met de kleurkiezer van de browser
 059=Voer een hexadecimale kleur in, bijv. #1b6b2f
+060=Donker
+061=Dark mode (alleen bij templates met de klasse lmo-darkmode, zie Opties)
+062=Buitenste gedeelte, menu, midden en binnenste gedeelte
+063=Randen en lijnen
+064=Kop
+065=Tabelkop en titelregels
+066=Links
+067=Teamiconen en diagrammen (achtergrond)
+068=Tabel- en toernooikleuren (leeg = kleur van de lichte weergave)
+069=Modus
+070=Licht
+071=Donker
 072=Paginaachtergrond
 073=leeg = ongewijzigd; geldt niet als de LMO in een eigen pagina is ingebed
 074=leeg = automatisch

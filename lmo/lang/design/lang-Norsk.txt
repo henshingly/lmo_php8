@@ -53,6 +53,18 @@
 057=Smarttelefon (390 px)
 058=Velg en hvilken som helst farge med nettleserens fargevelger
 059=Skriv inn en heksadesimal farge, f.eks. #1b6b2f
+060=Mørk
+061=Mørk modus (bare for maler med klassen lmo-darkmode, se Alternativer)
+062=Ytre område, meny, midtre og indre område
+063=Rammer og linjer
+064=Overskrift
+065=Tabellhode og tittelrader
+066=Lenker
+067=Lagikoner og diagrammer (bakgrunn)
+068=Tabell- og turneringsfarger (tom = fargen fra lys visning)
+069=Modus
+070=Lys
+071=Mørk
 072=Sidebakgrunn
 073=tom = uendret; gjelder ikke hvis LMO er bygd inn i en egen side
 074=tom = automatisk

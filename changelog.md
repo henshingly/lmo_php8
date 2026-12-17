@@ -33,6 +33,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * Tippspiel: Tipp-Einsichten lassen sich im Adminbereich auch für „Alle Spieltage“ erstellen (z. B. nach dem Wiederherstellen der Tipperdaten).
 
 ### Changed
+* Dark Mode: Die Texte in den Optionen, am Schalter für Besucher und im Reiter "Dunkel" des Designeditors sind jetzt in alle 14 Sprachen übersetzt (bisher in 12 Sprachen englisch).
 * Update: Für jedes Update muss der komplette neue LMO einschließlich des Ordners `install` hochgeladen und die Update-Installation (`install/install.php`) durchgeführt werden. Der Hinweis steht in der Hilfe (5 Sprachen) und in der README.
 * Info-Seite: Der Beschreibungstext (Zeilen 047/048 der Sprachdateien) ist in allen 14 Sprachen neu formuliert.
 * Tippspiel: Der Punktestand (`todo=wert`) zeigt ohne Spieltagsauswahl den aktuellen Spieltag der Liga statt des letzten. Der Link „Ergebnisse“ im Adminmenü der Liga öffnet den aktuellen Spieltag statt `st=1`.

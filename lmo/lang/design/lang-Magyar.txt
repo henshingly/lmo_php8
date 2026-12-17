@@ -53,6 +53,18 @@
 057=Okostelefon (390 px)
 058=Bármely szín kiválasztása a böngésző színválasztójával
 059=Hexadecimális szín megadása, pl. #1b6b2f
+060=Sötét
+061=Sötét mód (csak az lmo-darkmode osztályt tartalmazó sablonoknál, lásd Beállítások)
+062=Külső terület, menü, középső és belső terület
+063=Keretek és vonalak
+064=Címsor
+065=Táblázatfejléc és címsorok
+066=Hivatkozások
+067=Csapatikonok és diagramok (háttér)
+068=Táblázat- és tornaszínek (üres = a világos megjelenés színe)
+069=Mód
+070=Világos
+071=Sötét
 072=Oldal háttere
 073=üres = változatlan; nem érvényes, ha az LMO saját oldalba van beágyazva
 074=üres = automatikus

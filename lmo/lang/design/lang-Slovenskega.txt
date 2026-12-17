@@ -53,6 +53,18 @@
 057=Pametni telefon (390 px)
 058=Izberite poljubno barvo z izbirnikom barv brskalnika
 059=Vnesite šestnajstiško barvo, npr. #1b6b2f
+060=Temno
+061=Temni način (samo pri predlogah z razredom lmo-darkmode, glej Možnosti)
+062=Zunanje območje, meni, srednje in notranje območje
+063=Okvirji in črte
+064=Naslov
+065=Glava tabele in naslovne vrstice
+066=Povezave
+067=Ikone moštev in diagrami (ozadje)
+068=Barve tabele in turnirja (prazno = barva svetlega videza)
+069=Način
+070=Svetlo
+071=Temno
 072=Ozadje strani
 073=prazno = nespremenjeno; ne velja, če je LMO vključen v lastno stran
 074=prazno = samodejno

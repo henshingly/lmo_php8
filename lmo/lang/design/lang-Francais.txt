@@ -53,6 +53,18 @@
 057=Smartphone (390 px)
 058=Choisir n'importe quelle couleur avec le sélecteur de couleurs du navigateur
 059=Saisir une couleur hexadécimale, p. ex. #1b6b2f
+060=Sombre
+061=Mode sombre (uniquement pour les modèles avec la classe lmo-darkmode, voir Options)
+062=Zone extérieure, menu, zones intermédiaire et intérieure
+063=Bordures et lignes
+064=Titre
+065=En-tête de tableau et lignes de titre
+066=Liens
+067=Icônes d'équipe et graphiques (arrière-plan)
+068=Couleurs du classement et du tournoi (vide = couleur de l'affichage clair)
+069=Mode
+070=Clair
+071=Sombre
 072=Arrière-plan de la page
 073=vide = inchangé ; sans effet si le LMO est intégré dans votre propre page
 074=vide = automatique
