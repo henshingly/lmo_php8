@@ -53,3 +53,7 @@
 057=Chytrý telefon (390 px)
 058=Vybrat libovolnou barvu pomocí výběru barev prohlížeče
 059=Zadat hexadecimální barvu, např. #1b6b2f
+072=Pozadí stránky
+073=prázdné = beze změny; neplatí, pokud je LMO vložen do vlastní stránky
+074=prázdné = automaticky
+075=Náhled turnajové části vyžaduje turnajovou (vyřazovací) ligu, žádná však neexistuje.

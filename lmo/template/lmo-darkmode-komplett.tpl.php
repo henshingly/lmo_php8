@@ -7,7 +7,7 @@
 <title><!--Titel--></title>
 <!--Stylesheet-->
 </head>
-<body>
+<body class="lmo-page">
 <div class="lmoMain lmo-layout lmo-darkmode <!--Themeklasse-->">
   <header class="lmo-header">
     <h1><!--Titel--></h1>

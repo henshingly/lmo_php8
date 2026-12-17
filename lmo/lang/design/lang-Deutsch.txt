@@ -62,6 +62,10 @@
 066=Links
 067=Teamicons und Diagramme (Hintergrund)
 068=Tabellen- und Turnierfarben (leer = Farbe der hellen Darstellung)
-069=Ansicht
+069=Darstellung
 070=Hell
 071=Dunkel
+072=Seitenhintergrund
+073=leer = unverändert; gilt nicht, wenn der LMO in eine eigene Seite eingebunden ist
+074=leer = automatisch
+075=Für die Vorschau des Turnierbereichs wird eine Turnierliga (KO) benötigt, es ist aber keine vorhanden.

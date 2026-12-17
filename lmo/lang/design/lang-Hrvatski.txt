@@ -53,3 +53,7 @@
 057=Pametni telefon (390 px)
 058=Odaberite bilo koju boju alatom za odabir boje preglednika
 059=Unesite heksadecimalnu boju, npr. #1b6b2f
+072=Pozadina stranice
+073=prazno = nepromijenjeno; ne vrijedi ako je LMO ugrađen u vlastitu stranicu
+074=prazno = automatski
+075=Za pregled turnirskog područja potrebna je turnirska (nokaut) liga, ali nijedna ne postoji.

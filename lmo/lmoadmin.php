@@ -55,7 +55,7 @@ if (!file_exists(dirname(__FILE__) . '/config/init-parameters.php') || isset($_P
   <link type="text/css" rel="stylesheet" href="<?php echo URL_TO_LMO; ?>/lmo-style-nc.php">
   <style type="text/css">@import url("<?php echo URL_TO_LMO; ?>/lmo-style.php");</style>
 </head>
-<body>
+<body class="lmo-page">
 <div align="center">
 <?php
         $action = 'admin';

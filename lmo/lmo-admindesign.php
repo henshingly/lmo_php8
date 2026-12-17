@@ -61,6 +61,7 @@ $de_hotd = [];
 foreach (lmo_design_dark_hotspots() as $h) {
     $de_hotd[] = ['sel' => $h[0], 'group' => $h[1], 'field' => $h[2], 'label' => $h[3]];
 }
+$de_leagues = lmo_design_leagues();
 $de_cfg = [
     'groups' => $gkeys,
     'defaults' => lmo_design_defaults(),
@@ -69,7 +70,10 @@ $de_cfg = [
     'css' => 'lmo-designcss.php',
     'store' => 'lmo-designstore.php',
     'token' => $_SESSION['lmo_de_token'],
+    'ko' => lmo_design_ko_leagues($de_leagues),
+    'tableview' => empty($tabonres) ? 'table' : 'results',    // kombinierte Ansicht Ergebnisse/Tabelle
     'msg' => [
+        'no_ko' => $text['design'][75],
         'export_bad' => $text['design'][13],
         'imported' => $text['design'][14],
         'defaults' => $text['design'][15],
@@ -102,7 +106,6 @@ $de_cfg = [
         ['id' => 'wine',    'name' => $text['design'][38], 'color' => '#6d1030'],
     ],
 ];
-$de_leagues = lmo_design_leagues();
 $de_views = ['table' => $text[16], 'results' => $text[10], 'program' => $text[12], 'cross' => $text[14], 'cal' => $text[140]];
 $de_self = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=design&amp;show=';
 ?>

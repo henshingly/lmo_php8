@@ -28,6 +28,13 @@ require_once(__DIR__ . '/init.php');
 }
 
 
+<?php if (!empty($lmo_page_background1)) { ?>
+/** Seitenhintergrund: nur eigene Seiten des LMO (body mit der Klasse lmo-page), nie eine fremde Seite, die den LMO einbindet */
+body.lmo-page {
+  background: <?php echo $lmo_page_background1; ?>;
+}
+<?php } ?>
+
 /** Außenbereich*/
 .lmoMain {
   background: <?php echo $lmo_main_background1; ?> repeat;

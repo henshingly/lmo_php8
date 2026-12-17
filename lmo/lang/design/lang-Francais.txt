@@ -53,3 +53,7 @@
 057=Smartphone (390 px)
 058=Choisir n'importe quelle couleur avec le sélecteur de couleurs du navigateur
 059=Saisir une couleur hexadécimale, p. ex. #1b6b2f
+072=Arrière-plan de la page
+073=vide = inchangé ; sans effet si le LMO est intégré dans votre propre page
+074=vide = automatique
+075=L'aperçu de la zone tournoi nécessite une ligue de type tournoi (élimination directe), mais il n'y en a aucune.

@@ -53,3 +53,7 @@
 057=Smartphone (390 px)
 058=Kies een willekeurige kleur met de kleurkiezer van de browser
 059=Voer een hexadecimale kleur in, bijv. #1b6b2f
+072=Paginaachtergrond
+073=leeg = ongewijzigd; geldt niet als de LMO in een eigen pagina is ingebed
+074=leeg = automatisch
+075=Voor het voorbeeld van het toernooigedeelte is een toernooicompetitie (knock-out) nodig, maar die is er niet.

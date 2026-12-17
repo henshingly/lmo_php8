@@ -53,3 +53,7 @@
 057=Okostelefon (390 px)
 058=Bármely szín kiválasztása a böngésző színválasztójával
 059=Hexadecimális szín megadása, pl. #1b6b2f
+072=Oldal háttere
+073=üres = változatlan; nem érvényes, ha az LMO saját oldalba van beágyazva
+074=üres = automatikus
+075=A torna terület előnézetéhez egy torna (kieséses) bajnokság szükséges, de nincs ilyen.

@@ -32,6 +32,7 @@ function lmo_design_defaults()
 function lmo_design_light_defaults()
 {
     return [
+        'page_background1' => '',
         'main_background1' => '#dde0fF',
         'main_color1' => '#000',
         'main_border1' => '1px solid #000',
@@ -130,6 +131,7 @@ function lmo_design_light_defaults()
 function lmo_design_dark_defaults()
 {
     $d = [
+        'dark_page_background1' => '',
         'dark_main_background1' => '#14171c',
         'dark_main_color1' => '#e2e5ea',
         'dark_line_color1' => '#3a4150',
@@ -200,6 +202,15 @@ function lmo_design_dark_css()
     $css = "\n/* Dark mode colours (design editor, tab Dark) */\n";
     $css .= "@media (prefers-color-scheme: dark) {\n" . preg_replace('/^(?=.)/m', '  ', $block('.lmo-darkmode.lmoMain:not(.lmo-theme-light)')) . "}\n";
     $css .= "/* forced dark, independent of the system setting */\n" . $block('.lmo-darkmode.lmoMain.lmo-theme-dark');
+    // Seitenhintergrund: ohne eigene dunkle Farbe gilt der dunkle Außenbereich, sobald eine helle Farbe gesetzt ist
+    $page = $v('dark_page_background1');
+    if ($page === '' && !empty($GLOBALS['lmo_page_background1'])) {
+        $page = $bg;
+    }
+    if ($page !== '') {
+        $css .= "@media (prefers-color-scheme: dark) {\n  body.lmo-page:has(> .lmo-darkmode.lmoMain:not(.lmo-theme-light)) {\n    background: $page;\n  }\n}\n";
+        $css .= "body.lmo-page:has(> .lmo-darkmode.lmoMain.lmo-theme-dark) {\n  background: $page;\n}\n";
+    }
     return $css;
 }
 
@@ -279,6 +290,22 @@ function lmo_design_leagues()
     return $list;
 }
 
+/** Turnierligen (Type=1) aus der Liste von lmo_design_leagues(). Der Reiter "Turnierbereich"
+  * braucht eine solche Liga, nur dort kommen die Farben für Sieger und Verlierer vor. */
+function lmo_design_ko_leagues($leagues)
+{
+    global $dirliga;
+    $base = rtrim(PATH_TO_LMO . '/' . (isset($dirliga) && $dirliga != '' ? $dirliga : 'ligen/'), '/\\') . '/';
+    $list = [];
+    foreach (array_keys($leagues) as $rel) {
+        $head = (string)@file_get_contents($base . $rel, false, null, 0, 2048);
+        if (preg_match('/^Type=1\s*$/m', $head) === 1) {
+            $list[] = (string)$rel;
+        }
+    }
+    return $list;
+}
+
 /** Aufbau des Editors: Reiter => Ueberschrift und Zeilen.
   * Zeilentypen: h = Zwischenueberschrift, c = Farben (Liste von Variablen),
   * t = Textfeld (Variable, Laenge, Breite), f = Haekchen */
@@ -325,6 +352,11 @@ function lmo_design_groups()
         ['t', 'inner_fontfamily1', 50, 25, $font],
         ['t', 'inner_fontsize1', 6, 6, '<acronym title="' . $text[438] . '">' . $text[437] . '</acronym>'],
     ]];
+    array_unshift(
+        $g['main']['rows'],
+        ['h', $text['design'][72]],
+        ['c', ['page_background1'], $bg . ' (' . $text['design'][73] . ')']
+    );
     $rows = [];
     foreach ([1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458, 9 => 5036] as $i => $t) {
         $rows[] = ['c', ['tabelle_background' . $i, 'tabelle_color' . $i], $text[$t]];
@@ -359,6 +391,7 @@ function lmo_design_groups()
     $dk = $text['design'];
     $g['dark'] = ['title' => $dk[60], 'rows' => [
         ['h', $dk[61]],
+        ['c', ['dark_page_background1'], $dk[72] . ': ' . $bg . ' (' . $dk[74] . ')'],
         ['c', ['dark_main_background1', 'dark_main_color1'], $dk[62] . ': ' . $bgfg],
         ['c', ['dark_line_color1'], $dk[63] . ': ' . $fg],
         ['c', ['dark_head_background1', 'dark_head_color1'], $dk[64] . ': ' . $bgfg],
@@ -407,6 +440,7 @@ function lmo_design_hotspots()
         $h[] = [$q . ' .lmoMenu', $p, $p . '_background4', $text[$t] . ': ' . $text[539]];
         $h[] = [$q, $p, $p . '_background1', $text[$t]];
     }
+    $h[] = ['html, body', 'main', 'page_background1', $text['design'][72]];
     return $h;
 }
 
@@ -429,5 +463,6 @@ function lmo_design_dark_hotspots()
     $h[] = ['.lmoMain a', 'dark', 'dark_link_color1', $dk[60] . ': ' . $dk[66]];
     $h[] = ['h1', 'dark', 'dark_head_background1', $dk[60] . ': ' . $dk[64]];
     $h[] = ['.lmoMain', 'dark', 'dark_main_background1', $dk[60] . ': ' . $dk[62]];
+    $h[] = ['html, body', 'dark', 'dark_page_background1', $dk[60] . ': ' . $dk[72]];
     return $h;
 }

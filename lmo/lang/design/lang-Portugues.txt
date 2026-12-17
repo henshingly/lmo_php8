@@ -53,3 +53,7 @@
 057=Smartphone (390 px)
 058=Escolher qualquer cor com o seletor de cores do navegador
 059=Introduzir uma cor hexadecimal, p. ex. #1b6b2f
+072=Fundo da página
+073=vazio = inalterado; não se aplica se o LMO estiver integrado numa página própria
+074=vazio = automático
+075=A pré-visualização da área de torneio precisa de uma liga do tipo torneio (eliminatórias), mas não existe nenhuma.

@@ -53,3 +53,7 @@
 057=Smartphone (390 px)
 058=Scegli qualsiasi colore con il selettore colori del browser
 059=Inserisci un colore esadecimale, ad es. #1b6b2f
+072=Sfondo della pagina
+073=vuoto = invariato; non vale se LMO è incluso in una propria pagina
+074=vuoto = automatico
+075=L'anteprima dell'area torneo richiede una lega di tipo torneo (eliminazione diretta), ma non ce n'è nessuna.

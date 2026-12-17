@@ -53,3 +53,7 @@
 057=Smarttelefon (390 px)
 058=Velg en hvilken som helst farge med nettleserens fargevelger
 059=Skriv inn en heksadesimal farge, f.eks. #1b6b2f
+072=Sidebakgrunn
+073=tom = uendret; gjelder ikke hvis LMO er bygd inn i en egen side
+074=tom = automatisk
+075=Forhåndsvisningen av turneringsområdet trenger en turneringsliga (utslagning), men det finnes ingen.

@@ -62,6 +62,10 @@
 066=Links
 067=Team icons and charts (background)
 068=Table and tournament colors (empty = color of the light view)
-069=View
+069=Mode
 070=Light
 071=Dark
+072=Page background
+073=empty = unchanged; does not apply if the LMO is embedded in your own page
+074=empty = automatic
+075=The preview of the tournament area needs a tournament (knockout) league, but there is none.

@@ -53,3 +53,7 @@
 057=Smartphone (390 px)
 058=Alegeți orice culoare cu selectorul de culori al browserului
 059=Introduceți o culoare hexazecimală, de ex. #1b6b2f
+072=Fundalul paginii
+073=gol = neschimbat; nu se aplică dacă LMO este inclus într-o pagină proprie
+074=gol = automat
+075=Previzualizarea zonei de turneu necesită o ligă de tip turneu (eliminatorie), dar nu există niciuna.

@@ -85,6 +85,36 @@
     var idx = C.groups.indexOf(g);
     if (idx >= 0) { $('lmo-de-show').value = idx; }
   }
+  /* Klick auf einen Reiter: Vorschau auf eine Ansicht stellen, in der dessen Farben vorkommen.
+     Rahmen und Formulare sind überall sichtbar, dort bleibt die gewählte Ansicht stehen. */
+  var normalLeague = null;
+  function isKo(rel) { return (C.ko || []).indexOf(rel) >= 0; }
+  function previewFor(g) {
+    var lg = $('lmo-de-league'), vw = $('lmo-de-view'), th = $('lmo-de-theme');
+    if (!lg || !vw || !frame) { return; }
+    if (th && (th.value === 'dark') !== (g === 'dark')) {
+      th.value = g === 'dark' ? 'dark' : 'light';
+      applyTheme();
+    }
+    var league = lg.value, view = vw.value;
+    if (g === 'turnier') {
+      if (!C.ko || !C.ko.length) { say(C.msg.no_ko, true); return; }
+      if (!isKo(league)) { normalLeague = league; league = C.ko[0]; }
+      view = 'program';   /* nur der Spielplan zeigt Sieger- und Verliererfarbe */
+    } else if (g === 'tabelle' || g === 'misc') {
+      if (isKo(league)) {
+        league = normalLeague;
+        Array.prototype.forEach.call(lg.options, function (o) { if (!league && !isKo(o.value)) { league = o.value; } });
+        if (!league) { return; }
+      }
+      if (g === 'tabelle') { view = C.tableview; }
+      else if (view !== 'cal') { view = 'cross'; }
+    }
+    if (league !== lg.value || view !== vw.value) {
+      lg.value = league; vw.value = view;
+      loadPreview();
+    }
+  }
   function focusField(group, key) {
     showGroup(group);
     var el = field(key);
@@ -193,7 +223,8 @@
     if (!lg || !frame) { return; }
     try { localStorage.setItem('lmoDesignLeague', lg.value); localStorage.setItem('lmoDesignView', vw.value); } catch (e) { /* ohne Speicher */ }
     say(C.msg.loading);
-    frame.src = 'lmo.php?file=' + encodeURIComponent(lg.value) + '&action=' + encodeURIComponent(vw.value);
+    frame.src = 'lmo.php?file=' + encodeURIComponent(lg.value) + '&action=' + encodeURIComponent(vw.value) +
+      (isKo(lg.value) ? (vw.value === 'program' ? '&selteam=1' : '&st=1') : '');   /* Turnier: Spiele von Team 1 bzw. erste Runde */
   }
 
 
@@ -437,7 +468,7 @@
     form.addEventListener('change', function () { schedule(); });
 
     Array.prototype.forEach.call(document.querySelectorAll('.lmo-de-tabs a'), function (a) {
-      a.addEventListener('click', function (e) { e.preventDefault(); showGroup(a.getAttribute('data-group')); });
+      a.addEventListener('click', function (e) { e.preventDefault(); say(''); showGroup(a.getAttribute('data-group')); previewFor(a.getAttribute('data-group')); });
     });
 
     $('lmo-de-export').addEventListener('click', doExport);

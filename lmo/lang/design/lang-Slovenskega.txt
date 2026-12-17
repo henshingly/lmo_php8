@@ -53,3 +53,7 @@
 057=Pametni telefon (390 px)
 058=Izberite poljubno barvo z izbirnikom barv brskalnika
 059=Vnesite šestnajstiško barvo, npr. #1b6b2f
+072=Ozadje strani
+073=prazno = nespremenjeno; ne velja, če je LMO vključen v lastno stran
+074=prazno = samodejno
+075=Za predogled turnirskega območja je potrebna turnirska (izločilna) liga, vendar ni nobene.
