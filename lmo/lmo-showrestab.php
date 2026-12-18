@@ -32,7 +32,7 @@ if (isset($file) && $file != '') {
     if ($spez == 1) {
         $breite = $breite + 2;
     }
-    if (in_array(3, $msieg[$st - 1])) {
+    if (isset($msieg[$st - 1]) && is_array($msieg[$st - 1]) && in_array(3, $msieg[$st - 1])) {
         $breite = $breite + 4;
     }
     if ($datm == 1) {

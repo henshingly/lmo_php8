@@ -403,6 +403,14 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                 $spez = 1;
                 $hands = 0;
             }
+            // Spieltag aus der URL absichern (z.B. durch Bots: st=404970874): immer eine Zahl, nicht größer als die Zahl der Spieltage.
+            // Negative Werte (-1/-2) und 0 werden vom Admin-Bereich und vom Tipp-Addon verwendet.
+            $st = (int)$st;
+            if ($st > $anzst) {
+                $st = (int)$anzst;
+            } elseif ($st < -2) {
+                $st = 1;
+            }
             $teams = array_pad($array, $anzteams + 2, '');
             $teamm = array_pad($array, $anzteams + 2, '');
             $teamk = array_pad($array, $anzteams + 2, '');

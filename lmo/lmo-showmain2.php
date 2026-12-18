@@ -21,12 +21,14 @@ $addm = $_SERVER['PHP_SELF'] . '?file=' . lmo_url_path($file) . '&amp;action=';
 if ($file != '') {
     require(PATH_TO_LMO . '/lmo-openfile.php');
     if ($file != '') {
-        if (empty($_GET['endtab'])) {
+        // Tabelle bis Spieltag: nur Zahlen von 1 bis zur Spieltagzahl sind gültig (sonst wie ohne Angabe, schützt vor Bots mit endtab=99999)
+        $endtab_get = isset($_GET['endtab']) ? (int)$_GET['endtab'] : 0;
+        if ($endtab_get < 1 || $endtab_get > $anzst) {
             $endtab = $anzst;
             $ste = $st;
             $tabdat = '';
         } else {
-            $endtab = $_GET['endtab'];
+            $endtab = $endtab_get;
             $tabdat = $endtab . '. ' . $text[2];
             $ste = $endtab;
         }

@@ -82,6 +82,8 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * `includes/Lite.php` und `includes/LiteOutput.php` (Cache_Lite): wurden nirgends eingebunden und laufen mit PHP 8 nicht (entfernte Funktion `set_magic_quotes_runtime`).
 
 ### Fixed
+* Ungültiger Spieltag in der URL (z.B. `st=404970874` von Bots) führte bei `action=results` zu einem Fatal Error in `lmo-showrestab.php`. `st` wird jetzt beim Einlesen der Liga in eine Zahl umgewandelt und auf die Zahl der Spieltage begrenzt (Werte 0, -1 und -2 bleiben für Admin-Bereich und Tipp-Addon erlaubt); zusätzlich prüft `lmo-showrestab.php` den Eintrag, bevor darauf zugegriffen wird.
+* Ungültiger Parameter `endtab` (z.B. `endtab=99999` oder `endtab=abc`) ließ die Tabellenberechnung über nicht vorhandene Spieltage laufen (viele PHP-Warnungen, hoher Speicher- und Zeitbedarf, leere Seite). Er wird jetzt auf 1 bis zur Spieltagzahl begrenzt; ungültige Werte wirken wie keine Angabe.
 * Sprachauswahl: Für Slowenisch wurde die Flagge der Slowakei angezeigt, jetzt ist es die slowenische.
 * `includes/IT.php`: Ein leeres Template (z. B. während eines Uploads) führte unter PHP 8 zu einem Abbruch (`fread(): Argument #2 ($length) must be greater than 0`).
 * PDF-Klassenbibliothek (`Cpdf.php`): Die Aufrufe von `imagedestroy()` beim Einlesen von PNG-Bildern mit Transparenz entfallen. Seit PHP 8.0 sind GD-Bilder Objekte und werden automatisch freigegeben; ab PHP 8.5 ist `imagedestroy()` veraltet und würde Deprecated-Meldungen erzeugen.
