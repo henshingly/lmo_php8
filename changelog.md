@@ -6,6 +6,7 @@ __Alle wesentlichen Änderungen am PHP Script des LMO werden in dieser Datei dok
 _Hier schreiben wir Changelog Hinweise der nächsten Version._
 
 ### Added
+* Installer: `install/install.php` gibt es jetzt in allen 14 Sprachen des LMO (neu: Italienisch, Niederländisch, Portugiesisch, Norwegisch, Ungarisch, Tschechisch, Rumänisch, Kroatisch, Bosnisch, Slowenisch). Er startet in der Sprache des Browsers, bei nicht unterstützten Sprachen auf Englisch.
 * Designeditor: Der Seitenhintergrund lässt sich einstellen (Reiter "Äußerer Rahmen", `lmo_page_background1`, und Reiter "Dunkel", `lmo_dark_page_background1`). Leer = wie bisher. Die Farbe gilt nur für eigene Seiten des LMO (Templates `*-komplett.tpl.php` und Adminbereich, `<body class="lmo-page">`), nicht für Seiten, die den LMO einbinden. Eigene Komplett-Templates brauchen dafür die Klasse `lmo-page` am `<body>`.
 * Designeditor: Beim Wechsel des Reiters zeigt die Live-Vorschau automatisch eine passende Ansicht (Tabelle, Turnierliga, Kreuztabelle, dunkle Darstellung).
 * Tabellenmarkierungen: Neue Kategorie "Conference-League-Teilnehmer/Play-offs" (Liga-Option `EC`, eigene Farbe Nr. 9 im Designeditor, CSS-Klasse `lmoTabelleConference`; auch in der Tipptabelle und im Mini-Tabellen-Addon). Reihenfolge ab Platz 1: Meister, Champions League, CL-Qualifikanten, Europa League, Conference League, Relegation, Absteiger. Ältere Ligadateien ohne `EC` werden unverändert dargestellt. "Euroleague" heißt in den Grundeinstellungen jetzt "Europa League" (gleiche Einstellung `UC`).
@@ -80,6 +81,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * `includes/Lite.php` und `includes/LiteOutput.php` (Cache_Lite): wurden nirgends eingebunden und laufen mit PHP 8 nicht (entfernte Funktion `set_magic_quotes_runtime`).
 
 ### Fixed
+* Sprachauswahl: Für Slowenisch wurde die Flagge der Slowakei angezeigt, jetzt ist es die slowenische.
 * `includes/IT.php`: Ein leeres Template (z. B. während eines Uploads) führte unter PHP 8 zu einem Abbruch (`fread(): Argument #2 ($length) must be greater than 0`).
 * PDF-Klassenbibliothek (`Cpdf.php`): Die Aufrufe von `imagedestroy()` beim Einlesen von PNG-Bildern mit Transparenz entfallen. Seit PHP 8.0 sind GD-Bilder Objekte und werden automatisch freigegeben; ab PHP 8.5 ist `imagedestroy()` veraltet und würde Deprecated-Meldungen erzeugen.
 * Tippspiel: Die Tipp-Einsicht (`lmo-tippcalceinsicht.php`) meldete „Undefined variable `$anzsp`/`$anzst`“ bzw. „Undefined array key“, wenn die Ligadaten nicht geladen waren. Die Ligadaten werden jetzt bei Bedarf nachgeladen und die Werte mit Standardwerten vorbelegt.
