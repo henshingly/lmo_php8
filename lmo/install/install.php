@@ -99,8 +99,7 @@ $lang = [
         'ST_CHMOD' => 'Rechte gesetzt',
         'ST_OK' => 'vorhanden',
         'RECHECK' => 'Erneut prüfen',
-        'STEP2_MANUAL' => '<p><strong>Rote Einträge:</strong> PHP darf dort auf Ihrem Server nicht schreiben. Setzen Sie die angegebenen Rechte (CHMOD) einmalig mit Ihrem FTP-Programm und klicken Sie danach auf <em>Erneut prüfen</em>.</p>
-            <p><img src="img/DE_manual_chmod.png" alt="Setzen der Rechte mittels FTP-Programm" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Rote Einträge:</strong> PHP darf dort auf Ihrem Server nicht schreiben. Setzen Sie die angegebenen Rechte (CHMOD) einmalig mit Ihrem FTP-Programm und klicken Sie danach auf <em>Erneut prüfen</em>.</p>',
 
         'STEP3' => 'Konfigurationsdatei erstellen',
         'STEP3_PATH' => 'Geben Sie hier den <strong>kompletten Pfad</strong> zum LMO an',
@@ -164,8 +163,7 @@ $lang = [
         'ST_CHMOD' => 'permissions set',
         'ST_OK' => 'present',
         'RECHECK' => 'Check again',
-        'STEP2_MANUAL' => '<p><strong>Red entries:</strong> PHP is not allowed to write there on your server. Set the listed permissions (CHMOD) once with your FTP program and then click <em>Check again</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Setting the permissions with an FTP program" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Red entries:</strong> PHP is not allowed to write there on your server. Set the listed permissions (CHMOD) once with your FTP program and then click <em>Check again</em>.</p>',
 
         'STEP3' => 'Create configuration file',
         'STEP3_PATH' => 'Please insert the <strong>absolute path</strong> to LMO',
@@ -229,8 +227,7 @@ $lang = [
         'ST_CHMOD' => 'droits définis',
         'ST_OK' => 'présent',
         'RECHECK' => 'Vérifier à nouveau',
-        'STEP2_MANUAL' => '<p><strong>Entrées rouges :</strong> PHP n\'a pas le droit d\'écrire à cet endroit sur votre serveur. Définissez une seule fois les droits indiqués (CHMOD) avec votre programme FTP, puis cliquez sur <em>Vérifier à nouveau</em>.</p>
-            <p><img src="img/FR_manual_chmod.png" alt="Définir les droits avec un programme FTP" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Entrées rouges :</strong> PHP n\'a pas le droit d\'écrire à cet endroit sur votre serveur. Définissez une seule fois les droits indiqués (CHMOD) avec votre programme FTP, puis cliquez sur <em>Vérifier à nouveau</em>.</p>',
 
         'STEP3' => 'Création du fichier de configuration',
         'STEP3_PATH' => 'Veuillez entrer ici le <strong>chemin complet</strong> pour accèder au LMO',
@@ -294,8 +291,7 @@ $lang = [
         'ST_CHMOD' => 'permisos establecidos',
         'ST_OK' => 'existente',
         'RECHECK' => 'Comprobar de nuevo',
-        'STEP2_MANUAL' => '<p><strong>Entradas en rojo:</strong> PHP no puede escribir allí en su servidor. Establezca una sola vez los permisos indicados (CHMOD) con su programa FTP y haga clic después en <em>Comprobar de nuevo</em>.</p>
-            <p><img src="img/ES_manual_chmod.png" alt="Establecer los permisos con un programa FTP" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Entradas en rojo:</strong> PHP no puede escribir allí en su servidor. Establezca una sola vez los permisos indicados (CHMOD) con su programa FTP y haga clic después en <em>Comprobar de nuevo</em>.</p>',
 
         'STEP3' => 'Cree el archivo de configuración',
         'STEP3_PATH' => 'Por favor ingrese el <strong>directorio absoluto</strong> a LMO',
@@ -357,8 +353,7 @@ $lang = [
         'ST_CHMOD' => 'permessi impostati',
         'ST_OK' => 'presente',
         'RECHECK' => 'Controlla di nuovo',
-        'STEP2_MANUAL' => '<p><strong>Voci rosse:</strong> sul tuo server PHP non può scrivere in quei punti. Imposta una sola volta i permessi indicati (CHMOD) con il tuo programma FTP, poi fai clic su <em>Controlla di nuovo</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Impostazione dei permessi con un programma FTP" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Voci rosse:</strong> sul tuo server PHP non può scrivere in quei punti. Imposta una sola volta i permessi indicati (CHMOD) con il tuo programma FTP, poi fai clic su <em>Controlla di nuovo</em>.</p>',
         'STEP3' => 'Creare il file di configurazione',
         'STEP3_PATH' => 'Inserisci qui il <strong>percorso completo</strong> di LMO',
         'STEP3_PATH_EXAMPLE' => 'Es.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
@@ -418,8 +413,7 @@ $lang = [
         'ST_CHMOD' => 'rechten ingesteld',
         'ST_OK' => 'aanwezig',
         'RECHECK' => 'Opnieuw controleren',
-        'STEP2_MANUAL' => '<p><strong>Rode regels:</strong> PHP mag daar op je server niet schrijven. Stel de vermelde rechten (CHMOD) eenmalig in met je FTP-programma en klik daarna op <em>Opnieuw controleren</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Rechten instellen met een FTP-programma" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Rode regels:</strong> PHP mag daar op je server niet schrijven. Stel de vermelde rechten (CHMOD) eenmalig in met je FTP-programma en klik daarna op <em>Opnieuw controleren</em>.</p>',
         'STEP3' => 'Configuratiebestand aanmaken',
         'STEP3_PATH' => 'Geef hier het <strong>volledige pad</strong> naar de LMO op',
         'STEP3_PATH_EXAMPLE' => 'Bijv.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
@@ -479,8 +473,7 @@ $lang = [
         'ST_CHMOD' => 'permissões definidas',
         'ST_OK' => 'existente',
         'RECHECK' => 'Verificar novamente',
-        'STEP2_MANUAL' => '<p><strong>Entradas a vermelho:</strong> o PHP não pode escrever aí no seu servidor. Defina uma única vez as permissões indicadas (CHMOD) com o seu programa de FTP e clique depois em <em>Verificar novamente</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Definir as permissões com um programa de FTP" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Entradas a vermelho:</strong> o PHP não pode escrever aí no seu servidor. Defina uma única vez as permissões indicadas (CHMOD) com o seu programa de FTP e clique depois em <em>Verificar novamente</em>.</p>',
         'STEP3' => 'Criar o ficheiro de configuração',
         'STEP3_PATH' => 'Indique aqui o <strong>caminho completo</strong> do LMO',
         'STEP3_PATH_EXAMPLE' => 'Ex.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
@@ -540,8 +533,7 @@ $lang = [
         'ST_CHMOD' => 'rettigheter satt',
         'ST_OK' => 'finnes',
         'RECHECK' => 'Kontroller på nytt',
-        'STEP2_MANUAL' => '<p><strong>Røde oppføringer:</strong> PHP har ikke lov til å skrive der på serveren din. Sett de oppgitte rettighetene (CHMOD) én gang med FTP-programmet ditt, og klikk deretter på <em>Kontroller på nytt</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Sette rettigheter med et FTP-program" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Røde oppføringer:</strong> PHP har ikke lov til å skrive der på serveren din. Sett de oppgitte rettighetene (CHMOD) én gang med FTP-programmet ditt, og klikk deretter på <em>Kontroller på nytt</em>.</p>',
         'STEP3' => 'Opprett konfigurasjonsfil',
         'STEP3_PATH' => 'Oppgi den <strong>fullstendige banen</strong> til LMO her',
         'STEP3_PATH_EXAMPLE' => 'F.eks.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
@@ -601,8 +593,7 @@ $lang = [
         'ST_CHMOD' => 'jogosultság beállítva',
         'ST_OK' => 'megvan',
         'RECHECK' => 'Ellenőrzés újra',
-        'STEP2_MANUAL' => '<p><strong>Piros bejegyzések:</strong> a PHP ezeken a helyeken nem írhat a szerveren. Állítsa be egyszer a megadott jogosultságokat (CHMOD) az FTP-programjával, majd kattintson az <em>Ellenőrzés újra</em> gombra.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Jogosultságok beállítása FTP-programmal" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Piros bejegyzések:</strong> a PHP ezeken a helyeken nem írhat a szerveren. Állítsa be egyszer a megadott jogosultságokat (CHMOD) az FTP-programjával, majd kattintson az <em>Ellenőrzés újra</em> gombra.</p>',
         'STEP3' => 'Konfigurációs fájl létrehozása',
         'STEP3_PATH' => 'Adja meg az LMO <strong>teljes elérési útját</strong>',
         'STEP3_PATH_EXAMPLE' => 'Pl.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
@@ -662,8 +653,7 @@ $lang = [
         'ST_CHMOD' => 'práva nastavena',
         'ST_OK' => 'existuje',
         'RECHECK' => 'Zkontrolovat znovu',
-        'STEP2_MANUAL' => '<p><strong>Červené položky:</strong> PHP tam na vašem serveru nesmí zapisovat. Nastavte uvedená práva (CHMOD) jednou pomocí svého FTP programu a potom klikněte na <em>Zkontrolovat znovu</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Nastavení práv pomocí FTP programu" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Červené položky:</strong> PHP tam na vašem serveru nesmí zapisovat. Nastavte uvedená práva (CHMOD) jednou pomocí svého FTP programu a potom klikněte na <em>Zkontrolovat znovu</em>.</p>',
         'STEP3' => 'Vytvořit konfigurační soubor',
         'STEP3_PATH' => 'Zadejte <strong>úplnou cestu</strong> k LMO',
         'STEP3_PATH_EXAMPLE' => 'Např.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
@@ -723,8 +713,7 @@ $lang = [
         'ST_CHMOD' => 'drepturi setate',
         'ST_OK' => 'existent',
         'RECHECK' => 'Verifică din nou',
-        'STEP2_MANUAL' => '<p><strong>Intrări roșii:</strong> PHP nu are voie să scrie acolo pe serverul dumneavoastră. Setați o singură dată drepturile indicate (CHMOD) cu programul FTP, apoi faceți clic pe <em>Verifică din nou</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Setarea drepturilor cu un program FTP" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Intrări roșii:</strong> PHP nu are voie să scrie acolo pe serverul dumneavoastră. Setați o singură dată drepturile indicate (CHMOD) cu programul FTP, apoi faceți clic pe <em>Verifică din nou</em>.</p>',
         'STEP3' => 'Crearea fișierului de configurare',
         'STEP3_PATH' => 'Introduceți aici <strong>calea completă</strong> către LMO',
         'STEP3_PATH_EXAMPLE' => 'Ex.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
@@ -784,8 +773,7 @@ $lang = [
         'ST_CHMOD' => 'prava postavljena',
         'ST_OK' => 'postoji',
         'RECHECK' => 'Provjeri ponovno',
-        'STEP2_MANUAL' => '<p><strong>Crvene stavke:</strong> PHP ondje na vašem poslužitelju ne smije pisati. Jednom postavite navedena prava (CHMOD) svojim FTP programom i zatim kliknite na <em>Provjeri ponovno</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Postavljanje prava FTP programom" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Crvene stavke:</strong> PHP ondje na vašem poslužitelju ne smije pisati. Jednom postavite navedena prava (CHMOD) svojim FTP programom i zatim kliknite na <em>Provjeri ponovno</em>.</p>',
         'STEP3' => 'Stvaranje konfiguracijske datoteke',
         'STEP3_PATH' => 'Ovdje unesite <strong>potpunu putanju</strong> do LMO-a',
         'STEP3_PATH_EXAMPLE' => 'Npr.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
@@ -845,8 +833,7 @@ $lang = [
         'ST_CHMOD' => 'prava postavljena',
         'ST_OK' => 'postoji',
         'RECHECK' => 'Provjeri ponovo',
-        'STEP2_MANUAL' => '<p><strong>Crvene stavke:</strong> PHP tamo na vašem serveru ne smije pisati. Jednom postavite navedena prava (CHMOD) svojim FTP programom i zatim kliknite na <em>Provjeri ponovo</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Postavljanje prava FTP programom" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Crvene stavke:</strong> PHP tamo na vašem serveru ne smije pisati. Jednom postavite navedena prava (CHMOD) svojim FTP programom i zatim kliknite na <em>Provjeri ponovo</em>.</p>',
         'STEP3' => 'Kreiranje konfiguracionog fajla',
         'STEP3_PATH' => 'Ovdje unesite <strong>potpunu putanju</strong> do LMO-a',
         'STEP3_PATH_EXAMPLE' => 'Npr.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
@@ -906,8 +893,7 @@ $lang = [
         'ST_CHMOD' => 'pravice nastavljene',
         'ST_OK' => 'obstaja',
         'RECHECK' => 'Preveri znova',
-        'STEP2_MANUAL' => '<p><strong>Rdeči vnosi:</strong> PHP na vašem strežniku tja ne sme pisati. Navedene pravice (CHMOD) enkrat nastavite s svojim programom FTP in nato kliknite <em>Preveri znova</em>.</p>
-            <p><img src="img/EN_manual_chmod.png" alt="Nastavljanje pravic s programom FTP" width="427"></p>',
+        'STEP2_MANUAL' => '<p><strong>Rdeči vnosi:</strong> PHP na vašem strežniku tja ne sme pisati. Navedene pravice (CHMOD) enkrat nastavite s svojim programom FTP in nato kliknite <em>Preveri znova</em>.</p>',
         'STEP3' => 'Ustvarjanje konfiguracijske datoteke',
         'STEP3_PATH' => 'Tukaj vnesite <strong>celotno pot</strong> do LMO',
         'STEP3_PATH_EXAMPLE' => 'Npr.: <em><kbd>/home/www/htdocs/lmo</kbd></em>',
