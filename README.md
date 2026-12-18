@@ -44,9 +44,11 @@ However, I do not want this online management tool to be forgotten, or simply to
 That is why the **LMO** is still available [here](https://www.liga-manager-online.org/lmo/) for download and updates.
 
 --------------------------------------------------------------------------------------------------------
-# (DEUTSCH) LMO auf PHP8
-Ich möchte hier mit anderen die Lauffähigkeit des Liga Managers Online unter PHP 8 gewährleisten.
-Das Projekt wurde auf der alten Webseite (<a target="_blank" href="https://www.liga-manager-online.de/">www.liga-manager-online.de</a>) eingestellt. Es wird auf der neuen Webseite weiter betreut und weiterentwickelt: <a target="_blank" href="https://www.liga-manager-online.org/lmo/">https://www.liga-manager-online.org/lmo/</a>
+# (DEUTSCH) Liga Manager Online (LMO) fit für PHP 8 machen
+Ziel dieses Projekts ist es, gemeinsam die volle Lauffähigkeit der beliebten Open-Source-Ligaverwaltung Liga Manager Online (LMO) unter PHP 8 sicherzustellen.  
+Nachdem das ursprüngliche Projekt auf der alten Webseite (<a target="_blank" href="https://www.liga-manager-online.de/">www.liga-manager-online.de</a>) offiziell eingestellt wurde, wird das PHP Script inzwischen aktiv als kostenloses, werbefreies Open-Source-Projekt weitergeführt. Die neue zentrale Anlaufstelle – inklusive aktueller Downloads, Dokumentation, Forum und der neuen Generation LMOnext – findet ihr hier:  
+<a target="_blank" href="https://www.liga-manager-online.org/lmo/">https://www.liga-manager-online.org/lmo/</a>  
+Hier arbeiten wir zusammen daran, den Code für moderne Serverumgebungen zu modernisieren, Kompatibilitätsprobleme zu beheben und das System langfristig lauffähig zu halten. Jede Unterstützung beim Testen und Entwickeln ist willkommen!
 ## Beschreibung des LMO's
 Mit diesem Skript können Sie Ihren Besuchern einen tollen Ergebnisdienst über Ihre Lieblingsligen anbieten. Das Beste daran ist, dass die gesamte Verwaltung der Ligen direkt auf dem Server abläuft. Sie müssen sich also nur noch um die Ergebnisse kümmern und Ihre Besucher erhalten sofort die aktuellen Tabellen, Statistiken und mehr. Das ist wirklich super praktisch, denn so müssen Sie sich nicht mehr mit Fremdsoftware befassen und sparen sich auch noch viel Zeit, die Sie sonst für Exporte und Uploads aufwenden müssten.
 
