@@ -6,9 +6,11 @@
 [![issues](https://img.shields.io/github/issues/henshingly/lmo_php8)](https://github.com/henshingly/lmo_php8/issues)
 [![Message](https://img.shields.io/badge/CHANGELOG-blue)](https://github.com/henshingly/LMO_PHP8/blob/master/changelog.md)
 [![Donate](https://img.shields.io/badge/-Buy%20me%20a%20coffee-brown.svg)](https://paypal.me/LMOforum)
-# (ENGLISH) LMO on PHP8
-Together with others, I want to ensure that Liga Manager Online runs on PHP 8.
-The project was discontinued on the old website (<a target="_blank" href="https://www.liga-manager-online.de/">www.liga-manager-online.de</a>). It is still supported and further developed on the new website: <a target="_blank" href="https://www.liga-manager-online.org/lmo/">https://www.liga-manager-online.org/lmo/</a>
+# (ENGLISH) Making Liga Manager Online (LMO) fit for PHP 8
+The aim of this project is to work together to ensure that the popular open-source league management system Liga Manager Online (LMO) runs fully on PHP 8.  
+After the original project on the old website (<a target="_blank" href="https://www.liga-manager-online.de/">www.liga-manager-online.de</a>) was officially discontinued, the PHP script is now actively continued as a free, ad-free open-source project. The new central point of contact – including current downloads, documentation, the forum and the new generation LMOnext – can be found here:  
+<a target="_blank" href="https://www.liga-manager-online.org/lmo/">https://www.liga-manager-online.org/lmo/</a>  
+Here we work together to modernize the code for modern server environments, fix compatibility problems and keep the system running in the long term. Any help with testing and development is welcome!
 ## Description of the LMO
 With this script you can offer your visitors a great results service for your favorite leagues. The best part is that all league management takes place directly on the server. So all you have to worry about is the results and your visitors will immediately receive the latest tables, statistics and more. This is really super convenient because it means you no longer have to deal with third-party software and also saves a lot of time that you would otherwise have to spend on exports and uploads.
 
@@ -46,11 +48,11 @@ That is why the **LMO** is still available [here](https://www.liga-manager-onlin
 --------------------------------------------------------------------------------------------------------
 # (DEUTSCH) Liga Manager Online (LMO) fit für PHP 8 machen
 Ziel dieses Projekts ist es, gemeinsam die volle Lauffähigkeit der beliebten Open-Source-Ligaverwaltung Liga Manager Online (LMO) unter PHP 8 sicherzustellen.  
-Nachdem das ursprüngliche Projekt auf der alten Webseite (<a target="_blank" href="https://www.liga-manager-online.de/">www.liga-manager-online.de</a>) offiziell eingestellt wurde, wird das PHP Script inzwischen aktiv als kostenloses, werbefreies Open-Source-Projekt weitergeführt. Die neue zentrale Anlaufstelle – inklusive aktueller Downloads, Dokumentation, Forum und der neuen Generation LMOnext – findet ihr hier:  
+Nachdem das ursprüngliche Projekt auf der alten Webseite (<a target="_blank" href="https://www.liga-manager-online.de/">www.liga-manager-online.de</a>) offiziell eingestellt wurde, wird das PHP Script inzwischen aktiv als kostenloses, werbefreies Open-Source-Projekt weitergeführt. Die neue zentrale Anlaufstelle – inklusive aktueller Downloads, Dokumentation, Forum und der neuen Generation LMOnext – findest du hier:  
 <a target="_blank" href="https://www.liga-manager-online.org/lmo/">https://www.liga-manager-online.org/lmo/</a>  
 Hier arbeiten wir zusammen daran, den Code für moderne Serverumgebungen zu modernisieren, Kompatibilitätsprobleme zu beheben und das System langfristig lauffähig zu halten. Jede Unterstützung beim Testen und Entwickeln ist willkommen!
 ## Beschreibung des LMO's
-Mit diesem Skript können Sie Ihren Besuchern einen tollen Ergebnisdienst über Ihre Lieblingsligen anbieten. Das Beste daran ist, dass die gesamte Verwaltung der Ligen direkt auf dem Server abläuft. Sie müssen sich also nur noch um die Ergebnisse kümmern und Ihre Besucher erhalten sofort die aktuellen Tabellen, Statistiken und mehr. Das ist wirklich super praktisch, denn so müssen Sie sich nicht mehr mit Fremdsoftware befassen und sparen sich auch noch viel Zeit, die Sie sonst für Exporte und Uploads aufwenden müssten.
+Mit diesem Skript kannst du deinen Besuchern einen tollen Ergebnisdienst über deine Lieblingsligen anbieten. Das Beste daran ist, dass die gesamte Verwaltung der Ligen direkt auf dem Server abläuft. Du musst dich also nur noch um die Ergebnisse kümmern und deine Besucher erhalten sofort die aktuellen Tabellen, Statistiken und mehr. Das ist wirklich super praktisch, denn so musst du dich nicht mehr mit Fremdsoftware befassen und sparst dir auch noch viel Zeit, die du sonst für Exporte und Uploads aufwenden müsstest.
 
 Momentan unterstützte Sprachen (_alphabetisch sortiert_)
 - [![Bosnian](https://www.liga-manager-online.org/forum_files/md/Bosanski.svg)](https://www.liga-manager-online.org/test/lmo_git/lmo.php?file=1l_2023-24.l98&lmouserlang=Bosanski) Bosnisch
@@ -76,7 +78,7 @@ Momentan unterstützte Sprachen (_alphabetisch sortiert_)
 > PHP-Erweiterungen: `mbstring`, `session` und `json` sind nötig. Optional: `zip` (Download aller Ligen, Zip-Anhänge im Mailversand) und `openssl` (SMTP mit TLS/SSL). Addons können weitere brauchen, siehe deren README.
 
 > [!NOTE]
-Bei dieser LMO Version handelt es sich immer noch um eine Beta Version. Beachtet das bitte. Vor dem drüberkopieren über einen vorhandenen LMO macht zuerst eine Sicherung! Für ein Update ladet ihr den **kompletten neuen LMO einschließlich des Ordners `install`** hoch und führt die Update-Installation (`install/install.php`, wird beim Aufruf des Adminbereichs automatisch angeboten) durch. Sie ist bei jedem Update erforderlich.
+Bei dieser LMO Version handelt es sich immer noch um eine Beta Version. Beachte das bitte. Vor dem Drüberkopieren über einen vorhandenen LMO mache zuerst eine Sicherung! Für ein Update lädst du den **kompletten neuen LMO einschließlich des Ordners `install`** hoch und führst die Update-Installation (`install/install.php`, wird beim Aufruf des Adminbereichs automatisch angeboten) durch. Sie ist bei jedem Update erforderlich.
 
 Da Joker das Forum nun von der LMO-Projektseite entfernt hat (aufgrund der Datenschutz-Grundverordnung, DSGVO), biete ich auf meiner Website (https://www.liga-manager-online.org/forum/) ein Support-Forum für dieses LMO an.  
 Joker hat ja nun nicht nur die Forensoftware entfernt, sondern auch den gesamten Inhalt der Website. Außerdem hat er erklärt, dass das Projekt „**Liga Manager Online**“ beendet sei.  
