@@ -950,7 +950,9 @@ class HTML_Template_IT {
             return "";
         }
 
-        $content = fread($fh, filesize($filename));
+        // stream_get_contents() statt fread(): Eine leere Datei (z. B. während eines Uploads)
+        // führt seit PHP 8 bei fread() mit der Länge 0 zu einem Abbruch.
+        $content = (string) stream_get_contents($fh);
         fclose($fh);
 
         return preg_replace(

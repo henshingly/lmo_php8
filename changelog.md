@@ -80,6 +80,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * `includes/Lite.php` und `includes/LiteOutput.php` (Cache_Lite): wurden nirgends eingebunden und laufen mit PHP 8 nicht (entfernte Funktion `set_magic_quotes_runtime`).
 
 ### Fixed
+* `includes/IT.php`: Ein leeres Template (z. B. während eines Uploads) führte unter PHP 8 zu einem Abbruch (`fread(): Argument #2 ($length) must be greater than 0`).
 * PDF-Klassenbibliothek (`Cpdf.php`): Die Aufrufe von `imagedestroy()` beim Einlesen von PNG-Bildern mit Transparenz entfallen. Seit PHP 8.0 sind GD-Bilder Objekte und werden automatisch freigegeben; ab PHP 8.5 ist `imagedestroy()` veraltet und würde Deprecated-Meldungen erzeugen.
 * Tippspiel: Die Tipp-Einsicht (`lmo-tippcalceinsicht.php`) meldete „Undefined variable `$anzsp`/`$anzst`“ bzw. „Undefined array key“, wenn die Ligadaten nicht geladen waren. Die Ligadaten werden jetzt bei Bedarf nachgeladen und die Werte mit Standardwerten vorbelegt.
 * Smartphone: Team-Icons im SVG-Format wurden bei schmalen Bildschirmen auf volle Spaltenbreite vergrößert. Sie behalten jetzt ihre eingestellte Höhe.
