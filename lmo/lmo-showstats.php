@@ -509,38 +509,38 @@ if ($file != '') {
               </tr>
               <tr>
                 <th style="text-align:right"><?php echo $text[4028]?>&nbsp;&nbsp;</th>
-                <td align="right" class="lmoTabelleMeister"><strong><?php echo $akt_gewonnen?></strong>&nbsp;</td>
-                <td class="lmoTabelleMeister"><?php echo nl2br($team_akt_gewonnen, false)?>&nbsp;</td>
-                <td align="right" class="lmoTabelleMeister"><strong><?php echo $max_gewonnen?></strong>&nbsp;</td>
-                <td class="lmoTabelleMeister">&nbsp;<?php echo nl2br($team_max_gewonnen, false)?></td>
+                <td align="right" class="lmoSerieGewonnen"><strong><?php echo $akt_gewonnen?></strong>&nbsp;</td>
+                <td class="lmoSerieGewonnen"><?php echo nl2br($team_akt_gewonnen, false)?>&nbsp;</td>
+                <td align="right" class="lmoSerieGewonnen"><strong><?php echo $max_gewonnen?></strong>&nbsp;</td>
+                <td class="lmoSerieGewonnen">&nbsp;<?php echo nl2br($team_max_gewonnen, false)?></td>
               </tr>
               <tr>
                 <th style="text-align:right"><?php echo $text[4029]?>&nbsp;&nbsp;</th>
-                <td align="right" class="lmoTabelleUefa"><strong><?php echo $akt_ungeschlagen?></strong>&nbsp;</td>
-                <td class="lmoTabelleUefa"><?php echo nl2br($team_akt_ungeschlagen, false)?>&nbsp;</td>
-                <td align="right" class="lmoTabelleUefa"><strong><?php echo $max_ungeschlagen?></strong>&nbsp;</td>
-                <td class="lmoTabelleUefa">&nbsp;<?php echo nl2br($team_max_ungeschlagen, false)?></td>
+                <td align="right" class="lmoSerieUngeschlagen"><strong><?php echo $akt_ungeschlagen?></strong>&nbsp;</td>
+                <td class="lmoSerieUngeschlagen"><?php echo nl2br($team_akt_ungeschlagen, false)?>&nbsp;</td>
+                <td align="right" class="lmoSerieUngeschlagen"><strong><?php echo $max_ungeschlagen?></strong>&nbsp;</td>
+                <td class="lmoSerieUngeschlagen">&nbsp;<?php echo nl2br($team_max_ungeschlagen, false)?></td>
               </tr>
               <tr>
                 <th style="text-align:right"><?php echo $text[200]?>&nbsp;&nbsp;</th>
-                <td align="right"><strong><?php echo $akt_unentschieden?>&nbsp;</strong>&nbsp;</td>
-                <td><?php echo nl2br($team_akt_unentschieden, false)?></td>
-                <td align="right"><strong><?php echo $max_unentschieden?></strong>&nbsp;</td>
-                <td><?php echo nl2br($team_max_unentschieden, false)?></td>
+                <td align="right" class="lmoSerieUnentschieden"><strong><?php echo $akt_unentschieden?>&nbsp;</strong>&nbsp;</td>
+                <td class="lmoSerieUnentschieden"><?php echo nl2br($team_akt_unentschieden, false)?></td>
+                <td align="right" class="lmoSerieUnentschieden"><strong><?php echo $max_unentschieden?></strong>&nbsp;</td>
+                <td class="lmoSerieUnentschieden"><?php echo nl2br($team_max_unentschieden, false)?></td>
               </tr>
               <tr>
                 <th style="text-align:right"><?php echo $text[4031]?>&nbsp;&nbsp;</th>
-                <td align="right" class="lmoTabelleRelegation"><strong><?php echo $akt_sieglos?></strong>&nbsp;</td>
-                <td class="lmoTabelleRelegation"><?php echo nl2br($team_akt_sieglos, false)?>&nbsp;</td>
-                <td align="right" class="lmoTabelleRelegation"><strong><?php echo $max_sieglos?></strong>&nbsp;</td>
-                <td class="lmoTabelleRelegation"><?php echo nl2br($team_max_sieglos, false)?></td>
+                <td align="right" class="lmoSerieSieglos"><strong><?php echo $akt_sieglos?></strong>&nbsp;</td>
+                <td class="lmoSerieSieglos"><?php echo nl2br($team_akt_sieglos, false)?>&nbsp;</td>
+                <td align="right" class="lmoSerieSieglos"><strong><?php echo $max_sieglos?></strong>&nbsp;</td>
+                <td class="lmoSerieSieglos"><?php echo nl2br($team_max_sieglos, false)?></td>
               </tr>
               <tr>
                 <th style="text-align:right"><?php echo $text[4032]?>&nbsp;&nbsp;</th>
-                <td align="right" class="lmoTabelleAbsteiger"><strong><?php echo $akt_verloren?></strong>&nbsp;</td>
-                <td class="lmoTabelleAbsteiger"><?php echo nl2br($team_akt_verloren)?>&nbsp;</td>
-                <td align="right" class="lmoTabelleAbsteiger"><strong><?php echo $max_verloren?></strong>&nbsp;</td>
-                <td class="lmoTabelleAbsteiger"><?php echo nl2br($team_max_verloren)?></td>
+                <td align="right" class="lmoSerieVerloren"><strong><?php echo $akt_verloren?></strong>&nbsp;</td>
+                <td class="lmoSerieVerloren"><?php echo nl2br($team_akt_verloren)?>&nbsp;</td>
+                <td align="right" class="lmoSerieVerloren"><strong><?php echo $max_verloren?></strong>&nbsp;</td>
+                <td class="lmoSerieVerloren"><?php echo nl2br($team_max_verloren)?></td>
               </tr>
             </table>
           </td>

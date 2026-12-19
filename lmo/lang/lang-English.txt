@@ -686,3 +686,4 @@
 5033=Shows the markings used in this league with their names below the table
 5035=Own name for the legend (leave empty = default text)
 5036=Conference League Participant
+5037=Streaks in the league statistics

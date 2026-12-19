@@ -686,3 +686,4 @@
 5033=Zobrazí pod tabulkou použitá označení s jejich názvy
 5035=Vlastní název pro legendu (prázdné = standardní text)
 5036=Účastník Konferenční ligy
+5037=Série ve statistikách ligy

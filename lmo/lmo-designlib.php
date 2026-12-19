@@ -102,6 +102,17 @@ function lmo_design_light_defaults()
         'tabelle_color8' => '#000',
         'tabelle_background9' => '#8df',
         'tabelle_color9' => '#000',
+        // Serien in der Ligastatistik (Gewonnen, Ungeschlagen, Unentschieden, Sieglos, Verloren)
+        'serie_background1' => '#0c0',
+        'serie_color1' => '#000',
+        'serie_background2' => '#cfc',
+        'serie_color2' => '#000',
+        'serie_background3' => '',
+        'serie_color3' => '',
+        'serie_background4' => '#fcb',
+        'serie_color4' => '#000',
+        'serie_background5' => '#e65',
+        'serie_color5' => '#000',
         'turnier_background1' => '#cfc',
         'turnier_color1' => '#000',
         'turnier_background2' => '#fcb',
@@ -148,6 +159,10 @@ function lmo_design_dark_defaults()
         $d['dark_tabelle_background' . $i] = '';
         $d['dark_tabelle_color' . $i] = '';
     }
+    for ($i = 1; $i <= 5; $i++) {
+        $d['dark_serie_background' . $i] = '';
+        $d['dark_serie_color' . $i] = '';
+    }
     for ($i = 1; $i <= 2; $i++) {
         $d['dark_turnier_background' . $i] = '';
         $d['dark_turnier_color' . $i] = '';
@@ -187,6 +202,9 @@ function lmo_design_dark_css()
         $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz', 9 => 'Conference'];
         foreach ($cls as $i => $c) {
             $rows['.lmoTabelle' . $c] = ['dark_tabelle_background' . $i, 'dark_tabelle_color' . $i];
+        }
+        foreach (['Gewonnen', 'Ungeschlagen', 'Unentschieden', 'Sieglos', 'Verloren'] as $i => $c) {
+            $rows['.lmoSerie' . $c] = ['dark_serie_background' . ($i + 1), 'dark_serie_color' . ($i + 1)];
         }
         $rows['.lmoTurnierSieger'] = ['dark_turnier_background1', 'dark_turnier_color1'];
         $rows['.lmoTurnierVerlierer'] = ['dark_turnier_background2', 'dark_turnier_color2'];
@@ -361,6 +379,10 @@ function lmo_design_groups()
     foreach ([1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458, 9 => 5036] as $i => $t) {
         $rows[] = ['c', ['tabelle_background' . $i, 'tabelle_color' . $i], $text[$t]];
     }
+    $rows[] = ['h', $text[5037]];
+    foreach ([1 => 4028, 2 => 4029, 3 => 200, 4 => 4031, 5 => 4032] as $i => $t) {
+        $rows[] = ['c', ['serie_background' . $i, 'serie_color' . $i], $text[$t]];
+    }
     $g['tabelle'] = ['title' => $text[16], 'rows' => $rows];
     $g['turnier'] = ['title' => $text[459], 'rows' => [
         ['c', ['turnier_background1', 'turnier_color1'], $text[460]],
@@ -404,6 +426,10 @@ function lmo_design_groups()
     foreach ([1 => 451, 2 => 452, 3 => 453, 4 => 454, 5 => 455, 6 => 456, 7 => 457, 8 => 458, 9 => 5036] as $i => $t) {
         $g['dark']['rows'][] = ['c', ['dark_tabelle_background' . $i, 'dark_tabelle_color' . $i], $text[$t]];
     }
+    $g['dark']['rows'][] = ['h', $text[5037]];
+    foreach ([1 => 4028, 2 => 4029, 3 => 200, 4 => 4031, 5 => 4032] as $i => $t) {
+        $g['dark']['rows'][] = ['c', ['dark_serie_background' . $i, 'dark_serie_color' . $i], $text[$t]];
+    }
     $g['dark']['rows'][] = ['c', ['dark_turnier_background1', 'dark_turnier_color1'], $text[459] . ': ' . $text[460]];
     $g['dark']['rows'][] = ['c', ['dark_turnier_background2', 'dark_turnier_color2'], $text[459] . ': ' . $text[461]];
     return $g;
@@ -419,6 +445,10 @@ function lmo_design_hotspots()
     $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz', 9 => 'Conference'];
     foreach ($cls as $i => $c) {
         $h[] = ['.lmoTabelle' . $c, 'tabelle', 'tabelle_background' . $i, $text[16] . ': ' . $text[$names[$i]]];
+    }
+    foreach (['Gewonnen' => 4028, 'Ungeschlagen' => 4029, 'Unentschieden' => 200, 'Sieglos' => 4031, 'Verloren' => 4032] as $c => $t) {
+        $i = array_search($c, ['Gewonnen', 'Ungeschlagen', 'Unentschieden', 'Sieglos', 'Verloren'], true) + 1;
+        $h[] = ['.lmoSerie' . $c, 'tabelle', 'serie_background' . $i, $text[5037] . ': ' . $text[$t]];
     }
     $h[] = ['.lmoTurnierSieger', 'turnier', 'turnier_background1', $text[459] . ': ' . $text[460]];
     $h[] = ['.lmoTurnierVerlierer', 'turnier', 'turnier_background2', $text[459] . ': ' . $text[461]];
@@ -454,6 +484,10 @@ function lmo_design_dark_hotspots()
     $cls = [1 => 'Meister', 2 => 'Cleague', 3 => 'Cleaguequali', 4 => 'Uefa', 5 => 'Relegation', 6 => 'Absteiger', 7 => 'Heimbilanz', 8 => 'Gastbilanz', 9 => 'Conference'];
     foreach ($cls as $i => $c) {
         $h[] = ['.lmoTabelle' . $c, 'dark', 'dark_tabelle_background' . $i, $dk[60] . ': ' . $text[$names[$i]]];
+    }
+    foreach (['Gewonnen' => 4028, 'Ungeschlagen' => 4029, 'Unentschieden' => 200, 'Sieglos' => 4031, 'Verloren' => 4032] as $c => $t) {
+        $i = array_search($c, ['Gewonnen', 'Ungeschlagen', 'Unentschieden', 'Sieglos', 'Verloren'], true) + 1;
+        $h[] = ['.lmoSerie' . $c, 'dark', 'dark_serie_background' . $i, $dk[60] . ': ' . $text[$t]];
     }
     $h[] = ['.lmoTurnierSieger', 'dark', 'dark_turnier_background1', $dk[60] . ': ' . $text[460]];
     $h[] = ['.lmoTurnierVerlierer', 'dark', 'dark_turnier_background2', $dk[60] . ': ' . $text[461]];

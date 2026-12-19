@@ -686,3 +686,4 @@
 5033=Pod tabelo prikaže uporabljene oznake z njihovimi imeni
 5035=Lastno ime za legendo (prazno = privzeto besedilo)
 5036=Sodelujoči v Konferenčni ligi
+5037=Nizi v statistiki lige

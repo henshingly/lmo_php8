@@ -686,3 +686,4 @@
 5033=Afișează sub clasament marcajele folosite, cu numele lor
 5035=Nume propriu pentru legendă (gol = text standard)
 5036=Participant la Conference League
+5037=Serii în statistica ligii

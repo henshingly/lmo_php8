@@ -686,3 +686,4 @@
 5033=Mostra por baixo da tabela as marcações utilizadas com os seus nomes
 5035=Nome próprio para a legenda (vazio = texto padrão)
 5036=Participante na Liga Conferência
+5037=Sequências nas estatísticas da liga

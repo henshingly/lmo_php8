@@ -686,3 +686,4 @@
 5033=Toont onder de tabel de gebruikte markeringen met hun namen
 5035=Eigen naam voor de legenda (leeg = standaardtekst)
 5036=Conference League-deelnemer
+5037=Reeksen in de competitiestatistieken

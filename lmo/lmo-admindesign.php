@@ -106,7 +106,7 @@ $de_cfg = [
         ['id' => 'wine',    'name' => $text['design'][38], 'color' => '#6d1030'],
     ],
 ];
-$de_views = ['table' => $text[16], 'results' => $text[10], 'program' => $text[12], 'cross' => $text[14], 'cal' => $text[140]];
+$de_views = ['table' => $text[16], 'results' => $text[10], 'program' => $text[12], 'cross' => $text[14], 'cal' => $text[140], 'stats' => $text[18]];
 $de_self = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=design&amp;show=';
 ?>
       <style type="text/css">

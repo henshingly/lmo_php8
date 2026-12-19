@@ -686,3 +686,4 @@
 5033=A táblázat alatt megjeleníti a használt jelöléseket a nevükkel
 5035=Saját név a jelmagyarázathoz (üres = alapértelmezett szöveg)
 5036=Konferencialiga-résztvevő
+5037=Sorozatok a bajnoki statisztikában

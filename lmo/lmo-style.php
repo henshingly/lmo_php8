@@ -415,6 +415,21 @@ font-size:100%;
   <?php echo empty($lmo_tabelle_background6) ? '' : "color: $lmo_tabelle_background6;"; ?>
 }
 
+/** Serien in der Ligastatistik (Gewonnen, Ungeschlagen, Unentschieden, Sieglos, Verloren) */
+<?php
+$lmo_serie_alt = [1 => 1, 2 => 4, 4 => 5, 5 => 6];
+foreach (['Gewonnen' => 1, 'Ungeschlagen' => 2, 'Unentschieden' => 3, 'Sieglos' => 4, 'Verloren' => 5] as $lmo_serie_name => $lmo_serie_nr) {
+    $lmo_serie_bg = ${'lmo_serie_background' . $lmo_serie_nr} ?? (isset($lmo_serie_alt[$lmo_serie_nr]) ? ${'lmo_tabelle_background' . $lmo_serie_alt[$lmo_serie_nr]} : '');
+    $lmo_serie_fg = ${'lmo_serie_color' . $lmo_serie_nr} ?? (isset($lmo_serie_alt[$lmo_serie_nr]) ? ${'lmo_tabelle_color' . $lmo_serie_alt[$lmo_serie_nr]} : '');
+    if (empty($lmo_serie_bg) && empty($lmo_serie_fg)) {
+        continue;
+    }
+    echo '.lmoSerie' . $lmo_serie_name . " {\n";
+    echo empty($lmo_serie_bg) ? '' : '  background: ' . $lmo_serie_bg . " repeat;\n";
+    echo empty($lmo_serie_fg) ? '' : '  color: ' . $lmo_serie_fg . ";\n";
+    echo "}\n\n";
+}
+?>
 .lmoTabelleHeimbilanz {
   background: <?php echo $lmo_tabelle_background7; ?> repeat;
   <?php echo empty($lmo_tabelle_color7) ? '' : "color: $lmo_tabelle_color7;"; ?>

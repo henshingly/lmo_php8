@@ -686,3 +686,4 @@
 5033=Prikazuje ispod tablice korištene oznake s njihovim nazivima
 5035=Vlastiti naziv za legendu (prazno = standardni tekst)
 5036=Sudionik Konferencijske lige
+5037=Nizovi u statistici lige

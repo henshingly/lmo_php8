@@ -686,3 +686,4 @@
 5033=Mostra sotto la tabella le evidenziazioni usate con i loro nomi
 5035=Nome personalizzato per la legenda (vuoto = testo standard)
 5036=Partecipante Conference League
+5037=Serie nelle statistiche del campionato

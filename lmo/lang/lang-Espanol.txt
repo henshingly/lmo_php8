@@ -686,3 +686,4 @@
 5033=Muestra debajo de la tabla las marcas usadas con sus nombres
 5035=Nombre propio para la leyenda (vacío = texto estándar)
 5036=Participante en la Conference League
+5037=Rachas en las estadísticas de la liga

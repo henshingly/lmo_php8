@@ -686,3 +686,4 @@
 5033=Viser under tabellen markeringene som brukes, med navnene deres
 5035=Eget navn i forklaringen (tomt = standardtekst)
 5036=Conference League-deltaker
+5037=Rekker i ligastatistikken

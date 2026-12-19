@@ -115,6 +115,19 @@
       loadPreview();
     }
   }
+  /* Farbfeld der Serien in der Ligastatistik: Vorschau auf die Ligastatistik einer normalen Liga stellen */
+  function previewStats() {
+    var lg = $('lmo-de-league'), vw = $('lmo-de-view');
+    if (!lg || !vw || !frame || vw.value === 'stats' || !vw.querySelector('option[value="stats"]')) { return; }
+    var league = lg.value;
+    if (isKo(league)) {
+      league = normalLeague;
+      Array.prototype.forEach.call(lg.options, function (o) { if (!league && !isKo(o.value)) { league = o.value; } });
+      if (!league) { return; }
+    }
+    lg.value = league; vw.value = 'stats';
+    loadPreview();
+  }
   function focusField(group, key) {
     showGroup(group);
     var el = field(key);
@@ -494,6 +507,9 @@
       } catch (e) { /* ohne Speicher */ }
       var wd = $('lmo-de-width');
       if (wd) { wd.addEventListener('change', function () { frame.style.width = wd.value; }); }
+      form.addEventListener('focusin', function (e) {
+        if (e.target && /^xlmo_(dark_)?serie_/.test(e.target.name || '')) { previewStats(); }
+      });
       lg.addEventListener('change', loadPreview);
       vw.addEventListener('change', loadPreview);
       var th = $('lmo-de-theme');

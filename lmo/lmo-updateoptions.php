@@ -37,13 +37,20 @@ foreach (['small' => 16, 'middle' => 32, 'big' => 64] as $svg_size => $svg_defau
 }
 // Fehlende Farben und Werte des Designeditors (z. B. dunkle Darstellung, Seitenhintergrund, neue Tabellenfarben)
 require_once(__DIR__ . '/lmo-designlib.php');
+// Serien in der Ligastatistik: bisher galten die Tabellenfarben, bestehende Einstellungen bleiben deshalb erhalten
 foreach (lmo_design_defaults() as $design_key => $design_value) {
     if (!isset($cfgarray['lmo_' . $design_key])) {
+        if (preg_match('/^serie_(background|color)([1245])$/', $design_key, $design_m) === 1) {
+            $design_old = 'tabelle_' . $design_m[1] . ['1' => '1', '2' => '4', '4' => '5', '5' => '6'][$design_m[2]];
+            if (isset($cfgarray['lmo_' . $design_old])) {
+                $design_value = $cfgarray['lmo_' . $design_old];
+            }
+        }
         $cfgarray['lmo_' . $design_key] = $design_value;
         ${'lmo_' . $design_key} = $design_value;
     }
 }
-unset($design_key, $design_value);
+unset($design_key, $design_value, $design_m, $design_old);
 if (!isset($cfgarray['darkmode_enabled'])) {
     $cfgarray['darkmode_enabled'] = 0;      // 1 = Templates mit Dark Mode (lmo-darkmode*.tpl.php) statt der Standard-Templates
     $darkmode_enabled = 0;
