@@ -76,6 +76,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 ### Deprecated
 
 ### Removed
+* `lmo-adminjavascript.php` entfernt (ungenutzte alte Kopie von `js/admin.js.php`).
 * Installer: Die vier Bilder zum Setzen der Rechte im FTP-Programm (`install/img/*_manual_chmod.png`, rund 280 KB) entfallen. Die Erklärung als Text bleibt.
 * `addon/tipp/lmo-tipppaintgraph.php`: GD-Grafik der Tipper-Fieberkurve, ersetzt durch Chart.js in `lmo-tippfieber.php`.
 * `lmo-paintgraph.php`: alte GD-Fieberkurve der Liga, wurde seit der Umstellung auf Chart.js (`lmo-showgraph.php`) nicht mehr aufgerufen.
