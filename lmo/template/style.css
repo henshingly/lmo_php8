@@ -301,7 +301,6 @@
   }
   .lmo-layout .lmo-stats > tbody > tr > td.lmo-stats-main {
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     order: 0;
   }
   .lmo-layout .lmo-stats > tbody > tr > td > table.lmoMenu {

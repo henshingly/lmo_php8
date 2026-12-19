@@ -546,7 +546,6 @@ a:hover span.popup{
 a:hover>span.popup {
   width:auto;
   max-width:           15em;
-  \-moz-border-radius: 8px;
 }
 
 th.bottom {
@@ -593,7 +592,7 @@ th.bottom {
     font-size: 12px;
     line-height: 1.5;
     pointer-events: none;      /* Maus "fällt durch" das Fenster */
-    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 /* Die erste Zeile im Tooltip (Teams & Ergebnis) */
