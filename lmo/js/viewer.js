@@ -1,74 +1,78 @@
 /**
- * Javascript functions for the Viewer-Addon for Liga Manager Online 4
+ * JavaScript functions for the admin pages of the Viewer addon
+ * for Liga Manager Online 4
  *
  * @package viewer
- * @author Rene Marth/lmogroup
+ * @author  Dietmar Kersting
  */
 
 /**
- * checks all checkboxes in a form
+ * Sets the checked state of all checkboxes in the form of an element.
  *
+ * @param {HTMLElement} elm   Element inside the form
+ * @param {Function}    fn    Receives the checkbox and returns the new state
+ */
+function setAllCheckboxes(elm, fn) {
+    for (const field of elm.form.elements) {
+        if (field.type === 'checkbox') {
+            field.checked = fn(field);
+        }
+    }
+}
+
+/**
+ * Checks all checkboxes in a form.
  *
- * @param elm  Object  Element of the form that shall check all boxes
- *
+ * @param {HTMLElement} elm   Element of the form that shall check all boxes
  */
 function checkAll(elm) {
-  for (var i = 0; i < elm.form.elements.length; i++) {
-    if (elm.form.elements[i].type == "checkbox") {
-      elm.form.elements[i].checked = true;
-    }
-  }
+    setAllCheckboxes(elm, function () {
+        return true;
+    });
 }
+
 /**
- * unchecks all checkboxes in a form
+ * Unchecks all checkboxes in a form.
  *
- *
- * @param elm  Object  Element of the form that shall uncheck all boxes
+ * @param {HTMLElement} elm   Element of the form that shall uncheck all boxes
  */
 function uncheckAll(elm) {
-  for (var i = 0; i < elm.form.elements.length; i++) {
-    if (elm.form.elements[i].type == "checkbox") {
-      elm.form.elements[i].checked = false;
-    }
-  }
+    setAllCheckboxes(elm, function () {
+        return false;
+    });
 }
 
 /**
- * switches the state of all checkboxes in a form
+ * Switches the state of all checkboxes in a form.
  *
- *
- * @param elm  Object  Element of the form that shall switch all boxes
+ * @param {HTMLElement} elm   Element of the form that shall switch all boxes
  */
 function switchAll(elm) {
-  for (var i = 0; i < elm.form.elements.length; i++) {
-    if (elm.form.elements[i].type == "checkbox") {
-      elm.form.elements[i].checked = !elm.form.elements[i].checked;
-    }
-  }
+    setAllCheckboxes(elm, function (field) {
+        return !field.checked;
+    });
 }
 
 /**
- * turns on the by Matchday-Cobnfig-Items / turns off the by Date-Config-Items
+ * Enables the fields "by matchday" and disables the fields "by date".
  *
- *
- * @param elm  Object  Element to enable by Date
+ * @param {HTMLElement} elm   Element inside the form
  */
-function byDay (elm) {
-  elm.form.anzahl_spieltage_vor.disabled=false;
-  elm.form.anzahl_spieltage_zurueck.disabled=false;
-  elm.form.anzahl_tage_plus.disabled=true;
-  elm.form.anzahl_tage_minus.disabled=true;
+function byDay(elm) {
+    elm.form.anzahl_spieltage_vor.disabled = false;
+    elm.form.anzahl_spieltage_zurueck.disabled = false;
+    elm.form.anzahl_tage_plus.disabled = true;
+    elm.form.anzahl_tage_minus.disabled = true;
 }
 
 /**
- * turns on the by Date-Config-Items / turns off the by Matchday-Cobnfig-Items
+ * Enables the fields "by date" and disables the fields "by matchday".
  *
- *
- * @param elm  Object  Element to enable by Matchday
+ * @param {HTMLElement} elm   Element inside the form
  */
-function byDate (elm) {
-  elm.form.anzahl_spieltage_vor.disabled=true;
-  elm.form.anzahl_spieltage_zurueck.disabled=true;
-  elm.form.anzahl_tage_plus.disabled=false;
-  elm.form.anzahl_tage_minus.disabled=false;
+function byDate(elm) {
+    elm.form.anzahl_spieltage_vor.disabled = true;
+    elm.form.anzahl_spieltage_zurueck.disabled = true;
+    elm.form.anzahl_tage_plus.disabled = false;
+    elm.form.anzahl_tage_minus.disabled = false;
 }
