@@ -35,11 +35,7 @@ $hilf = $hilf1 = '';
 $ticker_text = $mnote = $dummy1 = $dummy2 = $dummy3 = $dummy4 = '';
 ?>
 
-          <script type="text/javascript" src="<?php echo URL_TO_LMO; ?>/js/jquery.min.js"></script>
-          <script type="text/javascript" src="<?php echo URL_TO_LMO;?>/js/jquery.marquee.min.js"></script>
-          <script type="text/javascript">
-            $(function(){$('.marquee').marquee();});
-          </script>
+          <script type="text/javascript" src="<?php echo URL_TO_LMO; ?>/js/ticker.js"></script>
           <div align="center">
 <?php
 if ($ticker_tickertitel == 1) { ?>

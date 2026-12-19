@@ -38,6 +38,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * Tabellensortierung (`js/sortable/sortabletable.js`, `js/sortable/limSortFunctions.js`, genutzt in der Ligaliste und in der Tipper-Verwaltung) neu geschrieben (modernes JavaScript, gleiche Schnittstelle, gleiche Sortierarten, gleiches Aussehen). Der alte Code von 2003/2004 mit Unterstützung für den Internet Explorer ist entfernt.
 * Chart.js (`js/chart.js`, Platzierungsverlauf und Tippfieber-Kurven) von 4.3.2 auf 4.6.3 aktualisiert. Die Diagramme sehen unverändert aus.
 * Stylesheets: Veraltete bzw. wirkungslose Angaben entfernt (`-moz-border-radius` im Popup, `-webkit-overflow-scrolling`), `word-wrap` durch `overflow-wrap` ersetzt. Das Aussehen bleibt unverändert.
+* Ticker-Addon: Der Lauftext benötigt kein jQuery und kein jQuery-Marquee-Plugin mehr, sondern nutzt das neue `js/ticker.js` (gleiches Aussehen und gleiche Geschwindigkeit, Einstellung weiter über `data-duration`).
 * Dark Mode: Die Texte in den Optionen, am Schalter für Besucher und im Reiter "Dunkel" des Designeditors sind jetzt in alle 14 Sprachen übersetzt (bisher in 12 Sprachen englisch).
 * Update: Für jedes Update muss der komplette neue LMO einschließlich des Ordners `install` hochgeladen und die Update-Installation (`install/install.php`) durchgeführt werden. Der Hinweis steht in der Hilfe (5 Sprachen) und in der README.
 * Info-Seite: Der Beschreibungstext (Zeilen 047/048 der Sprachdateien) ist in allen 14 Sprachen neu formuliert.
@@ -79,6 +80,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 ### Deprecated
 
 ### Removed
+* `js/jquery.marquee.min.js` (ersetzt durch `js/ticker.js`).
 * `lmo-adminjavascript.php` entfernt (ungenutzte alte Kopie von `js/admin.js.php`).
 * Installer: Die vier Bilder zum Setzen der Rechte im FTP-Programm (`install/img/*_manual_chmod.png`, rund 280 KB) entfallen. Die Erklärung als Text bleibt.
 * `addon/tipp/lmo-tipppaintgraph.php`: GD-Grafik der Tipper-Fieberkurve, ersetzt durch Chart.js in `lmo-tippfieber.php`.
