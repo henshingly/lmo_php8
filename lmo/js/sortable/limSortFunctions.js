@@ -1,37 +1,55 @@
-// returns a Date as set by str
-// requires a DateString formated like "d.m.Y H:i"
-// not nice but it works
-// by tim schumacher
+/**
+ * Additional sort types for SortableTable (see sortabletable.js)
+ *
+ * @package lmo
+ * @author  Dietmar Kersting
+ */
 
+/**
+ * German date with time, e.g. "24.12.2026 18:30"
+ *
+ * @param  {string} str   Text in the format "d.m.Y H:i"
+ * @return {number}       Time stamp (milliseconds), Infinity if the format does not fit
+ */
 function germanDateTime(str) {
-	var parts = str.split(" ");
-  if (parts.length!=2) {return Number.POSITIVE_INFINITY;}
-  var datum = parts[0].split(".");
-	var zeit = parts[1].split(":")
-	var d = new Date(0);
-	d.setFullYear(datum[2]);
-	d.setDate(datum[0]);
-	d.setMonth(datum[1] - 1);
-	d.setHours(zeit[0]);
-	d.setMinutes(zeit[1]);
-	return d.valueOf();
+    const parts = str.split(' ');
+
+    if (parts.length !== 2) {
+        return Number.POSITIVE_INFINITY;
+    }
+
+    const date = parts[0].split('.');
+    const time = parts[1].split(':');
+
+    return new Date(date[2], date[1] - 1, date[0], time[0], time[1]).valueOf();
 }
 
-SortableTable.prototype.addSortType( "GermanDateTime", germanDateTime );
+SortableTable.prototype.addSortType('GermanDateTime', germanDateTime);
 
+/**
+ * Unix time stamp
+ *
+ * @param  {string} str
+ * @return {number}
+ */
 function timeStamp(str) {
-  return parseInt(str);
+    return parseInt(str, 10);
 }
 
-SortableTable.prototype.addSortType( "TimeStamp", timeStamp );
+SortableTable.prototype.addSortType('TimeStamp', timeStamp);
 
+/**
+ * Names of rounds: sorted by the length of the text and the number at the end,
+ * e.g. "Final" before "Round 2"
+ *
+ * @param  {string} str
+ * @return {number}
+ */
 function roundSort(str) {
-  str = str.toUpperCase();
-	var parts = str.split(" ",2);
-	var txt = parts[0];
-	if (parts.length>1 && parts[1]>0) {var round = parts[1];}else{var round="0";}
-	var tmp = txt.length * 100 + parseInt(round);
-	return tmp;
+    const parts = str.toUpperCase().split(' ', 2);
+    const round = (parts.length > 1 && parts[1] > 0) ? parts[1] : '0';
+
+    return parts[0].length * 100 + parseInt(round, 10);
 }
 
-SortableTable.prototype.addSortType( "RoundSort", roundSort );
+SortableTable.prototype.addSortType('RoundSort', roundSort);
