@@ -241,13 +241,34 @@ _Here we write changelog notes for the next version._
 * Design editor:
   * League statistics: the streaks (won, unbeaten, draw, winless, lost) have their own colours, set in the design editor (tab "Table", section "Streaks in the league statistics", and in the tab "Dark"). They are no longer tied to the table markings (new CSS classes `lmoSerieGewonnen`, `lmoSerieUngeschlagen`, `lmoSerieUnentschieden`, `lmoSerieSieglos`, `lmoSerieVerloren`, variables `lmo_serie_background1-5`, `lmo_serie_color1-5`). Existing installations take over the previous table colours on first call, so the appearance stays unchanged at first. For this the live preview of the design editor has a new view "League statistics" (it switches there automatically when a streak colour field is clicked; a click on a streak cell opens the matching colour field).
   * New design editor: all sections as tabs within a single form, clickable live preview using a real league (view and width selectable), colour schemes (9 main colours, dark mode, custom colours via palette and hex input), contrast warning, saved designs (`config/design/`), export/import as JSON, default values and ‘Discard’ option. Language files in `lang/design/` (14 languages).
+  * The page background can be set (tab "Outer frame", `lmo_page_background1`, and tab "Dark", `lmo_dark_page_background1`). Empty = as before. The colour only applies to LMO's own pages (templates `*-komplett.tpl.php` and the admin area, `<body class="lmo-page">`), not to pages that embed the LMO. Custom complete templates need the class `lmo-page` on the `<body>` for this.
+  * When switching tabs, the live preview automatically shows a suitable view (table, tournament league, cross table, dark view).
+  * New tab "Dark" with the colours of the dark view (background, text, border, heading, table header, links, forms, icon background and optionally the table and tournament colours). The live preview has a "Light/Dark" view. The dark colours are no longer hard-coded in `template/style.css` but generated from `config/cfg.txt` (`lmo_dark_*`); default values as before. Custom rules in `template/style.css` still take precedence.
+* Installer: `install/install.php` is now available in all 14 languages of the LMO (new: Italian, Dutch, Portuguese, Norwegian, Hungarian, Czech, Romanian, Croatian, Bosnian, Slovenian). It starts in the browser language and falls back to English for unsupported languages.
+* Table markings:
+  * New category "Conference League participant/play-offs" (league option `EC`, own colour no. 9 in the design editor, CSS class `lmoTabelleConference`; also in the prediction game table and in the mini table add-on). Order from rank 1: champion, Champions League, CL qualifiers, Europa League, Conference League, relegation play-off, relegated. Older league files without `EC` are displayed unchanged. "Euroleague" is now called "Europa League" in the basic settings (same setting `UC`).
+  * Every marking can get its own name per league (`nameCh`, `nameCL`, `nameCK`, `nameUC`, `nameEC`, `nameAR`, `nameAB`, empty = default text). With the new option "Show legend below the table" (`TabLegend`) the markings used in the league are shown with their names below the table. Default: off.
+* PDF class library (R&OS pdf-php, `addon/classlib/classes/pdf/`) is now shipped with the LMO (approx. 1 MB, only the 14 standard fonts). The PDF, team comparison and club schedule add-ons need it and no longer have to bring their own copy. The entry in `addon/classlib/ini.php` stays commented out; every add-on includes the library itself.
+* Dark mode:
+  * Dark mode switch: in the templates `lmo-darkmode.tpl.php` and `lmo-darkmode-komplett.tpl.php` visitors switch in the header area (after the "Info" link) between automatic (system setting), light and dark; the choice is stored in the cookie `lmo_theme`. In the options (display) the switch can be shown/hidden and the default appearance set (`darkmode_switch`, `darkmode_default`). New template placeholders `<!--Themeklasse-->` and `<!--Themeschalter-->`, new CSS classes `lmo-theme-auto|light|dark`.
+  * Dark mode (optional): the new templates `lmo-darkmode.tpl.php` and `lmo-darkmode-komplett.tpl.php` follow the visitor's system setting (`prefers-color-scheme`). Without these templates nothing changes.
+* New multilingual help: Bootstrap interface with side menu and clickable, enlargeable graphics; complete content in German, English, Dutch, Spanish and French (language selected automatically by browser). All add-on pages, updated content (SMTP, design editor, enter tips retroactively, installation without FTP). The help is no longer part of the download (folder `help/` removed) but always available up to date at https://liga-manager-online.github.io/ (source: https://github.com/liga-manager-online/liga-manager-online.github.io). The links in the admin menu, in the installer and in the add-ons point there; the help requires an internet connection.
 * Update check in the admin area: new "LMO update" page with version comparison, changelog and link to the forum announcement (`lmo-adminupdate.php`). The update URL is checked for reachability first.
-* Prediction game: new admin function "Enter tips retroactively" (full admin only). Under Prediction game → "Enter tips retroactively" the admin selects a league and a tipper and can enter or change that tipper's tips even after the matches have started or ended (time limit lifted for the admin only). Works for all league types (league, KO/tournament), both tip modes (result, tendency) and joker tips. The evaluation must be run again afterwards. Every entry is logged in `config/tipp/nachtrag.php` and shown in the admin menu.
+* Prediction game:
+  * New admin function "Enter tips retroactively" (full admin only). Under Prediction game → "Enter tips retroactively" the admin selects a league and a tipper and can enter or change that tipper's tips even after the matches have started or ended (time limit lifted for the admin only). Works for all league types (league, KO/tournament), both tip modes (result, tendency) and joker tips. The evaluation must be run again afterwards. Every entry is logged in `config/tipp/nachtrag.php` and shown in the admin menu.
+  * New backup manager in the prediction game admin (full admin only, `lmo-admintippbackup.php`, `lmo-tippbackup.php`). Backs up the tips folder (path according to the prediction game options, not fixed `addon/tipp/tipps/`), the tipper file and the points rules (`config/tipp/cfg.txt`) as a ZIP with checksums in `config/tipp/backup/` (protected folder, random file names). Backups can be created, downloaded (`lmo-tippbackupdl.php`, with token), deleted and uploaded. Restoring with complete verification of the backup, preview, selection of the areas, two modes (add/overwrite or exact), confirmation word and automatic backup of the current state before overwriting. Optionally an automatic backup before every evaluation in the admin area with limited retention. Log of all actions with adjustable automatic deletion after X days and a button "Delete log". Requires the PHP extension Zip. Texts in `lang/tipp/` (14 languages, nl/es/fr/de/en translated), help extended.
+  * The ranking of the whole season now shows arrows for the change of position since the last matchday (previously only with a selected matchday) (`lmo-tippwert.php`).
+  * Tip views can also be created in the admin area for "All matchdays" (e.g. after restoring the tipper data).
 * Tooltip for match reports and notes (mouseover, automatic positioning at the window edge) in results, schedule, KO view and prediction game pages.
 * New translation tool `lang/lmo-admintranslate.php` (replaces `lang/translate.php`).
 * Languages and language files:
   * New language files for viewer (7), player statistics (4) and prediction game (4), including Italian, Hungarian, Portuguese and Slovenian. Language texts for "Enter tips retroactively" in `lang/tipp/` (14 languages).
   * The page language is output as ISO code in `<html lang>`. The league type note now mentions dart and volleyball.
+* Add-on connections in the core:
+  * ICS calendar add-on: optional connection in the core (league option `icsT`, link in the table, switch in the basic settings). Only active if `addon/ics/lmo-ics.php` exists.
+  * Team comparison add-on: the core now contains the connection (league option `stats`, switch in the basic settings, admin menu item and `todo=stats`). Only active if `addon/stats/` exists; the add-on no longer has to replace core files. The symbol also appears in the prediction game (tip viewer, league view).
+  * Club schedule add-on: the core now contains the connection (admin menu item, `todo=vereinsplanoptions`, section in the league edit form and schedule creation when saving a league). Only active if `addon/vereinsplan/` exists; the add-on (from version 1.4.0) runs with PHP 8 and no longer has to replace core files.
+* Responsive output for desktop, tablet and smartphone: the templates `lmo-standard.tpl.php` and `lmo-standard-komplett.tpl.php` are converted to HTML5 (classes `lmo-layout`, `lmo-header`, `lmo-nav`, `lmo-content`, `lmo-footer`). Table, results, schedule, calendar, cross table, KO views, league statistics, fever curve, prediction game and player statistics adapt to the screen width (line breaks, hiding less important columns, horizontally scrolling tables). The colours from the design editor are kept, the layout rules are in `template/style.css`. If the LMO is embedded in a custom page, its `<head>` must contain `<meta name="viewport" content="width=device-width, initial-scale=1">`.
 
 ### Changed
 * JavaScript, stylesheets and libraries:
@@ -256,14 +277,20 @@ _Here we write changelog notes for the next version._
   * Chart.js (`js/chart.js`, league fever curve and prediction game curves) updated from 4.3.2 to 4.6.3. The charts look unchanged.
   * Stylesheets: obsolete or ineffective declarations removed (`-moz-border-radius` in the popup, `-webkit-overflow-scrolling`), `word-wrap` replaced by `overflow-wrap`. The appearance is unchanged.
   * Ticker addon: the scrolling text no longer needs jQuery or the jQuery marquee plugin but uses the new `js/ticker.js` (same appearance and speed, setting still via `data-duration`).
+* Dark mode: the texts in the options, at the switch for visitors and in the "Dark" tab of the design editor are now translated into all 14 languages (previously English in 12 languages).
 * Update and installer:
+  * Update: for every update the complete new LMO including the folder `install` must be uploaded and the update installation (`install/install.php`) carried out. The note is in the help (5 languages) and in the README.
   * Admin area: If the `install/` folder remains after an update via FTP, the button “Start update installation” appears beneath the warning for full admins, which launches `install/install.php`.
   * Installer (`install/install.php`) without FTP: PHP creates directories and all `cfg.txt` files itself from the templates in `install/` (default values), detects updates (note in step 0; path and URL pre-populated from the existing `init-parameters.php`), only adds missing settings and attempts to set missing write permissions via `chmod`. Verification log with “Check again”. `includes/FTP.php` and `includes/Socket.php` are no longer required.
   * Installer: at the end of the installation/update the `install/` folder can be deleted with a button (fallback `chmod 0`). The old notice "Delete install folder or set its chmod to 000!" in the admin area is gone; the "Start update installation" button is available in all 14 languages.
   * Installer: At the end of an update installation it detects league files (`ligen/**/*.l98`), tip data (`addon/tipp/tipps`, `lmo-tipperauth.php`), `config/lmo-auth.php`, player statistics and configuration files (`config/**`: txt, cfg, stats, generalcfg) that are not UTF-8 encoded (umlauts and special characters were displayed incorrectly) and, after confirmation, converts them line by line to UTF-8. The original encoding can be selected (Windows-1252, Windows-1250, ISO-8859-1, ISO-8859-2, Windows-1251); a `.bak` backup is created for each file first. Valid UTF-8 lines remain unchanged.
 * Prediction game:
+  * The scoreboard (`todo=wert`) shows the current matchday of the league instead of the last one when no matchday is selected. The link "Results" in the league admin menu opens the current matchday instead of `st=1`.
   * Tipper data is stored in `addon/tipp/lmo-tipperauth.php` instead of `lmo-tippauth.txt` (with a protection line to prevent direct access). Existing data is automatically imported on the first run; the old file is deleted once the write operation is successful. (Idea: [babbisch](https://github.com/babbisch/LMO_PHP8))
   * When entering tips retroactively, the selection menu shows the league name instead of the file name.
+* Fever curves:
+  * Fever curve (league): on smartphones the legend and axis titles are displayed smaller so that all teams appear in the legend.
+  * Prediction game: the tippers' fever curve (points or ranking, comparison of two tippers) is now drawn in the browser with Chart.js like the league fever curve (`addon/tipp/lmo-tippfieber.php`) and is therefore sharp, scalable and has tooltips. No GD library is needed for the curves any more.
 * Design editor:
   * `lmo-style.php` and `lmo-style-nc.php` load `init.php` using `require_once` (a prerequisite for the live preview).
   * Texts use the LMO language handling (`$text['design'][n]`) with English fallback.
@@ -273,10 +300,13 @@ _Here we write changelog notes for the next version._
   * PHP 8 adjustments: `strpos`/`strstr` → `str_contains`, `set_file_buffer` → `stream_set_write_buffer`, CSV functions with escape character in the player addon.
   * All files converted to UTF-8 and the source code (all `*.php` except `includes/`) uniformly formatted (PSR-12: 4 spaces, short array syntax, single quotes).
 * Help:
+  * System requirements corrected (Sodium is not needed, OpenSSL only for SMTP with TLS/SSL; Zip, mbstring and write permissions added).
   * Installation (permissions), Installation (new directories/permissions), Options (email sending, design editor), file functions, prediction game (email sending, `[pass]` placeholder, predictor file) have been revised.
   * Help "Introduction": chapters "3 Installation" and "4 Update installation" separated; notes on permissions and on deleting the install folder added. Help "Prediction game" extended with the section "Enter tips retroactively".
 * Improved output of the source code for the two files `lmo-savehtml.php` and `lmo-savehtml1.php`. Rounded corners have also been added to the tables on both pages.
-* Info page: the link line "[ Homepage | Support-Forum | Ligaliste ]" has an additional "Help" link that opens the LMO help in a new tab.
+* Info page:
+  * The description text (lines 047/048 of the language files) has been reworded in all 14 languages.
+  * The link line "[ Homepage | Support-Forum | Ligaliste ]" has an additional "Help" link that opens the LMO help in a new tab.
 * E-mail sending:
   * Options: the HTTPS notice for e-mail sending now wraps and no longer widens the table.
   * Download: sending league files by e-mail no longer opens a popup window. The result ("sent successfully" or the error message with details) appears right next to the entry in the list (without JavaScript or `fetch` the previous window remains as a fallback).
@@ -300,15 +330,36 @@ _Here we write changelog notes for the next version._
   * `js/jquery.marquee.min.js` (replaced by `js/ticker.js`).
   * `lmo-adminjavascript.php` removed (unused old copy of `js/admin.js.php`).
 * No longer needed: `includes/FTP.php`, `includes/Socket.php`, `install/addon/tipp/lmo-tippauth.txt`, `addon/classlib/classes/pdf/` (old ezPDF library), `css/bootstrap.min.css`, `js/bootstrap.min.js`, `lang/translate.php`, `js/colorpicker.js` (no longer used by the new design editor), the images `*_manual_copy.png`, `help/media/attention.gif` and the old GIF/PNG icons.
+* Installer: the four images showing how to set permissions in the FTP program (`install/img/*_manual_chmod.png`, about 280 KB) are removed. The explanation remains as text.
+* Old GD fever curves:
+  * `addon/tipp/lmo-tipppaintgraph.php`: GD graphic of the tipper fever curve, replaced by Chart.js in `lmo-tippfieber.php`.
+  * `lmo-paintgraph.php`: old GD fever curve of the league, no longer called since the switch to Chart.js (`lmo-showgraph.php`).
+* `includes/Lite.php` and `includes/LiteOutput.php` (Cache_Lite): were not included anywhere and do not run with PHP 8 (removed function `set_magic_quotes_runtime`).
 
 ### Fixed
 * Admin passwords are upgraded automatically to Argon2id/BCrypt on login and hashed in user management. Tipper passwords are stored as hashes; the placeholder `[pass]` in mails sends a reset link.
 * Prediction game:
+  * The tip view (`lmo-tippcalceinsicht.php`) reported "Undefined variable `$anzsp`/`$anzst`" or "Undefined array key" when the league data was not loaded. The league data is now loaded when needed and the values are preset with default values.
+  * The overall ranking ("Total" under "View scores") lacked the navigation bar with the link back to the overview because `$todo` was reset without a league file (`lmo-tippmain.php`, `lmo-tippauth.php`, `lmo-tippmenu.php`).
+  * If a tipper has no tip file for a league there is no warning (`fopen`) and no abort any more.
+  * Warnings "Undefined variable $platz1" in the ranking (matchday 1 and overall ranking) when no comparison position was calculated; the position arrow is then omitted (`lmo-tippwert.php`).
+  * Prediction game menu: warning "Undefined variable $st" when no league is loaded yet (`lmo-tippmenu.php`).
   * Undefined variables in the fever curves (`$anztipper`, `$tippernick`) and in tables without tippers (`$tab0`); the protection line of the tipper file is skipped in email, evaluation and teams; invalid leagues no longer cause warnings.
   * Prediction game (tip entry in leagues): fixed the warnings "Undefined variable $n" and "Uninitialized string offset" for the match report link (`lmo-tippeditliga.php`).
 * Invalid input and leagues:
+  * Invalid matchday in the URL (e.g. `st=404970874` from bots) caused a fatal error in `lmo-showrestab.php` with `action=results`. `st` is now converted to a number when the league is read and limited to the number of matchdays (values 0, -1 and -2 remain allowed for the admin area and the tip add-on); in addition `lmo-showrestab.php` checks the entry before accessing it.
+  * Invalid parameter `endtab` (e.g. `endtab=99999` or `endtab=abc`) made the table calculation run over non-existent matchdays (many PHP warnings, high memory and time consumption, empty page). It is now limited to 1 up to the number of matchdays; invalid values act as if not given.
   * Invalid or missing leagues (`lmo-openfile.php`) and subdirectories (`lmo-dirlist.php`) no longer produce warnings.
   * League list: sorting by round (`liga_sort=aktueller_spieltag`) caused the warning "Undefined array key" and now works (`lmo-dirlist.php`); unknown sort values are ignored.
+* KO leagues with 128 teams (e.g. DFB Cup seasons with 7 rounds): the schedule of a team (`lmo-showkoprogram.php`) reported "Undefined array key 64" for each round because the match arrays per round had only 64 instead of 65 entries (`lmo-openfile.php`).
+* Language selection: the flag of Slovakia was shown for Slovenian, now it is the Slovenian one.
+* `includes/IT.php`: an empty template (e.g. during an upload) caused an abort under PHP 8 (`fread(): Argument #2 ($length) must be greater than 0`).
+* PDF class library (`Cpdf.php`): the calls of `imagedestroy()` when reading PNG images with transparency are removed. Since PHP 8.0 GD images are objects and are released automatically; from PHP 8.5 `imagedestroy()` is deprecated and would produce deprecation messages.
+* Smartphone: team icons in SVG format were enlarged to the full column width on narrow screens. They now keep their configured height.
+* Team comparison add-on: in the results view (`lmo-showresults.php`) the include file of the schedule was loaded, so the team names were missing in the link. `lmo-showresults.inc.php` is now included.
+* Help: the parameter of the mini add-on is called `mini_template` (corrected in all 5 help languages).
+* Admin area: `todo=pdfoptions` without an installed PDF add-on no longer aborts with a fatal error (`lmo-adminmain.php`).
+* KO schedule: warnings "Undefined variable $dumn1/$dumn2" when the match dates are not displayed (`lmo-showkoprogram.php`).
 * Viewer: `$all_teams` is initialised.
 
 ### Security
