@@ -39,7 +39,6 @@ if ($file != '' && $tipp_tippfieber == 1) {
     if (!isset($kurvenmodus)) {
         $kurvenmodus = 1;
     }
-    $addg = $_SERVER['PHP_SELF'] . '?action=tipp&amp;todo=fieber&amp;file=' . $file . '&amp;stat1=';
     require(PATH_TO_ADDONDIR . '/tipp/lmo-tippcalcgraph.php');
     //echo $anztipper;
     ?>
