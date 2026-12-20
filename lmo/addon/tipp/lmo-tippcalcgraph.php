@@ -130,8 +130,8 @@ if (!file_exists($auswertfile)) {
                 $t++;
             }
             $tippernick[$t] = $op1;
-            if ($stat1 == -1 && $_SESSION['lmotippername'] == $tippernick[$t]) {
-                $stat1 = $t;
+            if ($fieber_stat1 == -1 && isset($_SESSION['lmotippername']) && $_SESSION['lmotippername'] == $tippernick[$t]) {
+                $fieber_stat1 = $t;
             }
         }
         if ($op4 == 'TP') {

@@ -120,6 +120,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * Tippspiel:
   * Die Tipp-Einsicht (`lmo-tippcalceinsicht.php`) meldete „Undefined variable `$anzsp`/`$anzst`“ bzw. „Undefined array key“, wenn die Ligadaten nicht geladen waren. Die Ligadaten werden jetzt bei Bedarf nachgeladen und die Werte mit Standardwerten vorbelegt.
   * Auf der Gesamtwertung ("Gesamt" unter "Punktestände anschauen") fehlte die Navigationsleiste mit dem Link zurück zur Übersicht, weil `$todo` ohne Liga-Datei zurückgesetzt wurde (`lmo-tippmain.php`, `lmo-tippauth.php`, `lmo-tippmenu.php`).
+  * Fieberkurve im Tippspiel: Warnung "Undefined variable $stat1" behoben (`lmo-tippcalcgraph.php`). Dabei wird wieder der angemeldete Tipper vorausgewählt, wenn noch keine Kurve gewählt wurde.
   * Undefinierte Variablen in den Fieberkurven (`$anztipper`, `$tippernick`) und in Tabellen ohne Tipper (`$tab0`); die Schutzzeile der Tipperdatei wird in E-Mail, Auswertung und Teams übersprungen; ungültige Ligen führen nicht mehr zu Warnungen.
   * Tippspiel (Tippabgabe in Ligen): Warnungen "Undefined variable $n" und "Uninitialized string offset" beim Spielbericht-Link behoben (`lmo-tippeditliga.php`).
   * Hat ein Tipper für eine Liga keine Tipp-Datei, gibt es keine Warnung (`fopen`) und keinen Abbruch mehr.
@@ -346,6 +347,7 @@ _Here we write changelog notes for the next version._
   * If a tipper has no tip file for a league there is no warning (`fopen`) and no abort any more.
   * Warnings "Undefined variable $platz1" in the ranking (matchday 1 and overall ranking) when no comparison position was calculated; the position arrow is then omitted (`lmo-tippwert.php`).
   * Prediction game menu: warning "Undefined variable $st" when no league is loaded yet (`lmo-tippmenu.php`).
+  * Fever curve of the tip game: warning "Undefined variable $stat1" fixed (`lmo-tippcalcgraph.php`). The logged-in tipper is preselected again if no curve has been chosen yet.
   * Undefined variables in the fever curves (`$anztipper`, `$tippernick`) and in tables without tippers (`$tab0`); the protection line of the tipper file is skipped in email, evaluation and teams; invalid leagues no longer cause warnings.
   * Prediction game (tip entry in leagues): fixed the warnings "Undefined variable $n" and "Uninitialized string offset" for the match report link (`lmo-tippeditliga.php`).
 * Invalid input and leagues:
