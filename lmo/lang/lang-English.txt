@@ -687,3 +687,4 @@
 5035=Own name for the legend (leave empty = default text)
 5036=Conference League Participant
 5037=Streaks in the league statistics
+5038=Login is not possible because the browser does not accept cookies. Please allow cookies for this site and log in again.

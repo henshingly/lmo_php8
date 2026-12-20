@@ -107,6 +107,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * `includes/Lite.php` und `includes/LiteOutput.php` (Cache_Lite): wurden nirgends eingebunden und laufen mit PHP 8 nicht (entfernte Funktion `set_magic_quotes_runtime`).
 
 ### Fixed
+* PHP 8.4: Die veraltete Einstellung `session.use_trans_sid` (Anmeldung ohne Cookies) wird ab PHP 8.4 nicht mehr gesetzt. Nimmt der Browser keine Cookies an, bleibt die Anmeldung im Admin-Bereich nicht erhalten. Statt eines stillen Fehlschlags erscheint jetzt ein Hinweis auf der Anmeldeseite (in allen 14 Sprachen).
 * Ungültige Eingaben und Ligen:
   * Ungültiger Spieltag in der URL (z.B. `st=404970874` von Bots) führte bei `action=results` zu einem Fatal Error in `lmo-showrestab.php`. `st` wird jetzt beim Einlesen der Liga in eine Zahl umgewandelt und auf die Zahl der Spieltage begrenzt (Werte 0, -1 und -2 bleiben für Admin-Bereich und Tipp-Addon erlaubt); zusätzlich prüft `lmo-showrestab.php` den Eintrag, bevor darauf zugegriffen wird.
   * Ungültiger Parameter `endtab` (z.B. `endtab=99999` oder `endtab=abc`) ließ die Tabellenberechnung über nicht vorhandene Spieltage laufen (viele PHP-Warnungen, hoher Speicher- und Zeitbedarf, leere Seite). Er wird jetzt auf 1 bis zur Spieltagzahl begrenzt; ungültige Werte wirken wie keine Angabe.
@@ -337,6 +338,7 @@ _Here we write changelog notes for the next version._
 * `includes/Lite.php` and `includes/LiteOutput.php` (Cache_Lite): were not included anywhere and do not run with PHP 8 (removed function `set_magic_quotes_runtime`).
 
 ### Fixed
+* PHP 8.4: the deprecated setting `session.use_trans_sid` (login without cookies) is no longer set as of PHP 8.4. If the browser does not accept cookies, the login in the admin area would not persist. Instead of failing silently, the login page now shows a hint (in all 14 languages).
 * Admin passwords are upgraded automatically to Argon2id/BCrypt on login and hashed in user management. Tipper passwords are stored as hashes; the placeholder `[pass]` in mails sends a reset link.
 * Prediction game:
   * The tip view (`lmo-tippcalceinsicht.php`) reported "Undefined variable `$anzsp`/`$anzst`" or "Undefined array key" when the league data was not loaded. The league data is now loaded when needed and the values are preset with default values.

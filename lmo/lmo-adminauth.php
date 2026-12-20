@@ -20,6 +20,13 @@
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
 if ($action == 'admin') {
+    // Login without cookies: the session would be lost with the next request (no transparent session IDs since PHP 8.4).
+    // The login form was sent, but the browser did not send the session cookie back: do not log in, show a hint instead.
+    $lmo_cookies_missing = isset($_POST['xusername']) && !isset($_COOKIE[session_name()])
+        && !filter_var(ini_get('session.use_trans_sid'), FILTER_VALIDATE_BOOLEAN);
+    if ($lmo_cookies_missing) {
+        unset($_POST['xusername'], $_POST['xuserpass']);
+    }
     require(PATH_TO_LMO . '/lmo-admincheck_auth.php');
     if (empty($_SESSION['lmouserok'])) {
         ?>
@@ -27,6 +34,11 @@ if ($action == 'admin') {
     <tr>
       <td colspan="3" align="center"><h1><?php echo $text[77] . ' ' . $text[54]; ?></h1></td>
     </tr>
+    <?php
+        if ($lmo_cookies_missing) {
+            echo '<tr><td colspan="3" align="center">' . getMessage($text[5038], true) . '</td></tr>';
+        }
+        ?>
     <tr>
       <td colspan="3" align="center">
         <form name="lmoedit" action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">

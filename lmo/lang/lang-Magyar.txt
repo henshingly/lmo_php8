@@ -687,3 +687,4 @@
 5035=Saját név a jelmagyarázathoz (üres = alapértelmezett szöveg)
 5036=Konferencialiga-résztvevő
 5037=Sorozatok a bajnoki statisztikában
+5038=A bejelentkezés nem lehetséges, mert a böngésző nem fogad el sütiket. Engedélyezd a sütiket ehhez az oldalhoz, és jelentkezz be újra.

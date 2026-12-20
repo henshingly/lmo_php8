@@ -687,3 +687,4 @@
 5035=Eigener Name für die Legende (leer lassen = Standardtext)
 5036=Conference-League-Teilnehmer
 5037=Serien in der Ligastatistik
+5038=Die Anmeldung ist nicht möglich, weil der Browser keine Cookies annimmt. Bitte Cookies für diese Seite erlauben und erneut anmelden.

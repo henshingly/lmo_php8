@@ -687,3 +687,4 @@
 5035=Nome próprio para a legenda (vazio = texto padrão)
 5036=Participante na Liga Conferência
 5037=Sequências nas estatísticas da liga
+5038=Não é possível iniciar sessão porque o navegador não aceita cookies. Permita os cookies para este site e inicie sessão novamente.

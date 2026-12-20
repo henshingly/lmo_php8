@@ -20,7 +20,10 @@
 
 if (!isset($_SESSION)) {
     // no session has been started yet
-    @ini_set('session.use_trans_sid', '1');
+    if (PHP_VERSION_ID < 80400) {
+        // transparent session IDs (login without cookies) are deprecated since PHP 8.4
+        @ini_set('session.use_trans_sid', '1');
+    }
     @ini_set('arg_separator.output', '&amp;');
 }
 

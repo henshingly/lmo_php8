@@ -687,3 +687,4 @@
 5035=Nume propriu pentru legendă (gol = text standard)
 5036=Participant la Conference League
 5037=Serii în statistica ligii
+5038=Autentificarea nu este posibilă deoarece browserul nu acceptă cookie-uri. Permite cookie-urile pentru acest site și autentifică-te din nou.

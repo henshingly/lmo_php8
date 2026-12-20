@@ -687,3 +687,4 @@
 5035=Vlastní název pro legendu (prázdné = standardní text)
 5036=Účastník Konferenční ligy
 5037=Série ve statistikách ligy
+5038=Přihlášení není možné, protože prohlížeč nepřijímá soubory cookie. Povolte cookie pro tuto stránku a přihlaste se znovu.

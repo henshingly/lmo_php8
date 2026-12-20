@@ -687,3 +687,4 @@
 5035=Nom personnalisé pour la légende (vide = texte standard)
 5036=Participant à la Ligue Conférence
 5037=Séries dans les statistiques de la ligue
+5038=La connexion est impossible car le navigateur n'accepte pas les cookies. Veuillez autoriser les cookies pour ce site et vous reconnecter.

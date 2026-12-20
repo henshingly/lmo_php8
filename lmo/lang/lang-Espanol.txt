@@ -687,3 +687,4 @@
 5035=Nombre propio para la leyenda (vacío = texto estándar)
 5036=Participante en la Conference League
 5037=Rachas en las estadísticas de la liga
+5038=No se puede iniciar sesión porque el navegador no acepta cookies. Permita las cookies para este sitio e inténtelo de nuevo.

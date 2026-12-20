@@ -687,3 +687,4 @@
 5035=Lastno ime za legendo (prazno = privzeto besedilo)
 5036=Sodelujoči v Konferenčni ligi
 5037=Nizi v statistiki lige
+5038=Prijava ni mogoča, ker brskalnik ne sprejema piškotkov. Dovolite piškotke za to stran in se znova prijavite.

@@ -687,3 +687,4 @@
 5035=Eigen naam voor de legenda (leeg = standaardtekst)
 5036=Conference League-deelnemer
 5037=Reeksen in de competitiestatistieken
+5038=Inloggen is niet mogelijk omdat de browser geen cookies accepteert. Sta cookies toe voor deze site en log opnieuw in.

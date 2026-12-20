@@ -687,3 +687,4 @@
 5035=Vlastiti naziv za legendu (prazno = standardni tekst)
 5036=Sudionik Lige konferencije
 5037=Nizovi u statistici lige
+5038=Prijava nije moguća jer preglednik ne prihvata kolačiće. Dozvolite kolačiće za ovu stranicu i prijavite se ponovo.

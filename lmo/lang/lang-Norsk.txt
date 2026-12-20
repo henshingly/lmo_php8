@@ -687,3 +687,4 @@
 5035=Eget navn i forklaringen (tomt = standardtekst)
 5036=Conference League-deltaker
 5037=Rekker i ligastatistikken
+5038=Innlogging er ikke mulig fordi nettleseren ikke godtar informasjonskapsler. Tillat informasjonskapsler for dette nettstedet og logg inn på nytt.

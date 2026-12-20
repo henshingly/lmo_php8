@@ -687,3 +687,4 @@
 5035=Nome personalizzato per la legenda (vuoto = testo standard)
 5036=Partecipante Conference League
 5037=Serie nelle statistiche del campionato
+5038=L'accesso non è possibile perché il browser non accetta i cookie. Consenti i cookie per questo sito e accedi di nuovo.
