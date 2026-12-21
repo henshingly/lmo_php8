@@ -167,6 +167,10 @@ class liga
         while (($i < $count) && ($found != 0)) {
             $found = strcmp($this->teams[$i]->name, $teamName);
             //     $found = $this->teams[$i]->name == $teamName?0:-1;
+            // Auch der ursprüngliche Name aus der Ligadatei findet das Team (Teamtabelle)
+            if ($found != 0 && $this->teams[$i]->fileValues !== null) {
+                $found = strcmp($this->teams[$i]->fileValues['name'], $teamName);
+            }
             $i++;
         }
         if ($found == 0) {
@@ -591,6 +595,14 @@ class liga
                     $teamKurz = $iniData['Teamk'][$key];
                     $teamMittel = isset($iniData['Teamm'][$key]) ? $iniData['Teamm'][$key] : '';
                     $team = new team($value, $teamKurz, $key, $teamMittel);
+                    // Zentrale Teamtabelle (config/teams.php)
+                    if (defined('PATH_TO_LMO') && defined('PATH_TO_CONFIGDIR') && is_file(PATH_TO_CONFIGDIR . '/teams.php')) {
+                        require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
+                        $teamRow = LmoTeamTable::get()->findByName($value);
+                        if ($teamRow !== null) {
+                            $team->applyTeamTable($teamRow);
+                        }
+                    }
                     $teamDetails = $iniData['Team' . $tCounter];
                     foreach ($teamDetails as $detailsKey => $detailsValue) {
                         if (isset($detailsKey) && $detailsKey != '') {
@@ -1060,11 +1072,11 @@ class liga
         }
 
         foreach ($this->teams as $team) {
-            $iniData['Teams'][$team->nr] = $team->name;
-            $iniData['Teamk'][$team->nr] = $team->kurz;
+            $iniData['Teams'][$team->nr] = $team->valueForFile('name');
+            $iniData['Teamk'][$team->nr] = $team->valueForFile('kurz');
             // Sektion Mittellange Teamnamen nur anlegen wenn vorhanden
             if (isset($team->mittel)) {
-                $iniData['Teamm'][$team->nr] = $team->mittel;
+                $iniData['Teamm'][$team->nr] = $team->valueForFile('mittel');
             }
 
             // Team Optionen schreiben (z.B. Strafen)
@@ -1163,11 +1175,11 @@ class liga
         }
         echo $lf . '[Teams]';
         foreach ($this->teams as $team) {
-            echo $lf . $team->nr . '=' . $team->name;
+            echo $lf . $team->nr . '=' . $team->valueForFile('name');
         }
         echo $lf . '[Teamk]';
         foreach ($this->teams as $team) {
-            echo $lf . $team->nr . '=' . $team->kurz;
+            echo $lf . $team->nr . '=' . $team->valueForFile('kurz');
         }
         foreach ($this->teams as $team) {
             echo $lf . '[Team' . $team->nr . ']';

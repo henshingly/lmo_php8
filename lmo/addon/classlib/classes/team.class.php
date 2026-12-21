@@ -46,6 +46,14 @@ class team
     public $keyValues;
 
     /**
+     * Werte aus der Ligadatei, wenn Name, Mittel- und Kurzname aus der zentralen Teamtabelle
+     * (config/teams.php) stammen. Beim Schreiben der Datei bleiben die Dateiwerte erhalten,
+     * solange die Werte nicht geändert wurden.
+     * @var array|null ['name','mittel','kurz', 'applied' => ['name','mittel','kurz']]
+     */
+    public $fileValues = null;
+
+    /**
      * Konstruktor
      *
      * @param string $name
@@ -61,6 +69,39 @@ class team
         $this->mittel = $mittel;
         $this->nr = $nr;
         $this->keyValues = ['SP' => 0, 'SM' => 0, 'TOR1' => 0, 'TOR2' => 0, 'STDA' => 0, 'URL' => '', 'NOT' => ''];
+    }
+
+    /**
+     * Ersetzt Name, Mittel- und Kurzname durch die Werte aus der Teamtabelle
+     * und merkt sich die Dateiwerte (siehe $fileValues).
+     *
+     * @param array $row Eintrag der Teamtabelle (long, mid, short)
+     */
+    public function applyTeamTable($row)
+    {
+        $this->fileValues = [
+            'name' => $this->name,
+            'mittel' => $this->mittel,
+            'kurz' => $this->kurz,
+            'applied' => ['name' => $row['long'], 'mittel' => $row['mid'], 'kurz' => $row['short']],
+        ];
+        $this->name = $row['long'];
+        $this->mittel = $row['mid'];
+        $this->kurz = $row['short'];
+    }
+
+    /**
+     * Wert für die Ligadatei: der Dateiwert, solange der Wert nicht geändert wurde.
+     *
+     * @param string $key name, mittel oder kurz
+     * @return string
+     */
+    public function valueForFile($key)
+    {
+        if ($this->fileValues !== null && $this->$key === $this->fileValues['applied'][$key]) {
+            return $this->fileValues[$key];
+        }
+        return $this->$key;
     }
 
     /**
