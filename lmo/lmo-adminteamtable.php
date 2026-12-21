@@ -44,6 +44,47 @@ function lmo_teamtable_files($root)
 }
 
 /**
+ * Sichert die Dateien $files (relativ zu $root) in ein ZIP im Ordner $outdir.
+ * Rückgabe: Pfad relativ zum LMO-Verzeichnis, oder '' bei Fehler (Grund in $error).
+ */
+function lmo_teamtable_backup($files, $root, $outdir, &$error)
+{
+    if (!class_exists('ZipArchive')) {
+        $error = 'ZipArchive';
+        return '';
+    }
+    if (!is_dir($outdir) || !is_writable($outdir)) {
+        $error = basename(rtrim($outdir, '/')) . '/';
+        return '';
+    }
+    $name = 'ligen-vor-ids-' . date('Ymd-His') . '.zip';
+    $zipfile = rtrim($outdir, '/') . '/' . $name;
+    $zip = new ZipArchive();
+    if ($zip->open($zipfile, ZipArchive::CREATE | ZipArchive::EXCL) !== true) {
+        $error = $name;
+        return '';
+    }
+    $base = str_replace('\\', '/', $root);
+    foreach ($files as $file) {
+        $rel = ltrim(substr(str_replace('\\', '/', $file), strlen($base)), '/');
+        if (!$zip->addFile($file, $rel)) {
+            $zip->close();
+            @unlink($zipfile);
+            $error = $rel;
+            return '';
+        }
+        $zip->setMtimeName($rel, (int)filemtime($file));
+    }
+    if (!$zip->close() || !is_file($zipfile) || filesize($zipfile) === 0) {
+        @unlink($zipfile);
+        $error = $name;
+        return '';
+    }
+    $lmo = str_replace('\\', '/', PATH_TO_LMO);
+    return ltrim(substr(str_replace('\\', '/', $zipfile), strlen($lmo)), '/');
+}
+
+/**
  * Trägt in einer Ligadatei die Zeile ID= in die Abschnitte [TeamN] ein, deren Team in der Teamtabelle steht
  * (nur Teams mit eigenem Eintrag, keine abgeleiteten wie "... II"). Alles andere bleibt unverändert, auch die
  * Zeilenenden und das Änderungsdatum der Datei. Mit $write = false wird nur gezählt.
@@ -236,16 +277,36 @@ if ($_SESSION['lmouserok'] == 2) {
             $ttidfiles = 0;
             $ttidteams = 0;
             $ttiderr = 0;
+            // Sicherung der Dateien, die geändert werden, vor dem Schreiben
+            $ttchange = [];
             foreach (lmo_teamtable_files($ttroot) as $ttpath) {
-                $ttres = lmo_teamtable_write_ids($ttpath, $tt, true);
-                if ($ttres > 0) {
-                    $ttidfiles++;
-                    $ttidteams += $ttres;
-                } elseif ($ttres < 0) {
-                    $ttiderr++;
+                if (lmo_teamtable_write_ids($ttpath, $tt, false) > 0) {
+                    $ttchange[] = $ttpath;
                 }
             }
-            $ttmsg .= getMessage(sprintf($text[5064], $ttidfiles, $ttidteams, $ttiderr), $ttiderr > 0);
+            $ttbackup = '';
+            $ttbackuperr = '';
+            if (count($ttchange) > 0) {
+                $ttoutdir = PATH_TO_LMO . '/' . (isset($diroutput) && $diroutput != '' ? $diroutput : 'output/');
+                $ttbackup = lmo_teamtable_backup($ttchange, $ttroot, $ttoutdir, $ttbackuperr);
+            }
+            if (count($ttchange) > 0 && $ttbackup === '') {
+                $ttmsg .= getMessage(sprintf($text[5067], htmlspecialchars($ttbackuperr)), true);
+            } else {
+                foreach ($ttchange as $ttpath) {
+                    $ttres = lmo_teamtable_write_ids($ttpath, $tt, true);
+                    if ($ttres > 0) {
+                        $ttidfiles++;
+                        $ttidteams += $ttres;
+                    } elseif ($ttres < 0) {
+                        $ttiderr++;
+                    }
+                }
+                $ttmsg .= getMessage(sprintf($text[5064], $ttidfiles, $ttidteams, $ttiderr), $ttiderr > 0);
+                if ($ttbackup !== '') {
+                    $ttmsg .= getMessage(sprintf($text[5068], htmlspecialchars($ttbackup)));
+                }
+            }
         }
     }
     list($ttunknown, $ttfiles) = lmo_teamtable_scan($tt, $ttroot);

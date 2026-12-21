@@ -710,9 +710,11 @@
 5058=Der Ordner dfb wird nicht geprüft. Zusätze wie II, (A) und (N) werden vom Namen abgetrennt.
 5059=Es werden jeweils die ersten %d Namen angezeigt, weitere erscheinen nach dem Übernehmen.
 5060=Team-IDs in die Ligadateien eintragen
-5061=Trägt bei allen Teams, die in der Teamtabelle stehen, die Zeile ID= in den Abschnitt [TeamN] der Ligadatei ein. Namen und alle anderen Werte bleiben unverändert, das Änderungsdatum der Dateien bleibt erhalten. Bitte vorher eine Sicherung der Ligadateien anlegen.
+5061=Trägt bei allen Teams, die in der Teamtabelle stehen, die Zeile ID= in den Abschnitt [TeamN] der Ligadatei ein. Namen und alle anderen Werte bleiben unverändert, das Änderungsdatum der Dateien bleibt erhalten. Vorher wird automatisch eine Sicherung der betroffenen Dateien als ZIP im Ordner output angelegt.
 5062=%d Ligadateien würden ergänzt (%d Teams).
 5063=IDs eintragen
 5064=%d Ligadateien ergänzt (%d Teams), %d Dateien nicht beschreibbar.
 5065=Alle Ligadateien enthalten die IDs bereits.
 5066=Die Team-IDs wirklich in die Ligadateien eintragen?
+5067=Die Sicherung der Ligadateien ist fehlgeschlagen (%s), die IDs wurden nicht eingetragen. Der Ordner output muss beschreibbar und die PHP-Erweiterung ZipArchive vorhanden sein.
+5068=Sicherung der geänderten Ligadateien: %s
