@@ -34,6 +34,25 @@
  */
 function HTML_icon($img_name, $img_type, $img_size = 'small', $html = '', $alternative_text = '')
 {
+    // Team logos: names from the central team table (config/teams.php) are also searched under the
+    // old spellings (aliases) and the team ID, so logos named after the old team names are still found
+    if ($img_type === 'teams' && defined('PATH_TO_LMO') && defined('PATH_TO_CONFIGDIR') && is_file(PATH_TO_CONFIGDIR . '/teams.php')) {
+        require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
+        foreach (LmoTeamTable::get()->iconNames($img_name) as $iconName) {
+            $found = HTML_icon_lookup($iconName, $img_type, $img_size, $html, $alternative_text);
+            if (strpos($found, '<img src=') === 0) {
+                return $found;
+            }
+        }
+    }
+    return HTML_icon_lookup($img_name, $img_type, $img_size, $html, $alternative_text);
+}
+
+/**
+ * Looks up an icon under exactly the given name (see HTML_icon)
+ */
+function HTML_icon_lookup($img_name, $img_type, $img_size = 'small', $html = '', $alternative_text = '')
+{
     $imgHTML = '';
     // SVG scales losslessly: one file in any size folder serves all sizes, requested size first
     foreach (array_unique([$img_size, 'big', 'middle', 'small']) as $size) {

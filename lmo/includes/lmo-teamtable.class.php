@@ -200,6 +200,32 @@ class LmoTeamTable
         return $done;
     }
 
+    /**
+     * Namen, unter denen ein Logo gesucht wird: der übergebene Name, der Langname aus der Tabelle,
+     * die Aliase (alte Schreibweisen) und zuletzt die Team-ID. Ohne Treffer nur der übergebene Name.
+     */
+    public function iconNames($name)
+    {
+        $names = [$name];
+        $row = $this->findByName($name);
+        if ($row !== null) {
+            $names[] = $row['long'];
+            // zweite Mannschaft ohne eigenen Eintrag: Logo des Hauptvereins
+            if (preg_match('/^(.*?)(?: \((?:A|N)\)| II)$/u', trim($name), $m)) {
+                $base = $this->findByName($m[1]);
+                if ($base !== null) {
+                    $row = $base;
+                    $names[] = $base['long'];
+                }
+            }
+            foreach ($row['aliases'] as $alias) {
+                $names[] = $alias;
+            }
+            $names[] = (string)$row['id'];
+        }
+        return array_values(array_unique($names));
+    }
+
     public function shortExists($short)
     {
         foreach ($this->rows as $r) {
