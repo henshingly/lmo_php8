@@ -107,7 +107,7 @@ if ($action == 'admin') {
             echo '      ' . $text[314];
         }
         echo '&nbsp;' . "\n";
-        if (($todo != 'options') && ($todo != 'addons') && ($todo != 'user') && ($todo != 'design')) {
+        if (($todo != 'options') && ($todo != 'addons') && ($todo != 'user') && ($todo != 'design') && ($todo != 'teamtable')) {
             echo '      <a href="' . $adda . 'options" onclick="return chklmolink();" title="' . $text[87] . '">' . $text[86] . '</a>';
         } else {
             echo '      ' . $text[86];
@@ -197,6 +197,7 @@ if ($action == 'admin') {
             $addr_addons = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=addons';
             $addr_design = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=design';
             $addr_user = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=user';
+            $addr_teamtable = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=teamtable';
             /*Tippspiel-Addon*/
             $tipp_addr_auswertung = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tipp';
             $tipp_addr_email = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tippemail';
@@ -245,6 +246,8 @@ if ($action == 'admin') {
                 require(PATH_TO_LMO . '/lmo-adminoptions.php');
             } elseif ($todo == 'user') {
                 require(PATH_TO_LMO . '/lmo-adminuser.php');
+            } elseif ($todo == 'teamtable') {
+                require(PATH_TO_LMO . '/lmo-adminteamtable.php');
             } elseif ($todo == 'addons') {
                 require(PATH_TO_LMO . '/lmo-adminaddon.php');
             } elseif ($todo == 'design') {

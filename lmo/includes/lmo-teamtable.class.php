@@ -153,6 +153,107 @@ class LmoTeamTable
     }
 
     /**
+     * Hängt einen Alias an einen vorhandenen Eintrag (mit Sperre). Gibt true zurück, wenn der Alias
+     * danach gilt (auch wenn er schon vorhanden war), sonst false.
+     */
+    public function addAlias($id, $alias)
+    {
+        $alias = trim(str_replace([';', '|', "\r", "\n"], ' ', $alias));
+        if ($alias === '' || !is_writable($this->file)) {
+            return false;
+        }
+        $h = fopen($this->file, 'c+');
+        if (!$h) {
+            return false;
+        }
+        if (!flock($h, LOCK_EX)) {
+            fclose($h);
+            return false;
+        }
+        $lines = preg_split('/\r\n|\r|\n/', (string)stream_get_contents($h));
+        $done = false;
+        foreach ($lines as $k => $line) {
+            $r = explode(';', $line);
+            if (count($r) >= 4 && ctype_digit($r[0]) && (int)$r[0] === (int)$id) {
+                $list = (isset($r[4]) && $r[4] !== '') ? explode('|', $r[4]) : [];
+                foreach ($list as $a) {
+                    if (self::norm($a) === self::norm($alias)) {
+                        $done = true;
+                    }
+                }
+                if (!$done) {
+                    $list[] = $alias;
+                    $r[4] = implode('|', $list);
+                    $lines[$k] = implode(';', array_slice($r, 0, 5));
+                    $done = true;
+                    ftruncate($h, 0);
+                    rewind($h);
+                    fwrite($h, rtrim(implode("\n", $lines), "\n") . "\n");
+                    fflush($h);
+                }
+                break;
+            }
+        }
+        flock($h, LOCK_UN);
+        fclose($h);
+        $this->load();
+        return $done;
+    }
+
+    public function shortExists($short)
+    {
+        foreach ($this->rows as $r) {
+            if (mb_strtolower($r['short'], 'UTF-8') === mb_strtolower(trim($short), 'UTF-8')) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Die ähnlichsten Tabelleneinträge zu einem Namen (für den Abgleich im Admin).
+     */
+    public function similar($name, $max = 3)
+    {
+        $strip = function ($n) {
+            $n = self::norm($n);
+            $n = preg_replace('/\b(1\.|fc|sv|vfl|vfb|tsv|sc|tus|spvgg|ssv|fsv|tsg|bsv|sg|vfr|kfc|fv|sk|ac|as|rc|cf)\b|\b\d{2,4}\b|[^\p{L}\p{N} ]/u', ' ', $n);
+            return trim(preg_replace('/\s+/', ' ', $n));
+        };
+        $key = $strip($name);
+        $score = [];
+        if ($key === '') {
+            return [];
+        }
+        foreach ($this->rows as $r) {
+            $best = 0;
+            foreach (array_merge([$r['long']], $r['aliases']) as $cand) {
+                $ck = $strip($cand);
+                if ($ck === '') {
+                    continue;
+                }
+                $p = 0;
+                similar_text($key, $ck, $p);
+                if ($ck === $key) {
+                    $p = 100;
+                } elseif (strpos($ck, $key) !== false || strpos($key, $ck) !== false) {
+                    $p = max($p, 80);
+                }
+                $best = max($best, $p);
+            }
+            if ($best >= 60) {
+                $score[$r['id']] = $best;
+            }
+        }
+        arsort($score);
+        $out = [];
+        foreach (array_slice($score, 0, $max, true) as $id => $p) {
+            $out[] = $this->byId[$id];
+        }
+        return $out;
+    }
+
+    /**
      * Fügt einen Eintrag hinzu (mit Sperre). Gibt die neue ID zurück oder 0 bei Fehler.
      */
     public function add($long, $mid, $short)

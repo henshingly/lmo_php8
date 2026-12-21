@@ -156,6 +156,7 @@ $de_self = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=design&amp;show=';
           <td align="center"><a href="<?php echo $addr_addons; ?>" onclick="return chklmolink();" title="<?php echo $text[498]; ?>"><?php echo $text[497]; ?></a></td>
           <td align="center"><?php echo $text[421]; ?></td>
           <td align="center"><a href="<?php echo $addr_user; ?>" onclick="return chklmolink();" title="<?php echo $text[318]; ?>"><?php echo $text[317]; ?></a></td>
+          <td align="center"><a href="<?php echo $addr_teamtable; ?>" onclick="return chklmolink();" title="<?php echo $text[5042]; ?>"><?php echo $text[5041]; ?></a></td>
         </tr>
       </table>
       <table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">

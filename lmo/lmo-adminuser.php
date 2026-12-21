@@ -112,6 +112,7 @@ if ($_SESSION['lmouserok'] == 2) {
           <td align="center"><a href="<?php echo $addr_addons; ?>" onclick="return chklmolink();" title="<?php echo $text[498]; ?>"><?php echo $text[497]; ?></a></td>
           <td align="center"><a href="<?php echo $addr_design; ?>" onclick="return chklmolink();" title="<?php echo $text[422]; ?>"><?php echo $text[421]; ?></a></td>
           <td align="center"><?php echo $text[317]; ?></td>
+          <td align="center"><a href="<?php echo $addr_teamtable; ?>" onclick="return chklmolink();" title="<?php echo $text[5042]; ?>"><?php echo $text[5041]; ?></a></td>
         </tr>
       </table>
 
