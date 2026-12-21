@@ -985,6 +985,8 @@ function lmo_install_templates($lmo_dir, $install_dir)
                 $result[$rel] = $ok ? 'created' : 'error';
             } elseif (basename($rel) === 'cfg.txt') {
                 $result[$rel] = lmo_install_merge_cfg($f->getPathname(), $target);
+            } elseif ($rel === 'config/teams.php') {
+                $result[$rel] = lmo_install_merge_teams($f->getPathname(), $target);
             }
         }
     }
@@ -1009,6 +1011,55 @@ function lmo_install_merge_cfg($template, $target)
         if (preg_match('/^\s*([A-Za-z0-9_]+)\s*=/', $line, $m) && !isset($have[$m[1]])) {
             $add .= $line . "\n";
         }
+    }
+    if ($add === '') {
+        return 'ok';
+    }
+    if ($old !== '' && substr($old, -1) !== "\n") {
+        $add = "\n" . $add;
+    }
+    if (!is_writable($target)) {
+        @chmod($target, 0666);
+    }
+    return @file_put_contents($target, $add, FILE_APPEND | LOCK_EX) !== false ? 'merged' : 'error';
+}
+
+/**
+ * Trägt in der Teamtabelle $target alle Teams aus der Vorlage $template nach, die dort noch fehlen.
+ * Vorhandene Zeilen (auch selbst angepasste oder selbst aufgenommene Teams) werden nie verändert.
+ * Ein Team gilt als vorhanden, wenn seine ID oder sein Langname (auch als Alias) schon in der Tabelle steht.
+ */
+function lmo_install_merge_teams($template, $target)
+{
+    $old = @file_get_contents($target);
+    if ($old === false) {
+        return 'error';
+    }
+    $norm = function ($name) {
+        return mb_strtolower(preg_replace('/\s+/u', ' ', trim($name)), 'UTF-8');
+    };
+    $ids = [];
+    $names = [];
+    foreach (preg_split('/\r\n|\r|\n/', $old) as $line) {
+        $r = explode(';', $line);
+        if (count($r) < 4 || !ctype_digit($r[0])) {
+            continue;
+        }
+        $ids[$r[0]] = true;
+        $names[$norm($r[1])] = true;
+        if (isset($r[4]) && $r[4] !== '') {
+            foreach (explode('|', $r[4]) as $alias) {
+                $names[$norm($alias)] = true;
+            }
+        }
+    }
+    $add = '';
+    foreach (preg_split('/\r\n|\r|\n/', (string)@file_get_contents($template)) as $line) {
+        $r = explode(';', $line);
+        if (count($r) < 4 || !ctype_digit($r[0]) || isset($ids[$r[0]]) || isset($names[$norm($r[1])])) {
+            continue;
+        }
+        $add .= $line . "\n";
     }
     if ($add === '') {
         return 'ok';

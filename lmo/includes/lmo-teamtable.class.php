@@ -178,7 +178,7 @@ class LmoTeamTable
             fclose($h);
             return $existing['id'];
         }
-        $max = 1000;
+        $max = 10000; // selbst aufgenommene Teams ab 10001, IDs bis 9999 gehören der Vorlage
         foreach ($this->rows as $r) {
             $max = max($max, $r['id']);
         }
