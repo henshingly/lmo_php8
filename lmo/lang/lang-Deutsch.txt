@@ -688,3 +688,5 @@
 5036=Conference-League-Teilnehmer
 5037=Serien in der Ligastatistik
 5038=Die Anmeldung ist nicht möglich, weil der Browser keine Cookies annimmt. Bitte Cookies für diese Seite erlauben und erneut anmelden.
+5039=Unbekannte Namen beim Speichern in die zentrale Teamtabelle aufnehmen
+5040=Namen aus der zentralen Teamtabelle (config/teams.php) vorschlagen und Mittel- und Kurznamen übernehmen

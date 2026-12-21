@@ -685,6 +685,9 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                     $teamk[$j] = trim(substr($teams[$j], 0, 5));
                 }
             }
+            // Zentrale Teamtabelle (config/teams.php): Namen vereinheitlichen, Dateiwerte merken
+            require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
+            $teamfile = LmoTeamTable::get()->apply($teams, $teamm, $teamk, $anzteams);
         } else {
             // Ligadatei leer oder nicht lesbar (z.B. gerade beim Speichern/Hochladen): $file zurücksetzen wie unten
             echo getMessage($text[224], true);

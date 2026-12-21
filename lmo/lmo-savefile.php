@@ -18,6 +18,10 @@
   */
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
+require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
+if (!isset($teamfile)) {
+    $teamfile = [];
+}
 if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
     if ($file != '') {
         if (substr($file, -4) == '.l98') {
@@ -133,15 +137,15 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
                 //}
                 fputs($datei, "\n[Teams]\n");
                 for ($i = 1; $i <= $anzteams; $i++) {
-                    fputs($datei, $i . '=' . $teams[$i] . "\n");
+                    fputs($datei, $i . '=' . lmo_teamname_for_file($teams, $teamfile, 'teams', $i) . "\n");
                 }
                 fputs($datei, "\n[Teamm]\n");
                 for ($i = 1; $i <= $anzteams; $i++) {
-                    fputs($datei, $i . '=' . $teamm[$i] . "\n");
+                    fputs($datei, $i . '=' . lmo_teamname_for_file($teamm, $teamfile, 'teamm', $i) . "\n");
                 }
                 fputs($datei, "\n[Teamk]\n");
                 for ($i = 1; $i <= $anzteams; $i++) {
-                    fputs($datei, $i . '=' . $teamk[$i] . "\n");
+                    fputs($datei, $i . '=' . lmo_teamname_for_file($teamk, $teamfile, 'teamk', $i) . "\n");
                 }
                 for ($i = 1; $i <= $anzteams; $i++) {
                     fputs($datei, "\n[Team" . $i . "]\n");

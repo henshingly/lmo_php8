@@ -688,3 +688,5 @@
 5036=Conference League Participant
 5037=Streaks in the league statistics
 5038=Login is not possible because the browser does not accept cookies. Please allow cookies for this site and log in again.
+5039=Add unknown names to the central team table when saving
+5040=Suggest names from the central team table (config/teams.php) and take over middle and short names

@@ -59,6 +59,15 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
                 $strafdat[$i] = intval($_POST['xstrafdat' . $i]);
             }
         }
+        if (!empty($_POST['xteamadd'])) {
+            require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
+            $teamtable = LmoTeamTable::get();
+            for ($i = 1; $i <= $anzteams; $i++) {
+                if ($teams[$i] != '' && $teamtable->findByName($teams[$i]) === null) {
+                    $teamtable->add($teams[$i], $teamm[$i], $teamk[$i]);
+                }
+            }
+        }
         require(PATH_TO_LMO . '/lmo-savefile.php');
     } elseif ($team != '') {
         if ($team >= 1 && $team <= $anzteams) {
@@ -199,6 +208,31 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
         <input type="hidden" name="save" value="1">
         <input type="hidden" name="file" value="<?php echo $file; ?>">
         <input type="hidden" name="st" value="<?php echo $st; ?>">
+<?php
+      require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
+      $teamtablerows = LmoTeamTable::get()->all();
+      if (count($teamtablerows) > 0) {
+          $teamtablejs = [];
+          echo '<datalist id="lmo-teamtable">';
+          foreach ($teamtablerows as $teamtablerow) {
+              echo '<option value="' . htmlspecialchars($teamtablerow['long']) . '"></option>';
+              $teamtablejs[$teamtablerow['long']] = [$teamtablerow['mid'], $teamtablerow['short']];
+          }
+          echo '</datalist>';
+          ?>
+        <script>
+        var lmoTeamTable = <?php echo json_encode($teamtablejs, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP); ?>;
+        function lmoTeamPick(input, nr) {
+            var row = lmoTeamTable[input.value];
+            if (row) {
+                document.getElementsByName('xteamm' + nr)[0].value = row[0];
+                document.getElementsByName('xteamk' + nr)[0].value = row[1];
+            }
+        }
+        </script>
+<?php
+      }
+      ?>
         <table class="lmoInner" cellspacing="0" cellpadding="0" border="0">
           <tr>
             <th class="nobr" align="left"><acronym title="<?php echo $text[125] . ', ' . $text[572] . ', ' . $text[126]?>"><?php echo $text[127]; ?></acronym>&nbsp;</th>
@@ -228,7 +262,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
           ?>
           <tr>
             <td class="nobr">
-              <input class="lmo-formular-input" type="text" name="xteams<?php echo $i; ?>" size="32" maxlength="64" value="<?php echo htmlspecialchars($teams[$i]); ?>" onChange="dolmoedit()">
+              <input class="lmo-formular-input" type="text" name="xteams<?php echo $i; ?>" size="32" maxlength="64" value="<?php echo htmlspecialchars($teams[$i]); ?>"<?php echo count($teamtablerows) > 0 ? ' list="lmo-teamtable"' : ''; ?> onChange="<?php echo count($teamtablerows) > 0 ? 'lmoTeamPick(this, ' . $i . '); ' : ''; ?>dolmoedit()">
               <input class="lmo-formular-input" type="text" name="xteamm<?php echo $i; ?>" size="12" maxlength="12" value="<?php echo htmlspecialchars($teamm[$i]); ?>" onChange="dolmoedit()">
               <input class="lmo-formular-input" type="text" name="xteamk<?php echo $i; ?>" size="5" maxlength="5" value="<?php echo htmlspecialchars($teamk[$i]); ?>" onChange="dolmoedit()">
               &nbsp;
@@ -308,6 +342,13 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
     ?>
           <tr>
             <td class="nobr" colspan="<?php echo $breite; ?>" align="right">
+<?php
+      if (count($teamtablerows) > 0) {
+          ?>
+              <label title="<?php echo $text[5040]; ?>"><input type="checkbox" name="xteamadd" value="1"> <?php echo $text[5039]; ?></label>&nbsp;
+<?php
+      }
+      ?>
               <input title="<?php echo $text[114] ?>" class="lmo-formular-button" type="submit" name="best" value="<?php echo $text[132]; ?>">
             </td>
 <?php
