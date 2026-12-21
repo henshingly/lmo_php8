@@ -24,6 +24,93 @@ require_once(PATH_TO_LMO . '/lmo-admintest.php');
 require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
 
 /**
+ * Alle Ligadateien (*.l98) im Ligaordner samt Unterordnern, ohne den Ordner dfb direkt darin.
+ */
+function lmo_teamtable_files($root)
+{
+    $list = [];
+    if (!is_dir($root)) {
+        return $list;
+    }
+    $skip = str_replace('\\', '/', $root) . '/dfb';
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
+    foreach ($it as $f) {
+        $path = str_replace('\\', '/', $f->getPathname());
+        if ($f->isFile() && strtolower(substr($path, -4)) === '.l98' && strpos($path, $skip . '/') !== 0) {
+            $list[] = $f->getPathname();
+        }
+    }
+    return $list;
+}
+
+/**
+ * Trägt in einer Ligadatei die Zeile ID= in die Abschnitte [TeamN] ein, deren Team in der Teamtabelle steht
+ * (nur Teams mit eigenem Eintrag, keine abgeleiteten wie "... II"). Alles andere bleibt unverändert, auch die
+ * Zeilenenden und das Änderungsdatum der Datei. Mit $write = false wird nur gezählt.
+ * Rückgabe: Anzahl der ergänzten Teams, -1 bei Schreibfehler.
+ */
+function lmo_teamtable_write_ids($path, $table, $write)
+{
+    $raw = @file_get_contents($path);
+    if ($raw === false || $raw === '') {
+        return 0;
+    }
+    $nl = strpos($raw, "\r\n") !== false ? "\r\n" : "\n";
+    $lines = preg_split('/\r\n|\n/', $raw);
+    $names = [];
+    $section = '';
+    foreach ($lines as $line) {
+        if (isset($line[0]) && $line[0] === '[') {
+            $section = strtolower(trim($line, "[] \t\r"));
+        } elseif ($section === 'teams' && preg_match('/^(\d+)=(.*)$/', $line, $m)) {
+            $names[$m[1]] = trim($m[2]);
+        }
+    }
+    $count = 0;
+    $out = [];
+    $n = count($lines);
+    $i = 0;
+    while ($i < $n) {
+        $line = $lines[$i];
+        $out[] = $line;
+        $i++;
+        if (preg_match('/^\[Team(\d+)\]\s*$/i', $line, $m) && isset($names[$m[1]]) && $names[$m[1]] !== '' && mb_check_encoding($names[$m[1]], 'UTF-8')) {
+            $block = [];
+            $hasId = false;
+            while ($i < $n && !(isset($lines[$i][0]) && $lines[$i][0] === '[')) {
+                if (preg_match('/^ID=/i', $lines[$i])) {
+                    $hasId = true;
+                }
+                $block[] = $lines[$i];
+                $i++;
+            }
+            $row = $hasId ? null : $table->findByName($names[$m[1]]);
+            if ($row !== null && empty($row['derived'])) {
+                $at = count($block);
+                while ($at > 0 && trim($block[$at - 1]) === '') {
+                    $at--;
+                }
+                array_splice($block, $at, 0, ['ID=' . $row['id']]);
+                $count++;
+            }
+            foreach ($block as $b) {
+                $out[] = $b;
+            }
+        }
+    }
+    if ($count > 0 && $write) {
+        $mtime = @filemtime($path);
+        if (!is_writable($path) || @file_put_contents($path, implode($nl, $out), LOCK_EX) === false) {
+            return -1;
+        }
+        if ($mtime !== false) {
+            @touch($path, $mtime);
+        }
+    }
+    return $count;
+}
+
+/**
  * Liest alle Ligadateien (ohne den Ordner dfb direkt unter ligen) und sammelt die Namen,
  * die nicht in der Teamtabelle stehen. Die Anhänge " II", " (A)" und " (N)" werden abgetrennt.
  */
@@ -142,7 +229,35 @@ if ($_SESSION['lmouserok'] == 2) {
     }
 
     $ttroot = rtrim(PATH_TO_LMO . '/' . $dirliga, '/');
+    if (isset($_POST['ttids'])) {
+        if (!isset($_POST['tttoken']) || !hash_equals($_SESSION['lmo_csrf_teamtable'], (string)$_POST['tttoken'])) {
+            $ttmsg .= getMessage($text[5054], true);
+        } else {
+            $ttidfiles = 0;
+            $ttidteams = 0;
+            $ttiderr = 0;
+            foreach (lmo_teamtable_files($ttroot) as $ttpath) {
+                $ttres = lmo_teamtable_write_ids($ttpath, $tt, true);
+                if ($ttres > 0) {
+                    $ttidfiles++;
+                    $ttidteams += $ttres;
+                } elseif ($ttres < 0) {
+                    $ttiderr++;
+                }
+            }
+            $ttmsg .= getMessage(sprintf($text[5064], $ttidfiles, $ttidteams, $ttiderr), $ttiderr > 0);
+        }
+    }
     list($ttunknown, $ttfiles) = lmo_teamtable_scan($tt, $ttroot);
+    $ttidfiles = 0;
+    $ttidteams = 0;
+    foreach (lmo_teamtable_files($ttroot) as $ttpath) {
+        $ttres = lmo_teamtable_write_ids($ttpath, $tt, false);
+        if ($ttres > 0) {
+            $ttidfiles++;
+            $ttidteams += $ttres;
+        }
+    }
     $ttlimit = 100;
     ?>
       <table class="lmoSubmenu" width="100%" cellspacing="0" cellpadding="0" border="0">
@@ -265,6 +380,28 @@ if ($_SESSION['lmouserok'] == 2) {
         }
     }
     ?>
+        <tr>
+          <td align="center">
+            <h1><?php echo $text[5060]; ?></h1>
+            <?php echo $text[5061]; ?><br>
+<?php
+    if ($ttidfiles == 0) {
+        echo getMessage($text[5065]);
+    } else {
+        echo sprintf($text[5062], $ttidfiles, $ttidteams);
+        ?>
+            <form name="lmoteamtableids" action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post" onsubmit="return confirm('<?php echo htmlspecialchars(addslashes($text[5066]), ENT_QUOTES); ?>');">
+              <input type="hidden" name="action" value="admin">
+              <input type="hidden" name="todo" value="teamtable">
+              <input type="hidden" name="ttids" value="1">
+              <input type="hidden" name="tttoken" value="<?php echo $_SESSION['lmo_csrf_teamtable']; ?>">
+              <input class="lmo-formular-button" type="submit" name="best" value="<?php echo $text[5063]; ?>">
+            </form>
+<?php
+    }
+    ?>
+          </td>
+        </tr>
       </table>
 <?php
 }

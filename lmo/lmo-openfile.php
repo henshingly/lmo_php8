@@ -416,6 +416,7 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
             $teamk = array_pad($array, $anzteams + 2, '');
             $teamu = array_pad($array, $anzteams + 2, '');
             $teamn = array_pad($array, $anzteams + 2, '');
+            $teamfileid = [];
             if (!isset($nticker)) {
                 $nticker = 0;
             }
@@ -538,6 +539,9 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                     }
                     if ($dum[1] == 'NOT') {
                         $teamn[$op5] = $dum[2];
+                    }
+                    if ($dum[1] == 'ID') {
+                        $teamfileid[$op5] = trim($dum[2]); // Team-ID aus der zentralen Teamtabelle
                     }
                 }
 
@@ -687,7 +691,7 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
             }
             // Zentrale Teamtabelle (config/teams.php): Namen vereinheitlichen, Dateiwerte merken
             require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
-            $teamfile = LmoTeamTable::get()->apply($teams, $teamm, $teamk, $anzteams);
+            $teamfile = LmoTeamTable::get()->apply($teams, $teamm, $teamk, $anzteams, $teamfileid);
         } else {
             // Ligadatei leer oder nicht lesbar (z.B. gerade beim Speichern/Hochladen): $file zurücksetzen wie unten
             echo getMessage($text[224], true);

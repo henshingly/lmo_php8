@@ -596,9 +596,17 @@ class liga
                     $teamMittel = isset($iniData['Teamm'][$key]) ? $iniData['Teamm'][$key] : '';
                     $team = new team($value, $teamKurz, $key, $teamMittel);
                     // Zentrale Teamtabelle (config/teams.php)
+                    $teamRow = null;
                     if (defined('PATH_TO_LMO') && defined('PATH_TO_CONFIGDIR') && is_file(PATH_TO_CONFIGDIR . '/teams.php')) {
                         require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
-                        $teamRow = LmoTeamTable::get()->findByName($value);
+                        $teamTable = LmoTeamTable::get();
+                        $fileId = isset($iniData['Team' . $tCounter]['ID']) ? trim($iniData['Team' . $tCounter]['ID']) : '';
+                        if ($fileId !== '' && ctype_digit($fileId)) {
+                            $teamRow = $teamTable->findById((int)$fileId); // ID in der Ligadatei hat Vorrang
+                        }
+                        if ($teamRow === null) {
+                            $teamRow = $teamTable->findByName($value);
+                        }
                         if ($teamRow !== null) {
                             $team->applyTeamTable($teamRow);
                         }
@@ -608,6 +616,9 @@ class liga
                         if (isset($detailsKey) && $detailsKey != '') {
                             $team->keyValues[$detailsKey] = $detailsValue;
                         }
+                    }
+                    if ($teamRow !== null && empty($teamRow['derived'])) {
+                        $team->keyValues['ID'] = (string)$teamRow['id']; // wird mit der Ligadatei geschrieben
                     }
                     $this->addTeam($team);
                     unset($iniData['Team' . $tCounter]);  // weg damit weil bekannt

@@ -32,7 +32,7 @@ ID;Langname;Mittelname;Kurzname;Aliase
 1030;AEK Larnaka;Larnaka;LAR;
 1031;AJ Auxerre;AJ Auxerre;AAU;
 1032;Ajax Amsterdam;Ajax;AJA;
-1033;Alemannia Aachen;Aachen;AAC;Alem.  Aachen|Alem. Aachen|Alem. Aachen II
+1033;Alemannia Aachen;Aachen;AAC;Alem.  Aachen|Alem. Aachen
 1034;Altona 93;Altona 93;A93;
 1035;Anorthosis Famagusta;Famagusta;ANO;
 1036;APOEL Nikosia;Nikosia;APO;
@@ -393,7 +393,7 @@ ID;Langname;Mittelname;Kurzname;Aliase
 1391;SV Waldkirch;Waldkirch;WLD;
 1392;SV Warnemünde;Warnemünde;WAR;
 1393;SV Wehen Wiesbaden;Wiesbaden;WEH;SV Wehen-Wiesbaden
-1394;SV Werder Bremen;Werder;SVW;Werder Bremen|Werder Bremen II
+1394;SV Werder Bremen;Werder;SVW;Werder Bremen
 1395;SV Westfalia Rhynern;Rhynern;WES;
 1396;SV Wilhelmshaven;Wilhelmshav.;WIL;
 1397;SVN Zweibrücken;Zweibrücken;ZWE;
@@ -447,7 +447,7 @@ ID;Langname;Mittelname;Kurzname;Aliase
 1445;VfB Speldorf;Speldorf;SPE;
 1446;VfB Stuttgart;Stuttgart;VFB;
 1447;VFC Plauen;VFC Plauen;VFC;
-1448;VfL Bochum 1848;Bochum;BOC;VfL Bochum|VfL Bochum II
+1448;VfL Bochum 1848;Bochum;BOC;VfL Bochum
 1449;VfL Halle 1896;VfL Halle;HALL;
 1450;VfL Halle 96;VfL Halle 96;HLL;
 1451;VfL Hamm/Sieg;Hamm Sieg;HAM;

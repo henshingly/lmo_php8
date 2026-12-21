@@ -160,6 +160,10 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
                     }
                     fputs($datei, 'URL=' . $teamu[$i] . "\n");
                     fputs($datei, 'NOT=' . $teamn[$i] . "\n");
+                    $teamidfile = lmo_teamid_for_file($teams, $teamfile, $i);
+                    if ($teamidfile !== '') {
+                        fputs($datei, 'ID=' . $teamidfile . "\n");
+                    }
                 }
                 if ($lmtype != 0) {
                     $anzsp = $anzteams;

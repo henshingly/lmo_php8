@@ -709,3 +709,10 @@
 5057=The team table config/teams.php does not exist or is not writable.
 5058=The folder dfb is not checked. Suffixes such as II, (A) and (N) are split off the name.
 5059=The first %d names are shown, more appear after applying.
+5060=Write team IDs into the league files
+5061=Adds the line ID= to the [TeamN] section of the league file for every team that is in the team table. Names and all other values stay unchanged, and the modification date of the files is kept. Please make a backup of the league files first.
+5062=%d league files would be updated (%d teams).
+5063=Write IDs
+5064=%d league files updated (%d teams), %d files not writable.
+5065=All league files already contain the IDs.
+5066=Really write the team IDs into the league files?

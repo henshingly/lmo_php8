@@ -117,6 +117,7 @@ class LmoTeamTable
                 } else {
                     $row['long'] .= ' (' . $m[2] . ')';
                 }
+                $row['derived'] = true; // kein eigener Tabelleneintrag, die ID gehört dem Hauptverein
                 return $row;
             }
         }
@@ -127,21 +128,29 @@ class LmoTeamTable
      * Ersetzt die Namen in den Arrays (Index 1..$anz) durch die Tabellenwerte.
      * Gibt die Dateiwerte zurück, damit sie beim Speichern erhalten bleiben.
      */
-    public function apply(&$teams, &$teamm, &$teamk, $anz)
+    public function apply(&$teams, &$teamm, &$teamk, $anz, $ids = [])
     {
         $orig = ['teams' => [], 'teamm' => [], 'teamk' => [], 'id' => [], 'applied' => ['teams' => [], 'teamm' => [], 'teamk' => []]];
         for ($i = 1; $i <= $anz; $i++) {
             if (!isset($teams[$i]) || $teams[$i] === '') {
                 continue;
             }
-            $row = $this->findByName($teams[$i]);
+            $row = null;
+            if (isset($ids[$i]) && ctype_digit((string)$ids[$i])) {
+                $row = $this->findById((int)$ids[$i]); // ID in der Ligadatei hat Vorrang vor dem Namen
+            }
+            if ($row === null) {
+                $row = $this->findByName($teams[$i]);
+            }
             if ($row === null) {
                 continue;
             }
             $orig['teams'][$i] = $teams[$i];
             $orig['teamm'][$i] = isset($teamm[$i]) ? $teamm[$i] : '';
             $orig['teamk'][$i] = isset($teamk[$i]) ? $teamk[$i] : '';
-            $orig['id'][$i] = $row['id'];
+            if (empty($row['derived'])) {
+                $orig['id'][$i] = $row['id'];
+            }
             $teams[$i] = $row['long'];
             $teamm[$i] = $row['mid'];
             $teamk[$i] = $row['short'];
@@ -334,6 +343,23 @@ function lmo_teamtable_name($name)
     }
     $row = LmoTeamTable::get()->findByName($name);
     return $row === null ? $name : $row['long'];
+}
+
+/**
+ * ID für das Speichern in die Ligadatei (Zeile ID= im Abschnitt [TeamN]). Wurde der Name nicht geändert,
+ * gilt die ID von beim Laden, sonst die ID des neuen Namens. Leer, wenn das Team nicht in der Tabelle steht.
+ */
+function lmo_teamid_for_file($teams, $teamfile, $i)
+{
+    $current = isset($teams[$i]) ? $teams[$i] : '';
+    if (isset($teamfile['applied']['teams'][$i]) && $teamfile['applied']['teams'][$i] === $current) {
+        return isset($teamfile['id'][$i]) ? (string)$teamfile['id'][$i] : '';
+    }
+    if ($current === '' || !is_file(PATH_TO_CONFIGDIR . '/teams.php')) {
+        return '';
+    }
+    $row = LmoTeamTable::get()->findByName($current);
+    return ($row === null || !empty($row['derived'])) ? '' : (string)$row['id'];
 }
 
 /**
