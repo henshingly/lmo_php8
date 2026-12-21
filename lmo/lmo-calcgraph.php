@@ -176,17 +176,18 @@ if ($file != '') {
                         $def = 0;
                         $subteams = '';
                         for ($b = 1; $b <= $cba; $b++) {
-                            $x3 = intval(substr($taba[$jyz][$abc - $b + 1], 34));
-                            $x4 = intval(substr($taba[$jyz][$abc - $b], 34));
                             if ($b > 1) {
                                 $subteams = $subteams . '.';
                             }
+                            // only read the entry that is needed: if all teams are tied, $abc - $b would be -1 in the other branch
                             if (($abc == $anzteams - 1) && ($x1 == $x2)) {
+                                $x3 = intval(substr($taba[$jyz][$abc - $b + 1], 34));
                                 $subteams = $subteams . $x3;
                                 if (($x3 == $stat1) || ($x3 == $stat2)) {
                                     $def++;
                                 }
                             } else {
+                                $x4 = intval(substr($taba[$jyz][$abc - $b], 34));
                                 $subteams = $subteams . $x4;
                                 if (($x4 == $stat1) || ($x4 == $stat2)) {
                                     $def++;
