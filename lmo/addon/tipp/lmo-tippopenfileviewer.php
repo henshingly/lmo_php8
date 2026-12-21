@@ -17,6 +17,8 @@
   *
   */
 
+require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
+
 if ($file != '') {
 
     $me = ['0', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -125,7 +127,7 @@ if ($file != '') {
         for ($i = 1; $i <= count($daten); $i++) {
             $dum = explode('|', $daten[$i - 1]);
             if ($dum[0] == 'Teams') {
-                $teams[$dum[1]] = stripslashes($dum[2]);
+                $teams[$dum[1]] = lmo_teamtable_name(stripslashes($dum[2]));
             }
             $op2 = substr($dum[0], 0, 5);
             if ($op2 == 'Round') {

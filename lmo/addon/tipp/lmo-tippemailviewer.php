@@ -18,6 +18,8 @@
   *
   */
 
+require_once(PATH_TO_LMO . '/includes/lmo-teamtable.class.php');
+
 if ($file != '') {
     $liga0 = substr($dateien[$lnr], 0, -4);
     $lmtype0 = 0;
@@ -67,7 +69,7 @@ if ($file != '') {
         for ($i = 1; $i <= count($daten); $i++) {
             $dum = explode('|', $daten[$i - 1]);
             if ($dum[0] == 'Teams') {
-                $teams[$dum[1]] = stripslashes($dum[2]);
+                $teams[$dum[1]] = lmo_teamtable_name(stripslashes($dum[2]));
             }
             $op2 = substr($dum[0], 0, 5);
             if ($op2 == 'Round') {

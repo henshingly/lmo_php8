@@ -298,6 +298,19 @@ class LmoTeamTable
 }
 
 /**
+ * Langname eines Teams aus der Teamtabelle. Für Stellen, die die Ligadatei selbst einlesen.
+ * Ohne Tabelle oder ohne Treffer kommt der übergebene Name zurück.
+ */
+function lmo_teamtable_name($name)
+{
+    if (!defined('PATH_TO_CONFIGDIR') || !is_file(PATH_TO_CONFIGDIR . '/teams.php')) {
+        return $name;
+    }
+    $row = LmoTeamTable::get()->findByName($name);
+    return $row === null ? $name : $row['long'];
+}
+
+/**
  * Wert für das Speichern in die Ligadatei: Wurde ein Name nicht geändert (ist noch der Wert
  * aus der Teamtabelle), bleibt der ursprüngliche Dateiwert erhalten.
  */
