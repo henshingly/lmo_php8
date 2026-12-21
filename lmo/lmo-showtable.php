@@ -380,12 +380,12 @@ if ($tabtype == 0 && !empty($tablegend)) {
     foreach ($lmo_legende as $lmo_l) {
         if ($lmo_l[2] > 0) {
             $lmo_legende_name = (isset($markname[$lmo_l[0]]) && $markname[$lmo_l[0]] !== '') ? $markname[$lmo_l[0]] : $text[$lmo_l[3]];
-            $lmo_legende_html .= ($lmo_legende_html !== '' ? '<br>' : '') . '<span class="' . $lmo_l[1] . '" style="display:inline-block;padding:1px 8px;margin:2px 6px;white-space:nowrap">' . htmlspecialchars($lmo_legende_name, ENT_QUOTES, 'UTF-8') . '</span>';
+            $lmo_legende_html .= '<span class="' . $lmo_l[1] . '" style="display:block;padding:1px 8px;margin:2px 6px;white-space:nowrap">' . htmlspecialchars($lmo_legende_name, ENT_QUOTES, 'UTF-8') . '</span>';
         }
     }
     if ($lmo_legende_html !== '') { ?>
   <tr>
-    <td class="lmoFooter" align="center" colspan="<?php echo $gesamtbreite; ?>"><?php echo $lmo_legende_html; ?></td>
+    <td class="lmoFooter" align="left" colspan="<?php echo $gesamtbreite; ?>"><div style="display:inline-block"><?php echo $lmo_legende_html; ?></div></td>
   </tr>
 <?php
     }
