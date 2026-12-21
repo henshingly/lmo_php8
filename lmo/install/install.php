@@ -70,7 +70,7 @@ $userlang = $_SESSION['userlang'];
 // Verzeichnisse (777) und Dateien (666), die PHP beschreiben können muss
 $filelist = [
     777 => ['ligen', 'output', 'config', 'ligen/dfb', 'config/viewer', 'config/smtp', 'addon/tipp/tipps', 'addon/tipp/tipps/auswert', 'addon/tipp/tipps/einsicht', 'addon/tipp/tipps/auswert/vereine', 'addon/spieler/stats'],
-    666 => ['config/cfg.txt', 'config/lmo-auth.php', 'config/tipp/cfg.txt', 'config/spieler/cfg.txt', 'config/ticker/cfg.txt', 'config/mini/cfg.txt', 'config/classlib/cfg.txt', 'config/smtp/cfg.php', 'config/smtp/key.php', 'addon/tipp/lmo-tipperauth.php', 'ligen/*.l98']
+    666 => ['config/cfg.txt', 'config/lmo-auth.php', 'config/teams.php', 'config/tipp/cfg.txt', 'config/spieler/cfg.txt', 'config/ticker/cfg.txt', 'config/mini/cfg.txt', 'config/classlib/cfg.txt', 'config/smtp/cfg.php', 'config/smtp/key.php', 'addon/tipp/lmo-tipperauth.php', 'ligen/*.l98']
 ];
 $lang = [
     'DE' => [
