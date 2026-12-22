@@ -403,7 +403,7 @@
 402=Letölti az összes bajnokságot
 403=Kiválasztott forduló
 404=Feljegyzések a csapatról
-405=Feljegyzések a csapatról (max. 255 karakter, és pl. a büntetéseket nem kell újból megemlíteni)
+405=Feljegyzések a csapatról (max. 500 karakter, és pl. a büntetéseket nem kell újból megemlíteni)
 406=Bajnokság utoljára frissítve
 407=Helyezések manuális megadásának engedélyezése
 408=Kívánja manuálisan megadni a helyezéseket, ha valami nem stimmel? (Csak akkor aktiválja a funkciót, ha igazán szüksége van rá!)

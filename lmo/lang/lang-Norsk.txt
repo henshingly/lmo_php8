@@ -403,7 +403,7 @@
 402=Laste ned alle ligaer på en gang
 403=valgt runde
 404=Notat om klubben
-405=Notat om klubben (max. 255 tegn,eventuelle straffepoeng trengs ikke her å bli nevnt)
+405=Notat om klubben (max. 500 tegn,eventuelle straffepoeng trengs ikke her å bli nevnt)
 406=Siste oppdatering av ligaen
 407=Håndsortering av tabellen mulig
 408=Ønsker du ved avvik eller problemer å sortere tabellen manuelt? (Aktiver dette alternativet bare hvis du virkelig trenger det!)

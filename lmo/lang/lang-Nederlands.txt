@@ -403,7 +403,7 @@
 402=Alle competities in één keer downloaden
 403=Gekozen speeldag
 404=Notitie mbt het team
-405=Notitie mbt het team (max. 255 tekens, punten in mindering hoeven niet nog eens ingevuld te worden)
+405=Notitie mbt het team (max. 500 tekens, punten in mindering hoeven niet nog eens ingevuld te worden)
 406=Laatste update competitie
 407=Handmatig stand sorteren
 408=Handmatig stand sorteren (deze functie alleen activeren indien noodzakelijk)?

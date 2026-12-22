@@ -403,7 +403,7 @@
 402=Alle Ligen auf einmal downloaden
 403=gewählter Spieltag
 404=Notiz zur Mannschaft
-405=Notiz zur Mannschaft (max. 255 Zeichen, eventuelle Strafpunkte brauchen hier nicht nochmal erwähnt zu werden)
+405=Notiz zur Mannschaft (max. 500 Zeichen, eventuelle Strafpunkte brauchen hier nicht nochmal erwähnt zu werden)
 406=Letztes Update der Liga
 407=Handsortierung der Tabelle ermöglichen
 408=Möchten Sie die Tabelle bei Abweichungen oder Problemen manuell nachsortieren? (Aktivieren Sie die Option nur, wenn Sie sie wirklich brauchen!)

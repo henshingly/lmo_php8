@@ -403,7 +403,7 @@
 402=Download vseh lig v eni
 403=izbrano kolo
 404=Opomba o ekipi
-405=Opomba o ekipi (maks. 255 znakov, kazni oz. kaj naj bi se tukaj omenilo)
+405=Opomba o ekipi (maks. 500 znakov, kazni oz. kaj naj bi se tukaj omenilo)
 406=Podatki lige zadnjič osveženi
 407=Omogoči ročno sortiranje tabel
 408=Ali želiš sortirati table ročno, ko pride do sprememb? (aktiviraj funkcijo samo ko jo RESNIČNO potrebuješ!)

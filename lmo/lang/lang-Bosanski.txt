@@ -403,7 +403,7 @@
 402=Preuzmite sve lige odjednom
 403=Izabarano kolo
 404=Bilješka o momčadi
-405=Biljeska o momčadi (najviše 255 slova, ovdje nije potrebno upisivati kazne)
+405=Biljeska o momčadi (najviše 500 slova, ovdje nije potrebno upisivati kazne)
 406=Posljednji uplod lige
 407=Dopustiti ručno podešavanje ljestvice (tablice)
 408=Želite li ručno sortirati tablicu ako postoje odstupanja ili problemi? (Aktivirajte opciju samo ako vam je stvarno potrebna!)

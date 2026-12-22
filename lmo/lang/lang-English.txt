@@ -403,7 +403,7 @@
 402=Download all Leagues at once
 403=Chosen Matchday
 404=Notes about the Team
-405=Notes about the Team (max. 255 characters, possible Penalty Points should not be mentioned)
+405=Notes about the Team (max. 500 characters, possible Penalty Points should not be mentioned)
 406=Last League Update
 407=Hand Sorting the Table Possible
 408=Do want to sort the table manually in case of differences or problems (Only activate this if it is really needed)

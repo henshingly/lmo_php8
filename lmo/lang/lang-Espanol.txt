@@ -403,7 +403,7 @@
 402=Desgargar todas las ligas
 403=Jornada seleccionada
 404=Notas sobre el equipo
-405=Notas sobre el equipo (max. 255 caracteres. Penalizaciones, etc. no tienen que ser mencionadas de nuevo)
+405=Notas sobre el equipo (max. 500 caracteres. Penalizaciones, etc. no tienen que ser mencionadas de nuevo)
 406=Ultima actualización de la liga
 407=Activar clasificación ordenada a mano
 408=¿Quieres ordenar la clasificación manualmente si hay algo distinto? (¡Activa esta función solo si es realmente necesario!)

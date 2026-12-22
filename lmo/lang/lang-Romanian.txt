@@ -403,7 +403,7 @@
 402=Descărcați toate ligile simultan
 403=etapa actuala
 404=Nota
-405=Nota (max. 255 caractere)
+405=Nota (max. 500 caractere)
 406=Ultimul update
 407=Permite sortarea manuală a mesei
 408=Doriți să sortați manual tabelul dacă există discrepanțe sau probleme? (Activați opțiunea doar dacă aveți cu adevărat nevoie de ea!)
