@@ -110,7 +110,7 @@
 109=Golos equipa visitada (0 - 9999, _ ou X) - Com o MSIE 4+ também pode utilizar as setas de subida e descida
 110=Golos equipa visitada (0 - 9999, _ ou X) - Com o MSIE 4+ também pode utilizar as setas de subida e descida
 111=Seleccionar o jogo
-112=Notas para o jogo (max. 255 caracteres, a 'decisão de classificações' não é necessária ser nomeada aqui)
+112=Notas para o jogo (max. 500 caracteres, a 'decisão de classificações' não é necessária ser nomeada aqui)
 113=Nome do campeonato
 114=Clique aqui para gravar as alterações
 115=Ver como utilizador

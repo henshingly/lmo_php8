@@ -110,7 +110,7 @@
 109=Reti in casa (0 - 9999, _ opp. X)
 110=Reti fuori casa (0 - 9999, _ opp. X)
 111=Selezionare fine di incontro
-112=Appunto sull'incontro (mass. 255 caratteri, una eventuale modifica della federazione non é necessario che sia inserita qui)
+112=Appunto sull'incontro (mass. 500 caratteri, una eventuale modifica della federazione non é necessario che sia inserita qui)
 113=Nome del campionato
 114=Clicca qui per salvare le modifiche
 115=Vai all'anteprima della pagina iniziale

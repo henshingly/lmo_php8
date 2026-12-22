@@ -110,7 +110,7 @@
 109=Hjemmemål (0 - 9999, _ eller X)
 110=Bortemål (0 - 9999, _ eller X)
 111=Velge kampslutt
-112=Notat til kamp (max. 255 tegn, en eventuell forbundavgjørelse trengs ikke å nevnes her)
+112=Notat til kamp (max. 500 tegn, en eventuell forbundavgjørelse trengs ikke å nevnes her)
 113=Liganavn
 114=Klikk her for å lagre endringer
 115=til forhåndsvisnig

@@ -110,7 +110,7 @@
 109=Zadetki domačina (0 - 9999, _ ali X) - &#10;Z MSIE 4+ lahko uporabljaš tudi puščice gor in dol
 110=Zadetki gosta (0 - 9999, _ ali X) - &#10;Z MSIE 4+ lahko uporabljaš tudi puščice gor in dol
 111=Izberi konec tekme
-112=Opomba o tekmi (max. 255 znakov, eventuelne odločitve za 'zeleno' mizo ni potrebno tukaj ponovno imenovati)
+112=Opomba o tekmi (max. 500 znakov, eventuelne odločitve za 'zeleno' mizo ni potrebno tukaj ponovno imenovati)
 113=Ime lige
 114=Klikni tukaj za shranitev sprememb
 115=pojdi na pogled s strani obiskovalca

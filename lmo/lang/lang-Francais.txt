@@ -110,7 +110,7 @@
 109=Buts à domicile (0 - 9999, _ ou X)
 110=Buts à l'extérieur (0 - 9999, _ ou X)
 111=Sélectionner la fin du match
-112=Notes sur le match (max. 255 caractères, un match perdu par forfait n'a pas besoin d'être noté ici)
+112=Notes sur le match (max. 500 caractères, un match perdu par forfait n'a pas besoin d'être noté ici)
 113=Nom de la ligue
 114=Cliquez ici pour sauvegarder vos changements
 115=Voir l'interface publique

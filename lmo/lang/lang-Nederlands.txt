@@ -110,7 +110,7 @@
 109=Thuisdoelpunten (0 - 9999, _ zonder X) - &#10;Met MSIE 4+ kunt u ook de pijltjestoetsen omlaag, omhoog gebruiken
 110=Gastdoelpunten (0 - 9999, _ zonder X) - &#10;Met MSIE 4+ kunt u ook de pijltjestoetsen omlaag, omhoog gebruiken
 111=Einde van de wedstrijd uitkiezen
-112=Notitie per wedstrijd (max. 255 tekens, een eventuele 'Groene-tafel'-beslissing hoeft niet nogmaals vermeld te worden)
+112=Notitie per wedstrijd (max. 500 tekens, een eventuele 'Groene-tafel'-beslissing hoeft niet nogmaals vermeld te worden)
 113=Competitienaam
 114=Klik hier om de veranderingen op te slaan
 115=naar bezoekersaangezicht

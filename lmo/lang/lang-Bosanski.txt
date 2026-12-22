@@ -110,7 +110,7 @@
 109=Pogodci kao domaćin  (0 - 9999, _ opp. X)
 110=Pogodci kao gost (0 - 9999, _ opp. X)
 111=Odaberi kraj susreta
-112=Bilješka o utakmici (max.255 slova)
+112=Bilješka o utakmici (max.500 slova)
 113=Ime prvenstva
 114=Stisni ovdje za pohraniti izmjene
 115=Idite na pregled početne stranice

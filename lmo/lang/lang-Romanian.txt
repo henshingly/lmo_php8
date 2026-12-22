@@ -110,7 +110,7 @@
 109=Goluri gazde(0 - 9999, _ sau X)
 110=Goluri oaspeti(0 - 9999, _ oder X)
 111=Alege sfarsitul jocului
-112=Info joc (max. 255 caractere)
+112=Info joc (max. 500 caractere)
 113=Numele campionatului
 114=Apasa aici pentru a prelua modificarile
 115=Index vizitatori

@@ -110,7 +110,7 @@
 109=Heimtore (0 - 9999, _ oder X)
 110=Gasttore (0 - 9999, _ oder X)
 111=Spielende auswählen
-112=Notiz zum Spiel (max. 255 Zeichen, eine eventuelle Grüne-Tisch-Entscheidung braucht hier nicht nochmal erwähnt zu werden)
+112=Notiz zum Spiel (max. 500 Zeichen, eine eventuelle Grüne-Tisch-Entscheidung braucht hier nicht nochmal erwähnt zu werden)
 113=Name der Liga
 114=Klicken Sie hier, um Ihre Änderungen zu speichern
 115=zur Besucheransicht

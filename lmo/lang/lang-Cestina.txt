@@ -110,7 +110,7 @@
 109=domácí góly (0 - 9999, _ nebo X)
 110=Góly venku (0 - 9999, _ nebo X)
 111=Zvolit konec zápasu
-112=Poznámky k zápasu (max. 255 znaků)
+112=Poznámky k zápasu (max. 500 znaků)
 113=Jméno ligy
 114=Klikněte zde k uložení
 115=Náhled

@@ -174,7 +174,7 @@ if ($file != '') {
                 if ($spez == 1) {
                     $mspez[$st - 1][$i] = $_POST['xmspez' . $i];
                 }
-                $mnote[$st - 1][$i] = trim($_POST['xmnote' . $i]);
+                $mnote[$st - 1][$i] = mb_substr(trim($_POST['xmnote' . $i]), 0, 500);
                 $mberi[$st - 1][$i] = trim($_POST['xmberi' . $i]);
                 if ($_SESSION['lmouserok'] == 2 && $ftest0 == 1) {
                     $mtipp[$st - 1][$i] = trim($_POST['xmtipp' . $i]);
@@ -214,7 +214,7 @@ if ($file != '') {
                         }
                     }
                     $mspez[$st - 1][$i][$n] = $_POST['xmspez' . $i . $n];
-                    $mnote[$st - 1][$i][$n] = trim($_POST['xmnote' . $i . $n]);
+                    $mnote[$st - 1][$i][$n] = mb_substr(trim($_POST['xmnote' . $i . $n]), 0, 500);
                     $mberi[$st - 1][$i][$n] = trim($_POST['xmberi' . $i . $n]);
                     if ($_SESSION['lmouserok'] == 2 && $ftest0 == 1) {
                         $mtipp[$st - 1][$i][$n] = trim($_POST['xmtipp' . $i . $n]);
@@ -564,7 +564,7 @@ if ($file != '') {
             }?>
                   </td>
                   <td align="center">
-                    <input id="n<?php echo $i; ?>" class="lmo-formular-input" type="text" name="xmnote<?php echo $i; ?>" tabindex="<?php echo $i; ?>11" size="16" maxlength="255" value="<?php echo htmlentities($mnote[$st - 1][$i]); ?>" onChange="dolmoedit()">
+                    <input id="n<?php echo $i; ?>" class="lmo-formular-input" type="text" name="xmnote<?php echo $i; ?>" tabindex="<?php echo $i; ?>11" size="16" maxlength="500" value="<?php echo htmlentities($mnote[$st - 1][$i]); ?>" onChange="dolmoedit()">
 <?php
             if (trim($mnote[$st - 1][$i]) == '') { ?>
                     <script type="text/javascript">document.getElementById('n<?php echo $i; ?>').style.display='none';document.write('<a href="#" onClick="this.style.display=\'none\';document.getElementById(\'n<?php echo $i; ?>\').style.display=\'inline\';return false;">+</a>');</script>
@@ -943,7 +943,7 @@ if ($file != '') {
                     </select>
                   </td>
                   <td width="2">&nbsp;</td>
-                  <td><input class="lmo-formular-input" type="text" name="xmnote<?php echo $i . $n; ?>" tabindex="<?php echo $i . $n; ?>10" size="16" value="<?php echo htmlentities($mnote[$st - 1][$i][$n]); ?>" onChange="dolmoedit()"></td>
+                  <td><input class="lmo-formular-input" type="text" name="xmnote<?php echo $i . $n; ?>" tabindex="<?php echo $i . $n; ?>10" size="16" maxlength="500" value="<?php echo htmlentities($mnote[$st - 1][$i][$n]); ?>" onChange="dolmoedit()"></td>
                   <td><input class="lmo-formular-input" type="text" name="xmberi<?php echo $i . $n; ?>" tabindex="<?php echo $i . $n; ?>11" size="16" value="<?php echo htmlentities($mberi[$st - 1][$i][$n]); ?>" onChange="dolmoedit()"></td>
 <?php
                 /**Tippspiuel-Addon*/

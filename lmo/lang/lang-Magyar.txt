@@ -110,7 +110,7 @@
 109=Hazai gólok (0 - 9999, _ vagy X) - MSIE 4+ böngészővel a fel-le nyilakat is használhatja
 110=Vendég gólok (0 - 9999, _ vagy X) - MSIE 4+ böngészővel a fel-le nyilakat is használhatja
 111=Kiválasztja a meccs végét
-112=Feljegyzések a meccshez (max. 255 karakter, fegyelmi bizottsági döntéseket nem szükséges itt feltüntetni)
+112=Feljegyzések a meccshez (max. 500 karakter, fegyelmi bizottsági döntéseket nem szükséges itt feltüntetni)
 113=A bajnokság elnevezése
 114=Klikkeljen ide a változások elmentéséhez!
 115=Ugorj a felhasználói nézetre!

@@ -110,7 +110,7 @@
 109=Goles local (0 - 9999, _ or X) - Con MSIE 4+ puedes usar también las flechas
 110=Goles visitante (0 - 9999, _ or X) - Con MSIE 4+ puedes usar también las flechas
 111=Seleccionar el final del partido (forma de acabarlo?)
-112=Nota del partido (max. 255 caracteres, las decisiónes de ('green standings') no tienen por que ser nombradas aqui)
+112=Nota del partido (max. 500 caracteres, las decisiónes de ('green standings') no tienen por que ser nombradas aqui)
 113=Nombre de la liga
 114=Click aqui para guardar los cambios
 115=Ir a la vista de usuario
