@@ -96,9 +96,9 @@ foreach ($datsort as $key => $val) {
             echo '</a>';
         } ?></td>
     <td width="2">&nbsp;</td>
-    <td align="right"><?php echo applyFactor($goala[$st - 1][$i], $goalfaktor); ?></td>
+    <td align="right"<?php echo lmo_annulled_attr($teama[$st - 1][$i], $teamb[$st - 1][$i]); ?>><?php echo applyFactor($goala[$st - 1][$i], $goalfaktor); ?></td>
     <td align="center" width="8">:</td>
-    <td align="left"><?php echo applyFactor($goalb[$st - 1][$i], $goalfaktor); ?></td>
+    <td align="left"<?php echo lmo_annulled_attr($teama[$st - 1][$i], $teamb[$st - 1][$i]); ?>><?php echo applyFactor($goalb[$st - 1][$i], $goalfaktor); ?></td>
 <?php
         if ($spez == 1) { ?>
     <td width="2">&nbsp;</td>

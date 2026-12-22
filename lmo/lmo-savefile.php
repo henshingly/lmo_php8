@@ -156,6 +156,9 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
                     }
                     fputs($datei, 'URL=' . $teamu[$i] . "\n");
                     fputs($datei, 'NOT=' . $teamn[$i] . "\n");
+                    if ($lmtype == 0 && !empty($teamann[$i])) {
+                        fputs($datei, "ANN=1\n");
+                    }
                 }
                 if ($lmtype != 0) {
                     $anzsp = $anzteams;

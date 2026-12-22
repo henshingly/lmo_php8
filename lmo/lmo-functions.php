@@ -57,6 +57,19 @@ function check_hilfsadmin($datei)
     return $hilfsadmin_berechtigung;
 }
 
+/**
+ * Attribute fuer ein Ergebnis, wenn eine der beiden Mannschaften annulliert ist
+ * (grau, durchgestrichen, Tooltip); sonst leerer String.
+ */
+function lmo_annulled_attr($teamIdA, $teamIdB)
+{
+    global $teamann, $text;
+    if (!empty($teamann[$teamIdA]) || !empty($teamann[$teamIdB])) {
+        return ' style="text-decoration: line-through; color: #888;" title="' . htmlspecialchars($text[5072] ?? '', ENT_QUOTES, 'UTF-8') . '"';
+    }
+    return '';
+}
+
 function applyFactor($value, $factor)
 {
     if (is_numeric($value) && $value != 0 && is_numeric($factor) && $factor != 0) {

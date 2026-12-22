@@ -41,7 +41,7 @@ if ($file != '') {
         $endtab = $jyz + 1;
         for ($a = 1; $a <= $anzteams; $a++) {
             for ($i = 0; $i < $anzsp; $i++) {
-                if (($goala[$jyz][$i] != '_') && ($goalb[$jyz][$i] != '_') && ((($tabtype == 0) && (($a == $teama[$jyz][$i]) || ($a == $teamb[$jyz][$i]))) || (($tabtype == 1) && ($a == $teama[$jyz][$i])) || (($tabtype == 2) && ($a == $teamb[$jyz][$i])))) {
+                if (($goala[$jyz][$i] != '_') && ($goalb[$jyz][$i] != '_') && empty($teamann[$teama[$jyz][$i]]) && empty($teamann[$teamb[$jyz][$i]]) && ((($tabtype == 0) && (($a == $teama[$jyz][$i]) || ($a == $teamb[$jyz][$i]))) || (($tabtype == 1) && ($a == $teama[$jyz][$i])) || (($tabtype == 2) && ($a == $teamb[$jyz][$i])))) {
                     $sttest = true;
                     $p0s = $pns;
                     $p0u = $pnu;
@@ -138,23 +138,25 @@ if ($file != '') {
         }
 
         for ($a = 1; $a <= $anzteams; $a++) {
-            if ($endtab == $strafdat[$a]) {                // Hack-Straftore
+            if (empty($teamann[$a]) && $endtab == $strafdat[$a]) {                // Hack-Straftore
                 $etore[$a] = $etore[$a] - $torkorrektur1[$a];  // Hack-Straftore
                 $atore[$a] = $atore[$a] - $torkorrektur2[$a];  // Hack-Straftore
             }                                            // Hack-Straftore
             $dtore[$a] = $etore[$a] - $atore[$a];
-            if ($endtab >= $strafdat[$a]) {                // Hack-Straftore
+            if (empty($teamann[$a]) && $endtab >= $strafdat[$a]) {                // Hack-Straftore
                 $punkte[$a] = $punkte[$a] - $strafp[$a];
                 if ($minus == 2) {
                     $negativ[$a] = $negativ[$a] - $strafm[$a];
                 }
             }                                            // Hack-Straftore
-            if ($kegel == 0) {
+            if (!empty($teamann[$a])) {
+                array_push($taba[$jyz], '10000000' . '50000000' . '50000000' . '50000000' . (50000000 + $a));
+            } elseif ($kegel == 0) {
                 array_push($taba[$jyz], (50000000 + $punkte[$a]) . (50000000 - $negativ[$a]) . (50000000 + $dtore[$a]) . (50000000 + $etore[$a]) . (50000000 + $a));
             } else {
                 array_push($taba[$jyz], (50000000 + $punkte[$a]) . (50000000 - $negativ[$a]) . (50000000 + $etore[$a]) . (50000000 + $dtore[$a]) . (50000000 + $a));
             }
-            if ($endtab >= $strafdat[$a]) {                // Hack-Straftore
+            if (empty($teamann[$a]) && $endtab >= $strafdat[$a]) {                // Hack-Straftore
                 $punkte[$a] = $punkte[$a] + $strafp[$a];
                 if ($minus == 2) {
                     $negativ[$a] = $negativ[$a] + $strafm[$a];

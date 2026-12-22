@@ -146,6 +146,7 @@ if ($newpage == 3) {
         }
         $teamu[$i] = '';
         $teamn[$i] = '';
+        $teamann[$i] = 0;
     }
     for ($i = 1; $i <= $anzst; $i++) {
         $datum1[$i - 1] = '';

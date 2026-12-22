@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="21.591837" height="21.591837" viewBox="0 0 21.591837 21.591837" fill="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <!-- Weißer Kreis-Hintergrund -->
+  <circle cx="10.795918" cy="10.795918" r="9.7959185" fill="#ffffff" stroke="#000000" stroke-width="2" />
+  <!-- Tabellenzeilen -->
+  <path d="M 6,8 H 15.6 M 6,10.8 H 15.6 M 6,13.6 H 15.6" style="fill:none;stroke:#000000;stroke-width:1.4;stroke-linecap:round" />
+  <!-- Streichung -->
+  <path d="M 5,16.6 L 16.6,5" style="fill:none;stroke:#cc0000;stroke-width:1.8;stroke-linecap:round" />
+</svg>

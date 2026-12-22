@@ -49,6 +49,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
             $teamu[$i] = isset($_POST['xteamu' . $i]) ? lmo_team_url($_POST['xteamu' . $i]) : '';
             // Notiz: eine Zeile in der Ligadatei, Zeilenumbrüche werden zu Leerzeichen, höchstens 500 Zeichen
             $teamn[$i] = isset($_POST['xteamn' . $i]) ? mb_substr(trim(preg_replace('/\s*[\r\n]+\s*/', ' ', $_POST['xteamn' . $i])), 0, 500) : '';
+            $teamann[$i] = ($lmtype == 0 && !empty($_POST['xteamann' . $i])) ? 1 : 0;
             if ($lmtype == 0) {
                 $strafp[$i] = (-1) * intval($_POST['xstrafp' . $i]);
                 if ($minus == 2) {
@@ -144,6 +145,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
                     $teamk[$i - 1] = $teamk[$i];
                     $teamu[$i - 1] = $teamu[$i];
                     $teamn[$i - 1] = $teamn[$i];
+                    $teamann[$i - 1] = $teamann[$i] ?? 0;
                     $strafp[$i - 1] = $strafp[$i];
                     if ($minus == 2) {
                         $strafm[$i - 1] = $strafm[$i];
@@ -154,6 +156,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
                 $teamk[$anzteams] = '';
                 $teamu[$anzteams] = '';
                 $teamn[$anzteams] = '';
+                $teamann[$anzteams] = 0;
                 $strafp[$anzteams] = 0;
                 if ($minus == 2) {
                     $strafm[$anzteams] = 0;
@@ -169,6 +172,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
                 $teamk[$anzteams] = '';
                 $teamu[$anzteams] = '';
                 $teamn[$anzteams] = '';
+                $teamann[$anzteams] = 0;
                 $strafp[$anzteams] = 0;
                 if ($minus == 2) {
                     $strafm[$anzteams] = 0;
@@ -200,6 +204,15 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
         <input type="hidden" name="save" value="1">
         <input type="hidden" name="file" value="<?php echo $file; ?>">
         <input type="hidden" name="st" value="<?php echo $st; ?>">
+        <style type="text/css">
+          .lmo-switch { position: relative; display: inline-block; width: 36px; height: 18px; vertical-align: middle; }
+          .lmo-switch input { opacity: 0; width: 0; height: 0; }
+          .lmo-switch span { position: absolute; cursor: pointer; top: 0; right: 0; bottom: 0; left: 0; background: #bbb; border-radius: 18px; transition: background 0.2s; }
+          .lmo-switch span:before { content: ""; position: absolute; width: 14px; height: 14px; left: 2px; top: 2px; background: #fff; border-radius: 50%; transition: transform 0.2s; }
+          .lmo-switch input:checked + span { background: #c00; }
+          .lmo-switch input:checked + span:before { transform: translateX(18px); }
+          .lmo-switch input:focus + span { box-shadow: 0 0 0 2px #888; }
+        </style>
         <table class="lmoInner" cellspacing="0" cellpadding="0" border="0">
           <tr>
             <th class="nobr" align="left"><acronym title="<?php echo $text[125] . ', ' . $text[572] . ', ' . $text[126]?>"><?php echo $text[127]; ?></acronym>&nbsp;</th>
@@ -214,6 +227,10 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
 <!-- Hack-Straftore Ende -->
 <?php
       if ($lmtype == 0) {
+          /** Titel Annullierung */
+          ?>
+            <th class="nobr" align="center"><acronym title="<?php echo $text[5070]; ?>"><img src="<?php echo URL_TO_IMGDIR;?>/annulliert.svg" height="20" alt="<?php echo $text[5071]; ?>"></acronym></th>
+<?php
           /** Titel Notiz */
           ?>
             <th class="nobr" align="center"><acronym title="<?php echo $text[405] ?>"><img src="<?php echo URL_TO_IMGDIR;?>/notiz.svg" height="20" alt="<?php echo $text[404]; ?>"></acronym></th>
@@ -264,6 +281,9 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
             }
           if ($lmtype == 0) {
               ?>
+            <td class="nobr" align="center">
+              <label class="lmo-switch" title="<?php echo $text[5070]; ?>"><input type="checkbox" name="xteamann<?php echo $i; ?>" value="1"<?php echo !empty($teamann[$i]) ? ' checked' : ''; ?> onChange="dolmoedit()"><span></span></label>
+            </td>
             <td class="nobr" align="center">
               <textarea id="n<?php echo $i?>" class="lmo-formular-input" name="xteamn<?php echo $i; ?>" tabindex="<?php echo $i;?>13" cols="20" rows="3" maxlength="500" onChange="dolmoedit()"><?php echo htmlspecialchars($teamn[$i]); ?></textarea>
 <?php

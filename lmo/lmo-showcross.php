@@ -115,7 +115,12 @@ for ($i = 0; $i <= ($anzteams + 1); $i++) {
                             if ($goala[$b][$a] != '_') {
                                 echo '<strong>';
                             }
-                            echo applyFactor($goala[$b][$a], $goalfaktor) . ':' . applyFactor($goalb[$b][$a], $goalfaktor);
+                            $lmo_ann_attr = lmo_annulled_attr($i, $j);
+                            if ($lmo_ann_attr != '') {
+                                echo '<span' . $lmo_ann_attr . '>' . applyFactor($goala[$b][$a], $goalfaktor) . ':' . applyFactor($goalb[$b][$a], $goalfaktor) . '</span>';
+                            } else {
+                                echo applyFactor($goala[$b][$a], $goalfaktor) . ':' . applyFactor($goalb[$b][$a], $goalfaktor);
+                            }
                             if ($goala[$b][$a] != '_') {
                                 echo '</strong>';
                             }
