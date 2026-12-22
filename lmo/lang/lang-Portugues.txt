@@ -403,7 +403,7 @@
 402=Download todos os campeonatos de uma vez
 403=Escolher encontro
 404=Notas na equipa
-405=Notas na equipa (max. 500 caracteres, penaltis etc. não é necessário mencionar novamente)
+405=Notas na equipa (max. 1000 caracteres, penaltis etc. não é necessário mencionar novamente)
 406=Última actualização do campeonato
 407=Permitir ordenação da classificação manualmente
 408=Deseja ordenar a classificação manualmente se houver algo diferente? (Activar esta opção se for mesmo necessário!)

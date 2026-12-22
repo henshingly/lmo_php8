@@ -403,7 +403,7 @@
 402=Scaricare tutti i campionati ad una volta
 403=Giornata selezionata
 404=Appunto sulla squadra
-405=Appunto sulla squadra (mass. 500 caratteri, non é necessario che qui si annotano eventuali penalizzazioni)
+405=Appunto sulla squadra (mass. 1000 caratteri, non é necessario che qui si annotano eventuali penalizzazioni)
 406=L'ultimo Update del campionato
 407=Permettere la classificazione manuale della classifica
 408=Desidera classificare la classifica manualmente se ci sono delle irregolaritá? (attiva l'opzione solo se é veramente necessario!)

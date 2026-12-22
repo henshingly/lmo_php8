@@ -47,8 +47,8 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
                 $teamk[$i] = trim(substr($teamm[$i], 0, 5));
             }
             $teamu[$i] = isset($_POST['xteamu' . $i]) ? lmo_team_url($_POST['xteamu' . $i]) : '';
-            // Notiz: eine Zeile in der Ligadatei, Zeilenumbrüche werden zu Leerzeichen, höchstens 500 Zeichen
-            $teamn[$i] = isset($_POST['xteamn' . $i]) ? mb_substr(trim(preg_replace('/\s*[\r\n]+\s*/', ' ', $_POST['xteamn' . $i])), 0, 500) : '';
+            // Notiz: eine Zeile in der Ligadatei, Zeilenumbrüche werden zu Leerzeichen, höchstens 1000 Zeichen
+            $teamn[$i] = isset($_POST['xteamn' . $i]) ? mb_substr(trim(preg_replace('/\s*[\r\n]+\s*/', ' ', $_POST['xteamn' . $i])), 0, 1000) : '';
             if ($lmtype == 0) {
                 $strafp[$i] = (-1) * intval($_POST['xstrafp' . $i]);
                 if ($minus == 2) {
@@ -265,7 +265,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
           if ($lmtype == 0) {
               ?>
             <td class="nobr" align="center">
-              <textarea id="n<?php echo $i?>" class="lmo-formular-input" name="xteamn<?php echo $i; ?>" tabindex="<?php echo $i;?>13" cols="20" rows="3" maxlength="500" onChange="dolmoedit()"><?php echo htmlspecialchars($teamn[$i]); ?></textarea>
+              <textarea id="n<?php echo $i?>" class="lmo-formular-input" name="xteamn<?php echo $i; ?>" tabindex="<?php echo $i;?>13" cols="20" rows="3" maxlength="1000" onChange="dolmoedit()"><?php echo htmlspecialchars($teamn[$i]); ?></textarea>
 <?php
                     if (trim($teamn[$i]) == '') {
                         ?>

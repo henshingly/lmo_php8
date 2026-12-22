@@ -403,7 +403,7 @@
 402=Télécharger toutes les ligues en une fois
 403=Journée sélectionnée
 404=Notice sur l'équipe
-405=Notice sur l'équipe (max. 500 caractères, les points de pénalité n'ont pas besoin d'être stipulés ici)
+405=Notice sur l'équipe (max. 1000 caractères, les points de pénalité n'ont pas besoin d'être stipulés ici)
 406=Dernière mise à jour de la ligue
 407=Trier manuellement le classement
 408=Voulez-vous trier manuellement le classement lors de conflits et problèmes? (À activer seulement si vous avez besoin de cette option!)

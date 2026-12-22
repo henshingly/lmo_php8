@@ -403,7 +403,7 @@
 402=Všechny LIGY nahrát
 403=zvolené kolo
 404=Poznámky k mužstvu
-405=Poznámky k mužstvu (max. 500 znaků)
+405=Poznámky k mužstvu (max. 1000 znaků)
 406=Poslední update soutěží
 407=Ruční seřazení tabulek
 408=Chcete tabulku při problémech na stavit ručně? (Aktivujte jen v případě nutnosti!)
