@@ -691,3 +691,4 @@
 5070=Annul all matches of this team (the matches count neither for the team nor for its opponents, penalty points and goals are dropped as well; the team is placed at the bottom of the table)
 5071=Annulment
 5072=Match annulled, does not count for the table
+5073=(annulled)

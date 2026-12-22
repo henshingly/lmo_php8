@@ -89,7 +89,8 @@ foreach ($ticker_array as $file) {
                             } else {
                                 $dummy4 = '';
                             }
-                            $hilf = $hilf . $teams[$teama[$stx - 1][$i]] . ' - ' . $teams[$teamb[$stx - 1][$i]] . ' ' . applyFactor($goala[$stx - 1][$i], $goalfaktor) . ':' . applyFactor($goalb[$stx - 1][$i], $goalfaktor) . $mspezhilf . $dummy1 . $dummy2 . $dummy3 . $dummy4 . $trenner;
+                            $dummy5 = (!empty($teamann[$teama[$stx - 1][$i]]) || !empty($teamann[$teamb[$stx - 1][$i]])) ? ' ' . $text[5073] : '';
+                            $hilf = $hilf . $teams[$teama[$stx - 1][$i]] . ' - ' . $teams[$teamb[$stx - 1][$i]] . ' ' . applyFactor($goala[$stx - 1][$i], $goalfaktor) . ':' . applyFactor($goalb[$stx - 1][$i], $goalfaktor) . $dummy5 . $mspezhilf . $dummy1 . $dummy2 . $dummy3 . $dummy4 . $trenner;
                         }
                     }
                 }  // for ($i = 0; $i < $anzsp; $i++)

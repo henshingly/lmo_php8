@@ -691,3 +691,4 @@
 5070=Alle Spiele dieser Mannschaft annullieren (die Spiele zählen weder für die Mannschaft noch für ihre Gegner, auch Strafpunkte und Strafskore entfallen; die Mannschaft steht am Tabellenende)
 5071=Annullierung
 5072=Spiel annulliert, zählt nicht für die Tabelle
+5073=(annulliert)
