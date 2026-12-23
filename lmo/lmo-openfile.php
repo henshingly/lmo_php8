@@ -416,6 +416,7 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
             $teamk = array_pad($array, $anzteams + 2, '');
             $teamu = array_pad($array, $anzteams + 2, '');
             $teamn = array_pad($array, $anzteams + 2, '');
+            $teamann = array_pad($array, $anzteams + 2, 0); // Annullierung aller Spiele einer Mannschaft
             if (!isset($nticker)) {
                 $nticker = 0;
             }
@@ -538,6 +539,9 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                     }
                     if ($dum[1] == 'NOT') {
                         $teamn[$op5] = $dum[2];
+                    }
+                    if ($dum[1] == 'ANN' && $lmtype == 0) {
+                        $teamann[$op5] = (intval($dum[2]) == 1) ? 1 : 0;
                     }
                 }
 

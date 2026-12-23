@@ -57,7 +57,7 @@ if (($file != '') && ($subteams != '')) {
                         $b++;
                     }
                 }
-                if (($b == 2) && ($mcalc[$j][$i] < 2) && ($goala[$j][$i] != '_') && ($goalb[$j][$i] != '_') && ((($tabtype == 0 or $tabtype == 3 or $tabtype == 4) && (($a == $teama[$j][$i]) || ($a == $teamb[$j][$i]))) || (($tabtype == 1) && ($a == $teama[$j][$i])) || (($tabtype == 2) && ($a == $teamb[$j][$i])))) {
+                if (($b == 2) && ($mcalc[$j][$i] < 2) && ($goala[$j][$i] != '_') && ($goalb[$j][$i] != '_') && empty($teamann[$teama[$j][$i]]) && empty($teamann[$teamb[$j][$i]]) && ((($tabtype == 0 or $tabtype == 3 or $tabtype == 4) && (($a == $teama[$j][$i]) || ($a == $teamb[$j][$i]))) || (($tabtype == 1) && ($a == $teama[$j][$i])) || (($tabtype == 2) && ($a == $teamb[$j][$i])))) {
                     $mcalc[$j][$i] = $mcalc[$j][$i] + 1;
                     $anzcnt++;
                     $p0s = $pns;

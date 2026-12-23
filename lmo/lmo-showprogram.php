@@ -91,9 +91,9 @@ if ($file != '') {
                             echo '</strong>';
                         } ?></td>
           <td style="width:2px;">&nbsp;</td>
-          <td align="right"><?php echo applyFactor($goala[$j][$i], $goalfaktor); ?></td>
+          <td align="right"<?php echo lmo_annulled_attr($teama[$j][$i], $teamb[$j][$i]); ?>><?php echo applyFactor($goala[$j][$i], $goalfaktor); ?></td>
           <td align="center" style="width:8px;">:</td>
-          <td align="left"><?php echo applyFactor($goalb[$j][$i], $goalfaktor); ?></td>
+          <td align="left"<?php echo lmo_annulled_attr($teama[$j][$i], $teamb[$j][$i]); ?>><?php echo applyFactor($goalb[$j][$i], $goalfaktor); ?></td>
 <?php
                         if ($spez == 1) { ?>
           <td style="width:2px;">&nbsp;</td>

@@ -1220,6 +1220,9 @@ class liga
     */
     public function strafen(&$team, $spTag)
     {
+        if ($this->teamAnnulled($team['team'])) {
+            return;  // annullierte Mannschaft: auch Strafpunkte und Strafskore entfallen
+        }
         $stda = isset($team['team']->keyValues['STDA']) ? $team['team']->keyValues['STDA'] : 0;
         if ($stda == $spTag || ($stda == 0 && $spTag == 1)) {
             $team['pPkt'] -= isset($team['team']->keyValues['SP']) ? $team['team']->keyValues['SP'] : 0;
@@ -1229,6 +1232,48 @@ class liga
                 $team['mPkt'] -= $team['team']->keyValues['SM'];
             }
         }
+    }
+
+    /**
+    * Ist die Mannschaft annulliert (ANN=1 im [TeamN]-Abschnitt)?
+    * Alle Spiele einer annullierten Mannschaft zählen nicht für die Tabelle.
+    *
+    * @access public
+    * @param team team Die Mannschaft
+    * @return boolean
+    */
+    public function teamAnnulled($team)
+    {
+        return is_object($team) && (int)($team->keyValues['ANN'] ?? 0) === 1;
+    }
+
+    /**
+    * Setzt annullierte Mannschaften ans Tabellenende (Reihenfolge sonst unverändert)
+    * und vergibt die Positionen neu.
+    *
+    * @access protected
+    * @param array tableArray Die sortierte Tabelle
+    * @return array
+    */
+    protected function annulledToEnd($tableArray)
+    {
+        $normal = [];
+        $annulled = [];
+        foreach ($tableArray as $row) {
+            if ($this->teamAnnulled($row['team'])) {
+                $annulled[] = $row;
+            } else {
+                $normal[] = $row;
+            }
+        }
+        if (empty($annulled)) {
+            return $tableArray;
+        }
+        $tableArray = array_merge($normal, $annulled);
+        for ($i = 0; $i < count($tableArray); $i++) {
+            $tableArray[$i]['pos'] = $i + 1;
+        }
+        return $tableArray;
     }
 
     /**
@@ -1346,6 +1391,9 @@ class liga
                 if ($gastCount != -1) {
                     $this->strafen($tableArray[$gastCount], $spTagCount);
                 }
+                if ($this->teamAnnulled($partie->heim) || $this->teamAnnulled($partie->gast)) {
+                    continue;  // Spiel einer annullierten Mannschaft zählt nicht
+                }
 
                 if ($partie->hTore > -1) {
                     // Tore für Heim hinzufügen
@@ -1434,7 +1482,7 @@ class liga
                 for ($i = 0; $i < count($tableArray); $i++) {  // Tordiff.
                     $tableArray[$i]['dTor'] = $tableArray[$i]['pTor'] - $tableArray[$i]['mTor'];
                 }
-                $tableArray = $this->sortTable($tableArray);
+                $tableArray = $this->annulledToEnd($this->sortTable($tableArray));
                 for ($i = 0; $i < count($tableArray); $i++) {
                     $tableArray[$i]['possp'][$spTagCount - 1] = $tableArray[$i]['pos'];
                 }
@@ -1449,7 +1497,7 @@ class liga
         for ($i = 0; $i < count($tableArray); $i++) {  // Tordiff.
             $tableArray[$i]['dTor'] = $tableArray[$i]['pTor'] - $tableArray[$i]['mTor'];
         }
-        return $this->sortTable($tableArray);
+        return $this->annulledToEnd($this->sortTable($tableArray));
     }
 
     /**
@@ -1571,7 +1619,7 @@ class liga
                         $gastCount = $count;
                     }
                 }
-                if ($heimCount == -1 or $gastCount == -1) {
+                if ($heimCount == -1 or $gastCount == -1 || $this->teamAnnulled($partie->heim) || $this->teamAnnulled($partie->gast)) {
                     continue;
                 }
                 if ($partie->hTore > -1) {
