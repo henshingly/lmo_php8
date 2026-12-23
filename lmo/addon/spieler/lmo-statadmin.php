@@ -170,6 +170,10 @@ if (isset($file) && $file != '') {
         $spaltenzahl = count($spalten);
         fclose($filepointer);
 
+        // Spalten anlegen/loeschen: Voll-Admin immer, Hilfsadmin nur mit dem Recht "Hilfsadmin (Spalten)"
+        // (wird hier serverseitig geprueft, nicht nur beim Anzeigen der Schaltflaechen)
+        $spieler_spalten_erlaubt = ($_SESSION['lmouserok'] == 2 || ($_SESSION['lmouserok'] == 1 && $spieler_adminbereich_hilfsadmin_zulassen == 1 && $spieler_adminbereich_hilfsadmin_fuer_spalten == 1));
+
         switch ($spieler_option) {
             case 'addplayer':  // Spieler hinzufügen
                 if ($wert != '') {
@@ -246,7 +250,7 @@ if (isset($file) && $file != '') {
                 }
                 break;
             case 'addcolumn':  // Spalte hinzufügen
-                if ($wert != '') {
+                if ($wert != '' && $spieler_spalten_erlaubt) {
                     if (isset($_REQUEST['type'])) {
                         $val = $_REQUEST['type'];
                     } else {
@@ -295,7 +299,7 @@ if (isset($file) && $file != '') {
                 }
                 break;
             case 'delcolumn':
-                if ($wert > 0) {
+                if ($wert > 0 && $spieler_spalten_erlaubt) {
                     $filepointer = @fopen($filename, 'w+b');
                     stream_set_write_buffer($filepointer, 0);
                     if ($formel[$wert]) {
@@ -378,12 +382,10 @@ if (isset($file) && $file != '') {
                 fputs($filepointer, $text['spieler'][23] . '=' . $spieler_nullwerte_anzeigen . "\n");
                 fputs($filepointer, $text['spieler'][24] . '=' . $spieler_extra_sortierspalte . "\n");
                 fputs($filepointer, $text['spieler'][50] . '=' . $spieler_vereinsweise_anzeigen . "\n");
-                if ($_SESSION['lmouserok'] == 2) {
-                    fputs($filepointer, $text['spieler'][31] . '=' . $spieler_adminbereich_hilfsadmin_zulassen . "\n");
-                }
-                if ($_SESSION['lmouserok'] == 2) {
-                    fputs($filepointer, $text['spieler'][46] . '=' . $spieler_adminbereich_hilfsadmin_fuer_spalten . "\n");
-                }
+                // Die Hilfsadmin-Rechte werden immer mitgeschrieben (nur der Voll-Admin kann sie aendern),
+                // sonst gehen sie beim Speichern durch einen Hilfsadmin verloren.
+                fputs($filepointer, $text['spieler'][31] . '=' . $spieler_adminbereich_hilfsadmin_zulassen . "\n");
+                fputs($filepointer, $text['spieler'][46] . '=' . $spieler_adminbereich_hilfsadmin_fuer_spalten . "\n");
                 fputs($filepointer, $text['spieler'][41] . '=' . $spieler_ligalink);
                 flock($filepointer, LOCK_UN);
                 fclose($filepointer);
@@ -457,7 +459,7 @@ if (isset($file) && $file != '') {
                 </td>
               </tr>
 <?php
-                if ($_SESSION['lmouserok'] == 2 || ($_SESSION['lmouserok'] == 1 && $spieler_adminbereich_hilfsadmin_zulassen == 1 && $spieler_adminbereich_hilfsadmin_fuer_spalten == 1)) {?>
+                if ($spieler_spalten_erlaubt) {?>
               <tr>
                 <th align="left" colspan="2"><?php echo $text['spieler'][5];?></th>
               </tr>
