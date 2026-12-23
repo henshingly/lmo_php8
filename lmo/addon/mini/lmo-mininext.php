@@ -348,14 +348,15 @@ if (!file_exists($mini_cache_filename) ||
         $mini_output = $template->get();
 
         //save cache file
-        if ($mini_cache_file = fopen(PATH_TO_LMO . '/' . $diroutput . 'mini_' . $multi . '.txt', 'wb')) {
+        if ($mini_cache_file = @fopen(PATH_TO_LMO . '/' . $diroutput . 'mini_' . $multi . '.txt', 'wb')) {
             fwrite($mini_cache_file, $mini_output);
             fclose($mini_cache_file);
         }
         //reset cache counter
-        $mini_cache_counter_file = fopen(PATH_TO_LMO . '/' . $diroutput . 'mini_' . $multi . '_count.txt', 'wb');
-        fwrite($mini_cache_counter_file, '1');
-        fclose($mini_cache_counter_file);
+        if ($mini_cache_counter_file = @fopen(PATH_TO_LMO . '/' . $diroutput . 'mini_' . $multi . '_count.txt', 'wb')) {
+            fwrite($mini_cache_counter_file, '1');
+            fclose($mini_cache_counter_file);
+        }
 
         echo $mini_output;
     } else {
@@ -373,7 +374,8 @@ if (!file_exists($mini_cache_filename) ||
     }
     //increment cache counter
 
-    $mini_cache_counter_file = fopen(PATH_TO_LMO . '/' . $diroutput . 'mini_' . $multi . '_count.txt', 'wb');
-    fwrite($mini_cache_counter_file, ++$mini_cache_counter);
-    fclose($mini_cache_counter_file);
+    if ($mini_cache_counter_file = @fopen(PATH_TO_LMO . '/' . $diroutput . 'mini_' . $multi . '_count.txt', 'wb')) {
+        fwrite($mini_cache_counter_file, ++$mini_cache_counter);
+        fclose($mini_cache_counter_file);
+    }
 }

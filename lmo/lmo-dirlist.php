@@ -27,12 +27,16 @@ $verz = substr($dirliga . $subdir, -1) == '/' ? @opendir(substr(PATH_TO_LMO . '/
 if ($verz === false) {
     // Unterverzeichnis existiert nicht (z.B. manipulierter Aufruf): statt Warnung/Fehler einfach das Hauptverzeichnis der Ligen anzeigen.
     $subdir = '';
-    $verz = opendir(substr($dirliga, -1) == '/' ? substr(PATH_TO_LMO . '/' . $dirliga, 0, -1) : PATH_TO_LMO . '/' . $dirliga);
+    $verz = @opendir(substr($dirliga, -1) == '/' ? substr(PATH_TO_LMO . '/' . $dirliga, 0, -1) : PATH_TO_LMO . '/' . $dirliga);
+    if ($verz === false) {
+        // Ligaverzeichnis aus der cfg.txt gibt es nicht: Hinweis statt Fehlermeldung
+        echo '<p class="error">' . htmlspecialchars($text[5074] . ' ' . $dirliga) . '</p>';
+    }
 }
 $liga_counter = 0;
 $unbenannte_liga_counter = 0;
 $ligadatei = [];
-while ($files = readdir($verz)) {
+while ($verz !== false && ($files = readdir($verz))) {
     if (strtolower(substr($files, -4)) == '.l98') {
         $sekt = '';
         $datei = fopen(PATH_TO_LMO . '/' . $dirliga . $subdir . $files, 'rb');
@@ -133,7 +137,9 @@ while ($files = readdir($verz)) {
         }
     }
 }
-closedir($verz);
+if ($verz !== false) {
+    closedir($verz);
+}
 
 usort($ligadatei, 'cmp');
 if (isset($_SESSION['liga_sort_direction']) && $_SESSION['liga_sort_direction'] == 'desc') {

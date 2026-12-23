@@ -117,14 +117,15 @@ if ($viewer_cache_counter == 0 || $viewer_cache_counter > $multi_cfgarray['cache
     $viewer_output = $template->get();
 
     //save cache file
-    if ($viewer_cache_file = fopen(PATH_TO_LMO . '/' . $diroutput . '/viewer_' . $multi . '.txt', 'wb')) {
+    if ($viewer_cache_file = @fopen(PATH_TO_LMO . '/' . $diroutput . '/viewer_' . $multi . '.txt', 'wb')) {
         fwrite($viewer_cache_file, $viewer_output);
         fclose($viewer_cache_file);
     }
     //reset cache counter
-    $viewer_cache_counter_file = fopen(PATH_TO_LMO . '/' . $diroutput . '/viewer_' . $multi . '_count.txt', 'wb');
-    fwrite($viewer_cache_counter_file, '1');
-    fclose($viewer_cache_counter_file);
+    if ($viewer_cache_counter_file = @fopen(PATH_TO_LMO . '/' . $diroutput . '/viewer_' . $multi . '_count.txt', 'wb')) {
+        fwrite($viewer_cache_counter_file, '1');
+        fclose($viewer_cache_counter_file);
+    }
     echo $viewer_output;
 } else {
     //get cache
@@ -135,7 +136,8 @@ if ($viewer_cache_counter == 0 || $viewer_cache_counter > $multi_cfgarray['cache
     }
     //increment cache counter
 
-    $viewer_cache_counter_file = fopen(PATH_TO_LMO . '/' . $diroutput . '/viewer_' . $multi . '_count.txt', 'wb');
-    fwrite($viewer_cache_counter_file, ++$viewer_cache_counter);
-    fclose($viewer_cache_counter_file);
+    if ($viewer_cache_counter_file = @fopen(PATH_TO_LMO . '/' . $diroutput . '/viewer_' . $multi . '_count.txt', 'wb')) {
+        fwrite($viewer_cache_counter_file, ++$viewer_cache_counter);
+        fclose($viewer_cache_counter_file);
+    }
 }

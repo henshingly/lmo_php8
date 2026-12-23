@@ -692,3 +692,5 @@
 5071=Poništenje
 5072=Utakmica poništena, ne računa se za tablicu
 5073=(poništeno)
+5074=Direktorij liga nije pronađen (provjerite postavku dirliga u cfg.txt):
+5075=Direktorij ne postoji, postavka nije preuzeta:

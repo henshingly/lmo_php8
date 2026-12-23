@@ -25,6 +25,17 @@ if (file_exists($cfgfile)) {
     $main_cfgarray = parse_ini_file($cfgfile);  // in Array lesen
     $cfgarray += $main_cfgarray;
     extract($cfgarray);                        // Variablen erstellen
+    // Verzeichnisangaben: Backslash -> Slash und Slash am Ende ergaenzen (Handeintrag in der cfg.txt)
+    foreach (['dirliga', 'ArchivDir', 'diroutput'] as $lmo_dirkey) {
+        if (isset(${$lmo_dirkey}) && ${$lmo_dirkey} !== '') {
+            ${$lmo_dirkey} = str_replace('\\', '/', ${$lmo_dirkey});
+            if (substr(${$lmo_dirkey}, -1) != '/') {
+                ${$lmo_dirkey} .= '/';
+            }
+            $cfgarray[$lmo_dirkey] = ${$lmo_dirkey};
+        }
+    }
+    unset($lmo_dirkey);
 } else {
     die($text['viewer'][55] . ': ' . $cfgfile . ' ' . $text['viewer'][56]);
     //Fehlerhandling hier rein

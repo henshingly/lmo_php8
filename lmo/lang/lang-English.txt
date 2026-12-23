@@ -692,3 +692,5 @@
 5071=Annulment
 5072=Match annulled, does not count for the table
 5073=(annulled)
+5074=The league directory was not found (check the setting dirliga in cfg.txt):
+5075=The directory does not exist, the setting was not applied:

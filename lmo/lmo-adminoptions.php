@@ -98,6 +98,7 @@ if ($smtp_isadmin && $save == 1 && $show == 0 && isset($_POST['smtp_mode'])) {
 if ($save == 1) {
     switch ($show) {
         case 0:
+            $dirliga_alt = $dirliga;
             $dirliga = trim($_POST['xdirliga']);
             if ($dirliga == '') {
                 $dirliga = './';
@@ -106,6 +107,11 @@ if ($save == 1) {
             if (substr($dirliga, -1) != '/') {
                 $dirliga .= '/';
             }   // Slash ergänzen falls nicht vorhanden
+            if (!is_dir(PATH_TO_LMO . '/' . $dirliga)) {
+                // Verzeichnis gibt es nicht: alten Wert behalten und Hinweis anzeigen
+                $dirliga_fehler = $dirliga;
+                $dirliga = $dirliga_alt;
+            }
             $ArchivDir = $dirliga . 'archiv/';
 
             $deflang = isset($_POST['xdeflang']) ? trim($_POST['xdeflang']) : $deflang;
@@ -172,6 +178,14 @@ if ($save == 1) {
         <tr>
           <td align="center" colspan="2"><h1><?php echo $text[225]; ?></h1></td>
         </tr>
+<?php
+if (isset($dirliga_fehler)) {
+    ?>
+        <tr>
+          <td align="center" colspan="2"><p class="error"><?php echo htmlspecialchars($text[5075] . ' ' . $dirliga_fehler); ?></p></td>
+        </tr>
+<?php
+} ?>
         <tr>
           <td valign="top">
             <table class="lmoMenu" cellspacing="0" cellpadding="0" border="0">

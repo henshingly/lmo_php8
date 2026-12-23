@@ -692,3 +692,5 @@
 5071=Annulation
 5072=Match annulé, ne compte pas pour le classement
 5073=(annulé)
+5074=Le répertoire des ligues est introuvable (vérifiez le paramètre dirliga dans cfg.txt) :
+5075=Le répertoire n'existe pas, le paramètre n'a pas été appliqué :

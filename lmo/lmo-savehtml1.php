@@ -55,7 +55,7 @@ if ($lmtype == 0) {
 if ($lmtype == 0) {
     isset($tab0) ? $table1 = $tab0 : $table1 = $tab1;
     if (isset($table1)) {
-        $wmlfile = fopen(PATH_TO_LMO . '/' . $diroutput . basename($file) . '-sp.html', 'wb');
+        $wmlfile = @fopen(PATH_TO_LMO . '/' . $diroutput . basename($file) . '-sp.html', 'wb');   // false, wenn das Ausgabeverzeichnis fehlt
         ob_start();
         ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
@@ -226,8 +226,12 @@ if ($lmtype == 0) {
 </html>
 <?php
     }
-    fwrite($wmlfile, ob_get_contents());
+    if ($wmlfile) {
+        fwrite($wmlfile, ob_get_contents());
+    }
     ob_end_clean();
-    fclose($wmlfile);
+    if ($wmlfile) {
+        fclose($wmlfile);
+    }
 }
 ?>

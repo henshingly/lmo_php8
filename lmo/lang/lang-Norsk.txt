@@ -692,3 +692,5 @@
 5071=Annullering
 5072=Kampen er annullert og teller ikke i tabellen
 5073=(annullert)
+5074=Ligamappen ble ikke funnet (kontroller innstillingen dirliga i cfg.txt):
+5075=Mappen finnes ikke, innstillingen ble ikke tatt i bruk:

@@ -692,3 +692,5 @@
 5071=Anulare
 5072=Meci anulat, nu se ia în calcul în clasament
 5073=(anulat)
+5074=Directorul ligilor nu a fost găsit (verificați setarea dirliga din cfg.txt):
+5075=Directorul nu există, setarea nu a fost preluată:

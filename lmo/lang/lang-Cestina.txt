@@ -692,3 +692,5 @@
 5071=Anulování
 5072=Utkání anulováno, nezapočítává se do tabulky
 5073=(anulováno)
+5074=Adresář lig nebyl nalezen (zkontrolujte nastavení dirliga v souboru cfg.txt):
+5075=Adresář neexistuje, nastavení nebylo převzato:

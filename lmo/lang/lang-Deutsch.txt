@@ -692,3 +692,5 @@
 5071=Annullierung
 5072=Spiel annulliert, zählt nicht für die Tabelle
 5073=(annulliert)
+5074=Das Ligaverzeichnis wurde nicht gefunden (Einstellung dirliga in der cfg.txt prüfen):
+5075=Das Verzeichnis gibt es nicht, die Einstellung wurde nicht übernommen:

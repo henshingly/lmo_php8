@@ -692,3 +692,5 @@
 5071=Annullamento
 5072=Partita annullata, non conta per la classifica
 5073=(annullata)
+5074=La cartella dei campionati non è stata trovata (controllare l'impostazione dirliga in cfg.txt):
+5075=La cartella non esiste, l'impostazione non è stata applicata:

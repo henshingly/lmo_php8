@@ -692,3 +692,5 @@
 5071=Anulación
 5072=Partido anulado, no cuenta para la clasificación
 5073=(anulado)
+5074=No se encontró el directorio de ligas (compruebe el ajuste dirliga en cfg.txt):
+5075=El directorio no existe, el ajuste no se ha aplicado:
