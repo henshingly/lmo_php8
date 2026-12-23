@@ -160,6 +160,11 @@ if (isset($file) && $file != '') {
             $zeile++;
         }
         array_pop($data);
+        // Sortierspalte absichern (ungueltige Werte aus URL oder Konfiguration -> erste Spalte)
+        $spieler_sort = (int)$spieler_sort;
+        if ($spieler_sort < 0 || $spieler_sort >= count($spalten)) {
+            $spieler_sort = 0;
+        }
         if ($spieler_option != 'statupdate') {
             if (!isset($typ[intval($spieler_sort) ])) {
                 usort($data, 'cmpInt');
@@ -299,7 +304,8 @@ if (isset($file) && $file != '') {
                 }
                 break;
             case 'delcolumn':
-                if ($wert > 0 && $spieler_spalten_erlaubt) {
+                if (is_numeric($wert) && (int)$wert > 0 && (int)$wert < count($spalten) && $spieler_spalten_erlaubt) {
+                    $wert = (int)$wert;
                     $filepointer = @fopen($filename, 'w+b');
                     stream_set_write_buffer($filepointer, 0);
                     if ($formel[$wert]) {

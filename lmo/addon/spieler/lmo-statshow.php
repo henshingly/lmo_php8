@@ -53,6 +53,14 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
 
     $linkspalte = array_search($text['spieler'][32], $spalten);      // Linkunterstützung aktiviert?
 
+    // Parameter aus der URL und der Konfiguration absichern (Spalte, Richtung, Startposition)
+    $sort = (int)$sort;
+    if ($sort < 0 || $sort >= count($spalten)) {
+        $sort = 0;
+    }
+    $direction = ((int)$direction == 1) ? 1 : 0;
+    $begin = max(0, (int)$begin);
+
     $zeile = 0;
     while ($data[$zeile] = fgetcsv($filepointer, separator: '#', escape: '')) {
 
@@ -87,6 +95,9 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
 
     $spaltenzahl = count($spalten);
 
+    if ($begin >= $zeile) {
+        $begin = 0;
+    }
     if ($begin + $spieler_anzeige_pro_seite > $zeile) {
         $maxdisplay = $zeile - $begin;
     } else {

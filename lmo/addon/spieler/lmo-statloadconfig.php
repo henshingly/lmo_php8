@@ -28,28 +28,41 @@ $configfile = PATH_TO_ADDONDIR . '/spieler/stats/' . substr($filename, 0, strlen
 $filename = PATH_TO_ADDONDIR . '/spieler/stats/' . substr($filename, 0, strlen($filename) - 4) . '.stat';
 $spieler_ligalink = $text['spieler'][18];
 if (is_readable($configfile) && $config = file($configfile)) {
+    // Die Schluessel der .cfg-Dateien sind die Texte der jeweiligen Sprache. Damit Dateien auch nach einem
+    // Sprachwechsel gelesen werden, gelten zusaetzlich immer die deutschen Schluessel.
+    $spieler_cfgkeys_de = array(21 => 'Vorsortierung User', 13 => 'Sortierung', 50 => 'Vereinsweise anzeigen', 22 => 'Anzeige pro Seite', 23 => 'Nullwerte einblenden', 24 => 'Extra Sortierspalte', 31 => 'Hilfsadmin', 46 => 'Hilfsadmin (Spalten)', 40 => 'Vorsortierung Admin', 41 => 'Linkbezeichnung');
+    $spieler_cfgmap = array();
+    foreach ($spieler_cfgkeys_de as $spieler_cfgnr => $spieler_cfgkey) {
+        $spieler_cfgmap[$spieler_cfgkey] = $spieler_cfgnr;
+    }
+    foreach ($spieler_cfgkeys_de as $spieler_cfgnr => $spieler_cfgkey) {
+        $spieler_cfgmap[$text['spieler'][$spieler_cfgnr]] = $spieler_cfgnr;
+    }
     for ($i = 0; $i < count($config); $i++) {
         $row = explode('=', $config[$i], 2);
-        switch ($row[0]) {
-            case $text['spieler'][21]: $spieler_standard_sortierung = (int)$row[1];
+        if (!isset($row[1]) || !isset($spieler_cfgmap[$row[0]])) {
+            continue;
+        }
+        switch ($spieler_cfgmap[$row[0]]) {
+            case 21: $spieler_standard_sortierung = (int)$row[1];
                 break;
-            case $text['spieler'][13]: $spieler_standard_richtung = (int)$row[1];
+            case 13: $spieler_standard_richtung = (int)$row[1];
                 break;
-            case $text['spieler'][50]: $spieler_vereinsweise_anzeigen = (int)$row[1];
+            case 50: $spieler_vereinsweise_anzeigen = (int)$row[1];
                 break;
-            case $text['spieler'][22]: $spieler_anzeige_pro_seite = (int)$row[1];
+            case 22: $spieler_anzeige_pro_seite = (int)$row[1];
                 break;
-            case $text['spieler'][23]: $spieler_nullwerte_anzeigen = (int)$row[1];
+            case 23: $spieler_nullwerte_anzeigen = (int)$row[1];
                 break;
-            case $text['spieler'][24]: $spieler_extra_sortierspalte = (int)$row[1];
+            case 24: $spieler_extra_sortierspalte = (int)$row[1];
                 break;
-            case $text['spieler'][31]: $spieler_adminbereich_hilfsadmin_zulassen = (int)$row[1];
+            case 31: $spieler_adminbereich_hilfsadmin_zulassen = (int)$row[1];
                 break;
-            case $text['spieler'][46]: $spieler_adminbereich_hilfsadmin_fuer_spalten = (int)$row[1];
+            case 46: $spieler_adminbereich_hilfsadmin_fuer_spalten = (int)$row[1];
                 break;
-            case $text['spieler'][40]: $spieler_adminbereich_standard_sortierung = $row[1];
+            case 40: $spieler_adminbereich_standard_sortierung = $row[1];
                 break;
-            case $text['spieler'][41]: $spieler_ligalink = $row[1];
+            case 41: $spieler_ligalink = $row[1];
                 break;
         }
     }
