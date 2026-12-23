@@ -25,6 +25,23 @@
 */
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
+
+/**
+ * Wert fuer die cfg.txt aufbereiten. parse_ini_file() bricht bei ungeschuetzten
+ * Sonderzeichen ab ( ( ) { } | & ~ ! ^ " = ; ), dann waeren alle Seiten unbenutzbar.
+ * Solche Werte werden in Anfuehrungszeichen geschrieben, alle anderen bleiben wie bisher.
+ */
+if (!function_exists('lmo_cfg_value')) {
+    function lmo_cfg_value($value)
+    {
+        $value = (string) $value;
+        if (preg_match('/[(){}|&~!^"=;\[\]]/', $value) !== 1) {
+            return $value;
+        }
+        $value = rtrim($value, '\\');
+        return '"' . str_replace('"', '\\"', $value) . '"';
+    }
+}
 if ($_SESSION['lmouserok'] == 2) {
     $ok = true;
     $datei = fopen($cfgfile, 'wb');
@@ -36,14 +53,14 @@ if ($_SESSION['lmouserok'] == 2) {
                 if ($addon_datei) {
                     $ok = flock($datei, LOCK_EX) && $ok;
                     foreach ($cfgvalue as $addon_cfgname => $addon_cfgvalue) {
-                        $ok = fwrite($addon_datei, $addon_cfgname . '=' . ${$cfgname . '_' . $addon_cfgname} . "\n") && $ok;
+                        $ok = fwrite($addon_datei, $addon_cfgname . '=' . lmo_cfg_value(${$cfgname . '_' . $addon_cfgname}) . "\n") && $ok;
                     }
                     flock($addon_datei, LOCK_UN);
                     fclose($addon_datei);
                     clearstatcache();
                 }
             } else {                                                                            // Hauptkonfiguration
-                $ok = fwrite($datei, "$cfgname={${$cfgname}}\n") && $ok;
+                $ok = fwrite($datei, $cfgname . '=' . lmo_cfg_value(${$cfgname}) . "\n") && $ok;
             }
         }
         flock($datei, LOCK_UN);

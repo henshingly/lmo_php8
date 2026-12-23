@@ -46,13 +46,13 @@ $m_liga = !empty($_GET['mini_liga'])
 
 $m_ueber = !empty($_GET['mini_ueber'])
     ? urldecode($_GET['mini_ueber'])
-    : (isset($mini_ueber) ? $mini_ueber : (isset($cfgarray['mini']['standardAnzahlueber'])
+    : (isset($mini_ueber) ? $mini_ueber : ((isset($cfgarray['mini']['standardAnzahlueber']) && $cfgarray['mini']['standardAnzahlueber'] !== '')
         ? $cfgarray['mini']['standardAnzahlueber']
         : 2));
 
 $m_unter = !empty($_GET['mini_unter'])
     ? urldecode($_GET['mini_unter'])
-    : (isset($mini_unter) ? $mini_unter : (isset($cfgarray['mini']['standardAnzahlunter'])
+    : (isset($mini_unter) ? $mini_unter : ((isset($cfgarray['mini']['standardAnzahlunter']) && $cfgarray['mini']['standardAnzahlunter'] !== '')
         ? $cfgarray['mini']['standardAnzahlunter']
         : 2));
 
