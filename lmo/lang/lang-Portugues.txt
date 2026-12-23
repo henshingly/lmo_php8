@@ -688,3 +688,7 @@
 5036=Participante na Liga Conferência
 5037=Sequências nas estatísticas da liga
 5038=Não é possível iniciar sessão porque o navegador não aceita cookies. Permita os cookies para este site e inicie sessão novamente.
+5070=Anular todos os jogos desta equipa (os jogos não contam nem para a equipa nem para os seus adversários; os pontos de penalização e os golos também são descartados; a equipa fica no fim da classificação)
+5071=Anulação
+5072=Jogo anulado, não conta para a classificação
+5073=(anulado)

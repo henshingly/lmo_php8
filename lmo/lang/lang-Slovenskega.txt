@@ -688,3 +688,7 @@
 5036=Sodelujoči v Konferenčni ligi
 5037=Nizi v statistiki lige
 5038=Prijava ni mogoča, ker brskalnik ne sprejema piškotkov. Dovolite piškotke za to stran in se znova prijavite.
+5070=Razveljavi vse tekme te ekipe (tekme se ne štejejo ne za ekipo ne za njene nasprotnike, kazenske točke in goli prav tako odpadejo; ekipa je uvrščena na konec lestvice)
+5071=Razveljavitev
+5072=Tekma razveljavljena, ne šteje za lestvico
+5073=(razveljavljeno)

@@ -688,3 +688,7 @@
 5036=Conference League-deltaker
 5037=Rekker i ligastatistikken
 5038=Innlogging er ikke mulig fordi nettleseren ikke godtar informasjonskapsler. Tillat informasjonskapsler for dette nettstedet og logg inn på nytt.
+5070=Annuller alle kamper for dette laget (kampene teller verken for laget eller motstanderne, og strafferpoeng og mål bortfaller også; laget plasseres nederst på tabellen)
+5071=Annullering
+5072=Kampen er annullert og teller ikke i tabellen
+5073=(annullert)

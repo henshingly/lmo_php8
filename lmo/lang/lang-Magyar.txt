@@ -688,3 +688,7 @@
 5036=Konferencialiga-résztvevő
 5037=Sorozatok a bajnoki statisztikában
 5038=A bejelentkezés nem lehetséges, mert a böngésző nem fogad el sütiket. Engedélyezd a sütiket ehhez az oldalhoz, és jelentkezz be újra.
+5070=A csapat összes mérkőzésének érvénytelenítése (a mérkőzések sem a csapatnál, sem az ellenfeleinél nem számítanak, a büntetőpontok és a gólok is elmaradnak; a csapat a tabella végére kerül)
+5071=Érvénytelenítés
+5072=Mérkőzés érvénytelenítve, nem számít bele a tabellába
+5073=(érvénytelenítve)

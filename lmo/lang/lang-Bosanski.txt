@@ -688,3 +688,7 @@
 5036=Sudionik Lige konferencije
 5037=Nizovi u statistici lige
 5038=Prijava nije moguća jer preglednik ne prihvata kolačiće. Dozvolite kolačiće za ovu stranicu i prijavite se ponovo.
+5070=Poništi sve utakmice ove momčadi (utakmice se ne računaju ni za momčad ni za njene protivnike, kaznene bodove i golove također otpadaju; momčad se nalazi na kraju tablice)
+5071=Poništenje
+5072=Utakmica poništena, ne računa se za tablicu
+5073=(poništeno)

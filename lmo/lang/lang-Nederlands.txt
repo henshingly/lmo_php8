@@ -688,3 +688,7 @@
 5036=Conference League-deelnemer
 5037=Reeksen in de competitiestatistieken
 5038=Inloggen is niet mogelijk omdat de browser geen cookies accepteert. Sta cookies toe voor deze site en log opnieuw in.
+5070=Alle wedstrijden van dit team annuleren (de wedstrijden tellen niet mee voor het team en ook niet voor de tegenstanders, strafpunten en doelpunten vervallen eveneens; het team staat onderaan de ranglijst)
+5071=Annulering
+5072=Wedstrijd geannuleerd, telt niet mee voor de ranglijst
+5073=(geannuleerd)

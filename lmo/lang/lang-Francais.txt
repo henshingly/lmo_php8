@@ -688,3 +688,7 @@
 5036=Participant à la Ligue Conférence
 5037=Séries dans les statistiques de la ligue
 5038=La connexion est impossible car le navigateur n'accepte pas les cookies. Veuillez autoriser les cookies pour ce site et vous reconnecter.
+5070=Annuler tous les matchs de cette équipe (les matchs ne comptent ni pour l'équipe ni pour ses adversaires, les points de pénalité et les buts sont également supprimés ; l'équipe est placée en bas du classement)
+5071=Annulation
+5072=Match annulé, ne compte pas pour le classement
+5073=(annulé)

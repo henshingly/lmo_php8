@@ -688,3 +688,7 @@
 5036=Participant la Conference League
 5037=Serii în statistica ligii
 5038=Autentificarea nu este posibilă deoarece browserul nu acceptă cookie-uri. Permite cookie-urile pentru acest site și autentifică-te din nou.
+5070=Anulează toate meciurile acestei echipe (meciurile nu se iau în calcul nici pentru echipă, nici pentru adversarii ei, punctele de penalizare și golurile se anulează de asemenea; echipa este plasată la sfârșitul clasamentului)
+5071=Anulare
+5072=Meci anulat, nu se ia în calcul în clasament
+5073=(anulat)

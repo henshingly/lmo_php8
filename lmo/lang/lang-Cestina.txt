@@ -688,3 +688,7 @@
 5036=Účastník Konferenční ligy
 5037=Série ve statistikách ligy
 5038=Přihlášení není možné, protože prohlížeč nepřijímá soubory cookie. Povolte cookie pro tuto stránku a přihlaste se znovu.
+5070=Anulovat všechna utkání tohoto mužstva (utkání se nezapočítávají ani mužstvu, ani jeho soupeřům, trestné body a branky také odpadají; mužstvo je zařazeno na konec tabulky)
+5071=Anulování
+5072=Utkání anulováno, nezapočítává se do tabulky
+5073=(anulováno)
