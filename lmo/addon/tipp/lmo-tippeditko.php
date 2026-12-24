@@ -187,7 +187,7 @@ for ($n = 0; $n < $modus[$st - 1]; $n++) {
         }
         if ($btip[$i][$n] == true) { ?>
     <td align="right">
-      <input class="lmo-formular-input" type="text" name="xtippa<?php echo $i . $n; ?>" size="4" maxlength="4" value="<?php echo $goaltippa[$i][$n]; ?>" onKeyDown="lmotorclk('a','<?php echo $i . $n; ?>', event.keyCode)">
+      <input class="lmo-formular-input" type="text" name="xtippa<?php echo $i . $n; ?>" size="4" maxlength="4" inputmode="numeric" pattern="[0-9]*" value="<?php echo $goaltippa[$i][$n]; ?>" onKeyDown="lmotorclk('a','<?php echo $i . $n; ?>', event.keyCode)">
     </td><?php
             if ($tipp_pfeiltipp == 1) { ?>
     <td align="center">
@@ -218,7 +218,7 @@ for ($n = 0; $n < $modus[$st - 1]; $n++) {
 <?php
         if ($btip[$i][$n] == true) { ?>
     <td align="right">
-      <input class="lmo-formular-input" type="text" name="xtippb<?php echo $i . $n; ?>" size="4" maxlength="4" value="<?php echo $goaltippb[$i][$n]; ?>" onKeyDown="lmotorclk('b','<?php echo $i . $n; ?>',event.keyCode)">
+      <input class="lmo-formular-input" type="text" name="xtippb<?php echo $i . $n; ?>" size="4" maxlength="4" inputmode="numeric" pattern="[0-9]*" value="<?php echo $goaltippb[$i][$n]; ?>" onKeyDown="lmotorclk('b','<?php echo $i . $n; ?>',event.keyCode)">
     </td>
 <?php
             if ($tipp_pfeiltipp == 1) { ?>

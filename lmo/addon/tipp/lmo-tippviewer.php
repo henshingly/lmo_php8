@@ -444,7 +444,7 @@ if ($tipp_viewertipp == 1 && $viewermode == 1) {
             }
             if ($btip == true) { ?>
           <td class="nobr" align="right">
-              <input class="lmo-formular-input" type="text" name="xtippa<?php echo $i; ?>" size="4" maxlength="4" value="<?php echo $tippa[$i]; ?>" onKeyDown="lmotorclk('a','<?php echo $i; ?>',event.keyCode)">
+              <input class="lmo-formular-input" type="text" name="xtippa<?php echo $i; ?>" size="4" maxlength="4" inputmode="numeric" pattern="[0-9]*" value="<?php echo $tippa[$i]; ?>" onKeyDown="lmotorclk('a','<?php echo $i; ?>',event.keyCode)">
           </td>
 <?php
                 if ($tipp_pfeiltipp == 1) { ?>
@@ -476,7 +476,7 @@ if ($tipp_viewertipp == 1 && $viewermode == 1) {
 <?php
             if ($btip == true) { ?>
           <td class="nobr" align="right">
-              <input class="lmo-formular-input" type="text" name="xtippb<?php echo $i; ?>" size="4" maxlength="4" value="<?php echo $tippb[$i]; ?>" onKeyDown="lmotorclk('b','<?php echo $i; ?>',event.keyCode)">
+              <input class="lmo-formular-input" type="text" name="xtippb<?php echo $i; ?>" size="4" maxlength="4" inputmode="numeric" pattern="[0-9]*" value="<?php echo $tippb[$i]; ?>" onKeyDown="lmotorclk('b','<?php echo $i; ?>',event.keyCode)">
           </td>
 <?php
                 if ($tipp_pfeiltipp == 1) { ?>
