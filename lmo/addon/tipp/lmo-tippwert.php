@@ -130,8 +130,11 @@ if ($endtab > 1 && $tabdat != '' && $stwertmodus != 'nur') {
     } else {
         require(PATH_TO_ADDONDIR . '/tipp/lmo-tippcalcwertteam.php');
     }
-    if ($wertung == 'team') {
+    if ($wertung == 'team' && isset($teamsanzahl)) {
         $anztipper = $teamsanzahl;
+    }
+    if (!isset($anztipper)) {
+        $anztipper = 0;
     }
     $platz1 = [''];
     $platz1 = array_pad([], $anztipper + 1, '');
