@@ -20,7 +20,9 @@
 require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tipptest.php');
 if (($action == 'tipp') && ($todo == 'delligen')) {
     if ($newpage == 1) {
-        if ($xtipperligen != '') {
+        // Ligenauswahl filtern: nur Namen ohne Pfadanteile (sonst könnten Dateien außerhalb des Tipp-Ordners angelegt oder gelöscht werden)
+        $xtipperligen = isset($_POST['xtipperligen']) ? lmo_tipp_ligenliste($_POST['xtipperligen']) : [];
+        if (!empty($xtipperligen)) {
             foreach ($xtipperligen as $key => $value) {
                 $tippfile = PATH_TO_ADDONDIR . '/tipp/' . $tipp_dirtipp . $value . '_' . $_SESSION['lmotippername'] . '.tip';
                 if (file_exists($tippfile)) {

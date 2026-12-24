@@ -76,6 +76,7 @@ if ($action == 'tipp') {
                         }
                         // Login erfolgreich
                         if ($loginOk) {
+                            session_regenerate_id(true); // Schutz vor Session-Fixation
                             $lmotippername = $_SESSION['lmotippername'];
                             $lmotipperverein = $fileinfo[5];
                             $_SESSION['lmotipperok'] = $fileinfo[2];

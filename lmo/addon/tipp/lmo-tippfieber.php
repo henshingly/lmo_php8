@@ -20,9 +20,12 @@
 if ($file != '' && $tipp_tippfieber == 1) {
     $save = isset($_POST['save']) ? 1 : 0;
     if ($save == 1) {
-        $fieber_stat1 = trim($_POST['xstat1']);
-        $fieber_stat2 = trim($_POST['xstat2']);
-        $kurvenmodus = trim($_POST['xkurvenmodus']);
+        $fieber_stat1 = isset($_POST['xstat1']) && is_string($_POST['xstat1']) ? (int)$_POST['xstat1'] : -1;
+        $fieber_stat2 = isset($_POST['xstat2']) && is_string($_POST['xstat2']) ? (int)$_POST['xstat2'] : -1;
+        $kurvenmodus = isset($_POST['xkurvenmodus']) && is_string($_POST['xkurvenmodus']) ? (int)$_POST['xkurvenmodus'] : 1;
+        if ($kurvenmodus < 1 || $kurvenmodus > 2) {
+            $kurvenmodus = 1;
+        }
     }
     if (!isset($eigpos)) {
         $eigpos = 0;
@@ -40,6 +43,13 @@ if ($file != '' && $tipp_tippfieber == 1) {
         $kurvenmodus = 1;
     }
     require(PATH_TO_ADDONDIR . '/tipp/lmo-tippcalcgraph.php');
+    // Gewählte Tipper müssen in den Daten vorkommen
+    if (!isset($tipppunkte[$fieber_stat1])) {
+        $fieber_stat1 = -1;
+    }
+    if (!isset($tipppunkte[$fieber_stat2])) {
+        $fieber_stat2 = -1;
+    }
     //echo $anztipper;
     ?>
 <form name="lmoedit" action="<?php echo $_SERVER['PHP_SELF']; ?>" method="post">
