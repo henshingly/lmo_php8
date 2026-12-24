@@ -18,8 +18,8 @@
   */
 
 require(PATH_TO_ADDONDIR . '/tipp/lmo-tipptest.php');
-$xtippername = isset($_REQUEST['xtippername']) ? $_REQUEST['xtippername'] : '';
-$xtipperpass = isset($_REQUEST['xtipperpass']) ? $_REQUEST['xtipperpass'] : '';
+$xtippername = (isset($_REQUEST['xtippername']) && is_string($_REQUEST['xtippername'])) ? $_REQUEST['xtippername'] : '';
+$xtipperpass = (isset($_REQUEST['xtipperpass']) && is_string($_REQUEST['xtipperpass'])) ? $_REQUEST['xtipperpass'] : '';
 
 if ($action == 'tipp') {
     if (!isset($_SESSION['lmotipperok'])) {

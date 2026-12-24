@@ -19,22 +19,22 @@
 
 require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tipptest.php');
 if (($action == 'tipp') && ($todo == 'daten')) {
-    $newpage = isset($_POST['newpage']) ? trim($_POST['newpage']) : 0;
-    $xtippervorname = isset($_POST['xtippervorname']) ? trim($_POST['xtippervorname']) : '';
-    $xtippernachname = isset($_POST['xtippernachname']) ? trim($_POST['xtippernachname']) : '';
-    $xtipperemail = isset($_POST['xtipperemail']) ? trim($_POST['xtipperemail']) : '';
-    $xtipperstrasse = isset($_POST['xtipperstrasse']) ? trim($_POST['xtipperstrasse']) : '';
-    $xtipperplz = isset($_POST['xtipperplz']) ? trim($_POST['xtipperplz']) : '';
-    $xtipperort = isset($_POST['xtipperort']) ? trim($_POST['xtipperort']) : '';
-    $xtippervereinradio = isset($_POST['xtippervereinradio']) ? trim($_POST['xtippervereinradio']) : 0;
-    $xtippervereinalt = isset($_POST['xtippervereinalt']) ? trim($_POST['xtippervereinalt']) : '';
-    $xtippervereinneu = isset($_POST['xtippervereinneu']) ? trim($_POST['xtippervereinneu']) : '';
-    $xtipperligen = isset($_POST['xtipperligen']) ? $_POST['xtipperligen'] : [];
+    $newpage = (isset($_POST['newpage']) && is_string($_POST['newpage'])) ? trim($_POST['newpage']) : 0;
+    $xtippervorname = isset($_POST['xtippervorname']) ? lmo_tipp_feld($_POST['xtippervorname']) : '';
+    $xtippernachname = isset($_POST['xtippernachname']) ? lmo_tipp_feld($_POST['xtippernachname']) : '';
+    $xtipperemail = isset($_POST['xtipperemail']) ? lmo_tipp_feld($_POST['xtipperemail']) : '';
+    $xtipperstrasse = isset($_POST['xtipperstrasse']) ? lmo_tipp_feld($_POST['xtipperstrasse']) : '';
+    $xtipperplz = isset($_POST['xtipperplz']) ? lmo_tipp_feld($_POST['xtipperplz']) : '';
+    $xtipperort = isset($_POST['xtipperort']) ? lmo_tipp_feld($_POST['xtipperort']) : '';
+    $xtippervereinradio = (isset($_POST['xtippervereinradio']) && is_string($_POST['xtippervereinradio'])) ? trim($_POST['xtippervereinradio']) : 0;
+    $xtippervereinalt = isset($_POST['xtippervereinalt']) ? lmo_tipp_feld($_POST['xtippervereinalt']) : '';
+    $xtippervereinneu = isset($_POST['xtippervereinneu']) ? lmo_tipp_feld($_POST['xtippervereinneu']) : '';
+    $xtipperligen = isset($_POST['xtipperligen']) ? lmo_tipp_ligenliste($_POST['xtipperligen']) : [];
     $xnews = isset($_POST['xnews']) ? '1' : '-1';
     $xremind = isset($_POST['xremind']) ? '1' : '-1';
 
     if ($tipp_freischaltcode == 1) {
-        isset($_POST['xtipperemail2']) ? $xtipperemail2 = trim($_POST['xtipperemail2']) : $xtipperemail2 = '';
+        isset($_POST['xtipperemail2']) ? $xtipperemail2 = lmo_tipp_feld($_POST['xtipperemail2']) : $xtipperemail2 = '';
     } else {
         $xtipperemail2 = $xtipperemail;
     }

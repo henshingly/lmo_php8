@@ -42,8 +42,10 @@ if (($action == 'tipp') && ($todo == 'delaccount')) {
     }
 
     if ($newpage == 1) {
-        $xtipperpass = trim($xtipperpass);
-        if ($xtipperpass != $dummb[1]) {
+        $xtipperpass = is_string($xtipperpass) ? trim($xtipperpass) : '';
+        // das Passwort ist gehasht gespeichert (aeltere Installationen noch im Klartext)
+        $lmo_pass_ok = password_get_info($dummb[1])['algo'] !== null ? password_verify($xtipperpass, $dummb[1]) : hash_equals((string)$dummb[1], $xtipperpass);
+        if (!$lmo_pass_ok) {
             $newpage = 0;
             echo getMessage($text['tipp'][42], true);
         }

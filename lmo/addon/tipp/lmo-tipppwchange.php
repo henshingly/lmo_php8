@@ -17,9 +17,9 @@
   *
   */
 
-$xtipperpass = isset($_REQUEST['xtipperpass']) ? $_REQUEST['xtipperpass'] : '';
-$xtipperpassneu = isset($_REQUEST['xtipperpassneu']) ? $_REQUEST['xtipperpassneu'] : '';
-$xtipperpassneuw = isset($_REQUEST['xtipperpassneuw']) ? $_REQUEST['xtipperpassneuw'] : '';
+$xtipperpass = (isset($_REQUEST['xtipperpass']) && is_string($_REQUEST['xtipperpass'])) ? $_REQUEST['xtipperpass'] : '';
+$xtipperpassneu = (isset($_REQUEST['xtipperpassneu']) && is_string($_REQUEST['xtipperpassneu'])) ? $_REQUEST['xtipperpassneu'] : '';
+$xtipperpassneuw = (isset($_REQUEST['xtipperpassneuw']) && is_string($_REQUEST['xtipperpassneuw'])) ? $_REQUEST['xtipperpassneuw'] : '';
 $newpage = isset($_REQUEST['newpage']) ? 1 : 0;
 
 require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tipptest.php');
