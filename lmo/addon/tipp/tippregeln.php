@@ -19,7 +19,11 @@
   */
 
 require_once(__DIR__ . '/../../init.php');
-$_SESSION['lmouserlang'] = isset($_GET['lmouserlang']) ? $_GET['lmouserlang'] : (isset($_SESSION['lmouserlang']) ? $_SESSION['lmouserlang'] : 'Deutsch');
+if (isset($_GET['lmouserlang']) && is_string($_GET['lmouserlang'])) {
+    $_SESSION['lmouserlang'] = $_GET['lmouserlang'];
+} elseif (!isset($_SESSION['lmouserlang']) || !is_string($_SESSION['lmouserlang'])) {
+    $_SESSION['lmouserlang'] = 'Deutsch';
+}
 
 $lang = [
   'Deutsch' => [

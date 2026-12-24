@@ -24,6 +24,10 @@ if ($file != '') {
     $me = ['0', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     $mb = date('mY', strtotime('now'));
     $cal = isset($_GET['cal']) ? $_GET['cal'] : null;
+    // Nur Monat und Jahr (MMJJJJ) oder nur das Jahr (JJJJ) zulassen, alles andere wie "nicht angegeben" behandeln
+    if ($cal !== null && !(is_string($cal) && preg_match('~^((0[1-9]|1[0-2])[0-9]{4}|[0-9]{4})$~', $cal) === 1)) {
+        $cal = null;
+    }
 
     //Anzeigezeitraum festlegen
     if (isset($cal)) {  //Zeitraum vorgegeben

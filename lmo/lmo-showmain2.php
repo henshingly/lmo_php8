@@ -250,6 +250,10 @@ if ($file != '') {
     $druck = 0;
 
     if ($action != 'tipp') {
+        // Öffentliche Ansichten brauchen einen gültigen Spieltag (1 bis Anzahl). 0 und negative Werte sind nur für Admin und Tippspiel vorgesehen.
+        if (isset($st) && (int)$st < 1) {
+            $st = 1;
+        }
         if ($lmtype == 0) {
             // Normale Liga
             switch ($action) {

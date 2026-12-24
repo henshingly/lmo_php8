@@ -134,10 +134,10 @@ if (!function_exists('lmo_clean_subdir')) {
 }
 
 //Language
-if (isset($_GET['lmouserlang'])) {
+if (isset($_GET['lmouserlang']) && is_string($_GET['lmouserlang'])) {
     $_SESSION['lmouserlang'] = $_GET['lmouserlang'];
 }
-if (isset($_POST['lmouserlang'])) {
+if (isset($_POST['lmouserlang']) && is_string($_POST['lmouserlang'])) {
     $_SESSION['lmouserlang'] = $_POST['lmouserlang'];
 }
 if (isset($_SESSION['lmouserlang'])) {
@@ -170,7 +170,7 @@ if (!function_exists('ini_get') || !ini_get('register_globals')) {
 
 // Diese Parameter sind immer Text. Als Array übergeben (z.B. ?file[]=1) würden sie PHP-Warnungen oder Abstürze auslösen,
 // deshalb Arrays durch einen leeren Text ersetzen (Variablen und $_GET/$_POST/$_REQUEST).
-foreach (['file', 'subdir', 'newpage', 'action', 'todo'] as $lmo_textparam) {
+foreach (['file', 'subdir', 'newpage', 'action', 'todo', 'tabtype', 'cal', 'stat1', 'stat2', 'endtab', 'selteam', 'croteam', 'lmouserlang'] as $lmo_textparam) {
     foreach ([&$_GET, &$_POST, &$_REQUEST] as &$lmo_quelle) {
         if (isset($lmo_quelle[$lmo_textparam]) && is_array($lmo_quelle[$lmo_textparam])) {
             $lmo_quelle[$lmo_textparam] = '';
