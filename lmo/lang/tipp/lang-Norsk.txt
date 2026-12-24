@@ -390,3 +390,8 @@
 392=Delete log
 393=Really delete the whole log?
 394=Log deleted.
+395=Hvis det finnes en konto for det du skrev inn, er det sendt en e-post med en lenke for å tilbakestille passordet til den lagrede adressen. Lenken er gyldig i én time.
+396=Tilbakestill passord
+397=Lenken er ugyldig eller utløpt. Be om en ny.
+398=Passordet er endret. Du kan nå logge inn.
+399=Det er bedt om tilbakestilling av passordet for kontoen din. Bruk lenken under for å velge et nytt passord. Lenken er gyldig i én time og kan bare brukes én gang. Hvis du ikke ba om dette, kan du se bort fra denne e-posten; det nåværende passordet ditt forblir gyldig.

@@ -390,3 +390,8 @@
 392=Logboek wissen
 393=Het hele logboek echt wissen?
 394=Logboek gewist.
+395=Als er een account bestaat voor je invoer, is er een e-mail met een link om het wachtwoord opnieuw in te stellen naar het opgeslagen adres gestuurd. De link is een uur geldig.
+396=Wachtwoord opnieuw instellen
+397=De link is ongeldig of verlopen. Vraag hem opnieuw aan.
+398=Het wachtwoord is gewijzigd. Je kunt nu inloggen.
+399=Er is gevraagd om het wachtwoord van je account opnieuw in te stellen. Via de volgende link kun je een nieuw wachtwoord instellen. De link is een uur geldig en kan maar één keer worden gebruikt. Heb je dit niet aangevraagd, negeer dan deze e-mail; je huidige wachtwoord blijft geldig.

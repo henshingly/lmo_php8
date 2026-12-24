@@ -390,3 +390,8 @@
 392=Borrar registro
 393=¿Borrar realmente todo el registro?
 394=Registro borrado.
+395=Si existe una cuenta para tu entrada, se ha enviado un correo con un enlace para restablecer la contraseña a la dirección guardada. El enlace es válido durante una hora.
+396=Restablecer contraseña
+397=El enlace no es válido o ha caducado. Por favor, solicítalo de nuevo.
+398=La contraseña se ha cambiado. Ya puedes iniciar sesión.
+399=Se ha solicitado restablecer la contraseña de tu cuenta. Con el siguiente enlace puedes establecer una contraseña nueva. El enlace es válido durante una hora y solo se puede usar una vez. Si no lo has solicitado tú, ignora este correo; tu contraseña actual seguirá siendo válida.

@@ -390,3 +390,8 @@
 392=Delete log
 393=Really delete the whole log?
 394=Log deleted.
+395=Če za vaš vnos obstaja račun, je bilo na shranjeni naslov poslano e-sporočilo s povezavo za ponastavitev gesla. Povezava velja eno uro.
+396=Ponastavitev gesla
+397=Povezava ni veljavna ali je potekla. Zahtevajte jo znova.
+398=Geslo je spremenjeno. Zdaj se lahko prijavite.
+399=Za vaš račun je bila zahtevana ponastavitev gesla. S spodnjo povezavo lahko nastavite novo geslo. Povezava velja eno uro in jo je mogoče uporabiti samo enkrat. Če tega niste zahtevali vi, prezrite to e-sporočilo; vaše trenutno geslo ostane veljavno.

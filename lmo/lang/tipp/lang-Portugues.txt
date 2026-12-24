@@ -390,3 +390,8 @@
 392=Delete log
 393=Really delete the whole log?
 394=Log deleted.
+395=Se existir uma conta para o que introduziste, foi enviado um e-mail com uma ligação para repor a palavra-passe para o endereço guardado. A ligação é válida durante uma hora.
+396=Repor palavra-passe
+397=A ligação é inválida ou expirou. Pede-a novamente.
+398=A palavra-passe foi alterada. Já podes iniciar sessão.
+399=Foi pedida a reposição da palavra-passe da tua conta. Usa a ligação seguinte para definir uma nova palavra-passe. A ligação é válida durante uma hora e só pode ser usada uma vez. Se não fizeste este pedido, ignora este e-mail; a tua palavra-passe atual continua válida.

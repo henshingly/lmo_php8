@@ -18,69 +18,13 @@
   */
 
 require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tipptest.php');
-require_once(PATH_TO_LMO . '/lmo-smtp.php');
+require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tippreset.php');
 
-if (isset($xtippername2)) {
-    $pswfile = PATH_TO_ADDONDIR . '/tipp/' . $tipp_tippauthtxt;
-    $lines = file($pswfile);
-    // Die PHP-Schutzzeile am Dateianfang ist kein Tipper-Datensatz
-    $lines = array_values(array_filter($lines, function ($line) {return !str_starts_with(trim($line), '<?php');}));
-    $userFound = false;
-
-    foreach ($lines as $key => $line) {
-        $data = explode('|', $line);
-
-        // Prüfe Benutzername (Index 0) oder E-Mail (Index 4)
-        if ($xtippername2 == $data[0] || (isset($data[4]) && $xtippername2 == $data[4] && str_contains($data[4], '@'))) {
-
-            // 1. Neues temporäres Passwort generieren (8 Zeichen)
-            $newPassword = bin2hex(random_bytes(4));
-
-            // 2. Besten verfügbaren Algorithmus wählen
-            $bestAlgo = defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_BCRYPT;
-            $newHash = password_hash($newPassword, $bestAlgo);
-
-            // 3. Den alten Wert (Index 1) mit dem neuen Hash überschreiben
-            $data[1] = $newHash;
-            $lines[$key] = implode('|', $data);
-
-            $userFound = true;
-            $recipientEmail = trim($data[4]);
-            $tipperName = $data[0];
-            break;
-        }
-    }
-
-    if ($userFound) {
-        // 4. Datei mit dem neuen Hash zurückschreiben
-        file_put_contents($pswfile, implode('', $lines), LOCK_EX);
-
-        // 5. E-Mail versenden
-        try {
-            $mail = lmo_mail_create($text['tipp'][92]);
-            $mail->Subject = $text['tipp'][79] . ' (' . $_SERVER['HTTP_HOST'] . ')';
-            $mail->addAddress($recipientEmail);
-
-            $loginUrl = $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] . '?action=tipp';
-
-            $emailbody = $text['tipp'][297] . ' ' . $tipperName . ",\n\n" .
-                         $text['tipp'][77] . "\n\n" .
-                         $text['tipp'][23] . ': ' . $tipperName . "\n" .
-                         $text[308] . ': ' . $newPassword . "\n\n" .
-                         $text['tipp'][255] . ': ' . $loginUrl;
-
-            $mail->Body = $emailbody;
-            if (!lmo_mail_send($mail)) {
-                throw new Exception($mail->ErrorInfo);
-            }
-            echo getMessage($text['tipp'][78]); // Erfolgsmeldung
-            $_SESSION['lmotipperok'] = 0;
-        } catch (Exception $e) {
-            echo $text['tipp'][80] . " Details: {$mail->ErrorInfo}<br>";
-        }
-    } else {
-        $_SESSION['lmotipperok'] = -3; // Benutzer nicht gefunden
-    }
-} else {
-    $_SESSION['lmotipperok'] = 0;
+// Passwort vergessen: ein Link zum Festlegen eines neuen Passworts wird an die hinterlegte E-Mail-Adresse geschickt (siehe lmo-tippreset.php).
+// Das bisherige Passwort bleibt gueltig, bis ueber den Link ein neues gesetzt wurde. Die Antwort ist immer dieselbe.
+$lmo_reset_eingabe = (isset($_REQUEST['xtippername2']) && is_string($_REQUEST['xtippername2'])) ? $_REQUEST['xtippername2'] : '';
+if ($lmo_reset_eingabe != '') {
+    lmo_tipp_reset_anfordern($lmo_reset_eingabe);
+    echo getMessage($text['tipp'][395]);
 }
+$_SESSION['lmotipperok'] = 0;

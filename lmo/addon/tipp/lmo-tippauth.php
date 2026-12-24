@@ -261,7 +261,7 @@ if ($action == 'tipp') {
                 } ?>
           <tr>
             <td align="right"><acronym title="<?php echo $text[307]; ?>"><?php echo '&nbsp;' . $text['tipp'][23] . '&nbsp;' . $text['tipp'][218] . '&nbsp;' . $text['tipp'][219]; ?></acronym></td>
-            <td align="left"><input class="lmo-formular-input" type="text" name="xtippername2" size="16" maxlength="32" value="<?php echo(isset($xtippername2) ? $xtippername2 : ''); ?>"></td>
+            <td align="left"><input class="lmo-formular-input" type="text" name="xtippername2" size="16" maxlength="32" value="<?php echo(isset($xtippername2) && is_string($xtippername2) ? $xtippername2 : ''); ?>"></td>
           </tr>
           <tr>
             <td align="right"><?php echo $text['tipp'][75]; ?></td>

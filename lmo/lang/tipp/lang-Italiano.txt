@@ -390,3 +390,8 @@
 392=Delete log
 393=Really delete the whole log?
 394=Log deleted.
+395=Se esiste un account corrispondente a quanto inserito, è stata inviata un'e-mail con un link per reimpostare la password all'indirizzo memorizzato. Il link è valido per un'ora.
+396=Reimposta password
+397=Il link non è valido o è scaduto. Richiedilo di nuovo.
+398=La password è stata modificata. Ora puoi accedere.
+399=È stata richiesta la reimpostazione della password per il tuo account. Usa il link seguente per impostare una nuova password. Il link è valido per un'ora e può essere usato una sola volta. Se non l'hai richiesta tu, ignora questa e-mail: la tua password attuale resta valida.

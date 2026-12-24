@@ -390,3 +390,8 @@
 392=Delete log
 393=Really delete the whole log?
 394=Log deleted.
+395=Dacă există un cont pentru datele introduse, a fost trimis un e-mail cu un link de resetare a parolei la adresa salvată. Linkul este valabil o oră.
+396=Resetare parolă
+397=Linkul este invalid sau a expirat. Te rugăm să îl soliciți din nou.
+398=Parola a fost schimbată. Te poți autentifica acum.
+399=A fost solicitată resetarea parolei pentru contul tău. Folosește linkul de mai jos pentru a seta o parolă nouă. Linkul este valabil o oră și poate fi folosit o singură dată. Dacă nu ai solicitat tu acest lucru, ignoră acest e-mail; parola ta actuală rămâne valabilă.

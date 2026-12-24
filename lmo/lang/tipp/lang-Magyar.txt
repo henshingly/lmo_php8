@@ -390,3 +390,8 @@
 392=Delete log
 393=Really delete the whole log?
 394=Log deleted.
+395=Ha létezik fiók a megadott adatokhoz, e-mailt küldtünk a mentett címre a jelszó visszaállítására szolgáló hivatkozással. A hivatkozás egy óráig érvényes.
+396=Jelszó visszaállítása
+397=A hivatkozás érvénytelen vagy lejárt. Kérjen újat.
+398=A jelszó megváltozott. Most már bejelentkezhet.
+399=Jelszó-visszaállítást kértek a fiókjához. Az alábbi hivatkozással adhat meg új jelszót. A hivatkozás egy óráig érvényes, és csak egyszer használható. Ha nem Ön kérte, hagyja figyelmen kívül ezt az e-mailt; a jelenlegi jelszava érvényes marad.

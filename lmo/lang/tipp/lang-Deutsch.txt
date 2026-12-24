@@ -391,3 +391,8 @@
 392=Protokoll löschen
 393=Das gesamte Protokoll wirklich löschen?
 394=Protokoll gelöscht.
+395=Falls ein Konto zu Deiner Eingabe existiert, wurde eine E-Mail mit einem Link zum Zurücksetzen des Passworts an die hinterlegte Adresse gesendet. Der Link ist eine Stunde gültig.
+396=Passwort zurücksetzen
+397=Der Link ist ungültig oder abgelaufen. Bitte fordere ihn erneut an.
+398=Das Passwort wurde geändert. Du kannst Dich jetzt anmelden.
+399=Für Dein Konto wurde das Zurücksetzen des Passworts angefordert. Über den folgenden Link kannst Du ein neues Passwort festlegen. Der Link ist eine Stunde gültig und kann nur einmal verwendet werden. Wenn Du das nicht angefordert hast, ignoriere diese E-Mail, Dein bisheriges Passwort bleibt dann gültig.

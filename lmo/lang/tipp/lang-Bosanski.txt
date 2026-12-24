@@ -390,3 +390,8 @@
 392=Delete log
 393=Really delete the whole log?
 394=Log deleted.
+395=Ako za vaš unos postoji račun, na pohranjenu adresu poslan je e-mail s linkom za ponovno postavljanje lozinke. Link vrijedi jedan sat.
+396=Ponovno postavljanje lozinke
+397=Link nije važeći ili je istekao. Zatražite ga ponovo.
+398=Lozinka je promijenjena. Sada se možete prijaviti.
+399=Zatraženo je ponovno postavljanje lozinke za vaš račun. Pomoću sljedećeg linka možete postaviti novu lozinku. Link vrijedi jedan sat i može se koristiti samo jednom. Ako to niste zatražili vi, zanemarite ovaj e-mail; vaša trenutna lozinka ostaje važeća.

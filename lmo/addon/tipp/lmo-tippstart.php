@@ -58,6 +58,9 @@ if ($todo == 'newtipper') {
 if ($todo == 'getpass') {
     $_SESSION['lmotipperok'] = -5;
 }
+if ($todo == 'resetpass') {
+    $_SESSION['lmotipperok'] = -6;
+}
 // Admin-Nachtrag: Der Voll-Admin traegt Tipps fuer einen Tipper ein (Zeitsperre aufgehoben).
 // Dazu wird fuer genau diese Anfrage die Tipper-Anmeldung simuliert und danach wieder zurueckgesetzt.
 $tipp_adminq = '';
@@ -99,4 +102,7 @@ if ($_SESSION['lmotipperok'] > 0) {
 }
 if ($_SESSION['lmotipperok'] == -4) {
     require(PATH_TO_ADDONDIR . '/tipp/lmo-tippernew.php');
+}
+if ($_SESSION['lmotipperok'] == -6) {
+    require(PATH_TO_ADDONDIR . '/tipp/lmo-tippresetpass.php');
 }

@@ -390,3 +390,8 @@
 392=Delete log
 393=Really delete the whole log?
 394=Log deleted.
+395=Pokud pro vaše zadání existuje účet, byl na uloženou adresu odeslán e-mail s odkazem pro obnovení hesla. Odkaz je platný jednu hodinu.
+396=Obnovit heslo
+397=Odkaz je neplatný nebo vypršel. Vyžádejte si ho prosím znovu.
+398=Heslo bylo změněno. Nyní se můžete přihlásit.
+399=Pro váš účet bylo požadováno obnovení hesla. Pomocí následujícího odkazu můžete nastavit nové heslo. Odkaz je platný jednu hodinu a lze jej použít pouze jednou. Pokud jste to nepožadovali vy, tento e-mail ignorujte; vaše stávající heslo zůstává v platnosti.
