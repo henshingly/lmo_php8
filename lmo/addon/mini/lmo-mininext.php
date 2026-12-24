@@ -115,13 +115,8 @@ if (is_readable($mini_cache_counter_filename)) {
     $mini_cache_counter = intval(trim((string)file_get_contents($mini_cache_counter_filename)));
 }
 
-if (!file_exists($mini_cache_filename) ||
-    @filemtime(PATH_TO_LMO . '/' . $dirliga . $file) > filemtime($mini_cache_filename) ||
-    $mini_cache_counter == 0 ||
-    $mini_cache_counter > $mini_cache_refresh) {  // not cached or cache limit reached->generate new view
-
-    //If IFRAME - complete HTML document
-    if (basename($_SERVER['PHP_SELF']) == 'lmo-mininext.php') {?>
+// If IFRAME - complete HTML document
+if (basename($_SERVER['PHP_SELF']) == 'lmo-mininext.php') {?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -129,11 +124,17 @@ if (!file_exists($mini_cache_filename) ||
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LMO Nextgame</title>
   <style type="text/css">
-    html,body {margin:0;padding:0;background:transparent;}
+html,body {margin:0;padding:0;background:transparent;}
   </style>
 </head>
 <body><?php
-    }
+}
+
+if (!file_exists($mini_cache_filename) ||
+    @filemtime(PATH_TO_LMO . '/' . $dirliga . $file) > filemtime($mini_cache_filename) ||
+    $mini_cache_counter == 0 ||
+    $mini_cache_counter > $mini_cache_refresh) {  // not cached or cache limit reached->generate new view
+
 
     $template = new HTML_Template_IT($template_folder);  // folder
     $template->loadTemplatefile($mini_template);
@@ -382,11 +383,6 @@ if (!file_exists($mini_cache_filename) ||
     } else {
         echo getMessage($text['mini'][5], true);
     } // if file
-    // If IFRAME - complete HTML document
-    if (basename($_SERVER['PHP_SELF']) == 'lmo-mininext.php') {?>
-</body>
-</html><?php
-    }
 } else {  //get cache
     if ($mini_cache_file = fopen($mini_cache_filename, 'rb')) {
         fpassthru($mini_cache_file);
@@ -398,4 +394,10 @@ if (!file_exists($mini_cache_filename) ||
         fwrite($mini_cache_counter_file, ++$mini_cache_counter);
         fclose($mini_cache_counter_file);
     }
+}
+
+// If IFRAME - close the complete HTML document (also for cached output)
+if (basename($_SERVER['PHP_SELF']) == 'lmo-mininext.php') {?>
+</body>
+</html><?php
 }
