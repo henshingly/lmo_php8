@@ -18,15 +18,41 @@
  *
 */
 
+// Die vom aufrufenden Script gesetzten Parameter merken, bevor init.php die URL-Parameter in Variablen umwandelt.
+// Sonst könnte jeder Besucher sie per URL (z.B. ?tickerbreite=…) überschreiben.
+$ticker_aufrufer = [];
+foreach (['tickerart', 'tickerligen', 'tickertitel', 'tickernotizen', 'tickerbreite', 'tickergeschwindigkeit'] as $ticker_param) {
+    if (isset($$ticker_param)) {
+        $ticker_aufrufer[$ticker_param] = $$ticker_param;
+    }
+}
+
 require_once(__DIR__ . '/../../init.php');
 
+foreach (['tickerart', 'tickerligen', 'tickertitel', 'tickernotizen', 'tickerbreite', 'tickergeschwindigkeit'] as $ticker_param) {
+    if (array_key_exists($ticker_param, $ticker_aufrufer)) {
+        $$ticker_param = $ticker_aufrufer[$ticker_param];
+    } else {
+        unset($$ticker_param);
+    }
+}
+unset($ticker_param, $ticker_aufrufer);
+
 // Durch gesetzte $tickerart bestimmter Parameter (für include/require)
-$ticker_tickerart = isset($tickerart) ? $tickerart : $ticker_tickerart;
-$ticker_ligen = isset($tickerligen) ? $tickerligen : $ticker_standard_ligen;
-$ticker_tickertitel = isset($tickertitel) ? $tickertitel : $ticker_tickertitel;
-$ticker_notizanzeigen = isset($tickernotizen) ? $tickernotizen : $ticker_notizanzeigen;
-$ticker_breite = isset($tickerbreite) ? $tickerbreite : $ticker_breite;
-$ticker_geschwindigkeit = isset($tickergeschwindigkeit) ? $tickergeschwindigkeit : $ticker_geschwindigkeit;
+$ticker_tickerart = isset($tickerart) ? $tickerart : (isset($ticker_tickerart) ? $ticker_tickerart : 1);
+$ticker_ligen = isset($tickerligen) ? $tickerligen : (isset($ticker_standard_ligen) ? $ticker_standard_ligen : '');
+$ticker_tickertitel = isset($tickertitel) ? $tickertitel : (isset($ticker_tickertitel) ? $ticker_tickertitel : 1);
+$ticker_notizanzeigen = isset($tickernotizen) ? $tickernotizen : (isset($ticker_notizanzeigen) ? $ticker_notizanzeigen : 1);
+$ticker_breite = isset($tickerbreite) ? $tickerbreite : (isset($ticker_breite) ? $ticker_breite : 40);
+$ticker_geschwindigkeit = isset($tickergeschwindigkeit) ? $tickergeschwindigkeit : (isset($ticker_geschwindigkeit) ? $ticker_geschwindigkeit : 5000);
+
+// Werte prüfen: Zahlen als Ganzzahlen in sinnvollen Grenzen, Ligen nur als relative Dateinamen im Ligenordner
+$ticker_tickerart = is_scalar($ticker_tickerart) && in_array((int)$ticker_tickerart, [0, 1, 2], true) ? (int)$ticker_tickerart : 1;
+$ticker_tickertitel = is_scalar($ticker_tickertitel) && (int)$ticker_tickertitel === 0 ? 0 : 1;
+$ticker_notizanzeigen = is_scalar($ticker_notizanzeigen) && (int)$ticker_notizanzeigen === 0 ? 0 : 1;
+$ticker_breite = is_scalar($ticker_breite) ? max(5, min(200, (int)$ticker_breite)) : 40;
+$ticker_geschwindigkeit = is_scalar($ticker_geschwindigkeit) ? max(500, min(120000, (int)$ticker_geschwindigkeit)) : 5000;
+$ticker_ligen = is_string($ticker_ligen) ? $ticker_ligen : '';
 
 $trenner = ' +++ ';
 $array = [];
@@ -45,11 +71,21 @@ if (!isset($file)) {
     $file = '';
 }
 $file2 = $file;
-$ticker_array = explode(',', $ticker_ligen);
+$ticker_array = [];
+foreach (explode(',', $ticker_ligen) as $ticker_datei) {
+    $ticker_datei = trim($ticker_datei);
+    // nur Ligadateien (.l98), keine Pfadtricks und keine Steuerzeichen
+    if ($ticker_datei !== '' && strlen($ticker_datei) <= 100 && preg_match('~[\\\\\x00-\x1F]|\.\.~', $ticker_datei) !== 1 && strtolower(substr($ticker_datei, -4)) === '.l98') {
+        $ticker_array[] = $ticker_datei;
+    }
+}
 
 foreach ($ticker_array as $file) {
+    // Jede Liga beginnt mit leeren Werten, sonst erscheinen Spiele der vorherigen Liga erneut
+    $hilf = $hilf1 = '';
+    unset($lmtype);
     require(PATH_TO_LMO . '/lmo-openfile.php');
-    if (isset($lmtype)) {
+    if (isset($lmtype) && isset($stx)) {
         if ($ticker_tickerart == 2) {
             if (isset($nlines)) {
                 for ($i = 0; $i < count($nlines); $i++) {
@@ -58,7 +94,6 @@ foreach ($ticker_array as $file) {
                     }
                 }
             }
-            $ticker_text .= $hilf;
         } else {
             if ($lmtype == 0) {
                 for ($i = 0; $i < $anzsp; $i++) {
@@ -77,7 +112,7 @@ foreach ($ticker_array as $file) {
                             if ($msieg[$stx - 1][$i] == 2) {
                                 $dummy2 = $text['ticker'][2] . ':' . addslashes($teams[$teamb[$stx - 1][$i]] . ' ' . $text[211]);
                             } else {
-                                $dumm2y = '';
+                                $dummy2 = '';
                             }
                             if ($msieg[$stx - 1][$i] == 3) {
                                 $dummy3 = $text['ticker'][2] . ':' . addslashes($text['ticker'][3]);
@@ -85,7 +120,7 @@ foreach ($ticker_array as $file) {
                                 $dummy3 = '';
                             }
                             if ($mnote[$stx - 1][$i] != '' && $ticker_notizanzeigen == 1) {
-                                $dummy4 = ' Notiz' . ': ' . $mnote[$stx - 1][$i];
+                                $dummy4 = ' ' . $text[22] . ': ' . $mnote[$stx - 1][$i];
                             } else {
                                 $dummy4 = '';
                             }
@@ -118,13 +153,16 @@ foreach ($ticker_array as $file) {
         }
         $ticker_text .= " $trenner $titel ($stx{$text['ticker'][1]}): $hilf $hilf1";
     } else {
-        $ticker_text = $text[224] . $trenner;
+        $ticker_text .= $text[224] . $trenner;
     }
 } //foreach
+if ($ticker_text === '') {
+    $ticker_text = $text[224] . $trenner;
+}
 $ticker_formnumber = 't' . substr(md5(microtime()), 3, 4);
 $file = $file2;
 ?>
 
-            <div data-duration="<?php echo $ticker_geschwindigkeit;?>" class="marquee" style="width: <?php echo $ticker_breite;?>em; max-width: 100%; box-sizing: border-box; overflow: hidden; background-color: var(--bs-secondary-bg-subtle);"><?php echo $ticker_text;?></div>
+            <div data-duration="<?php echo $ticker_geschwindigkeit;?>" class="marquee" role="marquee" aria-live="off" style="width: <?php echo $ticker_breite;?>em; max-width: 100%; box-sizing: border-box; overflow: hidden; padding: 0.3em 0.6em; border-radius: 4px; color: inherit; background-color: var(--bs-secondary-bg-subtle, rgba(128, 128, 128, 0.15));"><?php echo $ticker_text;?></div>
           </div>
         
