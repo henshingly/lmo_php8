@@ -33,6 +33,12 @@ if (!isset($cfgarray['mini']['classFavorit'])) {
     $cfgarray['mini']['classFavorit'] = '';
 }
 $LastClass = '';
+// Array-Parameter (z.B. ?file[]=x) verwerfen
+foreach (['mini_template', 'mini_liga', 'mini_ueber', 'mini_unter', 'mini_platz'] as $mini_getkey) {
+    if (isset($_GET[$mini_getkey]) && !is_string($_GET[$mini_getkey])) {
+        unset($_GET[$mini_getkey]);
+    }
+}
 
 /*
 4-level fallback for these variables
@@ -73,6 +79,19 @@ $m_platz = !empty($_GET['mini_platz'])
     : (isset($mini_platz) ? $mini_platz : (!empty($cfgarray['mini']['standardTabellenPlatz'])
         ? $cfgarray['mini']['standardTabellenPlatz']
         : null));
+if (!is_string($m_template) || $m_template == '') {
+    $m_template = $cfgarray['mini']['standardTemplate'];
+}
+if (!is_string($m_liga)) {
+    $m_liga = '';
+}
+// Parameter absichern: Zahlen begrenzen, Liga-Datei nur als .l98 ohne Pfadsprung
+$m_ueber = min(1000, max(0, (int)$m_ueber));
+$m_unter = min(1000, max(0, (int)$m_unter));
+$m_platz = ($m_platz === null || $m_platz === '') ? null : min(1000, (int)$m_platz);
+if ($m_liga != '' && (str_contains($m_liga, '..') || str_contains($m_liga, '\\') || str_contains($m_liga, "\0") || str_starts_with($m_liga, '/') || !preg_match('/\.l98$/i', $m_liga))) {
+    $m_liga = '';
+}
 
 //If IFRAME - complete HTML document
 if (basename($_SERVER['PHP_SELF']) == 'lmo-minitab.php') {?>
@@ -265,7 +284,7 @@ if (empty($CacheOutput)) {
         }
         $template->show();
     } else {
-        echo getMessage($text['mini'][5] . ' ' . $mini_liga, true);
+        echo getMessage($text['mini'][5] . ' ' . htmlspecialchars($m_liga), true);
     }
 }
 //Falls IFRAME - komplettes HTML-Dokument

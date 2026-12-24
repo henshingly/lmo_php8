@@ -21,6 +21,12 @@ require_once(__DIR__ . '/../../init.php');
 require_once(PATH_TO_ADDONDIR . '/classlib/ini.php');
 
 $template_folder = PATH_TO_TEMPLATEDIR . '/mini/';
+// Array-Parameter (z.B. ?file[]=x) verwerfen
+foreach (['mini_template', 'file', 'folder', 'a', 'b'] as $mini_getkey) {
+    if (isset($_GET[$mini_getkey]) && !is_string($_GET[$mini_getkey])) {
+        unset($_GET[$mini_getkey]);
+    }
+}
 
 $mini_standardTemplate = isset($cfgarray['mini']['standardTemplate']) ? $cfgarray['mini']['standardTemplate'] : 'mininext.tpl.php';  // Templatefile
 //for security reasons .. will be deleted - so only templates within the template path are possible
@@ -67,6 +73,9 @@ $mini_barWidth = isset($_GET['mini_barWidth']) && is_numeric($_GET['mini_barWidt
 $file = isset($_GET['file']) ? $_GET['file'] : (isset($file) ? $file : null);
 $archivFolder = isset($_GET['folder']) ? $_GET['folder'] : (isset($folder) ? $folder : basename($ArchivDir));  // Default
 
+if (!is_string($archivFolder)) {
+    $archivFolder = basename($ArchivDir);
+}
 if (substr($archivFolder, -1) != '/') {
     $archivFolder .= '/';
 }
@@ -77,6 +86,19 @@ if (str_contains($archivFolder, '../')) {
 
 $a = isset($_GET['a']) ? $_GET['a'] : (isset($a) ? $a : null);  // No. of Team 'a' (if not specified, favTeam is used)
 $b = isset($_GET['b']) ? $_GET['b'] : (isset($b) ? $b : null);  // No. of Team 'b' (if not specified, next opponent of Team 'a' is used)
+
+if (!is_string($mini_template) || $mini_template == '') {
+    $mini_template = $mini_standardTemplate;
+}
+if ($file !== null && !is_string($file)) {
+    $file = null;
+}
+// Parameter absichern: Teamnummern nur als Zahl, Liga-Datei nur als .l98 ohne Pfadsprung
+$a = (is_numeric($a) && $a >= 0) ? (int)$a : null;
+$b = (is_numeric($b) && $b >= 0) ? (int)$b : null;
+if ($file !== null && (str_contains($file, '..') || str_contains($file, '\\') || str_contains($file, "\0") || str_starts_with($file, '/') || !preg_match('/\.l98$/i', $file))) {
+    $file = null;
+}
 
 $mini_cache_refresh = isset($mini_cache_refresh) ? $mini_cache_refresh : 0;
 
