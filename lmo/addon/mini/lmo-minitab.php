@@ -110,11 +110,13 @@ if (basename($_SERVER['PHP_SELF']) == 'lmo-minitab.php') {?>
 }
 
 $CacheOutput = '';
-$TableCacheFile = PATH_TO_LMO . '/' . $diroutput . basename($m_liga) . '-' . $m_template . '.cache';
+// Der Cache gilt je Liga, Template und Anzeige-Parametern (sonst bekaeme jede Variante dieselbe Datei)
+$TableCacheKey = $m_template . '|' . $m_ueber . '|' . $m_unter . '|' . ($m_platz === null ? '' : $m_platz);
+$TableCacheFile = PATH_TO_LMO . '/' . $diroutput . basename($m_liga) . '-' . basename($m_template) . '-' . md5($TableCacheKey) . '.cache';
 // If Cache File is present and up to date, print this out.
-if (is_readable($TableCacheFile) && $cfgarray['mini']['CacheTable'] == 1) {
+if (!empty($cfgarray['mini']['CacheTable']) && $cfgarray['mini']['CacheTable'] == 1 && is_readable($TableCacheFile) && is_file(PATH_TO_LMO . '/' . $dirliga . $m_liga)) {
     $CacheFile = file($TableCacheFile);
-    if (trim(array_shift($CacheFile)) == (filemtime(PATH_TO_LMO . '/' . $dirliga . $m_liga) . '-' . $m_template . '|$m_ueber|$m_unter|$m_platz')) {
+    if (trim(array_shift($CacheFile)) == (filemtime(PATH_TO_LMO . '/' . $dirliga . $m_liga) . '-' . $TableCacheKey)) {
         // echo 'Cache Output: <br>';
         $CacheOutput = print implode('', $CacheFile);
     }
@@ -275,8 +277,8 @@ if (empty($CacheOutput)) {
         $template->setVariable('Link', URL_TO_LMO . '/?action=table&amp;file=' . $m_liga);
         $template->setVariable('Tabelle', $text[16]);
         // write cache File
-        if (is_writable(dirname($TableCacheFile)) && $cfgarray['mini']['CacheTable'] == 1) {
-            $CacheOutput = filemtime(PATH_TO_LMO . '/' . $dirliga . $m_liga) . '-' . $m_template . '|$m_ueber|$m_unter|$m_platz\n' . $template->get();
+        if (is_writable(dirname($TableCacheFile)) && !empty($cfgarray['mini']['CacheTable']) && $cfgarray['mini']['CacheTable'] == 1) {
+            $CacheOutput = filemtime(PATH_TO_LMO . '/' . $dirliga . $m_liga) . '-' . $TableCacheKey . "\n" . $template->get();
             if ($fileHandle = @fopen($TableCacheFile, 'wb')) {
                 fwrite($fileHandle, $CacheOutput);
                 fclose($fileHandle);

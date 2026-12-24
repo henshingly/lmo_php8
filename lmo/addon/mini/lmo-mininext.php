@@ -100,7 +100,8 @@ if ($file !== null && (str_contains($file, '..') || str_contains($file, '\\') ||
     $file = null;
 }
 
-$mini_cache_refresh = isset($mini_cache_refresh) ? $mini_cache_refresh : 0;
+// Anzahl der Aufrufe, die aus dem Cache bedient werden (0 = Cache aus); Vorgabe aus config/mini/cfg.txt (cache_refresh)
+$mini_cache_refresh = isset($mini_cache_refresh) ? (int)$mini_cache_refresh : (isset($cfgarray['mini']['cache_refresh']) ? (int)$cfgarray['mini']['cache_refresh'] : 0);
 
 //generate cache-file-id
 $multi = md5($file . $archivFolder . $mini_template . $a . $b);
@@ -110,15 +111,12 @@ $mini_cache_filename = PATH_TO_LMO . '/' . $diroutput . 'mini_' . $multi . '.txt
 $mini_cache_counter_filename = PATH_TO_LMO . '/' . $diroutput . 'mini_' . $multi . '_count.txt';
 $mini_cache_counter = 0;  //counter for cache hits
 
-if (!file_exists($mini_cache_counter_filename)) {
-    touch($mini_cache_counter_filename);
+if (is_readable($mini_cache_counter_filename)) {
+    $mini_cache_counter = intval(trim((string)file_get_contents($mini_cache_counter_filename)));
 }
-$mini_cache_counter_file = fopen($mini_cache_counter_filename, 'rb');
-$mini_cache_counter = intval(trim(fgets($mini_cache_counter_file)));
-fclose($mini_cache_counter_file);
 
 if (!file_exists($mini_cache_filename) ||
-    filemtime(PATH_TO_LMO . '/' . $dirliga . $file) > filemtime($mini_cache_filename) ||
+    @filemtime(PATH_TO_LMO . '/' . $dirliga . $file) > filemtime($mini_cache_filename) ||
     $mini_cache_counter == 0 ||
     $mini_cache_counter > $mini_cache_refresh) {  // not cached or cache limit reached->generate new view
 
