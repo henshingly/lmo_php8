@@ -174,7 +174,7 @@ if ($action == 'tipp') {
                 } ?>
           <tr>
             <td align="right"><acronym title="<?php echo $text[309]; ?>"><?php echo '&nbsp;' . $text[308]; ?></acronym></td>
-            <td align="left"><input class="lmo-formular-input" type="password" name="xtipperpass" size="16" maxlength="32" value="<?php echo $_SESSION['lmotipperpass']; ?>"></td>
+            <td align="left"><input class="lmo-formular-input" type="password" name="xtipperpass" size="16" maxlength="32" value=""></td>
           </tr>
           <tr>
             <td>&nbsp;</td>

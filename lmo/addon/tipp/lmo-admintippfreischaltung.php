@@ -22,7 +22,11 @@ require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tipptest.php');
 require_once(PATH_TO_LMO . '/lmo-smtp.php');
 
 $mail = lmo_mail_create($text['tipp'][92]);
-$tipp_mailtext = str_replace(['\n', '[nick]', '[pass]', '[url]'], ["\n", $xtippernick, $xtipperpass,  $_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'] . '?action=tipp&xtippername=' . $xtippernick . '&xtipperpass=' . $xtipperpass], $text['tipp'][298]);
+// Login-Link ohne Passwort (das Passwort steht nur im Mailtext, nicht in der URL); Host nur mit zulässigen Zeichen
+$tipp_loginhost = preg_replace('~[^A-Za-z0-9.:\[\]-]~', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '');
+$tipp_loginpath = strtok(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '', '?');
+$tipp_loginurl = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http') . '://' . $tipp_loginhost . $tipp_loginpath . '?action=tipp&xtippername=' . rawurlencode($xtippernick);
+$tipp_mailtext = str_replace(['\n', '[nick]', '[pass]', '[url]'], ["\n", $xtippernick, $xtipperpass, $tipp_loginurl], $text['tipp'][298]);
 
 $mail->Subject = $text['tipp'][77] . ' (' . $_SERVER['HTTP_HOST'] . ')';
 
