@@ -26,13 +26,13 @@ require(PATH_TO_ADDONDIR . '/spieler/lmo-statloadconfig.php');
 $sort = isset($_GET['sort']) ? $_GET['sort'] : $spieler_standard_sortierung;
 $begin = isset($_GET['begin']) ? $_GET['begin'] : 0;
 $direction = isset($_GET['direction']) ? $_GET['direction'] : $spieler_standard_richtung;
-$team = !empty($_GET['team']) ? urldecode($_GET['team']) : '';
+$team = !empty($_GET['team']) && is_string($_GET['team']) ? urldecode($_GET['team']) : '';
 
 if (!isset($filename)) {
     $filename = $_GET['file'];
 }
 
-if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
+if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
     $spalten = [];                                            // Spaltenbezeichnung
     $data = [];                                               // Daten
     $typ = [];                                                // Spaltentyp (true=String)
@@ -60,6 +60,25 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
     }
     $direction = ((int)$direction == 1) ? 1 : 0;
     $begin = max(0, (int)$begin);
+
+    // Für Links und die Ausgabe aufbereitete Werte
+    $file_url = rawurlencode((string)$file);
+    $action_url = rawurlencode((string)$action);
+    $team_url = rawurlencode($team);
+    $spalten_h = array_map(function ($wert) {
+        return htmlspecialchars((string)$wert, ENT_QUOTES, 'UTF-8', false);
+    }, $spalten);
+    $stat_h = function ($wert) {
+        return htmlspecialchars((string)$wert, ENT_QUOTES, 'UTF-8', false);
+    };
+    // Spielerlinks nur relativ oder mit http:// bzw. https:// zulassen (kein javascript: o.ä.)
+    $stat_url = function ($url) {
+        $url = trim((string)$url);
+        if (preg_match('~[\\x00-\\x1F\\x7F]~', $url) === 1 || (preg_match('~^[a-z][a-z0-9+.\\-]*:~i', $url) === 1 && preg_match('~^https?://~i', $url) !== 1)) {
+            return '';
+        }
+        return htmlspecialchars($url, ENT_QUOTES, 'UTF-8', false);
+    };
 
     $zeile = 0;
     while ($data[$zeile] = fgetcsv($filepointer, separator: '#', escape: '')) {
@@ -118,7 +137,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
         <tr>
           <td align="right" class="nobr"><?php
             if ($team != '') { ?>
-            <a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=0&amp;sort=$sort&amp;direction=$direction";?>"><?php
+            <a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=0&amp;sort=$sort&amp;direction=$direction";?>"><?php
             }
             echo $text['spieler'][51];
             if ($team != '') { ?></a><?php
@@ -133,7 +152,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
         <tr>
           <td align="right" class="nobr"><?php
                 if ($teams[$i] != $team) { ?>
-            <a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=0&amp;sort=$sort&amp;direction=$direction&amp;team=" . $teams[$i];?>"><?php
+            <a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=0&amp;sort=$sort&amp;direction=$direction&amp;team=" . rawurlencode($teams[$i]);?>"><?php
                 }
                 echo $teamk[$i];
                 if ($teams[$i] != $team) { ?></a><?php
@@ -158,18 +177,18 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
             <th class="nobr" align="center"><?php
                             if ($spieler_extra_sortierspalte == 0) {
                                 ?><a href="<?php
-                                echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=0&amp;sort=$i&amp;direction=1&amp;team=$team";?>" title="<?php echo $text['spieler'][36] . ' ' . $spalten[$i] . ' ' . $text['spieler'][48] . ' ' . $text['spieler'][37];?>"><img title="<?php echo $text['spieler'][48];?>" border="0" src="<?php echo URL_TO_IMGDIR . '/downsimple.png';?>" width="10" alt="&or;"></a><?php
+                                echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=0&amp;sort=$i&amp;direction=1&amp;team=$team_url";?>" title="<?php echo $text['spieler'][36] . ' ' . $spalten_h[$i] . ' ' . $text['spieler'][48] . ' ' . $text['spieler'][37];?>"><img title="<?php echo $text['spieler'][48];?>" border="0" src="<?php echo URL_TO_IMGDIR . '/downsimple.png';?>" width="10" alt="&or;"></a><?php
                             } //Anfang der Suche nach Bildern für die Spaltenüberschriften
                 if (file_exists(PATH_TO_IMGDIR . '/spieler/' . $spalten[$i] . '.png')) {
-                    echo '&nbsp;<acronym title="' . $spalten[$i] . '"><img border="0" src="' . URL_TO_IMGDIR . '/spieler/' . rawurlencode($spalten[$i]) . '.png" alt="' . $spalten[$i] . '"></acronym>&nbsp;';
+                    echo '&nbsp;<acronym title="' . $spalten_h[$i] . '"><img border="0" src="' . URL_TO_IMGDIR . '/spieler/' . rawurlencode($spalten[$i]) . '.png" alt="' . $spalten_h[$i] . '"></acronym>&nbsp;';
                 } elseif (file_exists(PATH_TO_IMGDIR . '/spieler/' . $spalten[$i] . '.gif')) {
-                    echo '&nbsp;<acronym title="' . $spalten[$i] . '"><img border="0" src="' . URL_TO_IMGDIR . '/spieler/' . rawurlencode($spalten[$i]) . '.gif" alt="' . $spalten[$i] . '"></acronym>&nbsp;';
+                    echo '&nbsp;<acronym title="' . $spalten_h[$i] . '"><img border="0" src="' . URL_TO_IMGDIR . '/spieler/' . rawurlencode($spalten[$i]) . '.gif" alt="' . $spalten_h[$i] . '"></acronym>&nbsp;';
                 } else {
-                    echo '&nbsp;' . $spalten[$i] . '&nbsp;';
+                    echo '&nbsp;' . $spalten_h[$i] . '&nbsp;';
                 } //Ende der Suche nach Bildern für die Spaltenüberschriften
                 if ($spieler_extra_sortierspalte == 0) {
                     ?><a href="<?php
-                    echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=0&amp;sort=$i&amp;direction=0&amp;team=$team";?>" title="<?php echo $text['spieler'][36] . ' ' . $spalten[$i] . ' ' . $text['spieler'][47] . ' ' . $text['spieler'][37];?>"><img title="<?php echo $text['spieler'][47];?>" border="0" src="<?php echo URL_TO_IMGDIR . '/upsimple.svg';?>" width="10" alt="&and;"></a><?php
+                    echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=0&amp;sort=$i&amp;direction=0&amp;team=$team_url";?>" title="<?php echo $text['spieler'][36] . ' ' . $spalten_h[$i] . ' ' . $text['spieler'][47] . ' ' . $text['spieler'][37];?>"><img title="<?php echo $text['spieler'][47];?>" border="0" src="<?php echo URL_TO_IMGDIR . '/upsimple.svg';?>" width="10" alt="&and;"></a><?php
                 }?></th>
 <?php
             }
@@ -183,14 +202,14 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
             <th colspan="<?php echo $spaltenzahl + 2;?>" align="center"><?php
             if ($begin == 0) {
             } elseif (($newbegin = $begin - $spieler_anzeige_pro_seite) >= 0) {
-                ?><a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=$newbegin&amp;sort=$sort&amp;direction=$direction&amp;team=$team";?>">&lt;&lt;&nbsp;<?php echo $text['spieler'][16];?></a><?php
+                ?><a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=$newbegin&amp;sort=$sort&amp;direction=$direction&amp;team=$team_url";?>">&lt;&lt;&nbsp;<?php echo $text['spieler'][16];?></a><?php
             } else {
-                ?><a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=0&amp;sort=$sort&amp;direction=$direction&amp;team=$team";?>">&lt;&lt;&nbsp;<?php echo $text['spieler'][16];?></a><?php
+                ?><a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=0&amp;sort=$sort&amp;direction=$direction&amp;team=$team_url";?>">&lt;&lt;&nbsp;<?php echo $text['spieler'][16];?></a><?php
             }
             $newbegin = 0;
-            ?>&nbsp;|&nbsp;<a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=$newbegin&amp;sort=$sort&amp;direction=$direction&amp;team=$team";?>"><?php echo $text['spieler'][17];?>&nbsp;<?php echo $spieler_anzeige_pro_seite;?></a>&nbsp;|&nbsp;<?php
+            ?>&nbsp;|&nbsp;<a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=$newbegin&amp;sort=$sort&amp;direction=$direction&amp;team=$team_url";?>"><?php echo $text['spieler'][17];?>&nbsp;<?php echo $spieler_anzeige_pro_seite;?></a>&nbsp;|&nbsp;<?php
             if (($newbegin = $begin + $maxdisplay) < $zeile) {
-                ?><a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=$newbegin&amp;sort=$sort&amp;direction=$direction&amp;team=$team";?>"><?php echo $text['spieler'][15];?>&nbsp;&gt;&gt;</a><?php
+                ?><a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=$newbegin&amp;sort=$sort&amp;direction=$direction&amp;team=$team_url";?>"><?php echo $text['spieler'][15];?>&nbsp;&gt;&gt;</a><?php
             }?></th>
           </tr>
         </tfoot>
@@ -235,16 +254,19 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
                     echo '
             <td' . $stat_class . ' align="left">';
                     $pos = array_search($data[$j1][$j2], $teamu);
-                    echo HTML_icon($data[$j1][$j2], 'teams', 'small') . str_replace(' ', '&nbsp;', $data[$j1][$j2]) . '&nbsp;</td>';
+                    echo HTML_icon($data[$j1][$j2], 'teams', 'small') . str_replace(' ', '&nbsp;', $stat_h($data[$j1][$j2])) . '&nbsp;</td>';
                     if (!empty($pos) && $teamu[$pos] != '' && $urlt == 1) {
-                        echo '<a href="' . htmlspecialchars(lmo_team_url($teamu[$pos])) . '" target="_blank" title="' . $text[46] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $spalten[$i] . '" title="' . $text[46] . '"></a></td>';
+                        echo '<a href="' . htmlspecialchars(lmo_team_url($teamu[$pos])) . '" target="_blank" title="' . $text[46] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $spalten_h[$i] . '" title="' . $text[46] . '"></a></td>';
                     }
 
                     //Spielerlinks
                 } elseif ($j2 == 0 && !is_null($linkspalte) && $linkspalte !== false && $data[$j1][$linkspalte] != $text['spieler'][43]) {
                     echo '
-            <td' . $stat_class . ' align="left">&nbsp;' . $data[$j1][$j2];
-                    echo '<a href="' . $data[$j1][$linkspalte] . '" title="' . $text['spieler'][34] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $text[564] . '"></a></td>';
+            <td' . $stat_class . ' align="left">&nbsp;' . $stat_h($data[$j1][$j2]);
+                    if ($stat_url($data[$j1][$linkspalte]) !== '') {
+                        echo '<a href="' . $stat_url($data[$j1][$linkspalte]) . '" title="' . $text['spieler'][34] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $text[564] . '"></a>';
+                    }
+                    echo '</td>';
 
                     //sonst. Spalten
                 } elseif ($spalten[$j2] != $text['spieler'][32]) {
@@ -255,7 +277,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
                         echo '
             <td' . $stat_class . ' align="left">';
                     }
-                    echo '&nbsp;' . str_replace(' ', '&nbsp;', $data[$j1][$j2]) . '&nbsp;</td>';
+                    echo '&nbsp;' . str_replace(' ', '&nbsp;', $stat_h($data[$j1][$j2])) . '&nbsp;</td>';
                 }
             }
             ?>
@@ -275,10 +297,10 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
 <?php
             for ($i = 0;$i < $spaltenzahl;$i++) { ?>
         <tr>
-          <td class="nobr"><a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=$begin&amp;sort=$i&amp;direction=1&amp;team=$team";?>">
+          <td class="nobr"><a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=$begin&amp;sort=$i&amp;direction=1&amp;team=$team_url";?>">
               <img title="<?php echo $text['spieler'][48];?>" border="0" src="<?php echo URL_TO_IMGDIR . '/downsimple.svg';?>" alt="&or;" width="10"></a>
-                 <?php echo $spalten[$i] . "\n";?>
-              <a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file&amp;action=$action&amp;begin=$begin&amp;sort=$i&amp;direction=0&amp;team=$team";?>">
+                 <?php echo $spalten_h[$i] . "\n";?>
+              <a href="<?php echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=$begin&amp;sort=$i&amp;direction=0&amp;team=$team_url";?>">
               <img title="<?php echo $text['spieler'][47];?>" border="0" src="<?php echo URL_TO_IMGDIR . '/upsimple.svg';?>" alt="&and;" width="10"></a>
           </td>
         </tr>
@@ -293,11 +315,11 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
 <table width="99%">
   <tr>
     <td align="center">
-      <a href="<?php echo URL_TO_ADDONDIR . "/spieler/lmo-statprint.php?file=$file&amp;begin=$begin&amp;sort=$sort&amp;direction=$direction&amp;team=$team";?>"><?php echo $text['spieler'][56];?></a>
+      <a href="<?php echo URL_TO_ADDONDIR . "/spieler/lmo-statprint.php?file=$file_url&amp;begin=$begin&amp;sort=$sort&amp;direction=$direction&amp;team=$team_url";?>"><?php echo $text['spieler'][56];?></a>
     </td><?php
         if ($spieler_anzeige_pro_seite != 0) { ?>
     <td align="center">
-      <a href="<?php echo URL_TO_ADDONDIR . "/spieler/lmo-statprint.php?file=$file&amp;sort=$sort&amp;direction=$direction&amp;team=$team";?>"><?php echo $text['spieler'][57];?></a>
+      <a href="<?php echo URL_TO_ADDONDIR . "/spieler/lmo-statprint.php?file=$file_url&amp;sort=$sort&amp;direction=$direction&amp;team=$team_url";?>"><?php echo $text['spieler'][57];?></a>
     </td>
 <?php
         }?>

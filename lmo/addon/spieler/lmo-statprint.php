@@ -20,7 +20,7 @@
 
 require_once(__DIR__ . '/../../init.php');
 
-$file = isset($_GET['file']) ? $_GET['file'] : exit;
+$file = isset($_GET['file']) && is_string($_GET['file']) ? $_GET['file'] : exit;
 
 //Konfiguration laden
 require(PATH_TO_ADDONDIR . '/spieler/lmo-statloadconfig.php');
@@ -34,9 +34,9 @@ if (isset($_GET['begin'])) {
     $all = true;
 }
 $direction = isset($_GET['direction']) ? $_GET['direction'] : $spieler_standard_richtung;
-$team = isset($_GET['team']) ? urldecode($_GET['team']) : '';
+$team = isset($_GET['team']) && is_string($_GET['team']) ? urldecode($_GET['team']) : '';
 
-if ($filepointer = fopen($filename, 'r+b')) {
+if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
     $spalten = [];  // Spaltenbezeichnung
     $data = [];  // Daten
     $typ = [];  // Spaltentyp (true=String)
@@ -136,7 +136,7 @@ if ($filepointer = fopen($filename, 'r+b')) {
     <h1><?php
         echo $text['spieler'][18];
     if ($team != '') {
-        echo ' - ' . $team;
+        echo ' - ' . htmlspecialchars($team, ENT_QUOTES, 'UTF-8');
     }?>
     </h1>
       <table cellpadding="0" cellspacing="1" border="0">
@@ -145,7 +145,7 @@ if ($filepointer = fopen($filename, 'r+b')) {
 <?php
     for ($i = 0; $i < $spaltenzahl; $i++) {
         if ($spalten[$i] != $text['spieler'][32] && ($spalten[$i] != $text['spieler'][25] || $team == '')) { ?>
-          <th class="nobr" align="center"><?php echo $spalten[$i];?></th>
+          <th class="nobr" align="center"><?php echo htmlspecialchars((string)$spalten[$i], ENT_QUOTES, 'UTF-8', false);?></th>
 <?php
         }
     }?>
@@ -190,7 +190,7 @@ if ($filepointer = fopen($filename, 'r+b')) {
                 if ($j2 == $sort) {
                     echo '<strong>';
                 }
-                echo $data[$j1][$j2] . '&nbsp;&nbsp;';
+                echo htmlspecialchars((string)$data[$j1][$j2], ENT_QUOTES, 'UTF-8', false) . '&nbsp;&nbsp;';
                 if ($j2 == $sort) {
                     echo '</strong>';
                 }

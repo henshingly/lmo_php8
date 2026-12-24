@@ -20,14 +20,38 @@
 
 require_once(__DIR__ . '/../../init.php');
 
-if (isset($_REQUEST['sort_direction'])) {
-    $stats_sort_direction = $_REQUEST['sort_direction'];
+/**
+ * Bereinigt einen Wert, der in die Statistikdatei (Trenner '#') oder in die Konfiguration geschrieben wird:
+ * nur Text, keine '#', Zeilenumbrüche oder Steuerzeichen, begrenzte Länge.
+ */
+if (!function_exists('spieler_feld')) {
+    function spieler_feld($wert, $max = 100)
+    {
+        if (!is_string($wert)) {
+            return '';
+        }
+        $wert = preg_replace('~[#\x00-\x1F\x7F]~', ' ', $wert);
+        return trim(mb_substr($wert, 0, $max));
+    }
+}
+/** Gibt einen Wert für die Ausgabe in HTML (auch in Attributen) zurück. */
+if (!function_exists('spieler_html')) {
+    function spieler_html($wert)
+    {
+        return htmlspecialchars((string)$wert, ENT_QUOTES, 'UTF-8');
+    }
+}
+
+if (isset($_REQUEST['sort_direction']) && $_REQUEST['sort_direction'] === 'desc') {
+    $stats_sort_direction = 'desc';
+} elseif (isset($_REQUEST['sort_direction'])) {
+    $stats_sort_direction = 'asc';
 } else {
     $stats_sort_direction = 'asc';
 }
 
 if (isset($_REQUEST['ligalink'])) {
-    $spieler_ligalink = $_REQUEST['ligalink'];
+    $spieler_ligalink = spieler_feld($_REQUEST['ligalink'], 60);
 } else {
     $spieler_ligalink = $text['spieler'][18];
 }
@@ -39,21 +63,21 @@ if (isset($_REQUEST['sort'])) {
 }
 
 if (isset($_REQUEST['statstart'])) {
-    $statstart = $_REQUEST['statstart'];
+    $statstart = max(0, is_scalar($_REQUEST['statstart']) ? (int)$_REQUEST['statstart'] : 0);
 } else {
-    $spieler_statstart = 0;
+    $statstart = 0;
 }
 
-if (isset($_REQUEST['option'])) {
+if (isset($_REQUEST['option']) && is_string($_REQUEST['option'])) {
     $spieler_option = $_REQUEST['option'];
 } else {
     $spieler_option = '';
 }
 
 if (isset($_REQUEST['wert'])) {
-    $wert = $_REQUEST['wert'];
+    $wert = spieler_feld($_REQUEST['wert']);
 } else {
-    $spieler_wert = '';
+    $wert = '';
 }
 
 // Datei auslesen
@@ -64,20 +88,20 @@ if (isset($file) && $file != '') {
     // Adminkontrolle
     if ($_SESSION['lmouserok'] == 2 || ($_SESSION['lmouserok'] == 1 && $spieler_adminbereich_hilfsadmin_zulassen == 1)) {
         // zu speichernde Konfiguration
-        if (isset($_REQUEST['standard_sortierung'])) {
-            $spieler_standard_sortierung = $_REQUEST['standard_sortierung'];
+        if (isset($_REQUEST['standard_sortierung']) && is_scalar($_REQUEST['standard_sortierung'])) {
+            $spieler_standard_sortierung = max(0, (int)$_REQUEST['standard_sortierung']);
         }
-        if (isset($_REQUEST['standard_richtung'])) {
-            $spieler_standard_richtung = $_REQUEST['standard_richtung'];
+        if (isset($_REQUEST['standard_richtung']) && is_scalar($_REQUEST['standard_richtung'])) {
+            $spieler_standard_richtung = (int)$_REQUEST['standard_richtung'] == 1 ? 1 : 0;
         }
-        if (isset($_REQUEST['adminbereich_standard_sortierung'])) {
-            $spieler_adminbereich_standard_sortierung = $_REQUEST['adminbereich_standard_sortierung'];
+        if (isset($_REQUEST['adminbereich_standard_sortierung']) && is_scalar($_REQUEST['adminbereich_standard_sortierung'])) {
+            $spieler_adminbereich_standard_sortierung = max(0, (int)$_REQUEST['adminbereich_standard_sortierung']);
         }
         if (isset($_REQUEST['ligalink'])) {
-            $spieler_ligalink = $_REQUEST['ligalink'];
+            $spieler_ligalink = spieler_feld($_REQUEST['ligalink'], 60);
         }
-        if (isset($_REQUEST['anzeige_pro_seite'])) {
-            $spieler_anzeige_pro_seite = $_REQUEST['anzeige_pro_seite'];
+        if (isset($_REQUEST['anzeige_pro_seite']) && is_scalar($_REQUEST['anzeige_pro_seite'])) {
+            $spieler_anzeige_pro_seite = max(0, min(1000, (int)$_REQUEST['anzeige_pro_seite']));
         }
         if (isset($_REQUEST['nullwerte_anzeigen'])) {
             $spieler_nullwerte_anzeigen = 1;
@@ -256,10 +280,10 @@ if (isset($file) && $file != '') {
                 break;
             case 'addcolumn':  // Spalte hinzufügen
                 if ($wert != '' && $spieler_spalten_erlaubt) {
-                    if (isset($_REQUEST['type'])) {
+                    // Spaltentyp: Formel (F), Text oder Zahl
+                    $val = '0';
+                    if (isset($_REQUEST['type']) && in_array($_REQUEST['type'], ['F', '0', $text['spieler'][43]], true)) {
                         $val = $_REQUEST['type'];
-                    } else {
-                        $val = '0';
                     }
                     if ($wert == $text['spieler'][25]) {
                         $val = $text['spieler'][43];
@@ -347,23 +371,23 @@ if (isset($file) && $file != '') {
                 $filepointer = @fopen($filename, 'w+b');
                 stream_set_write_buffer($filepointer, 0);
                 for ($i0 = 0; $i0 < $spaltenzahl; $i0++) {
-                    if (isset($_REQUEST['spalten' . $i0])) {
-                        $spalten[$i0] = $_REQUEST['spalten' . $i0];
+                    if (isset($_REQUEST['spalten' . $i0]) && spieler_feld($_REQUEST['spalten' . $i0]) !== '') {
+                        $spalten[$i0] = spieler_feld($_REQUEST['spalten' . $i0]);
                         if ($formel[$i0]) {
-                            $speicher_spalten[$i0] = $_REQUEST['spalten' . $i0] . '*_*-*';
+                            $speicher_spalten[$i0] = $spalten[$i0] . '*_*-*';
                         } else {
-                            $speicher_spalten[$i0] = $_REQUEST['spalten' . $i0];
+                            $speicher_spalten[$i0] = $spalten[$i0];
                         }
                     }
-                    if (isset($_REQUEST['formel_str' . $i0])) {
-                        $formel_str[$i0] = $_REQUEST['formel_str' . $i0];
+                    if (isset($_REQUEST['formel_str' . $i0]) && is_string($_REQUEST['formel_str' . $i0])) {
+                        $formel_str[$i0] = spieler_feld($_REQUEST['formel_str' . $i0], 200);
                     }
                 }
                 fputs($filepointer, join('#', $speicher_spalten) . "\n");
                 for ($i1 = 0; $i1 < $zeile; $i1++) {
                     for ($i2 = 0; $i2 < $spaltenzahl; $i2++) {
-                        if (isset($_REQUEST['data' . $i1 . '|' . $i2])) {
-                            $data[$i1][$i2] = $_REQUEST['data' . $i1 . '|' . $i2];
+                        if (isset($_REQUEST['data' . $i1 . '|' . $i2]) && is_string($_REQUEST['data' . $i1 . '|' . $i2])) {
+                            $data[$i1][$i2] = spieler_feld($_REQUEST['data' . $i1 . '|' . $i2]);
                         }
                     }
                 }
@@ -440,8 +464,8 @@ if (isset($file) && $file != '') {
                     <input type="hidden" name="option" value="addplayer">
                     <input type="hidden" name="sort" value="<?php echo $spieler_sort;?>">
                     <input type="hidden" name="todo" value="edit">
-                    <input type="hidden" name="st" value="<?php echo $st;?>">
-                    <input type="hidden" name="file" value="<?php echo $file;?>">
+                    <input type="hidden" name="st" value="<?php echo (int)$st;?>">
+                    <input type="hidden" name="file" value="<?php echo spieler_html($file);?>">
                   </form>
                 </td>
                 <td class="nobr" align="left">
@@ -459,8 +483,8 @@ if (isset($file) && $file != '') {
                     <input type="hidden" name="option" value="delplayer">
                     <input type="hidden" name="todo" value="edit">
                     <input type="hidden" name="sort" value="<?php echo $spieler_sort;?>">
-                    <input type="hidden" name="st" value="<?php echo $st;?>">
-                    <input type="hidden" name="file" value="<?php echo $file;?>">
+                    <input type="hidden" name="st" value="<?php echo (int)$st;?>">
+                    <input type="hidden" name="file" value="<?php echo spieler_html($file);?>">
                   </form>
                 </td>
               </tr>
@@ -481,8 +505,8 @@ if (isset($file) && $file != '') {
                     <input type="hidden" name="option" value="addcolumn">
                     <input type="hidden" name="sort" value="<?php echo $spieler_sort;?>">
                     <input type="hidden" name="todo" value="edit">
-                    <input type="hidden" name="st" value="<?php echo $st;?>">
-                    <input type="hidden" name="file" value="<?php echo $file;?>">
+                    <input type="hidden" name="st" value="<?php echo (int)$st;?>">
+                    <input type="hidden" name="file" value="<?php echo spieler_html($file);?>">
                   </form>
                 </td>
                 <td class="nobr" align="left" valign="top">
@@ -497,9 +521,9 @@ if (isset($file) && $file != '') {
                       </select></acronym>&nbsp;<input class="lmo-formular-button" type="submit" value=" &minus; ">
                     <input type="hidden" name="option" value="delcolumn">
                     <input type="hidden" name="todo" value="edit">
-                    <input type="hidden" name="st" value="<?php echo $st;?>">
+                    <input type="hidden" name="st" value="<?php echo (int)$st;?>">
                     <input type="hidden" name="sort" value="<?php echo $spieler_sort;?>">
-                    <input type="hidden" name="file" value="<?php echo $file;?>">
+                    <input type="hidden" name="file" value="<?php echo spieler_html($file);?>">
                   </form>
                 </td>
               </tr>
@@ -519,10 +543,10 @@ if (isset($file) && $file != '') {
                   <tr>
 <?php
                 for ($i = 0; $i < $spaltenzahl; $i++) {
-                    $stat_sort = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;st=-4&amp;sort=' . $i . '&amp;file=' . $file . '&amp;sort_direction=';?>
+                    $stat_sort = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;st=-4&amp;sort=' . $i . '&amp;file=' . rawurlencode($file) . '&amp;sort_direction=';?>
                     <th colspan="2" class="nobr" align="center">
                       <a href="<?php echo $stat_sort;?>asc" title="<?php echo $text[527] . ' ' . $text[526];?>" onClick="return chklmolink();"><img src="<?php echo URL_TO_IMGDIR;?>/upsimple.svg" width="10" border="0" alt="&and;"></a>
-                      <input type="text" name="spalten<?php echo $i;?>" onChange="mark(this)" value="<?php echo $spalten[$i];?>" size="<?php echo strlen($spalten[$i]);?>">
+                      <input type="text" name="spalten<?php echo $i;?>" onChange="mark(this)" value="<?php echo spieler_html($spalten[$i]);?>" size="<?php echo max(1, mb_strlen($spalten[$i]));?>">
                       <a href="<?php echo $stat_sort;?>desc" title="<?php echo $text[528] . ' ' . $text[526];?>" onClick="return chklmolink();"><img src="<?php echo URL_TO_IMGDIR;?>/downsimple.svg" width="10" border="0" alt="&or;"></a>
                     </th>
 <?php
@@ -536,7 +560,7 @@ if (isset($file) && $file != '') {
 <?php
                     for ($i = 0; $i < $spaltenzahl; $i++) {?>
                     <th colspan="2" align="center"><?php
-                        if ($formel[$i]) {?><input type="text" onClick="sel('formel_str<?php echo $i;?>')" onChange="mark(this)" name="formel_str<?php echo $i;?>" value="<?php echo $formel_str[$i];?>" size="<?php echo strlen($formel_str[$i]);?>"><?php
+                        if ($formel[$i]) {?><input type="text" onClick="sel('formel_str<?php echo $i;?>')" onChange="mark(this)" name="formel_str<?php echo $i;?>" value="<?php echo spieler_html($formel_str[$i]);?>" size="<?php echo max(1, mb_strlen($formel_str[$i]));?>"><?php
                         } elseif ($i == 0) {
                             echo '<strong>' . $text['spieler'][54] . ':</strong>';
                         } else {
@@ -551,9 +575,9 @@ if (isset($file) && $file != '') {
                     <td align="center" colspan="<?php echo $spaltenzahl * 2;?>">
                       <input type="hidden" name="option" value="statupdate">
                       <input type="hidden" name="todo" value="edit">
-                      <input type="hidden" name="st" value="<?php echo $st;?>">
+                      <input type="hidden" name="st" value="<?php echo (int)$st;?>">
                       <input type="hidden" name="sort" value="<?php echo $spieler_sort;?>">
-                      <input type="hidden" name="file" value="<?php echo $file;?>">
+                      <input type="hidden" name="file" value="<?php echo spieler_html($file);?>">
                       <input class="lmo-formular-button" type="submit" value="<?php echo $text['spieler'][59];?>">
                     </td>
                   </tr>
@@ -628,8 +652,8 @@ if (isset($file) && $file != '') {
             <form action="<?php echo $_SERVER['PHP_SELF'];?>" method="post" name="form1">
               <input type="hidden" name="option" value="saveconfig">
               <input type="hidden" name="todo" value="edit">
-              <input type="hidden" name="st" value="<?php echo $st;?>">
-              <input type="hidden" name="file" value="<?php echo $file;?>">
+              <input type="hidden" name="st" value="<?php echo (int)$st;?>">
+              <input type="hidden" name="file" value="<?php echo spieler_html($file);?>">
               <table class="lmoInner">
                 <tr>
                   <th colspan="3"><?php echo $text['spieler'][44];?></th>
@@ -638,7 +662,7 @@ if (isset($file) && $file != '') {
                 <tr>
                   <td class="nobr"><?php echo $text['spieler'][22];?>: </td>
                   <td align="right">
-                    <input type="text" name="anzeige_pro_seite" value="<?php echo $spieler_anzeige_pro_seite;?>" size="<?php echo strlen($spieler_anzeige_pro_seite);?>">
+                    <input type="text" name="anzeige_pro_seite" value="<?php echo (int)$spieler_anzeige_pro_seite;?>" size="<?php echo strlen((string)(int)$spieler_anzeige_pro_seite);?>">
                   </td>
                   <td align="left">
                     <table cellpadding="0" cellspacing="0" border="0">
@@ -657,7 +681,7 @@ if (isset($file) && $file != '') {
         for ($x = 0; $x < $spaltenzahl; $x++) {?>
                       <option value="<?php echo $x;?>"<?php if ($x == $spieler_adminbereich_standard_sortierung) {
                           echo ' selected';
-                      }?>><?php echo $spalten[$x];?></option>
+                      }?>><?php echo spieler_html($spalten[$x]);?></option>
 <?php
         }?>
                     </select>
@@ -671,7 +695,7 @@ if (isset($file) && $file != '') {
         for ($x = 0; $x < $spaltenzahl; $x++) {?>
                       <option value="<?php echo $x;?>"<?php if ($x == $spieler_standard_sortierung) {
                           echo ' selected';
-                      }?>><?php echo $spalten[$x];?></option>
+                      }?>><?php echo spieler_html($spalten[$x]);?></option>
 <?php
         }?>
                     </select>
@@ -709,7 +733,7 @@ if (isset($file) && $file != '') {
                 </tr>
                 <tr>
                   <td align="left" class="nobr"><?php echo $text['spieler'][41];?>: </td>
-                  <td colspan="2" align="left"><input type="text" name="ligalink" onChange="mark(this)" value="<?php echo $spieler_ligalink;?>" size="<?php echo strlen($spieler_ligalink);?>"></td>
+                  <td colspan="2" align="left"><input type="text" name="ligalink" onChange="mark(this)" value="<?php echo spieler_html($spieler_ligalink);?>" size="<?php echo max(1, mb_strlen($spieler_ligalink));?>"></td>
                 </tr>
                 <tr>
                   <td align="left" class="nobr"><?php echo $text['spieler'][24];?>: </td>
@@ -788,7 +812,6 @@ function formel_berechnen($formel, $formel_str, $spalten)
                 }
             }
             $help_str = strtr($help_str, '+-*/0123456789.(),', '                  ');
-            echo(chop($help_str));
             if (strlen(trim($help_str)) == 0 || trim($help_str) == 'MAX' || trim($help_str) == 'MIN') {
                 $formel_str[$i] = '$help2 = round(' . $formel_str[$i] . ', 2);';
             } else {
@@ -803,6 +826,9 @@ function formel_berechnen($formel, $formel_str, $spalten)
                 try {
                     @eval($formel_str[$i]);
                 } catch (\DivisionByZeroError $e) {
+                    $help2 = 0.0;
+                } catch (\Throwable $e) {
+                    // ungültige Formel (z.B. Syntaxfehler): Ergebnis 0
                     $help2 = 0.0;
                 }
                 $data[$j][$i] = $help2;
