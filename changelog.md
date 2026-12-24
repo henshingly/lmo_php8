@@ -22,6 +22,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
   * Dark Mode (optional): Die neuen Templates `lmo-darkmode.tpl.php` und `lmo-darkmode-komplett.tpl.php` folgen der Systemeinstellung des Besuchers (`prefers-color-scheme`). Ohne diese Templates ändert sich nichts.
 * Neue mehrsprachige Hilfe: Bootstrap-Oberfläche mit Seitenmenü und anklickbaren, vergrößerbaren Grafiken; vollständige Inhalte auf Deutsch, Englisch, Niederländisch, Spanisch und Französisch (Sprachwahl automatisch nach Browser). Alle Addon-Seiten, aktualisierte Inhalte (SMTP, Designeditor, Tipps nachtragen, Installation ohne FTP). Die Hilfe liegt nicht mehr im Download (Ordner `help/` entfällt), sondern ist immer aktuell unter https://liga-manager-online.github.io/ erreichbar (Quelle: https://github.com/liga-manager-online/liga-manager-online.github.io). Die Links im Adminmenü, im Installer und in den Addons zeigen dorthin; für die Hilfe wird eine Internetverbindung benötigt.
 * E-Mail-Versand:
+  * Die Testmail-Meldung nennt bei Verbindungs- oder Anmeldefehlern verständlich die zu prüfenden Einstellungen (neuer Text `033` in `lang/smtp/`, 14 Sprachen).
   * E-Mail-Versand über SMTP: Neuer Bereich "E-Mail-Versand" in den Optionen (nur Voll-Admin) mit Server, Port, Verschlüsselung (keine/STARTTLS/SSL), Benutzername, Passwort und Absenderadresse sowie einem Button "Testmail senden". Das Passwort wird verschlüsselt in `config/smtp/` gespeichert, bei Aufruf über HTTP erscheint ein Hinweis. Sprachdateien in `lang/smtp/` (14 Sprachen).
   * PHPMailer 7.2.0 für alle E-Mails des LMO (Ligen per Mail, Tippspiel-Anmeldung, Freischaltung, Newsletter, Reminder, Passwort-Mail). Ist SMTP eingestellt und schlägt der Versand fehl, wird als Rückfall PHP mail() verwendet.
 * Update-Prüfung im Adminbereich: Neue Seite "LMO-Update" mit Versionsvergleich, Änderungsprotokoll und Link zur Ankündigung im Forum (`lmo-adminupdate.php`). Die Update-URL wird vorab auf Erreichbarkeit geprüft.
@@ -148,6 +149,15 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
   * `.htaccess`: Anfragen mit `<` oder `>` in URL oder Query werden mit 403 beantwortet, `AcceptPathInfo Off` verhindert Aufrufe wie `lmo.php/<script>`, `.ver`-Dateien sind gesperrt.
 * Die Session-Standardwerte (`lmouserok` u. a.) werden in `init.php` immer gesetzt.
 * "Tipps nachtragen" ist nur für den Voll-Admin erreichbar, Speichern nur mit Sitzungs-Token (CSRF-Schutz), Liga-Dateiname und Nickname werden geprüft. Das Protokoll ist eine PHP-Datei mit `exit`-Schutzzeile.
+* Härtung von Besucher- und Adminseiten (Eingabeprüfung):
+  * Array-Werte in Request-Parametern (`file`, `subdir`, `action`, `todo`, `lmouserlang` u. a.) werden zentral in `init.php` ignoriert; `PHP_SELF` wird zentral maskiert. Ungültige Werte für Spieltag (`st`) und Kalender (`cal`) führen nicht mehr zu Fehlern.
+  * Admin: Ligen löschen, hochladen und neu anlegen akzeptieren nur noch gültige `.l98`-Dateien im Ligaverzeichnis (kein Pfad-Traversal); Löschen von Ligen und Tippern nur mit Sitzungs-Token (CSRF). Die Benutzerverwaltung prüft Namen, Rang und doppelte Einträge und ist durch ein Sitzungs-Token geschützt, der Haupt-Admin kann nicht gelöscht oder herabgestuft werden. Nach dem Login wird die Sitzungs-ID erneuert (Admin und Tippspiel).
+  * Liga-Dateien: Beim Speichern werden Zeilenumbrüche und Steuerzeichen aus Werten entfernt (keine Einschleusung von Zeilen oder Abschnitten in `.l98`-Dateien). Beim Lesen werden Anzahl Teams, Runden und Spiele begrenzt und nicht numerische Tore als "kein Ergebnis" behandelt (beschädigte Dateien können den Server nicht mehr überlasten).
+  * Admin-Optionen, Grunddaten, Ergebnisse, Teams und Spieltagsverschiebung prüfen alle Eingaben serverseitig (Zeit, Zeitzone, Sprache, Sortierung, Zahlenbereiche); Ausgaben werden maskiert.
+  * Tippspiel: Ligenauswahl der Tipper wird gefiltert (Pfad-Traversal bei "Neue/Löschen Ligen"), Fieberkurve und Admin-Seiten prüfen Parameter, das Löschen eines Tippers entfernt nur noch dessen eigene Tippdateien.
+  * Classlib: `?clibd=1` (Debugausgabe) nur noch für den Voll-Admin; `writeFile()` entfernt Zeilenumbrüche aus Schlüsseln und Werten.
+  * Addons: Viewer (4.2.0), Ticker, Spielerstatistik und Mini-Addons maskieren Ausgaben und prüfen Parameter.
+* Tippspiel-Registrierungsmail: Der Login-Link enthält das Passwort nicht mehr (steht nur im Mailtext); das Login-Formular füllt das Passwortfeld nicht mehr vor.
 
 ***
 ## [4.1.4] - 2024-10-20
@@ -238,6 +248,7 @@ _Here we write changelog notes for the next version._
 
 ### Added
 * E-mail sending:
+  * On connection or login errors the test mail message clearly names the settings to check (new text `033` in `lang/smtp/`, 14 languages).
   * Sending emails via SMTP: New ‘Email Sending’ section in the options (full admin only) with server, port, encryption (none/STARTTLS/SSL), username, password and sender address, as well as a ‘Send test email’ button. The password is stored in encrypted form in `config/smtp/`; a message appears when accessed via HTTP. Language files in `lang/smtp/` (14 languages).
   * PHPMailer 7.2.0 for all LMO emails (leagues via email, prediction game registration, account activation, newsletters, reminders, password reset emails). If SMTP is configured and sending fails, PHP’s `mail()` function is used as a fallback.
 * Design editor:
@@ -380,6 +391,15 @@ _Here we write changelog notes for the next version._
   * `.htaccess`: requests with `<` or `>` in URL or query are answered with 403, `AcceptPathInfo Off` prevents calls like `lmo.php/<script>`, `.ver` files are blocked.
 * The session defaults (`lmouserok` etc.) are always set in `init.php`.
 * "Enter tips retroactively" is only available to the full admin, saving requires a session token (CSRF protection), league file name and nickname are validated. The log is a PHP file with an `exit` protection line.
+* Hardening of public and admin pages (input validation):
+  * Array values in request parameters (`file`, `subdir`, `action`, `todo`, `lmouserlang` etc.) are ignored centrally in `init.php`; `PHP_SELF` is escaped centrally. Invalid values for the round (`st`) and calendar (`cal`) no longer cause errors.
+  * Admin: deleting, uploading and creating leagues only accept valid `.l98` files in the league directory (no path traversal); deleting leagues and tippers requires a session token (CSRF). User management validates names, rank and duplicates and is protected by a session token; the main admin cannot be deleted or demoted. The session ID is renewed after login (admin and tip game).
+  * League files: line breaks and control characters are removed from values when saving (no injection of lines or sections into `.l98` files). When reading, the number of teams, rounds and matches is limited and non-numeric goals are treated as "no result" (damaged files can no longer overload the server).
+  * Admin options, basic data, results, teams and round moving validate all input on the server (time, time zone, language, sorting, number ranges); output is escaped.
+  * Tip game: the tippers' league selection is filtered (path traversal in "new/delete leagues"), the fever curve and admin pages validate parameters, deleting a tipper only removes that tipper's own tip files.
+  * Classlib: `?clibd=1` (debug output) only for the full admin; `writeFile()` removes line breaks from keys and values.
+  * Addons: Viewer (4.2.0), Ticker, player statistics and mini addons escape output and validate parameters.
+* Tip game registration mail: the login link no longer contains the password (it is only in the mail text); the login form no longer pre-fills the password field.
 
 ***
 ## [4.1.4] - 2024-10-20
