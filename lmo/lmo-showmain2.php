@@ -369,7 +369,7 @@ if ($calctime == 1) {
 // Spieler-Addon
 if ($file != '' && $einspieler == 1 && $mittore == 1) {
     include(PATH_TO_ADDONDIR . '/spieler/lmo-statloadconfig.php');
-    $output_spielerstatistik .= $action != 'spieler' ? '<a href="' . $addm . 'spieler" title="' . $text['spieler'][12] . '">' . $spieler_ligalink . '</a>' : $spieler_ligalink;
+    $output_spielerstatistik .= $action != 'spieler' ? '<a href="' . $addm . 'spieler" title="' . $text['spieler'][12] . '">' . htmlspecialchars($spieler_ligalink, ENT_QUOTES, 'UTF-8', false) . '</a>' : htmlspecialchars($spieler_ligalink, ENT_QUOTES, 'UTF-8', false);
     $output_spielerstatistik .= '&nbsp;&nbsp;';
 }
 

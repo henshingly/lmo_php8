@@ -182,3 +182,10 @@ foreach (['file', 'subdir', 'newpage', 'action', 'todo'] as $lmo_textparam) {
     }
 }
 unset($lmo_textparam);
+
+// $_SERVER['PHP_SELF'] enthält bei Aufrufen wie lmo.php/"><script>… den Text hinter dem Script-Namen und wird an vielen
+// Stellen direkt in Links und Formulare geschrieben. Deshalb hier einmal zentral für HTML maskieren
+// (normale Pfade enthalten keine dieser Zeichen und bleiben unverändert).
+if (isset($_SERVER['PHP_SELF']) && is_string($_SERVER['PHP_SELF'])) {
+    $_SERVER['PHP_SELF'] = htmlspecialchars($_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8');
+}
