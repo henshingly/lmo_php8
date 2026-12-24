@@ -20,10 +20,11 @@
 
 require(__DIR__ . '/../../init.php');
 require_once(PATH_TO_ADDONDIR . '/classlib/ini.php');
+require_once(PATH_TO_ADDONDIR . '/viewer/viewer_functions.php');
 ?>
 <script src="<?php echo URL_TO_JSDIR;?>/viewer.js" type="text/javascript"></script>
 <?php
-if ($_SESSION['lmouserok'] == 2) {
+if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] == 2) {
     $verz = substr($dirliga, -1) == '/' ? opendir(substr(PATH_TO_LMO . '/' . $dirliga, 0, -1)) : opendir(PATH_TO_LMO . '/' . $dirliga);
     $tmpl_verz = substr($dirliga, -1) == '/' ? opendir(substr(PATH_TO_TEMPLATEDIR . '/viewer/', 0, -1)) : opendir(PATH_TO_TEMPLATEDIR . '/viewer/');
     $tmpl_counter = 0;
@@ -87,33 +88,69 @@ if ($_SESSION['lmouserok'] == 2) {
     isset($_POST['formular1']) ? $form1 = true : $form1 = false;  // Filled out form 1?
     isset($_POST['formular2']) ? $form2 = true : $form2 = false;  // Filled out form 2?
     isset($_POST['formular3']) ? $form3 = true : $form3 = false;  // Filled out form 3?
+    // Hilfsfunktion: Einzelnen Konfigurationswert bereinigen (kein ';' wegen der Übergabe als Liste, keine Zeilenumbrüche/Steuerzeichen)
+    $viewer_wert = function ($wert, $max = 100) {
+        if (!is_string($wert)) {
+            return '';
+        }
+        $wert = preg_replace('~[;\x00-\x1F\x7F]~', ' ', $wert);
+        return trim(mb_substr($wert, 0, $max));
+    };
+    $viewer_post = function ($name) {
+        return isset($_POST[$name]) && is_string($_POST[$name]) ? $_POST[$name] : '';
+    };
+    $viewer_ganzzahl = function ($name) use ($viewer_post) {
+        $wert = trim($viewer_post($name));
+        return $wert === '' ? '' : (string)max(0, min(3650, (int)$wert));
+    };
     if ($form1) {
-        isset($_POST['dateiname']) ? $save_file_name = $_POST['dateiname'] : $save_file_name = 'unbenannt';
-        $_POST['modus'] == 1 ? $config_array[2] = 'modus=1' : $config_array[2] = 'modus=2';
-        isset($_POST['anzahl_tage_plus']) ? $config_array[3] = 'anzahl_tage_plus=' . intval($_POST['anzahl_tage_plus']) : $config_array[3] = 'anzahl_tage_plus=';
-        isset($_POST['anzahl_tage_minus']) ? $config_array[4] = 'anzahl_tage_minus=' . intval($_POST['anzahl_tage_minus']) : $config_array[4] = 'anzahl_tage_minus=';
-        isset($_POST['anzahl_spieltage_vor']) ? $config_array[5] = 'anzahl_spieltage_vor=' . intval($_POST['anzahl_spieltage_vor']) : $config_array[5] = 'anzahl_spieltage_vor=';
-        isset($_POST['anzahl_spieltage_zurueck']) ? $config_array[6] = 'anzahl_spieltage_zurueck=' . intval($_POST['anzahl_spieltage_zurueck']) : $config_array[6] = 'anzahl_spieltage_zurueck=';
-        isset($_POST['datumsformat']) ? $config_array[7] = 'datumsformat=' . $_POST['datumsformat'] : $config_array[7] = 'datumsformat=d.m.Y';
-        isset($_POST['heute_highlight']) ? $config_array[8] = 'heute_highlight=1' : $config_array[8] = 'heute_highlight=';
-        isset($_POST['tabelle_verlinken']) ? $config_array[9] = 'tabelle_verlinken=1' : $config_array[9] = 'tabelle_verlinken=';
-        isset($_POST['spielberichte_neues_fenster']) ? $config_array[10] = 'spielberichte_neues_fenster=1' : $config_array[10] = 'spielberichte_neues_fenster=';
-        isset($_POST['mannschaftshomepages_verlinken']) ? $config_array[11] = 'mannschaftshomepages_verlinken=1' : $config_array[11] = 'mannschaftshomepages_verlinken=';
-        isset($_POST['mannschaftsnamen']) ? $config_array[12] = 'mannschaftsnamen=' . $_POST['mannschaftsnamen'] : $config_array[12] = 'mannschaftsnamen=';
-        isset($_POST['titelzeile']) ? $config_array[13] = 'titelzeile=' . $_POST['titelzeile'] : $config_array[13] = 'titelzeile=';
-        isset($_POST['anstosstermin']) ? $config_array[14] = 'anstosstermin=' . $_POST['anstosstermin'] : $config_array[14] = 'anstosstermin=';
-        isset($_POST['template']) ? $config_array[15] = 'template=' . $_POST['template'] : $config_array[15] = 'template=standard';
-        isset($_POST['uhrzeitformat']) ? $config_array[16] = 'uhrzeitformat=' . $_POST['uhrzeitformat'] : $config_array[16] = 'uhrzeitformat=H:i';
-        isset($_POST['tordummy']) ? $config_array[17] = 'tordummy=' . $_POST['tordummy'] : $config_array[17] = 'tordummy=_';
-        isset($_POST['tabellensymbol']) ? $config_array[18] = 'tabellensymbol=' . $_POST['tabellensymbol'] : $config_array[18] = 'tabellensymbol=tabelle.svg';
-        isset($_POST['spielberichtesymbol']) ? $config_array[19] = 'spielberichtesymbol=' . $_POST['spielberichtesymbol'] : $config_array[19] = 'spielberichtesymbol=bericht.svg';
-        isset($_POST['notizsymbol']) ? $config_array[20] = 'notizsymbol=' . $_POST['notizsymbol'] : $config_array[20] = 'notizsymbol=notiz.svg';
-        isset($_POST['spieltagtext']) ? $config_array[21] = 'spieltagtext=' . $_POST['spieltagtext'] : $config_array[21] = 'spieltagtext=';
-        isset($_POST['cache_refresh']) ? $config_array[22] = 'cache_refresh=' . $_POST['cache_refresh'] : $config_array[22] = 'cache_refresh=';
-        isset($_POST['favteam_highlight']) ? $config_array[23] = 'favteam_highlight=1' : $config_array[23] = 'favteam_highlight=';
+        $save_file_name = viewer_sicherer_name($viewer_post('dateiname'));
+        if ($save_file_name === '') {
+            $save_file_name = 'unbenannt';
+        }
+        $config_array = [];
+        $config_array[2] = $viewer_post('modus') === '1' ? 'modus=1' : 'modus=2';
+        $config_array[3] = 'anzahl_tage_plus=' . $viewer_ganzzahl('anzahl_tage_plus');
+        $config_array[4] = 'anzahl_tage_minus=' . $viewer_ganzzahl('anzahl_tage_minus');
+        $config_array[5] = 'anzahl_spieltage_vor=' . $viewer_ganzzahl('anzahl_spieltage_vor');
+        $config_array[6] = 'anzahl_spieltage_zurueck=' . $viewer_ganzzahl('anzahl_spieltage_zurueck');
+        $config_array[7] = 'datumsformat=' . ($viewer_wert($viewer_post('datumsformat'), 30) !== '' ? $viewer_wert($viewer_post('datumsformat'), 30) : 'd.m.Y');
+        $config_array[8] = isset($_POST['heute_highlight']) ? 'heute_highlight=1' : 'heute_highlight=';
+        $config_array[9] = isset($_POST['tabelle_verlinken']) ? 'tabelle_verlinken=1' : 'tabelle_verlinken=';
+        $config_array[10] = isset($_POST['spielberichte_neues_fenster']) ? 'spielberichte_neues_fenster=1' : 'spielberichte_neues_fenster=';
+        $config_array[11] = isset($_POST['mannschaftshomepages_verlinken']) ? 'mannschaftshomepages_verlinken=1' : 'mannschaftshomepages_verlinken=';
+        $config_array[12] = 'mannschaftsnamen=' . (in_array($viewer_post('mannschaftsnamen'), ['0', '1', '2'], true) ? $viewer_post('mannschaftsnamen') : '0');
+        $config_array[13] = 'titelzeile=' . $viewer_wert($viewer_post('titelzeile'), 200);
+        $config_array[14] = 'anstosstermin=' . $viewer_wert($viewer_post('anstosstermin'), 50);
+        $config_array[15] = 'template=' . (in_array($viewer_post('template'), isset($tpl_files) ? $tpl_files : [], true) ? $viewer_post('template') : 'standard');
+        $config_array[16] = 'uhrzeitformat=' . ($viewer_wert($viewer_post('uhrzeitformat'), 30) !== '' ? $viewer_wert($viewer_post('uhrzeitformat'), 30) : 'H:i');
+        $config_array[17] = 'tordummy=' . $viewer_wert($viewer_post('tordummy'), 5);
+        $config_array[18] = 'tabellensymbol=' . ($viewer_wert(basename($viewer_post('tabellensymbol')), 60) !== '' ? $viewer_wert(basename($viewer_post('tabellensymbol')), 60) : 'tabelle.svg');
+        $config_array[19] = 'spielberichtesymbol=' . ($viewer_wert(basename($viewer_post('spielberichtesymbol')), 60) !== '' ? $viewer_wert(basename($viewer_post('spielberichtesymbol')), 60) : 'bericht.svg');
+        $config_array[20] = 'notizsymbol=' . ($viewer_wert(basename($viewer_post('notizsymbol')), 60) !== '' ? $viewer_wert(basename($viewer_post('notizsymbol')), 60) : 'notiz.svg');
+        $config_array[21] = 'spieltagtext=' . $viewer_wert($viewer_post('spieltagtext'), 30);
+        $config_array[22] = 'cache_refresh=' . $viewer_ganzzahl('cache_refresh');
+        $config_array[23] = isset($_POST['favteam_highlight']) ? 'favteam_highlight=1' : 'favteam_highlight=';
 
         $save_config_array = implode(';', $config_array);
     }
+    // Die in den Formularen 2 und 3 als Text weitergereichte Konfiguration erneut prüfen:
+    // nur bekannte Schlüssel, Werte ohne Zeilenumbrüche und Steuerzeichen
+    $viewer_config_pruefen = function ($roh) use ($viewer_wert) {
+        $erlaubt = ['modus', 'anzahl_tage_plus', 'anzahl_tage_minus', 'anzahl_spieltage_vor', 'anzahl_spieltage_zurueck', 'datumsformat', 'heute_highlight', 'tabelle_verlinken', 'spielberichte_neues_fenster', 'mannschaftshomepages_verlinken', 'mannschaftsnamen', 'titelzeile', 'anstosstermin', 'template', 'uhrzeitformat', 'tordummy', 'tabellensymbol', 'spielberichtesymbol', 'notizsymbol', 'spieltagtext', 'cache_refresh', 'favteam_highlight'];
+        $ergebnis = [];
+        if (!is_string($roh)) {
+            return $ergebnis;
+        }
+        foreach (explode(';', $roh) as $zeile) {
+            $teile = explode('=', $zeile, 2);
+            $schluessel = trim($teile[0]);
+            if (in_array($schluessel, $erlaubt, true) && !isset($ergebnis[$schluessel])) {
+                $ergebnis[$schluessel] = $schluessel . '=' . $viewer_wert(isset($teile[1]) ? $teile[1] : '', 200);
+            }
+        }
+        return array_values($ergebnis);
+    };
 
     $z = 1;
     foreach ($ligadatei as $liga) {
@@ -124,11 +161,14 @@ if ($_SESSION['lmouserok'] == 2) {
     }
 
     if (isset($_POST['B2'])) {
-        $save_file_name = $_POST['dateiname'];
-        $config_array = explode(';', $_POST['config_array']);
+        $save_file_name = viewer_sicherer_name($viewer_post('dateiname'));
+        if ($save_file_name === '') {
+            $save_file_name = 'unbenannt';
+        }
+        $config_array = $viewer_config_pruefen(isset($_POST['config_array']) ? $_POST['config_array'] : '');
         $save_config_array = implode(';', $config_array);
         $zz = 1;
-        $z = $_POST['zaehler'];
+        $z = max(0, min(10000, (int)$viewer_post('zaehler')));
         $ausgewaehlte_ligen_arr = [];
         for ($i = 1; $i < $z; $i++) {
             $h = 'c' . $i;
@@ -143,25 +183,31 @@ if ($_SESSION['lmouserok'] == 2) {
     $error_dateiopen = false;
     $speicherflag = false;
     if ($form3) {
-        $save_file_name = $_POST['dateiname'];
-        $config_array = explode(';', $_POST['config_array']);
+        $save_file_name = viewer_sicherer_name($viewer_post('dateiname'));
+        $config_array = $viewer_config_pruefen(isset($_POST['config_array']) ? $_POST['config_array'] : '');
         $zz = 1;
         $anz_ligen = 0;
         $teamnr = 0;
         $flag = true;
         $save_array[1] = '[Viewer Ligen]';
         $doppelt_check = '';
-        $z = $_POST['zaehler'];
+        $z = max(0, min(100000, (int)$viewer_post('zaehler')));
         for ($i = 0; $i <= $z; $i++) {
             $h = 't' . $i;
-            if (isset($_POST[$h])) {
+            if (isset($_POST[$h]) && is_string($_POST[$h]) && strrpos($_POST[$h], '[') !== false) {
                 $ldn = $_POST[$h];
                 $ligen_datei = substr($ldn, 0, strrpos($ldn, '['));
                 $team = substr($ldn, strrpos($ldn, '[') + 1);
-                $team = substr($team, 0, strrpos($team, ']'));
+                $team = substr($team, 0, (int)strrpos($team, ']'));
+                if (!ctype_digit($team)) {
+                    continue;
+                }
+                // Nur Ligadateien, die im Ligenordner wirklich vorhanden sind
+                if (!in_array($ligen_datei, $ligenfile, true)) {
+                    continue;
+                }
                 $liga1 = new liga();
                 if ($liga1->loadFile(PATH_TO_LMO . '/' . $dirliga . $ligen_datei) == true) { // Ligenfile vorhanden?
-                    $file_ligen_datei = file(chop(PATH_TO_LMO . '/ligen/' . $ligen_datei));
                     if ($ligen_datei != $doppelt_check) {
                         $doppelt_check = $ligen_datei;
                         $zz++;
@@ -170,20 +216,18 @@ if ($_SESSION['lmouserok'] == 2) {
                         $teamnr = 0;
                     }
                 } else {
-                    echo '3. Formular SAVE_FILE: ' . PATH_TO_LMO . '/' . $dirliga . $ligen_datei . ' ' . $text['viewer'][42] . '<br>';
+                    echo '3. Formular SAVE_FILE: ' . viewer_html($ligen_datei) . ' ' . $text['viewer'][42] . '<br>';
                 }
                 $zz++;
                 $teamnr++;
                 $save_array[$zz] = $ligen_datei . '_' . $teamnr . '=' . $team;
             }
         }
-        $savedateiname = PATH_TO_CONFIGDIR . '/viewer/' . $save_file_name . '.view';
         $error_dateiopen = false;
-        if (!$fp = fopen($savedateiname, 'w')) {
+        if ($save_file_name === '' || !is_dir(PATH_TO_CONFIGDIR . '/viewer') || !($fp = @fopen(PATH_TO_CONFIGDIR . '/viewer/' . $save_file_name . '.view', 'w'))) {
             $error_dateiopen = true;
             echo $text[567]; // Error
         } else {
-            $config_array = explode(';', $_POST['config_array']);
             fwrite($fp, "[config]\n");
             foreach ($config_array as $w) {
                 if (!$ok = fwrite($fp, $w . chr(10))) {
@@ -216,7 +260,7 @@ if ($_SESSION['lmouserok'] == 2) {
                 </tr>
                 <tr>
                   <td class="nobr">
-                    <textarea rows="6" id="viewer_code" cols="80"><?php echo trim("\n<?php \n\$multi='" . $save_file_name . "';\ninclude('" . dirname(__FILE__) . "/viewer.php');\n?>");?></textarea>
+                    <textarea rows="6" id="viewer_code" cols="80"><?php echo viewer_html(trim("\n<?php \n\$multi='" . $save_file_name . "';\ninclude('" . dirname(__FILE__) . "/viewer.php');\n?>"));?></textarea>
                   </td>
                 </tr>
                 <tr>
@@ -400,8 +444,8 @@ if ($_SESSION['lmouserok'] == 2) {
                     <input type="hidden" name="action" value="admin">
                     <input type="hidden" name="formular2" value="1">
                     <input type="hidden" name="dateinameok" value="1">
-                    <input type="hidden" name="dateiname" value="<?php echo $save_file_name;?>">
-                    <input type="hidden" name="config_array" value="<?php echo $save_config_array;?>">
+                    <input type="hidden" name="dateiname" value="<?php echo viewer_html($save_file_name);?>">
+                    <input type="hidden" name="config_array" value="<?php echo viewer_html($save_config_array);?>">
                     <input type="hidden" name="zaehler" value="<?php echo $z;?>">
                     <input type="submit" class="lmo-formular-button" value="<?php echo $text['viewer'][22];?> >>" name="B2">
                   </td>
@@ -454,7 +498,7 @@ if ($_SESSION['lmouserok'] == 2) {
                     if ($spalte == 3) {
                         echo '<td class="nobr"  align="left">';
                     }
-                    echo '<input type="checkbox" name="t' . $ges_teams . '" value="' . $ligenfile[$i] . '[' . $ii . ']' . '">' . $mannschaft->name;
+                    echo '<input type="checkbox" name="t' . $ges_teams . '" value="' . viewer_html($ligenfile[$i]) . '[' . $ii . ']' . '">' . $mannschaft->name;
                     if ($spalte == 1) {
                         echo '</td>' . chr(13);
                     }
@@ -477,7 +521,7 @@ if ($_SESSION['lmouserok'] == 2) {
                     </table>
 <?php
             } else {
-                echo '[' . PATH_TO_LMO . '/' . $dirliga . $ligenfile[$i] . '] ' . $text['viewer'][50] . '<br>';
+                echo '[' . viewer_html($ligenfile[$i]) . '] ' . $text['viewer'][50] . '<br>';
             }
         }?>
                   </td>
@@ -497,8 +541,8 @@ if ($_SESSION['lmouserok'] == 2) {
                     <input type="hidden" name="formular3" value="1">
                     <input type="hidden" name="ausgewaehlte_ligen" value="<?php echo $ausgewaehlte_ligen; ?>">
                     <input type="hidden" name="zaehler" value="<?php echo $ges_teams;?>">
-                    <input type="hidden" name="dateiname" value="<?php echo $save_file_name;?>">
-                    <input type="hidden" name="config_array" value="<?php echo $save_config_array;?>">
+                    <input type="hidden" name="dateiname" value="<?php echo viewer_html($save_file_name);?>">
+                    <input type="hidden" name="config_array" value="<?php echo viewer_html($save_config_array);?>">
                     <input type="hidden" name="zaehler" value="<?php echo $ges_teams;?>">
                     <input type="submit" class="lmo-formular-button" value="<?php echo $text['viewer'][32];?> >>" name="B3"></p>
                   </td>

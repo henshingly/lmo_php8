@@ -55,16 +55,19 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
             }
         }
         //Anfang Ergebnisse verlinken
-        $template->setVariable('ErgebnisLink', URL_TO_LMO . '/lmo.php?file=' . $fav_liga[$i] . '&amp;action=results');
+        $template->setVariable('ErgebnisLink', URL_TO_LMO . '/lmo.php?file=' . rawurlencode($fav_liga[$i]) . '&amp;action=results');
         $template->setVariable('Liganame', $liga->name);
         $template->setVariable('Ligadatum', $liga->ligaDatumAsString());
         for ($spieltag = $start; $spieltag <= $ende; $spieltag++) {
             $template->setCurrentBlock('Spieltag');
             //Anfang Spieltag verlinken
-            $spieltag_link = URL_TO_LMO . '/lmo.php?file=' . $fav_liga[$i] . '&amp;action=results&amp;st=' . $spieltag;
+            $spieltag_link = URL_TO_LMO . '/lmo.php?file=' . rawurlencode($fav_liga[$i]) . '&amp;action=results&amp;st=' . $spieltag;
             $template->setVariable('AktSpieltag', $spieltag);
             $template->setVariable('AktSpieltagLink', $spieltag_link);
             $akt_spieltag = $liga->spieltagForNumber($spieltag);
+            if (!is_object($akt_spieltag)) {
+                continue;
+            }
             if ($liga->options->keyValues['enableGameSort'] == '1') {
                 //Spieltagssortierung ist aktiv
                 $partien = $akt_spieltag->getPartien('datum');
@@ -81,6 +84,6 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
         $template->setVariable('VERSION', VIEWER_VERSION);
         $template->parse('Liga');
     } else {
-        echo getMessage($text['viewer'][49] . ' . $fav_liga[$i] . ' . $text['viewer'][50], true); // Ligenfile vorhanden? Frage beantwortet
+        echo getMessage(viewer_html($text['viewer'][49] . ' ' . $fav_liga[$i] . ' ' . $text['viewer'][50]), true); // Ligendatei nicht vorhanden
     }
 }

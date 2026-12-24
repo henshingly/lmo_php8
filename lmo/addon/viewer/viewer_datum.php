@@ -29,7 +29,7 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
         $template->setVariable('Anfangsdatum', date($multi_cfgarray['datumsformat'], zeitberechnung('2', -$multi_cfgarray['anzahl_tage_minus'])));  // Relevante Daten setzen
         $template->setVariable('Enddatum', date($multi_cfgarray['datumsformat'], zeitberechnung('2', $multi_cfgarray['anzahl_tage_plus'])));  // Relevante Daten setzen
         //Anfang Ergebnisse verlinken
-        $template->setVariable('ErgebnisLink', URL_TO_LMO . '/lmo.php?file=' . $fav_liga[$i] . '&amp;action=results');
+        $template->setVariable('ErgebnisLink', URL_TO_LMO . '/lmo.php?file=' . rawurlencode($fav_liga[$i]) . '&amp;action=results');
         $template->setVariable('Liganame', $liga->name);
         $template->setVariable('Ligadatum', $liga->ligaDatumAsString());
 
@@ -56,6 +56,6 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
         $template->setVariable('VERSION', VIEWER_VERSION);
         $template->parse('Liga');
     } else {
-        echo getMessage($text['viewer'][49] . ' . $fav_liga[$i] . ' . $text['viewer'][50], true); // Ligenfile vorhanden? Frage beantwortet
+        echo getMessage(viewer_html($text['viewer'][49] . ' ' . $fav_liga[$i] . ' ' . $text['viewer'][50]), true); // Ligendatei nicht vorhanden
     }
 }

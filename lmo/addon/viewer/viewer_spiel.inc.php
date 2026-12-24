@@ -18,6 +18,10 @@
   *
   */
 
+// Partien, bei denen noch eine Mannschaft feststeht (z.B. spätere Pokalrunden), werden nicht angezeigt
+if (!is_object($partie->heim) || !is_object($partie->gast)) {
+    return;
+}
 foreach ($fav_team[$i] as $akt_team) {
     if (isset($multi_cfgarray['modus']) && $multi_cfgarray['modus'] == 1) {
         $spieltag = $mySpieltag->nr;
@@ -55,12 +59,14 @@ foreach ($fav_team[$i] as $akt_team) {
         $mgp_link_e = '';
         //HP verlinken
         if (isset($multi_cfgarray['mannschaftshomepages_verlinken']) && $multi_cfgarray['mannschaftshomepages_verlinken'] == 1) {
-            if ($partie->heim->keyValues['URL'] != '') {
-                $mhp_link_s = '<a href="' . $partie->heim->keyValues['URL'] . '" target="_blank">';
+            $mhp_url = viewer_sichere_url(isset($partie->heim->keyValues['URL']) ? $partie->heim->keyValues['URL'] : '');
+            $mgp_url = viewer_sichere_url(isset($partie->gast->keyValues['URL']) ? $partie->gast->keyValues['URL'] : '');
+            if ($mhp_url != '') {
+                $mhp_link_s = '<a href="' . viewer_html($mhp_url) . '" target="_blank" rel="noopener">';
                 $mhp_link_e = '</a>';
             }
-            if ($partie->gast->keyValues['URL'] != '') {
-                $mgp_link_s = '<a href="' . $partie->gast->keyValues['URL'] . '" target="_blank">';
+            if ($mgp_url != '') {
+                $mgp_link_s = '<a href="' . viewer_html($mgp_url) . '" target="_blank" rel="noopener">';
                 $mgp_link_e = '</a>';
             }
         }//Ende HP verlinken
@@ -99,16 +105,18 @@ foreach ($fav_team[$i] as $akt_team) {
         //Anfang Notitz
         if (trim($partie->notiz) != '') {
             $icon = URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['notizsymbol'];
-            $ntext = '<a href="#" title="' . $partie->notiz . '" onclick="alert(\'' . $text[22] . ': ' . $partie->notiz . '\');window.focus();return false;"><img src="' . $icon . '" height="20" border="0" alt=""></a>';
+            // Notiz für das title-Attribut und für den JavaScript-Text getrennt und sicher kodieren
+            $notiz_js = json_encode($text[22] . ': ' . $partie->notiz, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE);
+            $ntext = '<a href="#" title="' . viewer_html($partie->notiz) . '" onclick="alert(' . viewer_html($notiz_js) . ');window.focus();return false;"><img src="' . viewer_html($icon) . '" height="20" border="0" alt=""></a>';
             $template->setVariable('Notiz', $ntext);
         }//Ende Notiz
 
         //Anfang Tabelle verlinken
-        $table_link = URL_TO_LMO . '/lmo.php?file=' . $fav_liga[$i] . '&amp;action=table&amp;st=' . $spieltag;
+        $table_link = URL_TO_LMO . '/lmo.php?file=' . rawurlencode($fav_liga[$i]) . '&amp;action=table&amp;st=' . $spieltag;
         if ($multi_cfgarray['tabelle_verlinken'] == '1') {
-            $tlink = '<a href="' . $table_link . '" target="_blank" title="' . $text['viewer'][35] . ' (' . $text['viewer'][33] . ')"><img src="' . URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['tabellensymbol'] . '" height="20" border="0" alt="#"></a>';
+            $tlink = '<a href="' . $table_link . '" target="_blank" title="' . $text['viewer'][35] . ' (' . $text['viewer'][33] . ')"><img src="' . viewer_html(URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['tabellensymbol']) . '" height="20" border="0" alt="#"></a>';
         } else {
-            $tlink = '<a href="' . $table_link . '" title="' . $text['viewer'][35] . ' (' . $text['viewer'][34] . ')"><img src="' . URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['tabellensymbol'] . '" height="20" border="0" alt="#"></a>';
+            $tlink = '<a href="' . $table_link . '" title="' . $text['viewer'][35] . ' (' . $text['viewer'][34] . ')"><img src="' . viewer_html(URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['tabellensymbol']) . '" height="20" border="0" alt="#"></a>';
         }
         $template->setVariable('Tabellenlink', $tlink);
         //Ende Tabelle
@@ -116,17 +124,17 @@ foreach ($fav_team[$i] as $akt_team) {
         //Anfang Spieltag verlinken
         //Im Unterschied zu den anderen Links wird nur die URL gesetzt, nicht der komplette Link
         //Rest wird über das Template gesteuert
-        $spieltag_link = URL_TO_LMO . '/lmo.php?file=' . $fav_liga[$i] . '&amp;action=results&amp;st=' . $spieltag;
+        $spieltag_link = URL_TO_LMO . '/lmo.php?file=' . rawurlencode($fav_liga[$i]) . '&amp;action=results&amp;st=' . $spieltag;
         $template->setVariable('SpieltagLink', $spieltag_link);
         //Ende Spieltag
 
         //Anfang Spielbericht
-        $SpBer_link = $partie->reportUrl;
+        $SpBer_link = viewer_sichere_url($partie->reportUrl);
         if ($SpBer_link != '') {
             if ($multi_cfgarray['spielberichte_neues_fenster'] == '1') {
-                $tlink = '<a href="' . $SpBer_link . '" target="_blank" title="' . $text['viewer'][38] . ' (' . $text['viewer'][33] . ')"><img src="' . URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['spielberichtesymbol'] . '" height="20" border="0" alt="#"></a>';
+                $tlink = '<a href="' . viewer_html($SpBer_link) . '" target="_blank" rel="noopener" title="' . $text['viewer'][38] . ' (' . $text['viewer'][33] . ')"><img src="' . viewer_html(URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['spielberichtesymbol']) . '" height="20" border="0" alt="#"></a>';
             } else {
-                $tlink = '<a href="' . $SpBer_link . '" title="' . $text['viewer'][38] . ' (' . $text['viewer'][34] . ')"><img src="' . URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['spielberichtesymbol'] . '" height="20" border="0" alt="#"></a>';
+                $tlink = '<a href="' . viewer_html($SpBer_link) . '" title="' . $text['viewer'][38] . ' (' . $text['viewer'][34] . ')"><img src="' . viewer_html(URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['spielberichtesymbol']) . '" height="20" border="0" alt="#"></a>';
             }
             $template->setVariable('Spielbericht', $tlink);
         }//Ende Spielbericht
