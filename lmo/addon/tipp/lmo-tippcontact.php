@@ -96,7 +96,8 @@ foreach (lmo_tipper_lines(PATH_TO_ADDONDIR . '/tipp/' . $tipp_tippauthtxt) as $l
     }
 }
 
-$lmo_kontakt_admin_ok = (isset($aadr) && is_string($aadr) && filter_var($aadr, FILTER_VALIDATE_EMAIL));
+// nur wenn das Formular in den Tippspiel-Optionen eingeschaltet ist und eine gültige Admin-Adresse hinterlegt ist
+$lmo_kontakt_admin_ok = ((!isset($tipp_kontakt) || $tipp_kontakt == 1) && isset($aadr) && is_string($aadr) && filter_var($aadr, FILTER_VALIDATE_EMAIL));
 $lmo_kontakt_email_ok = (bool)filter_var($lmo_kontakt_email, FILTER_VALIDATE_EMAIL);
 $lmo_kontakt_betreff = '';
 $lmo_kontakt_text = '';

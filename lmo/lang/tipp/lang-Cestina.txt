@@ -408,3 +408,5 @@
 410=Ve vašich údajích není uvedena platná e-mailová adresa. Doplňte ji v části „Změnit údaje“, aby vám mohl správce odpovědět.
 411=Kontakt tipovací hra
 412=Platnost stránky vypršela. Odešlete formulář znovu.
+413=Kontaktní formulář pro tipující
+414=Přihlášeným tipujícím zobrazí v části „Další úpravy“ odkaz na kontaktní formulář pro správce (adresa z nastavení správce).

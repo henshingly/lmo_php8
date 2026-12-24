@@ -408,3 +408,5 @@
 410=U vašim podacima nema valjane adrese e-pošte. Dodajte je u „Promijeni podatke” kako bi vam administrator mogao odgovoriti.
 411=Kontakt igra predviđanja
 412=Stranica je istekla. Ponovno pošaljite obrazac.
+413=Kontaktni obrazac za tipere
+414=Prijavljenim tiperima prikazuje u odjeljku „Razno” poveznicu na kontaktni obrazac za administratora (adresa iz postavki administratora).

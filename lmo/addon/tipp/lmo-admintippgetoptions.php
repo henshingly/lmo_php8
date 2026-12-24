@@ -47,6 +47,7 @@ switch ($show) {
     case 3:
         isset($_POST['xtippeinsicht']) ? $tipp_tippeinsicht = 1 : $tipp_tippeinsicht = 0;
         isset($_POST['xtipptabelle1']) ? $tipp_tipptabelle1 = 1 : $tipp_tipptabelle1 = 0;
+        isset($_POST['xkontakt']) ? $tipp_kontakt = 1 : $tipp_kontakt = 0;
         isset($_POST['xtippfieber']) ? $tipp_tippfieber = 1 : $tipp_tippfieber = 0;
         if (isset($_POST['xgesamt'])) {
             $tipp_gesamt = 1;

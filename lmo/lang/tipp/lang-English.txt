@@ -408,3 +408,5 @@
 410=There is no valid email address in your data. Please add one under "Change data" so the admin can reply to you.
 411=Prediction game contact
 412=The page has expired. Please send the form again.
+413=Contact form for tippers
+414=Shows logged-in tippers a link to a contact form to the admin under "Other" (address from the admin settings).

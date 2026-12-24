@@ -408,3 +408,5 @@
 410=No hay ninguna dirección de correo válida en tus datos. Añádela en «Cambiar datos» para que el administrador pueda responderte.
 411=Contacto del juego de pronósticos
 412=La página ha caducado. Envía el formulario de nuevo.
+413=Formulario de contacto para participantes
+414=Muestra a los participantes registrados, en «Otro», un enlace a un formulario de contacto con el administrador (dirección de los ajustes del administrador).

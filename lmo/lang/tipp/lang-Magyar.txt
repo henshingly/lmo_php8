@@ -408,3 +408,5 @@
 410=Az adataiban nincs érvényes e-mail-cím. Kérjük, pótolja az „Adatok módosítása” menüpontban, hogy az adminisztrátor válaszolhasson.
 411=Tippjáték kapcsolat
 412=Az oldal lejárt. Kérjük, küldje el újra az űrlapot.
+413=Kapcsolatfelvételi űrlap a tippelőknek
+414=A bejelentkezett tippelőknek az „Egyéb” alatt megjeleníti az adminisztrátornak szóló kapcsolatfelvételi űrlap hivatkozását (a cím az adminisztrátori beállításokból származik).

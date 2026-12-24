@@ -408,3 +408,5 @@
 410=Aucune adresse e-mail valide n'est enregistrée dans vos données. Veuillez l'ajouter sous « Modifier les données » afin que l'administrateur puisse vous répondre.
 411=Contact concours de pronostics
 412=La page a expiré. Veuillez renvoyer le formulaire.
+413=Formulaire de contact pour les participants
+414=Affiche aux participants connectés, sous « OPTIONS », un lien vers un formulaire de contact avec l'administrateur (adresse issue des réglages de l'administrateur).

@@ -56,3 +56,4 @@ krit2=1
 krit3=2
 jokertipp=1
 jokertippmulti=2
+kontakt=1

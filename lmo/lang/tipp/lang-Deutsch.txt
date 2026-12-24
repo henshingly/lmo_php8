@@ -409,3 +409,5 @@
 410=In Deinen Daten ist keine gültige E-Mail-Adresse hinterlegt. Bitte ergänze sie unter „Daten ändern“, damit der Admin Dir antworten kann.
 411=Tippspiel-Kontakt
 412=Die Seite ist abgelaufen. Bitte sende das Formular erneut.
+413=Kontaktformular für Tipper
+414=Zeigt angemeldeten Tippern unter „Sonstiges“ einen Link zu einem Kontaktformular an den Admin (Adresse aus den Admin-Einstellungen).

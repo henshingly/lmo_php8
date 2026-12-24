@@ -408,3 +408,5 @@
 410=Det er ingen gyldig e-postadresse i dataene dine. Legg til en under «Endre data», så administratoren kan svare deg.
 411=Kontakt tippespill
 412=Siden er utløpt. Send skjemaet på nytt.
+413=Kontaktskjema for deltakere
+414=Viser påloggede deltakere en lenke til et kontaktskjema til administratoren under «Ekstra» (adresse fra administratorinnstillingene).

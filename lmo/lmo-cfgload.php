@@ -185,4 +185,9 @@ foreach ($lmo_tipp_zahlen as $lmo_tipp_key => $lmo_tipp_standard) {
 if (isset($tipp_tippmodus) && $tipp_tippmodus != 0 && $tipp_tippmodus != 1) {
     $tipp_tippmodus = 1;  // nur 0 (Tendenz) oder 1 (Ergebnis) sind gültig
 }
+// Kontaktformular für Tipper (0 = aus, 1 = an): fehlt der Schlüssel in einer älteren cfg.txt, ist es an und wird beim nächsten Speichern mit eingetragen
+if (isset($cfgarray['tipp']) && is_array($cfgarray['tipp'])) {
+    $tipp_kontakt = (isset($tipp_kontakt) && is_numeric($tipp_kontakt) && (int)$tipp_kontakt == 0) ? 0 : 1;
+    $cfgarray['tipp']['kontakt'] = $tipp_kontakt;
+}
 unset($lmo_tipp_zahlen, $lmo_tipp_key, $lmo_tipp_standard);

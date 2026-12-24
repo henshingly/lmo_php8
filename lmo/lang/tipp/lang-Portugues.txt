@@ -408,3 +408,5 @@
 410=Não há nenhum endereço de e-mail válido nos teus dados. Adiciona um em «Alterar dados» para que o administrador te possa responder.
 411=Contacto do jogo de palpites
 412=A página expirou. Envia o formulário novamente.
+413=Formulário de contacto para participantes
+414=Mostra aos participantes com sessão iniciada, em «Outro», uma ligação para um formulário de contacto com o administrador (endereço das definições do administrador).

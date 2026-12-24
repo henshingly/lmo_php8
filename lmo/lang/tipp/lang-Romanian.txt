@@ -408,3 +408,5 @@
 410=În datele tale nu există o adresă de e-mail validă. Adaug-o la „Modifică datele”, ca administratorul să îți poată răspunde.
 411=Contact joc de pronosticuri
 412=Pagina a expirat. Trimite din nou formularul.
+413=Formular de contact pentru participanți
+414=Afișează participanților autentificați, la „Setari”, un link către un formular de contact cu administratorul (adresa din setările administratorului).

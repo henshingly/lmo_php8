@@ -408,3 +408,5 @@
 410=V vaših podatkih ni veljavnega e-poštnega naslova. Dodajte ga pod »Spremeni podatke«, da vam lahko skrbnik odgovori.
 411=Stik napovedovalna igra
 412=Stran je potekla. Obrazec pošljite znova.
+413=Kontaktni obrazec za tipere
+414=Prijavljenim tiperjem prikaže pod »Drugo« povezavo do kontaktnega obrazca za skrbnika (naslov iz skrbniških nastavitev).

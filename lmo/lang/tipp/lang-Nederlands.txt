@@ -408,3 +408,5 @@
 410=In je gegevens staat geen geldig e-mailadres. Voeg er een toe onder "Gegevens wijzigen", zodat de beheerder kan antwoorden.
 411=Contact voorspellingsspel
 412=De pagina is verlopen. Verzend het formulier opnieuw.
+413=Contactformulier voor deelnemers
+414=Toont aangemelde deelnemers onder "Ander" een link naar een contactformulier voor de beheerder (adres uit de beheerinstellingen).
