@@ -122,12 +122,12 @@ if (!file_exists($mini_cache_filename) ||
 
     //If IFRAME - complete HTML document
     if (basename($_SERVER['PHP_SELF']) == 'lmo-mininext.php') {?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-"http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <html>
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LMO Nextgame</title>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" >
   <style type="text/css">
     html,body {margin:0;padding:0;background:transparent;}
   </style>

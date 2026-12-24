@@ -1,10 +1,10 @@
 <style type="text/css">
-.nextgame caption, .nextgame td, .nextgame th {font-family:sans-serif;font-size:11px;color:000;white-space:nowrap;}
+.nextgame caption, .nextgame td, .nextgame th {font-family:sans-serif;font-size:11px;color:inherit;white-space:nowrap;}
 .nextgame table{border:none;border-collapse:collapse;border:1px solid #ccc;margin-bottom:0.5em;}
 .nextgame .lost  {color: #900;}
 .nextgame .win  {color: #090;}
 .nextgame .draw  {color: #999;}
-.nextgame .noResult {color: #000;}
+.nextgame .noResult {color: inherit;}
 .nextgame .result  {font-weight:bold;font-size:160%;}
 .nextgame ul {margin:1em 0;padding:0;list-style:none;}
 .nextgame caption { background:#69c;color:#fff;font-weight:bold;margin-bottom:0.3em;padding:0.2em;}
