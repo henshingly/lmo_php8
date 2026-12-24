@@ -19,9 +19,15 @@
   */
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
+// Array-Werte in den Formularfeldern sind nicht vorgesehen und würden die Verarbeitung abbrechen
+foreach ($_POST as $lmo_post_key => $lmo_post_val) {
+    if (is_array($lmo_post_val)) {
+        unset($_POST[$lmo_post_key]);
+    }
+}
 if ($file != '') {
     require_once(PATH_TO_LMO . '/lmo-openfile.php');
-    $show = isset($_REQUEST['show']) ? $_REQUEST['show'] : 0;
+    $show = isset($_REQUEST['show']) && is_scalar($_REQUEST['show']) ? (int)$_REQUEST['show'] : 0;
     $save = isset($_POST['save']) ? $_POST['save'] : 0;
     if ($save == 1) {
         switch ($show) {
