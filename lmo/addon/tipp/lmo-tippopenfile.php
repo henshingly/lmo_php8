@@ -78,7 +78,7 @@ for ($i = 1; $i <= count($tippdaten); $i++) {
         $op6 = (int)substr($dum[1], 2, -1) - 1;
         $op7 = (int)substr($dum[1], -1) - 1;
         $op8 = substr($dum[1], 0, 2);
-        // nur Zahlen (oder -2 fuer Sieg-Tipp) sind gueltige Tore, alles andere zaehlt als kein Tipp
+        // nur Zahlen (oder -2 für Sieg-Tipp) sind gültige Tore, alles andere zählt als kein Tipp
         if (($op8 == 'GA' || $op8 == 'GB') && !preg_match('/^(-2|[0-9]{1,4})$/', $dum[2])) {
             $dum[2] = '-1';
         }

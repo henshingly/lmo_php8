@@ -24,7 +24,7 @@ require_once(PATH_TO_LMO . '/lmo-smtp.php');
 $mail = lmo_mail_create($text['tipp'][92]);
 
 // Basis-URL für den [pass]-Platzhalter: da Passwörter seit der Umstellung auf password_hash() nicht mehr im Klartext vorliegen, wird statt des
-// (nutzlosen) Hash-Werts ein personalisierter Link zum Passwort-Reset verschickt (der Link loest die Anforderung eines Reset-Links aus, siehe lmo-tippreset.php; die Adresse stammt aus der Installation, nicht aus dem Host-Header).
+// (nutzlosen) Hash-Werts ein personalisierter Link zum Passwort-Reset verschickt (der Link löst die Anforderung eines Reset-Links aus, siehe lmo-tippreset.php; die Adresse stammt aus der Installation, nicht aus dem Host-Header).
 $tippResetBaseUrl = rtrim(URL_TO_LMO, '/') . '/lmo.php?action=tipp&todo=getpass&xtippername2=';
 
 if ($message != '') {

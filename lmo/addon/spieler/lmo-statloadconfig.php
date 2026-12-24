@@ -28,8 +28,8 @@ $configfile = PATH_TO_ADDONDIR . '/spieler/stats/' . substr($filename, 0, strlen
 $filename = PATH_TO_ADDONDIR . '/spieler/stats/' . substr($filename, 0, strlen($filename) - 4) . '.stat';
 $spieler_ligalink = $text['spieler'][18];
 if (is_readable($configfile) && $config = file($configfile)) {
-    // Die Schluessel der .cfg-Dateien sind die Texte der jeweiligen Sprache. Damit Dateien auch nach einem
-    // Sprachwechsel gelesen werden, gelten zusaetzlich immer die deutschen Schluessel.
+    // Die Schlüssel der .cfg-Dateien sind die Texte der jeweiligen Sprache. Damit Dateien auch nach einem
+    // Sprachwechsel gelesen werden, gelten zusätzlich immer die deutschen Schlüssel.
     $spieler_cfgkeys_de = array(21 => 'Vorsortierung User', 13 => 'Sortierung', 50 => 'Vereinsweise anzeigen', 22 => 'Anzeige pro Seite', 23 => 'Nullwerte einblenden', 24 => 'Extra Sortierspalte', 31 => 'Hilfsadmin', 46 => 'Hilfsadmin (Spalten)', 40 => 'Vorsortierung Admin', 41 => 'Linkbezeichnung');
     $spieler_cfgmap = array();
     foreach ($spieler_cfgkeys_de as $spieler_cfgnr => $spieler_cfgkey) {

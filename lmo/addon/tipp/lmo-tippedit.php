@@ -22,7 +22,7 @@ if ($file != '') {
     $tipp_showzus = 0;
     require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tippcalcpkt.php');
     require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tippaenderbar.php');
-    // ungueltiger Spieltag (z.B. st=abc oder st=-1) -> aktueller Spieltag
+    // ungültiger Spieltag (z.B. st=abc oder st=-1) -> aktueller Spieltag
     if (!isset($st) || (int)$st < 1) {
         $st = $stx;
     }

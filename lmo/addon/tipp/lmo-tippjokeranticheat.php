@@ -38,7 +38,7 @@ $sekt = '';
 $jkwert = '';
 $jkspanti = '';
 $jkspanticheat = false;
-// fehlt die Tippdatei noch, gibt es keinen frueheren Joker, der geschuetzt werden muesste
+// fehlt die Tippdatei noch, gibt es keinen früheren Joker, der geschützt werden müsste
 $datei = is_file($tippfile) ? fopen($tippfile, 'rb') : false;
 if ($datei !== false) {
     while (!feof($datei)) {

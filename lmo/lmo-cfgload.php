@@ -78,8 +78,8 @@ if (!defined('LMO_TIPPAUTH_GUARD')) {
 }
 
 /**
- * Macht aus einer Eingabe einen Wert fuer ein Feld der Tipper-Datei (Felder durch | getrennt, ein Datensatz pro Zeile):
- * keine Strings -> '', | und Steuerzeichen (auch Zeilenumbrueche) werden zu Leerzeichen, Laenge begrenzt.
+ * Macht aus einer Eingabe einen Wert für ein Feld der Tipper-Datei (Felder durch | getrennt, ein Datensatz pro Zeile):
+ * keine Strings -> '', | und Steuerzeichen (auch Zeilenumbrüche) werden zu Leerzeichen, Länge begrenzt.
  */
 if (!function_exists('lmo_tipp_feld')) {
     function lmo_tipp_feld($wert, $max = 100)
@@ -93,7 +93,7 @@ if (!function_exists('lmo_tipp_feld')) {
 }
 
 /**
- * Filtert die Ligenauswahl des Tippspiels: nur Strings, die als Teil eines Dateinamens ungefaehrlich sind.
+ * Filtert die Ligenauswahl des Tippspiels: nur Strings, die als Teil eines Dateinamens ungefährlich sind.
  */
 if (!function_exists('lmo_tipp_ligenliste')) {
     function lmo_tipp_ligenliste($liste)
@@ -183,6 +183,6 @@ foreach ($lmo_tipp_zahlen as $lmo_tipp_key => $lmo_tipp_standard) {
     }
 }
 if (isset($tipp_tippmodus) && $tipp_tippmodus != 0 && $tipp_tippmodus != 1) {
-    $tipp_tippmodus = 1;  // nur 0 (Tendenz) oder 1 (Ergebnis) sind gueltig
+    $tipp_tippmodus = 1;  // nur 0 (Tendenz) oder 1 (Ergebnis) sind gültig
 }
 unset($lmo_tipp_zahlen, $lmo_tipp_key, $lmo_tipp_standard);

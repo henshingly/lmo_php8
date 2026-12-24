@@ -160,7 +160,7 @@ if (isset($file) && $file != '') {
             $zeile++;
         }
         array_pop($data);
-        // Sortierspalte absichern (ungueltige Werte aus URL oder Konfiguration -> erste Spalte)
+        // Sortierspalte absichern (ungültige Werte aus URL oder Konfiguration -> erste Spalte)
         $spieler_sort = (int)$spieler_sort;
         if ($spieler_sort < 0 || $spieler_sort >= count($spalten)) {
             $spieler_sort = 0;
@@ -175,8 +175,8 @@ if (isset($file) && $file != '') {
         $spaltenzahl = count($spalten);
         fclose($filepointer);
 
-        // Spalten anlegen/loeschen: Voll-Admin immer, Hilfsadmin nur mit dem Recht "Hilfsadmin (Spalten)"
-        // (wird hier serverseitig geprueft, nicht nur beim Anzeigen der Schaltflaechen)
+        // Spalten anlegen/löschen: Voll-Admin immer, Hilfsadmin nur mit dem Recht "Hilfsadmin (Spalten)"
+        // (wird hier serverseitig geprüft, nicht nur beim Anzeigen der Schaltflächen)
         $spieler_spalten_erlaubt = ($_SESSION['lmouserok'] == 2 || ($_SESSION['lmouserok'] == 1 && $spieler_adminbereich_hilfsadmin_zulassen == 1 && $spieler_adminbereich_hilfsadmin_fuer_spalten == 1));
 
         switch ($spieler_option) {
@@ -388,7 +388,7 @@ if (isset($file) && $file != '') {
                 fputs($filepointer, $text['spieler'][23] . '=' . $spieler_nullwerte_anzeigen . "\n");
                 fputs($filepointer, $text['spieler'][24] . '=' . $spieler_extra_sortierspalte . "\n");
                 fputs($filepointer, $text['spieler'][50] . '=' . $spieler_vereinsweise_anzeigen . "\n");
-                // Die Hilfsadmin-Rechte werden immer mitgeschrieben (nur der Voll-Admin kann sie aendern),
+                // Die Hilfsadmin-Rechte werden immer mitgeschrieben (nur der Voll-Admin kann sie ändern),
                 // sonst gehen sie beim Speichern durch einen Hilfsadmin verloren.
                 fputs($filepointer, $text['spieler'][31] . '=' . $spieler_adminbereich_hilfsadmin_zulassen . "\n");
                 fputs($filepointer, $text['spieler'][46] . '=' . $spieler_adminbereich_hilfsadmin_fuer_spalten . "\n");

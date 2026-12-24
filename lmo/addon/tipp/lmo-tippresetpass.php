@@ -20,7 +20,7 @@
 require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tipptest.php');
 require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tippreset.php');
 
-// Seite zum Festlegen eines neuen Passworts ueber den Link aus der E-Mail (todo=resetpass)
+// Seite zum Festlegen eines neuen Passworts über den Link aus der E-Mail (todo=resetpass)
 $lmo_reset_nick = (isset($_REQUEST['xtippername2']) && is_string($_REQUEST['xtippername2'])) ? $_REQUEST['xtippername2'] : '';
 $lmo_reset_token = (isset($_REQUEST['xtippertoken']) && is_string($_REQUEST['xtippertoken'])) ? $_REQUEST['xtippertoken'] : '';
 $lmo_reset_pass1 = (isset($_POST['xtipperpassneu']) && is_string($_POST['xtipperpassneu'])) ? trim($_POST['xtipperpassneu']) : '';

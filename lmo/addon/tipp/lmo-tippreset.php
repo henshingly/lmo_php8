@@ -20,13 +20,13 @@
 require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tipptest.php');
 
 /*
- * Passwort zuruecksetzen per einmaligem Link:
- * - Es wird ein zufaelliges Token erzeugt (256 Bit). Gespeichert wird nur dessen SHA-256-Hash, das Token selbst steht nur in der E-Mail.
- * - Das Token ist eine Stunde gueltig, gilt nur fuer einen Nick und wird nach dem Setzen des neuen Passworts geloescht.
- * - Pro Nick wird hoechstens alle fuenf Minuten eine E-Mail verschickt.
- * - Die Antwort an den Besucher ist immer gleich, egal ob es das Konto gibt (kein Ausspaehen von Nicknamen/E-Mail-Adressen).
+ * Passwort zurücksetzen per einmaligem Link:
+ * - Es wird ein zufälliges Token erzeugt (256 Bit). Gespeichert wird nur dessen SHA-256-Hash, das Token selbst steht nur in der E-Mail.
+ * - Das Token ist eine Stunde gültig, gilt nur für einen Nick und wird nach dem Setzen des neuen Passworts gelöscht.
+ * - Pro Nick wird höchstens alle fünf Minuten eine E-Mail verschickt.
+ * - Die Antwort an den Besucher ist immer gleich, egal ob es das Konto gibt (kein Ausspähen von Nicknamen/E-Mail-Adressen).
  * - Der Link in der E-Mail wird aus der installierten URL (URL_TO_LMO) gebildet, nicht aus dem Host-Header der Anfrage.
- * Die Tokens stehen in addon/tipp/lmo-tipperreset.php (mit PHP-Schutzzeile, Format: nick|hash|gueltig bis|angefordert am).
+ * Die Tokens stehen in addon/tipp/lmo-tipperreset.php (mit PHP-Schutzzeile, Format: nick|hash|gültig bis|angefordert am).
  */
 if (!defined('LMO_TIPP_RESET_GUELTIG')) {
     define('LMO_TIPP_RESET_GUELTIG', 3600);
@@ -34,8 +34,8 @@ if (!defined('LMO_TIPP_RESET_GUELTIG')) {
 }
 
 /**
- * Liest die Token-Datei, ruft $aendern($eintraege) auf und schreibt das Ergebnis zurueck (alles unter einer Sperre).
- * Abgelaufene Eintraege werden dabei entfernt. Liefert die Rueckgabe von $aendern oder null, wenn die Datei nicht geoeffnet werden konnte.
+ * Liest die Token-Datei, ruft $aendern($eintraege) auf und schreibt das Ergebnis zurück (alles unter einer Sperre).
+ * Abgelaufene Einträge werden dabei entfernt. Liefert die Rückgabe von $aendern oder null, wenn die Datei nicht geöffnet werden konnte.
  */
 function lmo_tipp_reset_bearbeiten(callable $aendern)
 {
@@ -83,7 +83,7 @@ function lmo_tipp_reset_tipper($eingabe)
 }
 
 /**
- * Fordert den Reset-Link an (Nick oder E-Mail-Adresse). Gibt nichts zurueck, damit der Aufrufer nichts verraten kann.
+ * Fordert den Reset-Link an (Nick oder E-Mail-Adresse). Gibt nichts zurück, damit der Aufrufer nichts verraten kann.
  */
 function lmo_tipp_reset_anfordern($eingabe)
 {
@@ -125,7 +125,7 @@ function lmo_tipp_reset_anfordern($eingabe)
 }
 
 /**
- * Prueft, ob das Token zu diesem Nick gehoert, noch gueltig ist und der Tipper noch existiert.
+ * Prüft, ob das Token zu diesem Nick gehört, noch gültig ist und der Tipper noch existiert.
  */
 function lmo_tipp_reset_pruefen($nick, $token)
 {

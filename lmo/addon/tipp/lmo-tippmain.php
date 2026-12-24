@@ -49,7 +49,7 @@ if ($action == 'tipp') {
             $todo = '';
         }
     }
-    // nach dem Einlesen der Liga: Spieltag nicht groesser als die Anzahl der Spieltage
+    // nach dem Einlesen der Liga: Spieltag nicht größer als die Anzahl der Spieltage
     if (isset($st, $anzst) && $st > (int)$anzst) {
         $st = (int)$anzst;
     }

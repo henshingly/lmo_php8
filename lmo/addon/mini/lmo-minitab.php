@@ -19,7 +19,7 @@
 
 require_once(__DIR__ . '/../../init.php');
 require_once(PATH_TO_ADDONDIR . '/classlib/ini.php');
-// Vorgaben, falls Schluessel in der config/mini/cfg.txt fehlen oder leer sind (aeltere Installationen)
+// Vorgaben, falls Schlüssel in der config/mini/cfg.txt fehlen oder leer sind (ältere Installationen)
 $mini_bildvorgaben = ['TendenzPfeilUpImg' => 'lmo-tab1.svg', 'TendenzPfeilDownImg' => 'lmo-tab2.svg', 'TendenzPunktImg' => 'lmo-tab0.svg'];
 foreach ($mini_bildvorgaben as $mini_bildkey => $mini_bildstandard) {
     if (empty($cfgarray['mini'][$mini_bildkey])) {
@@ -110,7 +110,7 @@ if (basename($_SERVER['PHP_SELF']) == 'lmo-minitab.php') {?>
 }
 
 $CacheOutput = '';
-// Der Cache gilt je Liga, Template und Anzeige-Parametern (sonst bekaeme jede Variante dieselbe Datei)
+// Der Cache gilt je Liga, Template und Anzeige-Parametern (sonst bekäme jede Variante dieselbe Datei)
 $TableCacheKey = $m_template . '|' . $m_ueber . '|' . $m_unter . '|' . ($m_platz === null ? '' : $m_platz);
 $TableCacheFile = PATH_TO_LMO . '/' . $diroutput . basename($m_liga) . '-' . basename($m_template) . '-' . md5($TableCacheKey) . '.cache';
 // If Cache File is present and up to date, print this out.
