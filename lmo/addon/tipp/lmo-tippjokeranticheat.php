@@ -33,35 +33,33 @@ if ($tippfile == '') {
 if (substr($tippfile, -4) != '.tip') {
     exit;
 }
-$tippdaten = [''];
+$tippdaten = [];
 $sekt = '';
 $jkwert = '';
 $jkspanti = '';
 $jkspanticheat = false;
-$datei = fopen($tippfile, 'rb');
-if ($datei == false) {
-    exit;
-}
-while (!feof($datei)) {
-    $zeile = fgets($datei, 1000);
-    $zeile = chop($zeile);
-    $zeile = trim($zeile);
-    if ((substr($zeile, 0, 1) == '@') && (substr($zeile, -1) == '@')) {
-        $jkwert = trim(substr($zeile, 1, -1));
-    } elseif ((substr($zeile, 0, 1) == '[') && (substr($zeile, -1) == ']')) {
-        $sekt = trim(substr($zeile, 1, -1));
-    } elseif ((str_contains($zeile, '=')) && (substr($zeile, 0, 1) != ';')) {
-        //elseif ((strpos($zeile, "=") != false) && (substr($zeile, 0, 1) != ";")) {
-        $schl = trim(substr($zeile, 0, strpos($zeile, '=')));
-        $wert = trim(substr($zeile, strpos($zeile, '=') + 1));
-        array_push($tippdaten, $sekt . '|' . $schl . '|' . $wert . '|' . $jkwert . '|EOL');
+// fehlt die Tippdatei noch, gibt es keinen frueheren Joker, der geschuetzt werden muesste
+$datei = is_file($tippfile) ? fopen($tippfile, 'rb') : false;
+if ($datei !== false) {
+    while (!feof($datei)) {
+        $zeile = fgets($datei, 1000);
+        $zeile = chop($zeile);
+        $zeile = trim($zeile);
+        if ((substr($zeile, 0, 1) == '@') && (substr($zeile, -1) == '@')) {
+            $jkwert = trim(substr($zeile, 1, -1));
+        } elseif ((substr($zeile, 0, 1) == '[') && (substr($zeile, -1) == ']')) {
+            $sekt = trim(substr($zeile, 1, -1));
+        } elseif ((str_contains($zeile, '=')) && (substr($zeile, 0, 1) != ';')) {
+            $schl = trim(substr($zeile, 0, strpos($zeile, '=')));
+            $wert = trim(substr($zeile, strpos($zeile, '=') + 1));
+            array_push($tippdaten, $sekt . '|' . $schl . '|' . $wert . '|' . $jkwert . '|EOL');
+        }
     }
+    fclose($datei);
 }
-fclose($datei);
-array_shift($tippdaten);
 for ($ia = 1; $ia <= count($tippdaten); $ia++) {
     $dum = explode('|', $tippdaten[$ia - 1]);
-    $op3 = substr($dum[0], 5) - 1;
+    $op3 = (int)substr($dum[0], 5) - 1;
     if ($op3 == $st - 1) {
         $jkspanti = $dum[3];
         if ($jksp == $jkspanti) {

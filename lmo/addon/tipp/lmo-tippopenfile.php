@@ -70,14 +70,18 @@ if ($lmtype == 0) {
 for ($i = 1; $i <= count($tippdaten); $i++) {
     $dum = explode('|', $tippdaten[$i - 1]);
     $op2 = substr($dum[0], 0, 5);
-    $op3 = substr($dum[0], 5) - 1;
+    $op3 = (int)substr($dum[0], 5) - 1;
     if ($op3 == $st - 1) {
         ////////////////////////////////////////////////// nur der benötigte Spieltag wird eingelesen
         $jksp = $dum[3];
-        $op4 = substr($dum[1], 2) - 1;
+        $op4 = (int)substr($dum[1], 2) - 1;
         $op6 = (int)substr($dum[1], 2, -1) - 1;
-        $op7 = substr($dum[1], -1) - 1;
+        $op7 = (int)substr($dum[1], -1) - 1;
         $op8 = substr($dum[1], 0, 2);
+        // nur Zahlen (oder -2 fuer Sieg-Tipp) sind gueltige Tore, alles andere zaehlt als kein Tipp
+        if (($op8 == 'GA' || $op8 == 'GB') && !preg_match('/^(-2|[0-9]{1,4})$/', $dum[2])) {
+            $dum[2] = '-1';
+        }
         if ($lmtype == 0) {
             if (($op2 == 'Round') && ($op8 == 'GA')) {
                 $goaltippa[$op4] = $dum[2];

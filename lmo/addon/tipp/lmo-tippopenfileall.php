@@ -26,6 +26,7 @@ if (substr($tippfile, -4) != '.tip') {
 }
 $tippdaten = [];
 $sekt = '';
+$jkwert = '';
 // A tipper without a tip file for this league simply has no tips yet.
 $datei = is_file($tippfile) ? fopen($tippfile, 'rb') : false;
 if ($datei !== false) {
@@ -72,11 +73,15 @@ if ($lmtype == 0) {
 for ($i = 1; $i <= count($tippdaten); $i++) {
     $dum = explode('|', $tippdaten[$i - 1]);
     $op2 = substr($dum[0], 0, 5);
-    $op3 = substr($dum[0], 5) - 1;
-    $op4 = substr($dum[1], 2) - 1;
+    $op3 = (int)substr($dum[0], 5) - 1;
+    $op4 = (int)substr($dum[1], 2) - 1;
     $op6 = (int)substr($dum[1], 2, -1) - 1;
-    $op7 = substr($dum[1], -1) - 1;
+    $op7 = (int)substr($dum[1], -1) - 1;
     $op8 = substr($dum[1], 0, 2);
+    // nur Zahlen (oder -2 fuer Sieg-Tipp) sind gueltige Tore, alles andere zaehlt als kein Tipp
+    if (($op8 == 'GA' || $op8 == 'GB') && !preg_match('/^(-2|[0-9]{1,4})$/', $dum[2])) {
+        $dum[2] = '-1';
+    }
     $jksp[$op3] = $dum[3];
     if ($lmtype == 0) {
         if (($op2 == 'Round') && ($op8 == 'GA')) {
