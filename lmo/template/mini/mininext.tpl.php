@@ -1,15 +1,33 @@
 <style type="text/css">
-.nextgame caption, .nextgame td, .nextgame th {font-family:sans-serif;font-size:11px;color:inherit;white-space:nowrap;}
-.nextgame table{border:none;border-collapse:collapse;border:1px solid #ccc;margin-bottom:0.5em;}
-.nextgame .lost  {color: #900;}
-.nextgame .win  {color: #090;}
-.nextgame .draw  {color: #999;}
+/* Nächstes Spiel: Farben als Variablen (am .nextgame überschreibbar), Dunkelmodus automatisch über prefers-color-scheme */
+.nextgame {
+  --n-kopf: #e9edf2;
+  --n-linie: rgba(128, 128, 128, 0.35);
+  --n-akzent: #004d96;
+  --n-sieg: #1e8449;
+  --n-remis: #7f8c8d;
+  --n-nieder: #c0392b;
+}
+@media (prefers-color-scheme: dark) {
+  .nextgame {
+    --n-kopf: #2b3139;
+    --n-akzent: #6ea8ff;
+    --n-sieg: #58d68d;
+    --n-remis: #aab7b8;
+    --n-nieder: #ec7063;
+  }
+}
+.nextgame caption, .nextgame td, .nextgame th {font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:12px;color:inherit;white-space:nowrap;}
+.nextgame table {border:none;border-collapse:collapse;border:1px solid var(--n-linie);border-radius:6px;margin-bottom:0.5em;}
+.nextgame .lost {color: var(--n-nieder);}
+.nextgame .win {color: var(--n-sieg);}
+.nextgame .draw {color: var(--n-remis);}
 .nextgame .noResult {color: inherit;}
-.nextgame .result  {font-weight:bold;font-size:160%;}
+.nextgame .result {font-weight:bold;font-size:160%;font-variant-numeric:tabular-nums;}
 .nextgame ul {margin:1em 0;padding:0;list-style:none;}
-.nextgame caption { background:#69c;color:#fff;font-weight:bold;margin-bottom:0.3em;padding:0.2em;}
-.nextgame acronym { cursor:help;border-bottom:1px dotted;color:blue; }
-.nextgame small{font-size:11px;}
+.nextgame caption {background:var(--n-kopf);border-bottom:2px solid var(--n-akzent);color:inherit;font-weight:bold;margin-bottom:0.3em;padding:0.3em 0.5em;}
+.nextgame abbr, .nextgame acronym {cursor:help;border-bottom:1px dotted;color:inherit;text-decoration:none;}
+.nextgame small {font-size:11px;}
 </style>
 <div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="nextgame">
   <tr>

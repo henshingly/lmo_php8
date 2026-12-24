@@ -1,28 +1,104 @@
 <style type="text/css">
-p { font: bold 0.9em Helvetica, Arial, Sans-Serif; padding: 0.2em; margin: 0em; } #eins { color: white; text-shadow: 1px 1px grey, 1.5px 1.5px grey, 2px 2px grey; top: 0; left: 0; transition: all 0.3s ease-out; } #eins:hover { position: relative; top: -2px; left: -2px; text-shadow: 1px 1px grey, 1.5px 1.5px grey, 2px 2px grey, 2.5px 2.5px grey, 3px 3px grey, 3.5px 3.5px grey; }
-.wround tr:last-child td:first-child { padding: 5px 12px; border-bottom: 1px solid hsl(215,30%,80%); border-left: 1px solid hsl(215,30%,80%); border-bottom-left-radius:10px; } .wround tr:last-child td:last-child { padding: 5px 12px; border-bottom: 1px solid hsl(215,30%,80%); border-right: 1px solid hsl(215,30%,80%); border-bottom-right-radius:10px; } .wround { border-collapse: collapse } .wround td, .notround th { border-bottom:1px solid #00BFFF; padding:5px} .wround th { background-color: #00BFFF; color:white;} .wround th:first-child { border-top-left-radius: 10px} .wround th:last-child { border-top-right-radius: 10px}
+/* Mini-Tabelle: Farben als Variablen (am .lmo-mini überschreibbar), Dunkelmodus automatisch über prefers-color-scheme */
+.lmo-mini {
+  --m-kopf: #e9edf2;
+  --m-linie: rgba(128, 128, 128, 0.30);
+  --m-akzent: #004d96;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .lmo-mini {
+    --m-kopf: #2b3139;
+    --m-akzent: #6ea8ff;
+  }
+}
+.lmo-mini th, .lmo-mini td {
+  font: inherit;
+  padding: 0.3em 0.55em;
+  border: none;
+  border-bottom: 1px solid var(--m-linie);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.lmo-mini img {
+  vertical-align: middle;
+  border: 0;
+  max-height: 1.7em;
+  width: auto;
+}
+.lmo-mini img[src*="lmo-tab"] {
+  width: 0.9em;
+  height: 0.9em;
+}
+.lmo-mini a {
+  color: inherit;
+  text-decoration: none;
+}
+.lmo-mini a:hover, .lmo-mini a:focus-visible {
+  text-decoration: underline;
+}
+.lmo-mini abbr {
+  text-decoration: none;
+  cursor: help;
+}
+.lmo-mini .mTitel {
+  background: var(--m-kopf);
+  border-bottom: 2px solid var(--m-akzent);
+  font-weight: 700;
+  text-align: left;
+}
+.lmo-mini .mKopf td {
+  font-weight: 600;
+  opacity: 0.8;
+}
+.lmo-mini .mZ { text-align: center; }
+.lmo-mini .mR { text-align: right; }
+.lmo-mini .mDatum {
+  text-align: right;
+  font-size: 0.8em;
+  opacity: 0.7;
+  border-bottom: none;
+}
+.lmo-mini td.mPunkte {
+  font-weight: 700;
+  text-align: center;
+}
+.lmo-mini td.mZahl {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .lmo-mini th, .lmo-mini td {
+    padding: 0.25em 0.3em;
+  }
+}
 </style>
-<div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="wround">
+<div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="lmo-mini">
   <tr>
-    <th colspan="6"><a href="<!--Link-->"><p id="eins"><!--Tabelle--></p></a></th>
+    <th colspan="6" class="mTitel"><a href="<!--Link-->"><!--Tabelle--></a></th>
   </tr>
-  <tr bgcolor="#00BFFF">
-    <td align="center"><acronym title="Platz">P</acronym></td>
-    <td></td>
-    <td></td>
-    <td align="left"><acronym title="Mannschaft">M</acronym></td>
-    <td align="center"><acronym title="Tordifferenz">TD</acronym></td>
-    <td align="center"><acronym title="Punkte">P</acronym></td>
-  </tr><!-- BEGIN Inhalt -->
+  <tr class="mKopf">
+    <td class="mZ"><abbr title="Platz">P</abbr></td>
+    <td class="mZ"></td>
+    <td class="mZ"></td>
+    <td class=""><abbr title="Mannschaft">M</abbr></td>
+    <td class="mZ"><abbr title="Tordifferenz">TD</abbr></td>
+    <td class="mZ"><abbr title="Punkte">P</abbr></td>
+  </tr>
+  <!-- BEGIN Inhalt -->
   <tr class="<!--Class-->" style="<!--Style-->">
-    <td align="center"><!--Platz--></td>
-    <td align="center"><!--TendenzIMG--></td>
-    <td align="center"><!--TeamBild--></td>
-    <td><acronym title="<!--TeamLang-->"><!--Team--></acronym></td>
-    <td align="center"><!--Tordifferenz--></td>
-    <td align="center"><!--Punkte--></td>
+    <td class="mZahl"><!--Platz--></td>
+    <td class="mZ"><!--TendenzIMG--></td>
+    <td class="mZ"><!--TeamBild--></td>
+    <td><abbr title="<!--TeamLang-->"><!--Team--></abbr></td>
+    <td class="mZahl"><!--Tordifferenz--></td>
+    <td class="mPunkte"><!--Punkte--></td>
   </tr><!-- END Inhalt -->
   <tr>
-    <td colspan="6" align="right"><!--ligaDatum--></th>
+    <td colspan="6" class="mDatum"><!--ligaDatum--></td>
   </tr>
 </table></div>

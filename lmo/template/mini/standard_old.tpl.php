@@ -1,13 +1,96 @@
-<table style="font-size:90%;font-family:sans-serif;border-spacing:0;border-collapse:collapse;border:1px solid black;" cellspacing="0">
-  <caption style="font-weight:bold;border:1px solid black;"><a style="text-decoration:underline;" href="<!--Link-->"><!--Tabelle--> »</a></caption>
+<style type="text/css">
+/* Mini-Tabelle: Farben als Variablen (am .lmo-mini überschreibbar), Dunkelmodus automatisch über prefers-color-scheme */
+.lmo-mini {
+  --m-kopf: #e9edf2;
+  --m-linie: rgba(128, 128, 128, 0.30);
+  --m-akzent: #004d96;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .lmo-mini {
+    --m-kopf: #2b3139;
+    --m-akzent: #6ea8ff;
+  }
+}
+.lmo-mini th, .lmo-mini td {
+  font: inherit;
+  padding: 0.3em 0.55em;
+  border: none;
+  border-bottom: 1px solid var(--m-linie);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.lmo-mini img {
+  vertical-align: middle;
+  border: 0;
+  max-height: 1.7em;
+  width: auto;
+}
+.lmo-mini img[src*="lmo-tab"] {
+  width: 0.9em;
+  height: 0.9em;
+}
+.lmo-mini a {
+  color: inherit;
+  text-decoration: none;
+}
+.lmo-mini a:hover, .lmo-mini a:focus-visible {
+  text-decoration: underline;
+}
+.lmo-mini abbr {
+  text-decoration: none;
+  cursor: help;
+}
+.lmo-mini .mTitel {
+  background: var(--m-kopf);
+  border-bottom: 2px solid var(--m-akzent);
+  font-weight: 700;
+  text-align: left;
+}
+.lmo-mini .mKopf td {
+  font-weight: 600;
+  opacity: 0.8;
+}
+.lmo-mini .mZ { text-align: center; }
+.lmo-mini .mR { text-align: right; }
+.lmo-mini .mDatum {
+  text-align: right;
+  font-size: 0.8em;
+  opacity: 0.7;
+  border-bottom: none;
+}
+.lmo-mini td.mPunkte {
+  font-weight: 700;
+  text-align: center;
+}
+.lmo-mini td.mZahl {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 480px) {
+  .lmo-mini th, .lmo-mini td {
+    padding: 0.25em 0.3em;
+  }
+}
+</style>
+<div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="lmo-mini">
+  <tr>
+    <th colspan="6" class="mTitel"><a href="<!--Link-->"><!--Tabelle--></a></th>
+  </tr>
   <!-- BEGIN Inhalt -->
   <tr class="<!--Class-->" style="<!--Style-->">
-    <td align="right"><!--Platz--></td>
-    <td align="right"><!--TendenzIMG--></td>
-    <td align="center"><!--TeamBild--></td>
-    <td><acronym title="<!--TeamLang-->"><!--Team--></acronym></td>
-    <td align="right"><!--Tordifferenz--></td>
-    <td align="right"><!--Punkte--></td>
+    <td class="mZahl"><!--Platz--></td>
+    <td class="mZ"><!--TendenzIMG--></td>
+    <td class="mZ"><!--TeamBild--></td>
+    <td><abbr title="<!--TeamLang-->"><!--Team--></abbr></td>
+    <td class="mZahl"><!--Tordifferenz--></td>
+    <td class="mPunkte"><!--Punkte--></td>
+  </tr><!-- END Inhalt -->
+  <tr>
+    <td colspan="6" class="mDatum"><!--ligaDatum--></td>
   </tr>
-  <!-- END Inhalt -->
-</table>
+</table></div>
