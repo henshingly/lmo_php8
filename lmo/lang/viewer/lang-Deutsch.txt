@@ -56,3 +56,8 @@
 055=Konfigurationsdatei
 056=nicht gefunden!
 100=LMO-Viewer 4.1 © LMO-Group
+057=Vorschau
+058=Hell
+059=Dunkel
+060=Alle Templates ansehen
+061=Die Vorschau zeigt Beispieldaten, keine echten Ligen.

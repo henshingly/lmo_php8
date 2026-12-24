@@ -54,3 +54,8 @@
 053=Después de llamar al espectador xx veces, el caché se renovará (cuantas más visitas, mayor puede ser el valor)
 054=Destacar equipo favorito
 100=Visor LMO 4.1 © Grupo LMO
+057=Vista previa
+058=Claro
+059=Oscuro
+060=Ver todas las plantillas
+061=La vista previa muestra datos de ejemplo, no ligas reales.

@@ -323,7 +323,7 @@ if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] == 2) {
                         <td class="nobr" align="left">&nbsp;<?php echo $text['viewer'][10];?></td>
                         <td class="nobr" align="right"><?php echo $text['viewer'][19];?></td>
                         <td class="nobr" align="left">
-                          <select class="lmo-formular-input"  name="template" size="1"><?php
+                          <select class="lmo-formular-input"  name="template" size="1" onchange="viewerVorschau(this.form);"><?php
                 for ($tpl = 0; $tpl < $tmpl_counter; $tpl++) { ?>
                             <option><?php echo $tpl_files[$tpl] . '</option>' . chr(13);
                 } ?>
@@ -377,6 +377,22 @@ if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] == 2) {
                         <td class="nobr" align="left">&nbsp;<acronym title="<?php echo $text['viewer'][53];?>"><?php echo $text['viewer'][52];?></acronym></td>
                         <td class="nobr" align="right"><?php echo $text['viewer'][12];?></td>
                         <td class="nobr" align="left">&nbsp;<input class="lmo-formular-input" type="text" name="tordummy" size="1" value="_"></td>
+                      </tr>
+                    </table>
+                    <table class="lmoInner" width="99%">
+                      <tr>
+                        <td class="nobr" align="left">
+                          <strong><?php echo $text['viewer'][57];?></strong>
+                          &nbsp;<label><input type="radio" name="vorschau_farbe" value="0" checked onclick="viewerVorschau(this.form);"> <?php echo $text['viewer'][58];?></label>
+                          <label><input type="radio" name="vorschau_farbe" value="1" onclick="viewerVorschau(this.form);"> <?php echo $text['viewer'][59];?></label>
+                          &nbsp;<a href="<?php echo URL_TO_ADDONDIR;?>/viewer/viewer_vorschau.php?alle=1" target="_blank" rel="noopener"><?php echo $text['viewer'][60];?></a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td align="left">
+                          <iframe id="viewer_vorschau" name="viewer_vorschau" title="<?php echo $text['viewer'][57];?>" style="width:100%;height:380px;border:1px solid #888;background:#fff" data-basis="<?php echo URL_TO_ADDONDIR;?>/viewer/viewer_vorschau.php"></iframe>
+                          <br><small><?php echo $text['viewer'][61];?></small>
+                        </td>
                       </tr>
                     </table>
 <!--snipp ---------------------------------->

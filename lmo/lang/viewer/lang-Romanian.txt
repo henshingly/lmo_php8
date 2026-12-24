@@ -54,3 +54,8 @@
 053=Dupa apelarea spectatorului de xx ori, memoria cache va fi reînnoita (cu cât mai multe vizite, cu atât valoarea poate fi mai mare)
 054=Eviden?ia?i echipa favorita
 100=LMO Viewer 4.1 © Grupul LMO
+057=Previzualizare
+058=Deschis
+059=Închis
+060=Vezi toate șabloanele
+061=Previzualizarea afișează date de exemplu, nu ligi reale.

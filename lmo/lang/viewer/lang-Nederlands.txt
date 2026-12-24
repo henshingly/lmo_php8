@@ -56,3 +56,8 @@
 055=Configurationsdatei
 056=niet gevonden!
 100=LMO-Viewer 4.1 © LMO-Group
+057=Voorbeeld
+058=Licht
+059=Donker
+060=Alle sjablonen bekijken
+061=Het voorbeeld toont voorbeeldgegevens, geen echte competities.

@@ -19,7 +19,7 @@
   */
 
 if (!defined('VIEWER_VERSION_NR')) {
-    define('VIEWER_VERSION_NR', '4.1.2');
+    define('VIEWER_VERSION_NR', '4.2.0');
 }
 
 if (!defined('VIEWER_VERSION')) {

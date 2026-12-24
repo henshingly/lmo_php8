@@ -54,3 +54,8 @@
 053=Etter å ha ringt seeren xx ganger, vil bufferen bli fornyet (jo flere besøk, jo høyere kan verdien være)
 054=Fremhev favorittlag
 100=LMO Viewer 4.1 © LMO Group
+057=Forhåndsvisning
+058=Lys
+059=Mørk
+060=Vis alle maler
+061=Forhåndsvisningen viser eksempeldata, ikke ekte ligaer.

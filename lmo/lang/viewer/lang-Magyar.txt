@@ -54,3 +54,8 @@
 053=A nézo xx felhívása után a gyorsítótár megújul (minél több a látogatás, annál magasabb lehet az érték)
 054=Kiemelje kedvenc csapatát
 100=LMO Viewer 4.1 © LMO csoport
+057=Előnézet
+058=Világos
+059=Sötét
+060=Összes sablon megtekintése
+061=Az előnézet mintaadatokat mutat, nem valódi bajnokságokat.

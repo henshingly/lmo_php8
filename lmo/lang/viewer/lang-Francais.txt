@@ -56,3 +56,8 @@
 055=Fichier de configuration
 056=pas trouvé!
 100=LMO-Viewer 4.1 © LMO-Group
+057=Aperçu
+058=Clair
+059=Sombre
+060=Voir tous les modèles
+061=L'aperçu affiche des données d'exemple, pas de vraies ligues.

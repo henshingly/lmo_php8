@@ -54,3 +54,8 @@
 053=Após chamar o visualizador xx vezes, a cache será renovada (quanto mais visitas, maior poderá ser o valor)
 054=Destacar equipa favorita
 100=Visualizador LMO 4.1 © Grupo LMO
+057=Pré-visualização
+058=Claro
+059=Escuro
+060=Ver todos os modelos
+061=A pré-visualização mostra dados de exemplo, não ligas reais.

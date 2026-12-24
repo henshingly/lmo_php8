@@ -54,3 +54,8 @@
 053=Po xx zavolání prohlížece bude mezipamet obnovena (cím více návštev, tím vyšší muže být hodnota)
 054=Zvýraznete oblíbený tým
 100=LMO Viewer 4.1 © Skupina LMO
+057=Náhled
+058=Světlý
+059=Tmavý
+060=Zobrazit všechny šablony
+061=Náhled zobrazuje ukázková data, ne skutečné ligy.

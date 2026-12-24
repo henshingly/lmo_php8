@@ -56,3 +56,8 @@
 055=Konfiguracijska datoteka
 056=nije pronađeno!
 100=LMO-Viewer 4.1 © LMO-Group
+057=Pregled
+058=Svijetlo
+059=Tamno
+060=Prikaži sve šablone
+061=Pregled prikazuje primjere podataka, a ne prave lige.
