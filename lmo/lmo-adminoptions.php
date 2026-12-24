@@ -74,7 +74,7 @@ if ($smtp_isadmin && $save == 1 && $show == 0 && isset($_POST['smtp_mode'])) {
                 list($smtp_ok, $smtp_res) = lmo_smtp_test($smtp_new, $aadr);
                 $smtp_test_html = $smtp_ok
                     ? getMessage($text['smtp'][17] . ' ' . htmlspecialchars($aadr) . ' (' . htmlspecialchars($smtp_res) . ').')
-                    : getMessage($text['smtp'][18] . ' ' . htmlspecialchars($smtp_res), true);
+                    : getMessage($text['smtp'][18] . ' ' . lmo_smtp_errtext($smtp_res), true);
             }
             $smtp_new['password'] = '';
             $smtp_form = array_merge($smtp_form, $smtp_new);

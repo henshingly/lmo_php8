@@ -31,3 +31,4 @@
 030=Teszt folyamatban ...
 031=Feladó neve
 032=Opcionális. A feladó megjelenített neve az LMO összes e-mailjében. Üres = alapértelmezett név.
+033=A csatlakozás vagy a bejelentkezés sikertelen. Ellenőrizze a szervert, a portot, a titkosítást, a felhasználónevet és a jelszót.

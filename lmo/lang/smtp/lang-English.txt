@@ -31,3 +31,4 @@
 030=Testing ...
 031=Sender name
 032=Optional. Display name of the sender in all e-mails of the LMO. Empty = default name.
+033=Connection or login failed. Please check server, port, encryption, user name and password.

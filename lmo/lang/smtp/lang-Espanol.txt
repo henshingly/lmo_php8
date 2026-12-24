@@ -31,3 +31,4 @@
 030=Prueba en curso ...
 031=Nombre del remitente
 032=Opcional. Nombre del remitente que se muestra en todos los correos del LMO. Vacío = nombre predeterminado.
+033=Error de conexión o de inicio de sesión. Compruebe servidor, puerto, cifrado, usuario y contraseña.

@@ -31,3 +31,4 @@
 030=Test in corso ...
 031=Nome del mittente
 032=Facoltativo. Nome del mittente mostrato in tutte le e-mail dell'LMO. Vuoto = nome predefinito.
+033=Connessione o accesso non riusciti. Controllare server, porta, crittografia, nome utente e password.

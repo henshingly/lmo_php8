@@ -408,6 +408,22 @@ function lmo_smtp_test($s, $to)
     return [$ok, $msg];
 }
 
+/**
+ * Macht aus der technischen Fehlermeldung des Versands einen lesbaren, HTML-sicheren Text.
+ * Bei Verbindungs- oder Anmeldefehlern kommt ein Hinweis auf die Einstellungen (Text 033), die technische Meldung
+ * folgt ohne Link in Klammern.
+ */
+function lmo_smtp_errtext($res)
+{
+    global $text;
+    $res = (string)$res;
+    $detail = trim(preg_replace('~\s*https?://\S+~', '', $res));
+    if (preg_match('~connect\(\) failed|authenticate~i', $res) === 1 && !empty($text['smtp'][33])) {
+        return htmlspecialchars($text['smtp'][33], ENT_QUOTES, 'UTF-8') . ($detail !== '' ? ' (' . htmlspecialchars($detail, ENT_QUOTES, 'UTF-8') . ')' : '');
+    }
+    return htmlspecialchars($detail !== '' ? $detail : $res, ENT_QUOTES, 'UTF-8');
+}
+
 /** Stellt sicher, dass die Texte für das SMTP-Formular vorhanden sind (sonst Englisch). */
 function lmo_smtp_lang()
 {

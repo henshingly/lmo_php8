@@ -31,3 +31,4 @@
 030=Tester ...
 031=Avsendernavn
 032=Valgfritt. Visningsnavn for avsenderen i alle e-poster fra LMO. Tomt = standardnavn.
+033=Tilkobling eller pålogging mislyktes. Kontroller server, port, kryptering, brukernavn og passord.

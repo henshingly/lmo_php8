@@ -31,3 +31,4 @@
 030=Probíhá test ...
 031=Jméno odesílatele
 032=Volitelné. Zobrazené jméno odesílatele ve všech e-mailech LMO. Prázdné = výchozí jméno.
+033=Připojení nebo přihlášení se nezdařilo. Zkontrolujte server, port, šifrování, uživatelské jméno a heslo.

@@ -31,3 +31,4 @@
 030=Test en cours ...
 031=Nom de l'expéditeur
 032=Facultatif. Nom affiché de l'expéditeur dans tous les e-mails du LMO. Vide = nom par défaut.
+033=Échec de la connexion ou de l'authentification. Veuillez vérifier le serveur, le port, le chiffrement, le nom d'utilisateur et le mot de passe.

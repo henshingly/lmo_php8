@@ -31,3 +31,4 @@
 030=Testiranje ...
 031=Ime pošiljatelja
 032=Neobavezno. Prikazano ime pošiljatelja u svim e-porukama LMO-a. Prazno = zadano ime.
+033=Povezivanje ili prijava nije uspjela. Provjerite poslužitelj, port, šifriranje, korisničko ime i lozinku.

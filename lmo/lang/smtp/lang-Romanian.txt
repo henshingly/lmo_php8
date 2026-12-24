@@ -31,3 +31,4 @@
 030=Se testează ...
 031=Numele expeditorului
 032=Opțional. Numele afișat al expeditorului în toate e-mailurile LMO. Gol = nume implicit.
+033=Conectarea sau autentificarea a eșuat. Verificați serverul, portul, criptarea, numele de utilizator și parola.

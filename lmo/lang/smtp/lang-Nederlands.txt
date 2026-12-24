@@ -31,3 +31,4 @@
 030=Test bezig ...
 031=Naam afzender
 032=Optioneel. Weergegeven naam van de afzender in alle e-mails van de LMO. Leeg = standaardnaam.
+033=Verbinding of aanmelding mislukt. Controleer server, poort, versleuteling, gebruikersnaam en wachtwoord.
