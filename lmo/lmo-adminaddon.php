@@ -27,7 +27,7 @@ if ($save == 1) {
     foreach ($cfgarray as $addon_name => $addon_cfg) {  //Alle Addons abklappern
         if (is_array($addon_cfg)) {                    //Addon gefunden
             foreach ($addon_cfg as $cfg_name => $cfg_value) {
-                if (isset($_POST["x$cfg_name"])) {
+                if (isset($_POST["x$cfg_name"]) && is_string($_POST["x$cfg_name"])) {
                     $ {$addon_name . '_' . $cfg_name} = trim($_POST["x$cfg_name"]);
                 }    //Alle Post-vars mit x davor werden abgefragt und als Variable mit Präfix gespeichert
             }

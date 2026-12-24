@@ -20,8 +20,15 @@
 $todo = isset($_GET['todo']) && $_GET['todo'] != '' ? $_GET['todo'] : (isset($_GET['file']) && $_GET['file'] != '' ? 'edit' : '');
 $addi = $_SERVER['PHP_SELF'] . '?todo=' . $todo . '&amp;file=';
 
-$_SESSION['liga_sort'] = isset($_REQUEST['liga_sort']) ? $_REQUEST['liga_sort'] : $liga_sort;
-$_SESSION['liga_sort_direction'] = isset($_REQUEST['liga_sort_direction']) ? $_REQUEST['liga_sort_direction'] : $liga_sort_direction;
+// Nur bekannte Sortierungen zulassen (Anfrage-Werte können sonst Arrays oder beliebige Texte sein)
+$valid_liga_sort = ['liga_name', 'file_name', 'file_date'];
+$valid_liga_sort_direction = ['asc', 'desc'];
+$_SESSION['liga_sort'] = (isset($_REQUEST['liga_sort']) && in_array($_REQUEST['liga_sort'], $valid_liga_sort, true))
+    ? $_REQUEST['liga_sort']
+    : (in_array($liga_sort, $valid_liga_sort, true) ? $liga_sort : 'liga_name');
+$_SESSION['liga_sort_direction'] = (isset($_REQUEST['liga_sort_direction']) && in_array($_REQUEST['liga_sort_direction'], $valid_liga_sort_direction, true))
+    ? $_REQUEST['liga_sort_direction']
+    : (in_array($liga_sort_direction, $valid_liga_sort_direction, true) ? $liga_sort_direction : 'asc');
 $subdir = lmo_clean_subdir($subdir);
 $verz = substr($dirliga . $subdir, -1) == '/' ? @opendir(substr(PATH_TO_LMO . '/' . $dirliga . $subdir, 0, -1)) : @opendir(PATH_TO_LMO . '/' . $dirliga . $subdir);
 if ($verz === false) {

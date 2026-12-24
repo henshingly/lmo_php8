@@ -95,11 +95,18 @@ if ($smtp_isadmin && $save == 1 && $show == 0 && isset($_POST['smtp_mode'])) {
 }
 // ---------------------------------------------------------------------------------------------
 
+// Array-Werte in den Formularfeldern sind nicht vorgesehen und würden die Verarbeitung abbrechen
+foreach ($_POST as $lmo_post_key => $lmo_post_val) {
+    if (is_array($lmo_post_val)) {
+        unset($_POST[$lmo_post_key]);
+    }
+}
+
 if ($save == 1) {
     switch ($show) {
         case 0:
             $dirliga_alt = $dirliga;
-            $dirliga = trim($_POST['xdirliga']);
+            $dirliga = isset($_POST['xdirliga']) ? trim($_POST['xdirliga']) : $dirliga_alt;
             if ($dirliga == '') {
                 $dirliga = './';
             }
@@ -114,23 +121,25 @@ if ($save == 1) {
             }
             $ArchivDir = $dirliga . 'archiv/';
 
-            $deflang = isset($_POST['xdeflang']) ? trim($_POST['xdeflang']) : $deflang;
+            $deflang = isset($_POST['xdeflang']) && preg_match('~^[A-Za-z]+$~', trim($_POST['xdeflang'])) === 1 ? trim($_POST['xdeflang']) : $deflang;
 
             //Zeitformat kontrollieren
             $deftime = isset($_POST['xdeftime']) ? $_POST['xdeftime'] : '15:30';
-            $datum_tmp = explode(':', $deftime);
-            $deftime = date('H:i', mktime($datum_tmp[0], $datum_tmp[1]));
+            if (preg_match('~^([0-9]{1,2}):([0-9]{1,2})$~', trim($deftime), $zeit_treffer) !== 1) {
+                $zeit_treffer = [0, 15, 30];
+            }
+            $deftime = date('H:i', mktime((int)$zeit_treffer[1], (int)$zeit_treffer[2]));
 
             if (!empty($_POST['xdefdateselect'])) {
                 $defdateformat = isset($_POST['xdefdateformat']) ? $_POST['xdefdateformat'] : $defdateformat;
             } else {
                 $defdateformat = isset($_POST['xdefdateformat2']) ? $_POST['xdefdateformat2'] : $defdateformat;
             }
-            $timezone = isset($_POST['xtimezone']) ? $_POST['xtimezone'] : '';
+            $timezone = isset($_POST['xtimezone']) && in_array($_POST['xtimezone'], timezone_identifiers_list(), true) ? $_POST['xtimezone'] : '';
             $aadr = isset($_POST['xadr']) ? $_POST['xadr'] : '';
 
-            $liga_sort = isset($_POST['xliga_sort']) ? $_POST['xliga_sort'] : 'liga_name';
-            $liga_sort_direction = isset($_POST['xliga_sort_direction']) ? $_POST['xliga_sort_direction'] : 'asc';
+            $liga_sort = isset($_POST['xliga_sort']) && in_array($_POST['xliga_sort'], ['liga_name', 'file_name', 'file_date'], true) ? $_POST['xliga_sort'] : 'liga_name';
+            $liga_sort_direction = isset($_POST['xliga_sort_direction']) && in_array($_POST['xliga_sort_direction'], ['asc', 'desc'], true) ? $_POST['xliga_sort_direction'] : 'asc';
 
             break;
         case 1:
