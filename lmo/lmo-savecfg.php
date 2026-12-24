@@ -34,7 +34,8 @@ require_once(PATH_TO_LMO . '/lmo-admintest.php');
 if (!function_exists('lmo_cfg_value')) {
     function lmo_cfg_value($value)
     {
-        $value = (string) $value;
+        // Zeilenumbrüche würden die cfg.txt zerstören (der Rest der Zeile wäre ein neuer Eintrag)
+        $value = trim(preg_replace('/[\r\n]+/', ' ', (string) $value));
         if (preg_match('/[(){}|&~!^"=;\[\]]/', $value) !== 1) {
             return $value;
         }

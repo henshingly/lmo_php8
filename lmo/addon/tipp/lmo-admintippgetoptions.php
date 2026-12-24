@@ -5,11 +5,11 @@ switch ($show) {
         isset($_POST['xtippmodus']) ? $tipp_tippmodus = $_POST['xtippmodus'] : $tipp_tippmodus = 0;
         break;
     case 1:
-        isset($_POST['xdirtipp']) ? $tipp_dirtipp = $_POST['xdirtipp'] : $tipp_krit1 = 'tipps/';
-        if (substr($tipp_dirtipp, -1) != '/') {
-            $tipp_dirtipp = $tipp_dirtipp . '/';
+        $tipp_dirtipp_neu = (isset($_POST['xdirtipp']) && is_string($_POST['xdirtipp'])) ? trim(str_replace('\\', '/', $_POST['xdirtipp'])) : 'tipps/';
+        // nur ein relativer Ordner innerhalb von addon/tipp (keine .. und kein führender /), sonst bleibt der bisherige Ordner
+        if ($tipp_dirtipp_neu != '' && preg_match('~^[A-Za-z0-9_][A-Za-z0-9_./ -]*$~', $tipp_dirtipp_neu) && !str_contains($tipp_dirtipp_neu, '..') && !str_contains($tipp_dirtipp_neu, '//')) {
+            $tipp_dirtipp = rtrim($tipp_dirtipp_neu, '/') . '/';
         }
-        $tipp_dirtipp = str_replace('\\', '/', $tipp_dirtipp);
         break;
     case 2:
         if ($tipp_tippmodus == 1) {
@@ -56,7 +56,11 @@ switch ($show) {
         }
         isset($_POST['xregeln']) ? $tipp_regeln = 1 : $tipp_regeln = 0;
         if ($tipp_regeln == 1) {
-            isset($_POST['xregelnlink']) ? $tipp_regelnlink = $_POST['xregelnlink'] : $tipp_regelnlink = 'tippregeln.php';
+            isset($_POST['xregelnlink']) && is_string($_POST['xregelnlink']) ? $tipp_regelnlink = trim($_POST['xregelnlink']) : $tipp_regelnlink = 'tippregeln.php';
+            // die Datei wird eingebunden: nur eine vorhandene Datei im Ordner addon/tipp (kein Pfad nach außen)
+            if (!preg_match('~^[A-Za-z0-9_][A-Za-z0-9_./-]*$~', $tipp_regelnlink) || str_contains($tipp_regelnlink, '..') || !is_file(PATH_TO_ADDONDIR . '/tipp/' . $tipp_regelnlink)) {
+                $tipp_regelnlink = 'tippregeln.php';
+            }
         }
         isset($_POST['xshownick']) ? $tipp_shownick = $_POST['xshownick'] : $tipp_shownick = '';
         isset($_POST['xshowname']) ? $tipp_showname = $_POST['xshowname'] : $tipp_showname = '';
@@ -143,8 +147,32 @@ switch ($show) {
         $tipp_ligenzutippen = '';
         if ($tipp_immeralle != 1) {
             if (isset($_POST['xtipperligen']) && !empty($_POST['xtipperligen'])) {
-                $tipp_ligenzutippen = implode(',', $_POST['xtipperligen']);
+                // Liga-Dateinamen, durch Komma getrennt: Kommas und Pfadzeichen sind nicht erlaubt
+                $tipp_ligenzutippen = implode(',', array_filter(lmo_tipp_ligenliste($_POST['xtipperligen']), function ($liga) {
+                    return !str_contains($liga, ',');
+                }));
             }
         }
         break;
+}
+
+// Werte aus dem Formular auf die erwarteten Typen bringen (Zahlen als ganze Zahlen, sonst Standardwert), bevor sie in die cfg.txt geschrieben werden
+foreach (['tippmodus', 'rergebnis', 'rtendenzdiff', 'rtendenz', 'rtor', 'rtendenztor', 'rtendenzremis', 'rremis', 'gtpunkte', 'tippBis', 'tipperimteam', 'imvorraus', 'jokertippmulti', 'viewertage', 'einsichterst', 'anzseite', 'anzseite1', 'krit1', 'krit2', 'krit3', 'tippohne', 'shownick', 'showname', 'showemail', 'showtendenzabs', 'showtendenzpro', 'showdurchschntipp'] as $lmo_tipp_opt) {
+    if (isset(${'tipp_' . $lmo_tipp_opt})) {
+        $lmo_tipp_wert = ${'tipp_' . $lmo_tipp_opt};
+        if (is_scalar($lmo_tipp_wert) && is_numeric($lmo_tipp_wert)) {
+            ${'tipp_' . $lmo_tipp_opt} = (int)$lmo_tipp_wert;
+        } else {
+            ${'tipp_' . $lmo_tipp_opt} = ($lmo_tipp_wert === '') ? '' : 0;
+        }
+    }
+}
+if (isset($tipp_tippmodus) && $tipp_tippmodus != 0 && $tipp_tippmodus != 1) {
+    $tipp_tippmodus = 1;
+}
+// Obergrenzen für Seitengrößen und Tage, damit keine unsinnig großen Werte gespeichert werden
+foreach (['anzseite' => 1000, 'anzseite1' => 1000, 'viewertage' => 365, 'jokertippmulti' => 100, 'rergebnis' => 1000, 'rtendenzdiff' => 1000, 'rtendenz' => 1000, 'rtor' => 1000, 'rtendenztor' => 1000, 'rtendenzremis' => 1000, 'rremis' => 1000] as $lmo_tipp_opt => $lmo_tipp_max) {
+    if (isset(${'tipp_' . $lmo_tipp_opt}) && ${'tipp_' . $lmo_tipp_opt} > $lmo_tipp_max) {
+        ${'tipp_' . $lmo_tipp_opt} = $lmo_tipp_max;
+    }
 }

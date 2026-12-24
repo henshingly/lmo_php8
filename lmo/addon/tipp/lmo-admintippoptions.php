@@ -18,7 +18,7 @@
   */
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
-$show = isset($_REQUEST['show']) ? $_REQUEST['show'] : 0;
+$show = (isset($_REQUEST['show']) && is_scalar($_REQUEST['show'])) ? (int)$_REQUEST['show'] : 0;
 $save = isset($_POST['save']) ? $_POST['save'] : 0;
 if ($save == 1) {
     require(PATH_TO_ADDONDIR . '/tipp/lmo-admintippgetoptions.php');

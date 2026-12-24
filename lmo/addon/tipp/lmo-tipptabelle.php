@@ -20,8 +20,9 @@
 
 // Without loaded league data (league file not found, empty or being written, so $anzteams is missing) there is no table to show.
 // Leave the whole file, the blocks further down use the same variables.
-// Ist die Tipp-Tabelle abgeschaltet (tipptabelle1=0), wird auch bei direktem Aufruf nichts angezeigt
-if ($file == '' || !isset($anzteams) || $tipp_tipptabelle1 != 1) {
+// Ist die Tipp-Tabelle abgeschaltet (tipptabelle1=0) oder ist es ein Turnier (lmtype != 0, dort gibt es keine Tabelle),
+// wird auch bei direktem Aufruf nichts angezeigt
+if ($file == '' || !isset($anzteams) || $tipp_tipptabelle1 != 1 || (isset($lmtype) && $lmtype != 0)) {
     return;
 }
 
