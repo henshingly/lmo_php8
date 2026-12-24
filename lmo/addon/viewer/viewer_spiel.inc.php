@@ -88,8 +88,8 @@ foreach ($fav_team[$i] as $akt_team) {
         $template->setVariable('GastKurz', $partie->gast->kurz);
         $template->setVariable('HeimMittel', $partie->heim->mittel);
         $template->setVariable('GastMittel', $partie->gast->mittel);
-        $template->setVariable('HeimLang', $partie->heim->name);
-        $template->setVariable('GastLang', $partie->gast->name);
+        $template->setVariable('HeimLang', viewer_html($partie->heim->name));
+        $template->setVariable('GastLang', viewer_html($partie->gast->name));
         //Neu wegen Auswahl Mittellanger Teamnamen
         if ($multi_cfgarray['mannschaftsnamen'] == 2) {
             $template->setVariable('Heim', $mhp_link_s . $partie->heim->mittel . $mhp_link_e);

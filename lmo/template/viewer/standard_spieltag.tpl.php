@@ -1,84 +1,164 @@
 <style type="text/css">
-.viewer * {
-  font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
-  font-size: 11px;
-}
+/* Viewer-Template: Farben als Variablen (am .viewer überschreibbar), Dunkelmodus automatisch über prefers-color-scheme */
 .viewer {
+  --v-kopf: #e9edf2;
+  --v-linie: rgba(128, 128, 128, 0.30);
+  --v-heute: rgba(0, 77, 150, 0.13);
+  --v-akzent: #004d96;
+  --v-popup: #fff;
+  --v-popup-text: #1b1f24;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  .viewer {
+    --v-kopf: #2b3139;
+    --v-heute: rgba(110, 168, 255, 0.22);
+    --v-akzent: #6ea8ff;
+    --v-popup: #1f242b;
+    --v-popup-text: #e8eaed;
+  }
+}
+.viewer table, .viewer tr, .viewer th, .viewer td {
+  font: inherit;
   border: none;
-  margin: 0 0 0 0;
-  background-color: Blue;
-  color: white;
 }
-
+.viewer table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: transparent;
+}
+.viewer img {
+  vertical-align: middle;
+  border: 0;
+}
 .viewer a {
+  color: inherit;
   text-decoration: none;
-  color: #fff;
 }
-.viewer a:visited {
+.viewer a:hover, .viewer a:focus-visible {
+  text-decoration: underline;
+}
+.viewer abbr {
   text-decoration: none;
-  color: #999;
+  cursor: default;
 }
-
-.viewer td, .viewer th {
-   font-size: 12px;
-  margin: 0 0 0 0;
-   border: none;
+.viewer .vTitel {
+  font-size: 1.15em;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.2em 0 0.4em 0;
 }
-
-.viewer h2 {
-  font-size: 12px;
-  font-weight: bold;
-  padding:0.3em;margin:0;
-  color: black;
-  background-color: #c0c0c0;
-  white-space:nowrap;
+.viewer .vKopf {
+  font-weight: 600;
+  text-align: left;
+  padding: 0.2em 0;
+  opacity: 0.8;
+}
+.viewer h2.vLiga {
+  font-size: 1.05em;
+  font-weight: 700;
+  margin: 0.8em 0 0.2em 0;
+  padding: 0.35em 0.7em;
+  color: inherit;
+  background: var(--v-kopf);
+  border-left: 4px solid var(--v-akzent);
+  border-radius: 0 3px 3px 0;
+  white-space: nowrap;
   text-align: left;
 }
-.viewer .vRow, .vRowHighlight {
-  font-size: 10px;
-  background-color:white;
-  color: black;
+.viewer th.vSpieltag {
+  font-weight: 600;
+  text-align: left;
+  padding: 0.5em 0.5em 0.2em 0.5em;
+  border-bottom: 2px solid var(--v-linie);
 }
-
-.viewer .vRow a, .viewer .vRowHighlight a{
-  color: black;
+.viewer table table td {
+  padding: 0.35em 0.5em;
+  border-bottom: 1px solid var(--v-linie);
+  white-space: nowrap;
+  vertical-align: middle;
 }
-
 .viewer .vRowHighlight {
-  font-weight: bold;
+  background: var(--v-heute);
+  font-weight: 600;
 }
-
+.viewer .vRowHighlight td:first-child {
+  box-shadow: inset 3px 0 0 var(--v-akzent);
+}
+.viewer .vTeamH {
+  text-align: right;
+}
+.viewer .vTeamG {
+  text-align: left;
+}
+.viewer .vMitte {
+  text-align: center;
+  opacity: 0.6;
+  padding-left: 0.2em;
+  padding-right: 0.2em;
+}
+.viewer .vTore {
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.viewer .vSym {
+  text-align: center;
+  width: 1%;
+}
+.viewer .vVersion {
+  text-align: right;
+  font-size: 0.8em;
+  opacity: 0.7;
+  padding-top: 0.4em;
+}
+@media (max-width: 520px) {
+  .viewer table table td {
+    padding: 0.3em 0.3em;
+  }
+  .viewer .vOpt {
+    display: none;
+  }
+}
 </style>
 <div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="viewer">
+  <caption class="vTitel"><!--Titelzeile--></caption>
   <tr>
-    <th>Aktueller Spieltag +<!--Anfangsdatum--><!--Spieltageplus--> / -<!--Enddatum--><!--Spieltageminus--></th>
+    <th class="vKopf">Aktueller Spieltag +<!--Spieltageplus--> / -<!--Spieltageminus--></th>
   </tr>
   <tr>
     <td>
       <table>
           <!-- BEGIN Liga -->
             <tr>
-              <td colspan="6"><h2><!--Liganame--></h2></td>
+              <td><h2 class="vLiga"><!--Liganame--></h2></td>
             </tr>
             <tr>
               <td>
-                <table width=100%  cellspacing="0"  cellpadding="2">
-                <!-- BEGIN Spieltag -->
+                <table style="width:100%">
+                  <!-- BEGIN Spieltag -->
                     <tr>
-                      <th colspan="10"><a href="<!--AktSpieltagLink-->"><!--AktSpieltag--></th>
+                      <th colspan="12" class="vSpieltag"><a href="<!--AktSpieltagLink-->"><!--AktSpieltag--></a></th>
                     </tr>
                   <!-- BEGIN Inhalt -->
                     <tr class="<!--Zeilenklasse-->">
-                      <td><a href="<!--SpieltagLink-->"><!--Spieltag--></a></td>
+                      <td class="vOpt"><a href="<!--SpieltagLink-->"><!--Spieltag--></a></td>
                       <td><!--Datum--></td>
-                      <td><!--Uhrzeit--></td>
-                      <td align="right"><acronym title="<!--HeimLang-->"><!--Heim--></acronym></td><td><!--Iconheim--></td>
-                      <td>&nbsp;-&nbsp;</td>
-                      <td><!--Icongast--></td><td align="left"><acronym title="<!--GastLang-->"><!--Gast--></acronym></td>
-                      <td><!--Tore--></td>
-                      <td><!--Tabellenlink--></td>
-                      <td><!--Notiz--></td>
-                      <td><!--Spielbericht--></td>
+                      <td class="vOpt"><!--Uhrzeit--></td>
+                      <td class="vTeamH"><abbr title="<!--HeimLang-->"><!--Heim--></abbr></td>
+                      <td class="vSym"><!--Iconheim--></td>
+                      <td class="vMitte">&ndash;</td>
+                      <td class="vSym"><!--Icongast--></td>
+                      <td class="vTeamG"><abbr title="<!--GastLang-->"><!--Gast--></abbr></td>
+                      <td class="vTore"><!--Tore--></td>
+                      <td class="vSym"><!--Tabellenlink--></td>
+                      <td class="vSym"><!--Notiz--></td>
+                      <td class="vSym"><!--Spielbericht--></td>
                     </tr>
                   <!-- END Inhalt -->
                   <!-- END Spieltag -->
@@ -90,6 +170,6 @@
     </td>
   </tr>
   <tr>
-    <td align="right"><small><!--VERSION--></small></td>
+    <td class="vVersion"><!--VERSION--></td>
   </tr>
 </table></div>
