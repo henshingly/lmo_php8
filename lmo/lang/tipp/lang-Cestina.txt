@@ -395,3 +395,16 @@
 397=Odkaz je neplatný nebo vypršel. Vyžádejte si ho prosím znovu.
 398=Heslo bylo změněno. Nyní se můžete přihlásit.
 399=Pro váš účet bylo požadováno obnovení hesla. Pomocí následujícího odkazu můžete nastavit nové heslo. Odkaz je platný jednu hodinu a lze jej použít pouze jednou. Pokud jste to nepožadovali vy, tento e-mail ignorujte; vaše stávající heslo zůstává v platnosti.
+400=Kontakt na správce
+401=Odesílatel
+402=Předmět (nejvýše 100 znaků)
+403=Zpráva (nejvýše 2000 znaků)
+404=Odeslat zprávu
+405=Vaše zpráva byla odeslána správci. Odpověď přijde na e-mailovou adresu uvedenou ve vašich údajích.
+406=Zadejte prosím předmět a zprávu o délce alespoň 10 znaků.
+407=Během krátké doby jste odeslali několik zpráv. Zkuste to prosím později.
+408=Zprávu se nepodařilo odeslat. Zkuste to prosím později.
+409=Kontaktní formulář momentálně není k dispozici.
+410=Ve vašich údajích není uvedena platná e-mailová adresa. Doplňte ji v části „Změnit údaje“, aby vám mohl správce odpovědět.
+411=Kontakt tipovací hra
+412=Platnost stránky vypršela. Odešlete formulář znovu.

@@ -395,3 +395,16 @@
 397=Le lien est invalide ou a expiré. Veuillez le demander à nouveau.
 398=Le mot de passe a été modifié. Vous pouvez maintenant vous connecter.
 399=La réinitialisation du mot de passe de votre compte a été demandée. Utilisez le lien suivant pour définir un nouveau mot de passe. Le lien est valable une heure et ne peut être utilisé qu'une seule fois. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail ; votre mot de passe actuel reste valable.
+400=Contacter l'administrateur
+401=Expéditeur
+402=Objet (100 caractères maximum)
+403=Message (2000 caractères maximum)
+404=Envoyer le message
+405=Votre message a été envoyé à l'administrateur. La réponse sera envoyée à l'adresse e-mail de vos données.
+406=Veuillez saisir un objet et un message d'au moins 10 caractères.
+407=Vous avez envoyé plusieurs messages en peu de temps. Veuillez réessayer plus tard.
+408=Le message n'a pas pu être envoyé. Veuillez réessayer plus tard.
+409=Le formulaire de contact n'est actuellement pas disponible.
+410=Aucune adresse e-mail valide n'est enregistrée dans vos données. Veuillez l'ajouter sous « Modifier les données » afin que l'administrateur puisse vous répondre.
+411=Contact concours de pronostics
+412=La page a expiré. Veuillez renvoyer le formulaire.

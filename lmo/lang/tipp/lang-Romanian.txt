@@ -395,3 +395,16 @@
 397=Linkul este invalid sau a expirat. Te rugăm să îl soliciți din nou.
 398=Parola a fost schimbată. Te poți autentifica acum.
 399=A fost solicitată resetarea parolei pentru contul tău. Folosește linkul de mai jos pentru a seta o parolă nouă. Linkul este valabil o oră și poate fi folosit o singură dată. Dacă nu ai solicitat tu acest lucru, ignoră acest e-mail; parola ta actuală rămâne valabilă.
+400=Contact administrator
+401=Expeditor
+402=Subiect (maximum 100 de caractere)
+403=Mesaj (maximum 2000 de caractere)
+404=Trimite mesajul
+405=Mesajul tău a fost trimis administratorului. Răspunsul va veni la adresa de e-mail din datele tale.
+406=Introdu un subiect și un mesaj de cel puțin 10 caractere.
+407=Ai trimis mai multe mesaje într-un timp scurt. Încearcă din nou mai târziu.
+408=Mesajul nu a putut fi trimis. Încearcă din nou mai târziu.
+409=Formularul de contact nu este disponibil momentan.
+410=În datele tale nu există o adresă de e-mail validă. Adaug-o la „Modifică datele”, ca administratorul să îți poată răspunde.
+411=Contact joc de pronosticuri
+412=Pagina a expirat. Trimite din nou formularul.

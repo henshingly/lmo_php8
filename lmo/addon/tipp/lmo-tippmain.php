@@ -155,6 +155,8 @@ if ($action == 'tipp') {
                   break;
               case 'delaccount': require(PATH_TO_ADDONDIR . '/tipp/lmo-tippdelaccount.php');
                   break;
+              case 'contact':    require(PATH_TO_ADDONDIR . '/tipp/lmo-tippcontact.php');
+                  break;
               case 'info':       require(PATH_TO_LMO . '/lmo-showinfo.php');
                   break;
               default:           require(PATH_TO_ADDONDIR . '/tipp/lmo-tipppad.php');

@@ -395,3 +395,16 @@
 397=A hivatkozás érvénytelen vagy lejárt. Kérjen újat.
 398=A jelszó megváltozott. Most már bejelentkezhet.
 399=Jelszó-visszaállítást kértek a fiókjához. Az alábbi hivatkozással adhat meg új jelszót. A hivatkozás egy óráig érvényes, és csak egyszer használható. Ha nem Ön kérte, hagyja figyelmen kívül ezt az e-mailt; a jelenlegi jelszava érvényes marad.
+400=Kapcsolat az adminisztrátorral
+401=Feladó
+402=Tárgy (legfeljebb 100 karakter)
+403=Üzenet (legfeljebb 2000 karakter)
+404=Üzenet küldése
+405=Az üzenetét elküldtük az adminisztrátornak. A válasz az adataiban megadott e-mail-címre érkezik.
+406=Kérjük, adjon meg egy tárgyat és legalább 10 karakteres üzenetet.
+407=Rövid idő alatt több üzenetet küldött. Kérjük, próbálja meg később.
+408=Az üzenetet nem sikerült elküldeni. Kérjük, próbálja meg később.
+409=A kapcsolatfelvételi űrlap jelenleg nem érhető el.
+410=Az adataiban nincs érvényes e-mail-cím. Kérjük, pótolja az „Adatok módosítása” menüpontban, hogy az adminisztrátor válaszolhasson.
+411=Tippjáték kapcsolat
+412=Az oldal lejárt. Kérjük, küldje el újra az űrlapot.

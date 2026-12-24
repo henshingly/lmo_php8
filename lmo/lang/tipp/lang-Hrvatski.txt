@@ -395,3 +395,16 @@
 397=Poveznica nije valjana ili je istekla. Zatražite je ponovno.
 398=Lozinka je promijenjena. Sada se možete prijaviti.
 399=Zatraženo je ponovno postavljanje lozinke za vaš račun. Pomoću sljedeće poveznice možete postaviti novu lozinku. Poveznica vrijedi jedan sat i može se upotrijebiti samo jednom. Ako to niste zatražili vi, zanemarite ovu poruku; vaša trenutačna lozinka ostaje važeća.
+400=Kontakt s administratorom
+401=Pošiljatelj
+402=Predmet (najviše 100 znakova)
+403=Poruka (najviše 2000 znakova)
+404=Pošalji poruku
+405=Vaša je poruka poslana administratoru. Odgovor stiže na adresu e-pošte iz vaših podataka.
+406=Unesite predmet i poruku od najmanje 10 znakova.
+407=U kratkom ste vremenu poslali više poruka. Pokušajte ponovno kasnije.
+408=Poruku nije bilo moguće poslati. Pokušajte ponovno kasnije.
+409=Kontaktni obrazac trenutačno nije dostupan.
+410=U vašim podacima nema valjane adrese e-pošte. Dodajte je u „Promijeni podatke” kako bi vam administrator mogao odgovoriti.
+411=Kontakt igra predviđanja
+412=Stranica je istekla. Ponovno pošaljite obrazac.

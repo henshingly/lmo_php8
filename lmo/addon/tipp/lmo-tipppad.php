@@ -83,6 +83,12 @@ if (($action == 'tipp') && ($todo == '')) {
     }echo '</a>'; ?></li>
         <li class="lmoadminli"><?php echo "<a href='" . $adda . "pwchange'>" . $text['tipp'][107] . '</a>'; ?></li>
         <li class="lmoadminli"><?php echo "<a href='" . $adda . "delaccount'>" . $text['tipp'][6] . '</a>'; ?></li>
+<?php
+    // Link zum Kontaktformular nur, wenn eine gültige Admin-Adresse hinterlegt ist
+    if (isset($aadr) && is_string($aadr) && filter_var($aadr, FILTER_VALIDATE_EMAIL)) { ?>
+        <li class="lmoadminli"><?php echo "<a href='" . $adda . "contact'>" . $text['tipp'][400] . '</a>'; ?></li>
+<?php
+    } ?>
         <li class="lmoadminli"><?php echo "<a href='" . $adda . "logout'>" . $text['tipp'][7] . '</a>'; ?></li>
       </ul>
     </td>

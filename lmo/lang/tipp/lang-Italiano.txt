@@ -395,3 +395,16 @@
 397=Il link non è valido o è scaduto. Richiedilo di nuovo.
 398=La password è stata modificata. Ora puoi accedere.
 399=È stata richiesta la reimpostazione della password per il tuo account. Usa il link seguente per impostare una nuova password. Il link è valido per un'ora e può essere usato una sola volta. Se non l'hai richiesta tu, ignora questa e-mail: la tua password attuale resta valida.
+400=Contatta l'amministratore
+401=Mittente
+402=Oggetto (massimo 100 caratteri)
+403=Messaggio (massimo 2000 caratteri)
+404=Invia messaggio
+405=Il tuo messaggio è stato inviato all'amministratore. La risposta arriverà all'indirizzo e-mail dei tuoi dati.
+406=Inserisci un oggetto e un messaggio di almeno 10 caratteri.
+407=Hai inviato diversi messaggi in poco tempo. Riprova più tardi.
+408=Impossibile inviare il messaggio. Riprova più tardi.
+409=Il modulo di contatto al momento non è disponibile.
+410=Nei tuoi dati non è presente un indirizzo e-mail valido. Aggiungilo in «Modifica dati» affinché l'amministratore possa risponderti.
+411=Contatto concorso pronostici
+412=La pagina è scaduta. Invia di nuovo il modulo.

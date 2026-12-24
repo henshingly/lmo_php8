@@ -395,3 +395,16 @@
 397=De link is ongeldig of verlopen. Vraag hem opnieuw aan.
 398=Het wachtwoord is gewijzigd. Je kunt nu inloggen.
 399=Er is gevraagd om het wachtwoord van je account opnieuw in te stellen. Via de volgende link kun je een nieuw wachtwoord instellen. De link is een uur geldig en kan maar één keer worden gebruikt. Heb je dit niet aangevraagd, negeer dan deze e-mail; je huidige wachtwoord blijft geldig.
+400=Contact met de beheerder
+401=Afzender
+402=Onderwerp (maximaal 100 tekens)
+403=Bericht (maximaal 2000 tekens)
+404=Bericht verzenden
+405=Je bericht is naar de beheerder verzonden. Het antwoord komt op het e-mailadres uit je gegevens.
+406=Voer een onderwerp en een bericht van minstens 10 tekens in.
+407=Je hebt in korte tijd meerdere berichten verzonden. Probeer het later opnieuw.
+408=Het bericht kon niet worden verzonden. Probeer het later opnieuw.
+409=Het contactformulier is momenteel niet beschikbaar.
+410=In je gegevens staat geen geldig e-mailadres. Voeg er een toe onder "Gegevens wijzigen", zodat de beheerder kan antwoorden.
+411=Contact voorspellingsspel
+412=De pagina is verlopen. Verzend het formulier opnieuw.

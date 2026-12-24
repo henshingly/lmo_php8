@@ -395,3 +395,16 @@
 397=Povezava ni veljavna ali je potekla. Zahtevajte jo znova.
 398=Geslo je spremenjeno. Zdaj se lahko prijavite.
 399=Za vaš račun je bila zahtevana ponastavitev gesla. S spodnjo povezavo lahko nastavite novo geslo. Povezava velja eno uro in jo je mogoče uporabiti samo enkrat. Če tega niste zahtevali vi, prezrite to e-sporočilo; vaše trenutno geslo ostane veljavno.
+400=Stik s skrbnikom
+401=Pošiljatelj
+402=Zadeva (največ 100 znakov)
+403=Sporočilo (največ 2000 znakov)
+404=Pošlji sporočilo
+405=Vaše sporočilo je bilo poslano skrbniku. Odgovor prispe na e-poštni naslov iz vaših podatkov.
+406=Vnesite zadevo in sporočilo z vsaj 10 znaki.
+407=V kratkem času ste poslali več sporočil. Poskusite znova pozneje.
+408=Sporočila ni bilo mogoče poslati. Poskusite znova pozneje.
+409=Kontaktni obrazec trenutno ni na voljo.
+410=V vaših podatkih ni veljavnega e-poštnega naslova. Dodajte ga pod »Spremeni podatke«, da vam lahko skrbnik odgovori.
+411=Stik napovedovalna igra
+412=Stran je potekla. Obrazec pošljite znova.

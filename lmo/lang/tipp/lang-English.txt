@@ -395,3 +395,16 @@
 397=The link is invalid or has expired. Please request it again.
 398=The password has been changed. You can log in now.
 399=A password reset has been requested for your account. Use the following link to set a new password. The link is valid for one hour and can only be used once. If you did not request this, please ignore this email; your current password stays valid.
+400=Contact the admin
+401=Sender
+402=Subject (max. 100 characters)
+403=Message (max. 2000 characters)
+404=Send message
+405=Your message has been sent to the admin. The reply will go to the email address in your data.
+406=Please enter a subject and a message of at least 10 characters.
+407=You have sent several messages in a short time. Please try again later.
+408=The message could not be sent. Please try again later.
+409=The contact form is currently not available.
+410=There is no valid email address in your data. Please add one under "Change data" so the admin can reply to you.
+411=Prediction game contact
+412=The page has expired. Please send the form again.

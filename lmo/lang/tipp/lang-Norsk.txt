@@ -395,3 +395,16 @@
 397=Lenken er ugyldig eller utløpt. Be om en ny.
 398=Passordet er endret. Du kan nå logge inn.
 399=Det er bedt om tilbakestilling av passordet for kontoen din. Bruk lenken under for å velge et nytt passord. Lenken er gyldig i én time og kan bare brukes én gang. Hvis du ikke ba om dette, kan du se bort fra denne e-posten; det nåværende passordet ditt forblir gyldig.
+400=Kontakt administrator
+401=Avsender
+402=Emne (maks. 100 tegn)
+403=Melding (maks. 2000 tegn)
+404=Send melding
+405=Meldingen din er sendt til administratoren. Svaret kommer til e-postadressen i dataene dine.
+406=Skriv inn et emne og en melding på minst 10 tegn.
+407=Du har sendt flere meldinger på kort tid. Prøv igjen senere.
+408=Meldingen kunne ikke sendes. Prøv igjen senere.
+409=Kontaktskjemaet er ikke tilgjengelig akkurat nå.
+410=Det er ingen gyldig e-postadresse i dataene dine. Legg til en under «Endre data», så administratoren kan svare deg.
+411=Kontakt tippespill
+412=Siden er utløpt. Send skjemaet på nytt.

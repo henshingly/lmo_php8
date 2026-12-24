@@ -17,6 +17,10 @@
   *
   */
 
+// nur innerhalb des LMO aufrufbar (nicht direkt per URL)
+if (!defined('PATH_TO_ADDONDIR')) {
+    exit;
+}
 require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tipptest.php');
 
 /*

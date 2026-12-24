@@ -396,3 +396,16 @@
 397=Der Link ist ungültig oder abgelaufen. Bitte fordere ihn erneut an.
 398=Das Passwort wurde geändert. Du kannst Dich jetzt anmelden.
 399=Für Dein Konto wurde das Zurücksetzen des Passworts angefordert. Über den folgenden Link kannst Du ein neues Passwort festlegen. Der Link ist eine Stunde gültig und kann nur einmal verwendet werden. Wenn Du das nicht angefordert hast, ignoriere diese E-Mail, Dein bisheriges Passwort bleibt dann gültig.
+400=Kontakt zum Admin
+401=Absender
+402=Betreff (höchstens 100 Zeichen)
+403=Nachricht (höchstens 2000 Zeichen)
+404=Nachricht senden
+405=Deine Nachricht wurde an den Admin gesendet. Die Antwort kommt an die E-Mail-Adresse aus Deinen Daten.
+406=Bitte gib einen Betreff und eine Nachricht mit mindestens 10 Zeichen ein.
+407=Du hast in kurzer Zeit schon mehrere Nachrichten gesendet. Bitte versuche es später noch einmal.
+408=Die Nachricht konnte nicht gesendet werden. Bitte versuche es später noch einmal.
+409=Das Kontaktformular ist derzeit nicht verfügbar.
+410=In Deinen Daten ist keine gültige E-Mail-Adresse hinterlegt. Bitte ergänze sie unter „Daten ändern“, damit der Admin Dir antworten kann.
+411=Tippspiel-Kontakt
+412=Die Seite ist abgelaufen. Bitte sende das Formular erneut.

@@ -395,3 +395,16 @@
 397=A ligação é inválida ou expirou. Pede-a novamente.
 398=A palavra-passe foi alterada. Já podes iniciar sessão.
 399=Foi pedida a reposição da palavra-passe da tua conta. Usa a ligação seguinte para definir uma nova palavra-passe. A ligação é válida durante uma hora e só pode ser usada uma vez. Se não fizeste este pedido, ignora este e-mail; a tua palavra-passe atual continua válida.
+400=Contactar o administrador
+401=Remetente
+402=Assunto (máx. 100 carateres)
+403=Mensagem (máx. 2000 carateres)
+404=Enviar mensagem
+405=A tua mensagem foi enviada ao administrador. A resposta chegará ao endereço de e-mail dos teus dados.
+406=Introduz um assunto e uma mensagem com pelo menos 10 carateres.
+407=Enviaste várias mensagens num curto espaço de tempo. Tenta novamente mais tarde.
+408=Não foi possível enviar a mensagem. Tenta novamente mais tarde.
+409=O formulário de contacto não está disponível neste momento.
+410=Não há nenhum endereço de e-mail válido nos teus dados. Adiciona um em «Alterar dados» para que o administrador te possa responder.
+411=Contacto do jogo de palpites
+412=A página expirou. Envia o formulário novamente.
