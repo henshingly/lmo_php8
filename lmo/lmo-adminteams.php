@@ -19,6 +19,12 @@
   */
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
+// Array-Werte in den Formularfeldern sind nicht vorgesehen und würden die Verarbeitung abbrechen
+foreach ($_POST as $lmo_post_key => $lmo_post_val) {
+    if (is_array($lmo_post_val)) {
+        unset($_POST[$lmo_post_key]);
+    }
+}
 if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1)) {
     //require_once(PATH_TO_LMO."/lmo-adminopenfile.php");
     require_once(PATH_TO_LMO . '/lmo-openfile.php');

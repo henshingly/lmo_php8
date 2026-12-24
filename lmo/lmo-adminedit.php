@@ -22,6 +22,12 @@ if (!isset($playoffmode)) {
     $playoffmode = '0';
 }
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
+// Array-Werte in den Formularfeldern sind nicht vorgesehen und würden die Verarbeitung abbrechen
+foreach ($_POST as $lmo_post_key => $lmo_post_val) {
+    if (is_array($lmo_post_val)) {
+        unset($_POST[$lmo_post_key]);
+    }
+}
 if ($file != '') {
     $save = isset($_POST['save']) ? $_POST['save'] : 0;
     $tabdat = '_';
@@ -54,8 +60,8 @@ if ($file != '') {
         if ($_SESSION['lmouserok'] == 2) {
             $datum1[$st - 1] = isset($_POST['xdatum1']) ? trim($_POST['xdatum1']) : '';
             if ($datum1[$st - 1] != '') {
-                $datum = explode('.', $datum1[$st - 1]);
-                $dummy = strtotime($datum[0] . ' ' . $me[intval($datum[1])] . ' ' . $datum[2]);
+                $datum = array_pad(explode('.', $datum1[$st - 1]), 3, '');
+                $dummy = strtotime($datum[0] . ' ' . ($me[intval($datum[1])] ?? '') . ' ' . $datum[2]);
                 if ($dummy > -1) {
                     $datum1[$st - 1] = date('d.m.Y', $dummy);
                 } else {
@@ -64,8 +70,8 @@ if ($file != '') {
             }
             $datum2[$st - 1] = isset($_POST['xdatum2']) ? trim($_POST['xdatum2']) : '';
             if ($datum2[$st - 1] != '') {
-                $datum = explode('.', $datum2[$st - 1]);
-                $dummy = strtotime($datum[0] . ' ' . $me[intval($datum[1])] . ' ' . $datum[2]);
+                $datum = array_pad(explode('.', $datum2[$st - 1]), 3, '');
+                $dummy = strtotime($datum[0] . ' ' . ($me[intval($datum[1])] ?? '') . ' ' . $datum[2]);
                 if ($dummy > -1) {
                     $datum2[$st - 1] = date('d.m.Y', $dummy);
                 } else {

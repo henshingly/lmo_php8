@@ -18,6 +18,29 @@
   */
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
+
+if (!function_exists('lmo_fputs_line')) {
+    /**
+     * Schreibt genau eine Zeile in die Ligadatei. Zeilenumbrüche und Nullbytes innerhalb eines Wertes werden durch
+     * Leerzeichen ersetzt, damit keine zusätzlichen Zeilen oder Abschnitte eingeschleust werden können.
+     * Erlaubt bleibt nur eine führende Leerzeile vor einem Abschnitt ("\n[Teams]\n").
+     *
+     * @param   resource    $handle Dateizeiger
+     * @param   string      $zeile  Zeile, die mit \n endet
+     * @return  int|false
+     */
+    function lmo_fputs_line($handle, $zeile)
+    {
+        $zeile = (string)$zeile;
+        $vorne = '';
+        if (strncmp($zeile, "\n[", 2) === 0) {
+            $vorne = "\n";
+            $zeile = substr($zeile, 1);
+        }
+        $zeile = str_replace(["\r", "\n", "\0"], ' ', rtrim($zeile, "\n"));
+        return fwrite($handle, $vorne . $zeile . "\n");
+    }
+}
 if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
     if ($file != '') {
         if (substr($file, -4) == '.l98') {
@@ -34,144 +57,144 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
             if ($datei) {
                 echo getMessage($text[138]);
                 flock($datei, LOCK_EX);
-                fputs($datei, "[Options]\n");
-                fputs($datei, 'Title=' . $text[54] . "\n");
-                fputs($datei, 'Name=' . $titel . "\n");
-                fputs($datei, 'Type=' . $lmtype . "\n");
-                fputs($datei, 'Teams=' . $anzteams . "\n");
-                fputs($datei, 'goalfaktor=' . $goalfaktor . "\n");
-                fputs($datei, 'pointsfaktor=' . $pointsfaktor . "\n");
-                fputs($datei, 'enableGameSort=' . $enablegamesort . "\n");
+                lmo_fputs_line($datei, "[Options]\n");
+                lmo_fputs_line($datei, 'Title=' . $text[54] . "\n");
+                lmo_fputs_line($datei, 'Name=' . $titel . "\n");
+                lmo_fputs_line($datei, 'Type=' . $lmtype . "\n");
+                lmo_fputs_line($datei, 'Teams=' . $anzteams . "\n");
+                lmo_fputs_line($datei, 'goalfaktor=' . $goalfaktor . "\n");
+                lmo_fputs_line($datei, 'pointsfaktor=' . $pointsfaktor . "\n");
+                lmo_fputs_line($datei, 'enableGameSort=' . $enablegamesort . "\n");
                 if ($lmtype == 0) {
-                    fputs($datei, 'Rounds=' . $anzst . "\n");
-                    fputs($datei, 'Matches=' . $anzsp . "\n");
+                    lmo_fputs_line($datei, 'Rounds=' . $anzst . "\n");
+                    lmo_fputs_line($datei, 'Matches=' . $anzsp . "\n");
                 }
                 if ($st > 0) {
-                    fputs($datei, 'Actual=' . $st . "\n");
+                    lmo_fputs_line($datei, 'Actual=' . $st . "\n");
                 } else {
-                    fputs($datei, 'Actual=' . $stx . "\n");
+                    lmo_fputs_line($datei, 'Actual=' . $stx . "\n");
                 }
                 if ($lmtype == 0) {
-                    fputs($datei, 'Kegel=' . $kegel . "\n");
-                    fputs($datei, 'HandS=' . $hands . "\n");
-                    fputs($datei, 'PointsForWin=' . $pns . "\n");
-                    fputs($datei, 'PointsForDraw=' . $pnu . "\n");
-                    fputs($datei, 'PointsForLost=' . $pnn . "\n");
-                    fputs($datei, 'Spez=' . $spez . "\n");
-                    fputs($datei, 'HideDraw=' . $hidr . "\n");
-                    fputs($datei, 'OnRun=' . $onrun . "\n");
+                    lmo_fputs_line($datei, 'Kegel=' . $kegel . "\n");
+                    lmo_fputs_line($datei, 'HandS=' . $hands . "\n");
+                    lmo_fputs_line($datei, 'PointsForWin=' . $pns . "\n");
+                    lmo_fputs_line($datei, 'PointsForDraw=' . $pnu . "\n");
+                    lmo_fputs_line($datei, 'PointsForLost=' . $pnn . "\n");
+                    lmo_fputs_line($datei, 'Spez=' . $spez . "\n");
+                    lmo_fputs_line($datei, 'HideDraw=' . $hidr . "\n");
+                    lmo_fputs_line($datei, 'OnRun=' . $onrun . "\n");
                     if ($spez == 1) {
-                        fputs($datei, 'XtraS=' . $pxs . "\n");
-                        fputs($datei, 'XtraU=' . $pxu . "\n");
-                        fputs($datei, 'XtraV=' . $pxn . "\n");
-                        fputs($datei, 'SpezS=' . $pps . "\n");
-                        fputs($datei, 'SpezU=' . $ppu . "\n");
-                        fputs($datei, 'SpezV=' . $ppn . "\n");
+                        lmo_fputs_line($datei, 'XtraS=' . $pxs . "\n");
+                        lmo_fputs_line($datei, 'XtraU=' . $pxu . "\n");
+                        lmo_fputs_line($datei, 'XtraV=' . $pxn . "\n");
+                        lmo_fputs_line($datei, 'SpezS=' . $pps . "\n");
+                        lmo_fputs_line($datei, 'SpezU=' . $ppu . "\n");
+                        lmo_fputs_line($datei, 'SpezV=' . $ppn . "\n");
                     }
-                    fputs($datei, 'MinusPoints=' . $minus . "\n");
-                    fputs($datei, 'Direct=' . $direkt . "\n");
-                    fputs($datei, 'Champ=' . $champ . "\n");
-                    fputs($datei, 'CL=' . $anzcl . "\n");
-                    fputs($datei, 'CK=' . $anzck . "\n");
-                    fputs($datei, 'UC=' . $anzuc . "\n");
-                    fputs($datei, 'EC=' . (int)($anzec ?? 0) . "\n");
-                    fputs($datei, 'AR=' . $anzar . "\n");
-                    fputs($datei, 'AB=' . $anzab . "\n");
+                    lmo_fputs_line($datei, 'MinusPoints=' . $minus . "\n");
+                    lmo_fputs_line($datei, 'Direct=' . $direkt . "\n");
+                    lmo_fputs_line($datei, 'Champ=' . $champ . "\n");
+                    lmo_fputs_line($datei, 'CL=' . $anzcl . "\n");
+                    lmo_fputs_line($datei, 'CK=' . $anzck . "\n");
+                    lmo_fputs_line($datei, 'UC=' . $anzuc . "\n");
+                    lmo_fputs_line($datei, 'EC=' . (int)($anzec ?? 0) . "\n");
+                    lmo_fputs_line($datei, 'AR=' . $anzar . "\n");
+                    lmo_fputs_line($datei, 'AB=' . $anzab . "\n");
                     if (!empty($tablegend)) {
-                        fputs($datei, 'TabLegend=1' . "\n");
+                        lmo_fputs_line($datei, 'TabLegend=1' . "\n");
                     }
                     foreach (['Ch', 'CL', 'CK', 'UC', 'EC', 'AR', 'AB'] as $lmo_mk) {
                         $lmo_mn = trim(str_replace(["\r", "\n"], ' ', (string)($markname[$lmo_mk] ?? '')));
                         if ($lmo_mn !== '') {
-                            fputs($datei, 'name' . $lmo_mk . '=' . $lmo_mn . "\n");
+                            lmo_fputs_line($datei, 'name' . $lmo_mk . '=' . $lmo_mn . "\n");
                         }
                     }
                     if (isset($namepkt)) {
-                        fputs($datei, 'namePkt=' . $namepkt . "\n");
+                        lmo_fputs_line($datei, 'namePkt=' . $namepkt . "\n");
                     }
                     if (isset($nametor)) {
-                        fputs($datei, 'nameTor=' . $nametor . "\n");
+                        lmo_fputs_line($datei, 'nameTor=' . $nametor . "\n");
                     }
-                    fputs($datei, 'tableHinRueck=' . $einhinrueck . "\n");
-                    fputs($datei, 'tableHeimAusw=' . $einheimausw . "\n");
+                    lmo_fputs_line($datei, 'tableHinRueck=' . $einhinrueck . "\n");
+                    lmo_fputs_line($datei, 'tableHeimAusw=' . $einheimausw . "\n");
                 } else {
-                    fputs($datei, 'KlFin=' . $klfin . "\n");
-                    fputs($datei, 'playdown=' . $playdown . "\n");
-                    fputs($datei, 'playoffmode=' . $playoffmode . "\n");
+                    lmo_fputs_line($datei, 'KlFin=' . $klfin . "\n");
+                    lmo_fputs_line($datei, 'playdown=' . $playdown . "\n");
+                    lmo_fputs_line($datei, 'playoffmode=' . $playoffmode . "\n");
                 }
-                fputs($datei, 'DatC=' . $datc . "\n");
-                fputs($datei, 'DatS=' . $dats . "\n");
-                fputs($datei, 'DatM=' . $datm . "\n");
-                fputs($datei, 'DatF=' . $datf . "\n");
-                fputs($datei, 'urlT=' . $urlt . "\n");
-                fputs($datei, 'urlB=' . $urlb . "\n");
-                fputs($datei, 'icsT=' . (isset($icst) ? $icst : 0) . "\n");
-                fputs($datei, 'stats=' . (isset($stats) ? $stats : 0) . "\n");
-                fputs($datei, 'Plan=' . $plan . "\n");
-                fputs($datei, 'Ergebnis=' . $ergebnis . "\n");
-                fputs($datei, 'mittore=' . $mittore . "\n");
-                fputs($datei, 'favTeam=' . $favteam . "\n");
-                fputs($datei, 'selTeam=' . $selteam . "\n");
-                fputs($datei, 'ticker=' . $nticker . "\n");
+                lmo_fputs_line($datei, 'DatC=' . $datc . "\n");
+                lmo_fputs_line($datei, 'DatS=' . $dats . "\n");
+                lmo_fputs_line($datei, 'DatM=' . $datm . "\n");
+                lmo_fputs_line($datei, 'DatF=' . $datf . "\n");
+                lmo_fputs_line($datei, 'urlT=' . $urlt . "\n");
+                lmo_fputs_line($datei, 'urlB=' . $urlb . "\n");
+                lmo_fputs_line($datei, 'icsT=' . (isset($icst) ? $icst : 0) . "\n");
+                lmo_fputs_line($datei, 'stats=' . (isset($stats) ? $stats : 0) . "\n");
+                lmo_fputs_line($datei, 'Plan=' . $plan . "\n");
+                lmo_fputs_line($datei, 'Ergebnis=' . $ergebnis . "\n");
+                lmo_fputs_line($datei, 'mittore=' . $mittore . "\n");
+                lmo_fputs_line($datei, 'favTeam=' . $favteam . "\n");
+                lmo_fputs_line($datei, 'selTeam=' . $selteam . "\n");
+                lmo_fputs_line($datei, 'ticker=' . $nticker . "\n");
 
                 if ($lmtype == 0) {
-                    fputs($datei, 'Graph=' . $kurve . "\n");
-                    fputs($datei, 'Kreuz=' . $kreuz . "\n");
-                    fputs($datei, 'Tabelle=' . $tabelle . "\n");
-                    fputs($datei, 'Ligastats=' . $ligastats . "\n");
-                    fputs($datei, 'kurve1=' . $stat1 . "\n");
-                    fputs($datei, 'kurve2=' . $stat2 . "\n");
+                    lmo_fputs_line($datei, 'Graph=' . $kurve . "\n");
+                    lmo_fputs_line($datei, 'Kreuz=' . $kreuz . "\n");
+                    lmo_fputs_line($datei, 'Tabelle=' . $tabelle . "\n");
+                    lmo_fputs_line($datei, 'Ligastats=' . $ligastats . "\n");
+                    lmo_fputs_line($datei, 'kurve1=' . $stat1 . "\n");
+                    lmo_fputs_line($datei, 'kurve2=' . $stat2 . "\n");
                 }
                 //if ($nticker==1) {
-                fputs($datei, "\n[News]\n");
+                lmo_fputs_line($datei, "\n[News]\n");
                 if (isset($nlines)) {
-                    fputs($datei, 'NC=' . count($nlines) . "\n");
+                    lmo_fputs_line($datei, 'NC=' . count($nlines) . "\n");
                     for ($i = 0; $i < count($nlines); $i++) {
-                        fputs($datei, 'N' . $i . '=' . $nlines[$i] . "\n");
+                        lmo_fputs_line($datei, 'N' . $i . '=' . $nlines[$i] . "\n");
                     }
                 }
                 //}
-                fputs($datei, "\n[Teams]\n");
+                lmo_fputs_line($datei, "\n[Teams]\n");
                 for ($i = 1; $i <= $anzteams; $i++) {
-                    fputs($datei, $i . '=' . $teams[$i] . "\n");
+                    lmo_fputs_line($datei, $i . '=' . $teams[$i] . "\n");
                 }
-                fputs($datei, "\n[Teamm]\n");
+                lmo_fputs_line($datei, "\n[Teamm]\n");
                 for ($i = 1; $i <= $anzteams; $i++) {
-                    fputs($datei, $i . '=' . $teamm[$i] . "\n");
+                    lmo_fputs_line($datei, $i . '=' . $teamm[$i] . "\n");
                 }
-                fputs($datei, "\n[Teamk]\n");
+                lmo_fputs_line($datei, "\n[Teamk]\n");
                 for ($i = 1; $i <= $anzteams; $i++) {
-                    fputs($datei, $i . '=' . $teamk[$i] . "\n");
+                    lmo_fputs_line($datei, $i . '=' . $teamk[$i] . "\n");
                 }
                 for ($i = 1; $i <= $anzteams; $i++) {
-                    fputs($datei, "\n[Team" . $i . "]\n");
+                    lmo_fputs_line($datei, "\n[Team" . $i . "]\n");
                     if ($lmtype == 0) {
-                        fputs($datei, 'SP=' . $strafp[$i] . "\n");
+                        lmo_fputs_line($datei, 'SP=' . $strafp[$i] . "\n");
                         if ($minus == 2) {
-                            fputs($datei, 'SM=' . $strafm[$i] . "\n");
+                            lmo_fputs_line($datei, 'SM=' . $strafm[$i] . "\n");
                         }
-                        fputs($datei, 'TOR1=' . $torkorrektur1[$i] . "\n"); // Hack-Straftore
-                        fputs($datei, 'TOR2=' . $torkorrektur2[$i] . "\n"); // Hack-Straftore
-                        fputs($datei, 'STDA=' . $strafdat[$i] . "\n");      // Hack-Straftore
+                        lmo_fputs_line($datei, 'TOR1=' . $torkorrektur1[$i] . "\n"); // Hack-Straftore
+                        lmo_fputs_line($datei, 'TOR2=' . $torkorrektur2[$i] . "\n"); // Hack-Straftore
+                        lmo_fputs_line($datei, 'STDA=' . $strafdat[$i] . "\n");      // Hack-Straftore
                     }
-                    fputs($datei, 'URL=' . $teamu[$i] . "\n");
-                    fputs($datei, 'NOT=' . $teamn[$i] . "\n");
+                    lmo_fputs_line($datei, 'URL=' . $teamu[$i] . "\n");
+                    lmo_fputs_line($datei, 'NOT=' . $teamn[$i] . "\n");
                     if ($lmtype == 0 && !empty($teamann[$i])) {
-                        fputs($datei, "ANN=1\n");
+                        lmo_fputs_line($datei, "ANN=1\n");
                     }
                 }
                 if ($lmtype != 0) {
                     $anzsp = $anzteams;
                 }
                 for ($i = 1; $i <= $anzst; $i++) {
-                    fputs($datei, "\n[Round" . $i . "]\n");
+                    lmo_fputs_line($datei, "\n[Round" . $i . "]\n");
                     if ($hands == 1) {
-                        fputs($datei, 'HS=' . $handp[$i - 1] . "\n");
+                        lmo_fputs_line($datei, 'HS=' . $handp[$i - 1] . "\n");
                     }
-                    fputs($datei, 'D1=' . $datum1[$i - 1] . "\n");
-                    fputs($datei, 'D2=' . $datum2[$i - 1] . "\n");
+                    lmo_fputs_line($datei, 'D1=' . $datum1[$i - 1] . "\n");
+                    lmo_fputs_line($datei, 'D2=' . $datum2[$i - 1] . "\n");
                     if ($lmtype != 0) {
-                        fputs($datei, 'MO=' . $modus[$i - 1] . "\n");
+                        lmo_fputs_line($datei, 'MO=' . $modus[$i - 1] . "\n");
                         if ($anzteams == 24) {
                             switch ($i) {
                                 case 1:
@@ -198,62 +221,62 @@ if (($_SESSION['lmouserok'] == 2) || ($_SESSION['lmouserok'] == 1)) {
                         if (!isset($msieg[$i - 1][$j - 1])) {
                             $msieg[$i - 1][$j - 1] = 0;
                         }
-                        fputs($datei, 'TA' . $j . '=' . $teama[$i - 1][$j - 1] . "\n");
-                        fputs($datei, 'TB' . $j . '=' . $teamb[$i - 1][$j - 1] . "\n");
+                        lmo_fputs_line($datei, 'TA' . $j . '=' . $teama[$i - 1][$j - 1] . "\n");
+                        lmo_fputs_line($datei, 'TB' . $j . '=' . $teamb[$i - 1][$j - 1] . "\n");
                         if ($lmtype == 0) {
                             if ($goala[$i - 1][$j - 1] == '_') {
-                                fputs($datei, 'GA' . $j . "=-1\n");
+                                lmo_fputs_line($datei, 'GA' . $j . "=-1\n");
                             } elseif ($msieg[$i - 1][$j - 1] == 1) {
-                                fputs($datei, 'GA' . $j . "=-2\n");
+                                lmo_fputs_line($datei, 'GA' . $j . "=-2\n");
                             } else {
-                                fputs($datei, 'GA' . $j . '=' . $goala[$i - 1][$j - 1] . "\n");
+                                lmo_fputs_line($datei, 'GA' . $j . '=' . $goala[$i - 1][$j - 1] . "\n");
                             }
                             if ($goalb[$i - 1][$j - 1] == '_') {
-                                fputs($datei, 'GB' . $j . "=-1\n");
+                                lmo_fputs_line($datei, 'GB' . $j . "=-1\n");
                             } elseif ($msieg[$i - 1][$j - 1] == 2) {
-                                fputs($datei, 'GB' . $j . "=-2\n");
+                                lmo_fputs_line($datei, 'GB' . $j . "=-2\n");
                             } else {
-                                fputs($datei, 'GB' . $j . '=' . $goalb[$i - 1][$j - 1] . "\n");
+                                lmo_fputs_line($datei, 'GB' . $j . '=' . $goalb[$i - 1][$j - 1] . "\n");
                             }
                             if ($msieg[$i - 1][$j - 1] == 3) {
-                                fputs($datei, 'ET' . $j . "=3\n");
+                                lmo_fputs_line($datei, 'ET' . $j . "=3\n");
                             }
                             if ($spez == 1) {
                                 if ($mspez[$i - 1][$j - 1] == '_') {
-                                    fputs($datei, 'SP' . $j . "=0\n");
+                                    lmo_fputs_line($datei, 'SP' . $j . "=0\n");
                                 } elseif ($mspez[$i - 1][$j - 1] == $text[0]) {
-                                    fputs($datei, 'SP' . $j . "=2\n");
+                                    lmo_fputs_line($datei, 'SP' . $j . "=2\n");
                                 } elseif ($mspez[$i - 1][$j - 1] == $text[1]) {
-                                    fputs($datei, 'SP' . $j . "=1\n");
+                                    lmo_fputs_line($datei, 'SP' . $j . "=1\n");
                                 }
                             }
-                            fputs($datei, 'NT' . $j . '=' . $mnote[$i - 1][$j - 1] . "\n");
-                            fputs($datei, 'BE' . $j . '=' . $mberi[$i - 1][$j - 1] . "\n");
-                            fputs($datei, 'TI' . $j . '=' . $mtipp[$i - 1][$j - 1] . "\n");
-                            fputs($datei, 'AT' . $j . '=' . $mterm[$i - 1][$j - 1] . "\n");
+                            lmo_fputs_line($datei, 'NT' . $j . '=' . $mnote[$i - 1][$j - 1] . "\n");
+                            lmo_fputs_line($datei, 'BE' . $j . '=' . $mberi[$i - 1][$j - 1] . "\n");
+                            lmo_fputs_line($datei, 'TI' . $j . '=' . $mtipp[$i - 1][$j - 1] . "\n");
+                            lmo_fputs_line($datei, 'AT' . $j . '=' . $mterm[$i - 1][$j - 1] . "\n");
                         } else {
                             for ($n = 1; $n <= $modus[$i - 1]; $n++) {
                                 if ($goala[$i - 1][$j - 1][$n - 1] == '_') {
-                                    fputs($datei, 'GA' . $j . $n . "=-1\n");
+                                    lmo_fputs_line($datei, 'GA' . $j . $n . "=-1\n");
                                 } else {
-                                    fputs($datei, 'GA' . $j . $n . '=' . $goala[$i - 1][$j - 1][$n - 1] . "\n");
+                                    lmo_fputs_line($datei, 'GA' . $j . $n . '=' . $goala[$i - 1][$j - 1][$n - 1] . "\n");
                                 }
                                 if ($goalb[$i - 1][$j - 1][$n - 1] == '_') {
-                                    fputs($datei, 'GB' . $j . $n . "=-1\n");
+                                    lmo_fputs_line($datei, 'GB' . $j . $n . "=-1\n");
                                 } else {
-                                    fputs($datei, 'GB' . $j . $n . '=' . $goalb[$i - 1][$j - 1][$n - 1] . "\n");
+                                    lmo_fputs_line($datei, 'GB' . $j . $n . '=' . $goalb[$i - 1][$j - 1][$n - 1] . "\n");
                                 }
                                 if ($mspez[$i - 1][$j - 1][$n - 1] == '_') {
-                                    fputs($datei, 'SP' . $j . $n . "=0\n");
+                                    lmo_fputs_line($datei, 'SP' . $j . $n . "=0\n");
                                 } elseif ($mspez[$i - 1][$j - 1][$n - 1] == $text[0]) {
-                                    fputs($datei, 'SP' . $j . $n . "=2\n");
+                                    lmo_fputs_line($datei, 'SP' . $j . $n . "=2\n");
                                 } elseif ($mspez[$i - 1][$j - 1][$n - 1] == $text[1]) {
-                                    fputs($datei, 'SP' . $j . $n . "=1\n");
+                                    lmo_fputs_line($datei, 'SP' . $j . $n . "=1\n");
                                 }
-                                fputs($datei, 'NT' . $j . $n . '=' . $mnote[$i - 1][$j - 1][$n - 1] . "\n");
-                                fputs($datei, 'BE' . $j . $n . '=' . $mberi[$i - 1][$j - 1][$n - 1] . "\n");
-                                fputs($datei, 'TI' . $j . $n . '=' . $mtipp[$i - 1][$j - 1][$n - 1] . "\n");
-                                fputs($datei, 'AT' . $j . $n . '=' . $mterm[$i - 1][$j - 1][$n - 1] . "\n");
+                                lmo_fputs_line($datei, 'NT' . $j . $n . '=' . $mnote[$i - 1][$j - 1][$n - 1] . "\n");
+                                lmo_fputs_line($datei, 'BE' . $j . $n . '=' . $mberi[$i - 1][$j - 1][$n - 1] . "\n");
+                                lmo_fputs_line($datei, 'TI' . $j . $n . '=' . $mtipp[$i - 1][$j - 1][$n - 1] . "\n");
+                                lmo_fputs_line($datei, 'AT' . $j . $n . '=' . $mterm[$i - 1][$j - 1][$n - 1] . "\n");
                             }
                         }
                     }
