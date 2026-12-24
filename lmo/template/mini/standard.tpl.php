@@ -14,7 +14,7 @@ p { font: bold 0.9em Helvetica, Arial, Sans-Serif; padding: 0.2em; margin: 0em; 
     <td align="center"><acronym title="Tordifferenz">TD</acronym></td>
     <td align="center"><acronym title="Punkte">P</acronym></td>
   </tr><!-- BEGIN Inhalt -->
-  <tr style="<!--Style-->">
+  <tr class="<!--Class-->" style="<!--Style-->">
     <td align="center"><!--Platz--></td>
     <td align="center"><!--TendenzIMG--></td>
     <td align="center"><!--TeamBild--></td>

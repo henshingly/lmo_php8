@@ -19,7 +19,19 @@
 
 require_once(__DIR__ . '/../../init.php');
 require_once(PATH_TO_ADDONDIR . '/classlib/ini.php');
-$cfgarray['mini']['classFavorit'] = '';
+// Vorgaben, falls Schluessel in der config/mini/cfg.txt fehlen oder leer sind (aeltere Installationen)
+$mini_bildvorgaben = ['TendenzPfeilUpImg' => 'lmo-tab1.svg', 'TendenzPfeilDownImg' => 'lmo-tab2.svg', 'TendenzPunktImg' => 'lmo-tab0.svg'];
+foreach ($mini_bildvorgaben as $mini_bildkey => $mini_bildstandard) {
+    if (empty($cfgarray['mini'][$mini_bildkey])) {
+        $cfgarray['mini'][$mini_bildkey] = $mini_bildstandard;
+    } elseif (!is_file(PATH_TO_IMGDIR . '/' . $cfgarray['mini'][$mini_bildkey]) && str_ends_with(strtolower($cfgarray['mini'][$mini_bildkey]), '.gif') && is_file(PATH_TO_IMGDIR . '/' . substr($cfgarray['mini'][$mini_bildkey], 0, -4) . '.svg')) {
+        // alter Eintrag (.gif) ohne Datei -> gleichnamige .svg verwenden
+        $cfgarray['mini'][$mini_bildkey] = substr($cfgarray['mini'][$mini_bildkey], 0, -4) . '.svg';
+    }
+}
+if (!isset($cfgarray['mini']['classFavorit'])) {
+    $cfgarray['mini']['classFavorit'] = '';
+}
 $LastClass = '';
 
 /*
@@ -228,7 +240,7 @@ if (empty($CacheOutput)) {
                 //FavTeam
                 if (is_object($Favorit) && $LigaTabelle[$j]['team']->nr == $Favorit->nr) {
                     $style .= 'font-weight:bolder;';
-                    $css_class .= $cfgarray['mini']['classFavorit'];
+                    $css_class .= ($css_class != '' && $cfgarray['mini']['classFavorit'] != '' ? ' ' : '') . $cfgarray['mini']['classFavorit'];
                 }
 
                 $template->setVariable(['Style' => $style, 'Class' => $css_class]);
