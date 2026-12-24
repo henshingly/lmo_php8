@@ -39,7 +39,7 @@ if (($file != '') && ($_SESSION['lmouserok'] == 2)) {
 </table>
 <table class="lmoMiddle" cellspacing="0" cellpadding="0" border="0">
   <tr>
-    <td align="center"><h1><?php echo $titel?></h1></td>
+    <td align="center"><h1><?php echo htmlspecialchars((string)$titel, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?></h1></td>
   </tr>
   <tr>
     <td align="center">
@@ -47,8 +47,8 @@ if (($file != '') && ($_SESSION['lmouserok'] == 2)) {
         <input type="hidden" name="action" value="admin">
         <input type="hidden" name="todo" value="edit">
         <input type="hidden" name="save" value="1">
-        <input type="hidden" name="file" value="<?php echo $file; ?>">
-        <input type="hidden" name="st" value="<?php echo $st; ?>">
+        <input type="hidden" name="file" value="<?php echo htmlspecialchars($file, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>">
+        <input type="hidden" name="st" value="<?php echo (int)$st; ?>">
 <?php
 
         $liga1 = new liga();
@@ -61,26 +61,31 @@ if (($file != '') && ($_SESSION['lmouserok'] == 2)) {
         $changesFound = false;
         foreach ($_POST as $k => $v) {
             $array = preg_split('#_#', $k);
-            if (isset($array) and count($array) == 4 and ($array[0] == 'sp') and ($array[1] != $v)) {
-                $alteSpielTagNr = $array[1];
-                $neueSpielTagNr = $v;
-                $heimNr = $array[2];
-                $gastNr = $array[3];
+            // Nur Zahlen zulassen und die Zielspieltag-Nummer auf vorhandene Spieltage beschränken
+            if (isset($array) and count($array) == 4 and ($array[0] == 'sp') and is_string($v) and ctype_digit($v) and ctype_digit($array[1]) and ctype_digit($array[2]) and ctype_digit($array[3])
+                and ($array[1] != $v) and (int)$v >= 1 and (int)$v <= $liga1->spieltageCount() and (int)$array[1] >= 1 and (int)$array[1] <= $liga1->spieltageCount()) {
+                $alteSpielTagNr = (int)$array[1];
+                $neueSpielTagNr = (int)$v;
+                $heimNr = (int)$array[2];
+                $gastNr = (int)$array[3];
                 $aSpielTag = $liga1->spieltagForNumber($alteSpielTagNr);
                 $newSpielTag = $liga1->spieltagForNumber($neueSpielTagNr);
 
                 $heim = $liga1->teamForNumber($heimNr);
                 $gast = $liga1->teamForNumber($gastNr);
+                if (!$aSpielTag || !$newSpielTag || !$heim || !$gast) {
+                    continue;
+                }
 
                 $aPartie = $liga1->partieForTeams($heim, $gast);
-                if ($aSpielTag->removePartie($aPartie)) {
+                if ($aPartie && $aSpielTag->removePartie($aPartie)) {
                     $changesFound = true;
                     $newSpielTag->addPartie($aPartie);
                     $liga1->spieltage[$neueSpielTagNr - 1] = $newSpielTag;
                     $liga1->spieltage = array_values($liga1->spieltage); // Index neu erstellen
                     $liga1->spieltage[$alteSpielTagNr - 1] = $aSpielTag;
                     $liga1->spieltage = array_values($liga1->spieltage); // Index neu erstellen
-                    $meldung = $text[5007] . ' ' . $aPartie->heim->name . ' - ' . $aPartie->gast->name . ' ' . $text[5004] . ' ' . $alteSpielTagNr . '. ' . $text[5005] . " $neueSpielTagNr . " . $text[5010] . ' ' . $text[5006] . '.<BR>';
+                    $meldung = $text[5007] . ' ' . htmlspecialchars((string)$aPartie->heim->name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' - ' . htmlspecialchars((string)$aPartie->gast->name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' ' . $text[5004] . ' ' . $alteSpielTagNr . '. ' . $text[5005] . " $neueSpielTagNr . " . $text[5010] . ' ' . $text[5006] . '.<BR>';
                     $rowMarker[] = $heimNr . '-' . $gastNr;
                 }
             }
@@ -131,9 +136,9 @@ if (($file != '') && ($_SESSION['lmouserok'] == 2)) {
         <tr>
           <td>&nbsp;</td>
           <td><?php echo $str1 . $partie->datumString() . ' ' . $partie->zeitString() . $str2; ?></td>
-          <td><?php echo $str1 . $partie->heim?->name . $str2; ?></td>
+          <td><?php echo $str1 . htmlspecialchars((string)$partie->heim?->name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . $str2; ?></td>
           <td>-</td>
-          <td><?php echo $str1 . $partie->gast?->name . $str2; ?></td>
+          <td><?php echo $str1 . htmlspecialchars((string)$partie->gast?->name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . $str2; ?></td>
           <td align='right' ><?php echo $str1 . $hTore . $str2; ?></td>
           <td>:</td>
           <td align='center'><?php echo $str1 . $gTore . $str2; ?></td>
@@ -162,7 +167,7 @@ if (($file != '') && ($_SESSION['lmouserok'] == 2)) {
           <td>&nbsp;</td>
           <td>&nbsp;</td>
           <td>&nbsp;</td>
-          <td><?php echo $team->name; ?></td>
+          <td><?php echo htmlspecialchars((string)$team->name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?></td>
           <td align='right' colspan=3><?php echo $text[5008]; ?></td>
         </tr>
 <?php
