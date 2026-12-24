@@ -694,3 +694,4 @@
 5073=(poništeno)
 5074=Direktorij liga nije pronađen (provjerite postavku dirliga u cfg.txt):
 5075=Direktorij ne postoji, postavka nije preuzeta:
+5076=Nevažeći sigurnosni token. Ponovno učitajte stranicu.

@@ -21,26 +21,26 @@ require_once(PATH_TO_LMO . '/lmo-admintest.php');
 if (($action == 'admin') && ($todo == 'upload') && ($_SESSION['lmouserok'] == 2)) {
     $adda = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=';
     if (isset($_POST['upl']) && isset($_FILES['userfile'])) {
-        $tempfilename = $_FILES['userfile']['tmp_name'];
-        $namefilename = $_FILES['userfile']['name'];
-        if (substr($namefilename, -4) != '.l98') {
+        $tempfilename = is_string($_FILES['userfile']['tmp_name']) ? $_FILES['userfile']['tmp_name'] : '';
+        // Nur der Dateiname zählt, keine Pfade; Sonderzeichen werden entfernt
+        $namefilename = is_string($_FILES['userfile']['name']) ? basename(str_replace('\\', '/', $_FILES['userfile']['name'])) : '';
+        $namefilename = ltrim(preg_replace('~[^\p{L}\p{N}_.\- ]~u', '', $namefilename), '.');
+        if (strtolower(substr($namefilename, -4)) != '.l98' || strlen($namefilename) <= 4) {
             echo getMessage($text[304], true);
             exit;
         }
         $i = 0;
         $ufile = $dirliga . $namefilename;
-        while (file_exists($ufile)) {
+        while (file_exists(PATH_TO_LMO . '/' . $ufile)) {
             $i++;
-            if ($i > 0) {
-                $ufile = $dirliga . $i . '_' . $namefilename;
-            }
+            $ufile = $dirliga . $i . '_' . $namefilename;
         }
-        if (move_uploaded_file($tempfilename, $ufile)) {
-            echo getMessage($text[303] . ':<br>' . $ufile);
+        if ($tempfilename !== '' && move_uploaded_file($tempfilename, PATH_TO_LMO . '/' . $ufile)) {
+            echo getMessage($text[303] . ':<br>' . htmlspecialchars($ufile, ENT_QUOTES, 'UTF-8'));
         } else {
             echo getMessage($text[304], true);
         }
-        @chmod($ufile, 0644);
+        @chmod(PATH_TO_LMO . '/' . $ufile, 0644);
     }?>
 <table class="lmoMiddle" width="99%" cellspacing="0" cellpadding="0" border="0">
   <tr>

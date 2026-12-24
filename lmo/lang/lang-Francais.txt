@@ -694,3 +694,4 @@
 5073=(annulé)
 5074=Le répertoire des ligues est introuvable (vérifiez le paramètre dirliga dans cfg.txt) :
 5075=Le répertoire n'existe pas, le paramètre n'a pas été appliqué :
+5076=Jeton de sécurité non valide. Veuillez recharger la page.

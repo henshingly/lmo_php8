@@ -70,8 +70,8 @@ if (!isset($_SESSION['lmouserokerweitert'])) {
 // Login-Logik
 if (!isset($_SESSION['lmouserok']) || $_SESSION['lmouserok'] == 0) {
     if (isset($_POST['xusername'])) {
-        $_SESSION['lmousername'] = $_POST['xusername'];
-        $_SESSION['lmouserpass'] = $_POST['xuserpass'];
+        $_SESSION['lmousername'] = is_string($_POST['xusername']) ? $_POST['xusername'] : '';
+        $_SESSION['lmouserpass'] = isset($_POST['xuserpass']) && is_string($_POST['xuserpass']) ? $_POST['xuserpass'] : '';
 
         $lmo_auth_file = PATH_TO_CONFIGDIR . '/lmo-auth.php';
 
@@ -84,6 +84,7 @@ if (!isset($_SESSION['lmouserok']) || $_SESSION['lmouserok'] == 0) {
             foreach ($lmo_admin_data as $lmo_admin) {
                 if ($_SESSION['lmousername'] == $lmo_admin[0]) {
                     $_SESSION['lmouserok'] = $lmo_admin[2];
+                    session_regenerate_id(true); // Schutz vor Session-Fixation
                     if ($_SESSION['lmouserok'] == 1) {
                         $_SESSION['lmouserfile'] = isset($lmo_admin[3]) ? $lmo_admin[3] : '';
                         $_SESSION['lmouserokerweitert'] = isset($lmo_admin[4]) ? $lmo_admin[4] : 0;

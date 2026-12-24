@@ -24,11 +24,18 @@ if (($action == 'admin') && ($todo == 'delete') && ($_SESSION['lmouserok'] == 2)
     if (!isset($del)) {
         $del = 0;
     }
-    if ($del == 1) {
-        if (@unlink(PATH_TO_LMO . '/' . $dfile)) {
-            echo getMessage($dfile . ' ' . $text[297]);
+    if ($del == 1 && !lmo_csrf_check($_GET['token'] ?? null)) {
+        echo getMessage($text[5076], true);
+    } elseif ($del == 1) {
+        // Nur Ligadateien (.l98) direkt im Ligaverzeichnis dürfen gelöscht werden, keine Pfade und keine anderen Dateien
+        $dfile = isset($dfile) && is_string($dfile) ? str_replace('\\', '/', $dfile) : '';
+        $dname = basename($dfile);
+        $dfile_ok = $dname !== '' && strtolower(substr($dname, -4)) == '.l98' && $dfile === $dirliga . $dname;
+        $dfile_h = htmlspecialchars($dname, ENT_QUOTES, 'UTF-8');
+        if ($dfile_ok && is_file(PATH_TO_LMO . '/' . $dfile) && @unlink(PATH_TO_LMO . '/' . $dfile)) {
+            echo getMessage($dfile_h . ' ' . $text[297]);
         } else {
-            echo getMessage($dfile . ' ' . $text[298], true);
+            echo getMessage($dfile_h . ' ' . $text[298], true);
         }
     }
     ?>

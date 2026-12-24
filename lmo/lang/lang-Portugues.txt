@@ -694,3 +694,4 @@
 5073=(anulado)
 5074=A pasta das ligas não foi encontrada (verifique a definição dirliga em cfg.txt):
 5075=A pasta não existe, a definição não foi aplicada:
+5076=Token de segurança inválido. Recarregue a página.

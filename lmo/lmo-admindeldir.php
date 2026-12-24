@@ -19,7 +19,7 @@
   */
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
-$addi = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=delete&amp;del=1&amp;dfile=';
+$addi = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=delete&amp;del=1&amp;token=' . lmo_csrf_token() . '&amp;dfile=';
 if ($ftype != '') {
     $verz = opendir(substr($dirliga, 0, -1));
     $dummy = [''];
@@ -65,7 +65,7 @@ if ($ftype != '') {
                 $j++;
                 $t0 = $text[507] . " $j";
             }?>
-                    <li><a href="<?php echo $addi . lmo_url_path($dirliga . $files); ?>" onclick="return dellmolink(this.href, <?php echo $t0; ?>"><?php echo $t0; ?></a></li>
+                    <li><a href="<?php echo $addi . lmo_url_path($dirliga . $files); ?>" onclick="return dellmolink(this.href, <?php echo htmlspecialchars(json_encode($t0, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES, 'UTF-8'); ?>);"><?php echo htmlspecialchars($t0, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false); ?></a></li>
 <?php
         }
     if ($i == 0) {?>

@@ -80,7 +80,7 @@ if ($ftype != '') {
                     $j++;
                     $t0 = $text[507] . ' ' . $j;
                 }?>
-                    <li><a target="lmoelm" href="<?php echo $addi . ($k + 1); ?>" onclick="emllmolink(this.href,'<?php echo  $aadr; ?>',this);return false;"><?php echo $t0; ?></a></li>
+                    <li><a target="lmoelm" href="<?php echo $addi . ($k + 1); ?>" onclick="emllmolink(this.href,'<?php echo htmlspecialchars($aadr, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false); ?>',this);return false;"><?php echo htmlspecialchars($t0, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false); ?></a></li>
 <?php
             }
         }

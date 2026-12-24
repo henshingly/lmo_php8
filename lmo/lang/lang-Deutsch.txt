@@ -694,3 +694,4 @@
 5073=(annulliert)
 5074=Das Ligaverzeichnis wurde nicht gefunden (Einstellung dirliga in der cfg.txt prüfen):
 5075=Das Verzeichnis gibt es nicht, die Einstellung wurde nicht übernommen:
+5076=Ungültiges Sicherheits-Token. Bitte die Seite neu laden.

@@ -694,3 +694,4 @@
 5073=(razveljavljeno)
 5074=Imenik lig ni bil najden (preverite nastavitev dirliga v cfg.txt):
 5075=Imenik ne obstaja, nastavitev ni bila prevzeta:
+5076=Neveljaven varnostni žeton. Ponovno naložite stran.

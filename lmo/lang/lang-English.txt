@@ -694,3 +694,4 @@
 5073=(annulled)
 5074=The league directory was not found (check the setting dirliga in cfg.txt):
 5075=The directory does not exist, the setting was not applied:
+5076=Invalid security token. Please reload the page.

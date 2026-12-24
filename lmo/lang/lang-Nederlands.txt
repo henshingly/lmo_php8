@@ -694,3 +694,4 @@
 5073=(geannuleerd)
 5074=De competitiemap is niet gevonden (controleer de instelling dirliga in cfg.txt):
 5075=De map bestaat niet, de instelling is niet overgenomen:
+5076=Ongeldig beveiligingstoken. Laad de pagina opnieuw.

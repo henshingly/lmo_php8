@@ -80,7 +80,7 @@ if ($ftype != '') {
                     <input type='radio' name='xprogram' value="<?php echo PATH_TO_LMO . '/' . $dirliga . $files . '"';
             if ($xprogram == PATH_TO_LMO . '/' . $dirliga . $files) {
                 echo ' checked';
-            }?> onChange="dolmoedit()"><?php echo $t0; ?><br>
+            }?> onChange="dolmoedit()"><?php echo htmlspecialchars($t0, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false); ?><br>
 <?php
         }
     }

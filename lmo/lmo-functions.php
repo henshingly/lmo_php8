@@ -95,6 +95,30 @@ function magicQuotesRemove(&$array)
  * Encodes a relative path (e.g. subfolder/league.l98) for use in a URL query string: every path segment is
  * percent-encoded, the slashes are kept. Needed for file names with "+", "&", "#", "%" or non-ASCII characters.
  */
+/**
+ * Returns the CSRF token of the admin session (creates it if necessary)
+ *
+ * @return  string
+ */
+function lmo_csrf_token()
+{
+    if (empty($_SESSION['lmo_csrf_admin']) || !is_string($_SESSION['lmo_csrf_admin'])) {
+        $_SESSION['lmo_csrf_admin'] = bin2hex(random_bytes(16));
+    }
+    return $_SESSION['lmo_csrf_admin'];
+}
+
+/**
+ * Checks a submitted CSRF token
+ *
+ * @param   mixed   $token  Token from the request
+ * @return  bool
+ */
+function lmo_csrf_check($token)
+{
+    return is_string($token) && hash_equals(lmo_csrf_token(), $token);
+}
+
 function lmo_url_path($path)
 {
     return implode('/', array_map('rawurlencode', explode('/', (string)$path)));

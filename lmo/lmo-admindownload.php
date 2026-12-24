@@ -20,10 +20,10 @@
 
 session_start();
 require(__DIR__ . '/init.php');
-$action = isset($_GET['action']) ? $_GET['action'] : '';
-$todo = isset($_GET['todo']) ? $_GET['todo'] : '';
-$down = isset($_GET['down']) ? $_GET['down'] : 0;
-if (($action == 'admin') && ($todo == 'download') && (($_SESSION['lmouserok'] == 1) || ($_SESSION['lmouserok'] == 2))) {
+$action = isset($_GET['action']) && is_string($_GET['action']) ? $_GET['action'] : '';
+$todo = isset($_GET['todo']) && is_string($_GET['todo']) ? $_GET['todo'] : '';
+$down = isset($_GET['down']) && is_scalar($_GET['down']) ? (int)$_GET['down'] : 0;
+if (($action == 'admin') && ($todo == 'download') && isset($_SESSION['lmouserok']) && (($_SESSION['lmouserok'] == 1) || ($_SESSION['lmouserok'] == 2))) {
     if ($down > 0) {
         $ftype = '.l98';
         $verz = opendir(substr($dirliga, 0, -1));
@@ -35,10 +35,10 @@ if (($action == 'admin') && ($todo == 'download') && (($_SESSION['lmouserok'] ==
         }
         closedir($verz);
         sort($dummy);
-        if ($dummy[(int)$down - 1] != '' && check_hilfsadmin($dummy[(int)$down - 1])) {
+        if (isset($dummy[$down - 1]) && $dummy[$down - 1] != '' && check_hilfsadmin($dummy[$down - 1])) {
             header('Content-Type: text/x-lmo4');
             header('Content-Disposition: attachment; filename="' . $dummy[$down - 1] . '"');
-            readfile(sprintf('%s/%s', $dirliga, $dummy[$down - 1]));
+            readfile(sprintf('%s/%s/%s', PATH_TO_LMO, rtrim($dirliga, '/'), $dummy[$down - 1]));
         }
     } elseif ($down == -1) {
         $ftype = '.l98';
@@ -52,8 +52,10 @@ if (($action == 'admin') && ($todo == 'download') && (($_SESSION['lmouserok'] ==
         closedir($verz);
         sort($dummy);
         if (count($dummy) > 0) {
+            // Eindeutige temporäre Datei, damit sich gleichzeitige Downloads nicht gegenseitig stören
+            $zipname = tempnam(sys_get_temp_dir(), 'lmo');
             $zipfile = new zipArchive();
-            $zip = $zipfile->open('ligen.zip', ZipArchive::CREATE);
+            $zip = $zipfile->open($zipname, ZipArchive::OVERWRITE | ZipArchive::CREATE);
             for ($i = 0; $i < count($dummy); $i++) {
                 if (check_hilfsadmin($dummy[$i])) {
                     $zipfile->addFile(PATH_TO_LMO . '/' . $dirliga . $dummy[$i], $dummy[$i]);
@@ -62,8 +64,8 @@ if (($action == 'admin') && ($todo == 'download') && (($_SESSION['lmouserok'] ==
             $zipfile->close();
             header('Content-Type: application/zip');
             header('Content-Disposition: attachment; filename="ligen.zip"');
-            readfile('ligen.zip');
-            unlink('ligen.zip');
+            readfile($zipname);
+            unlink($zipname);
         }
     }
 }

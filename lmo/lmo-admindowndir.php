@@ -77,7 +77,7 @@ if ($ftype != '') {
                     $j++;
                     $t0 = $text[223] . ' ' . $j;
                 }?>
-                    <li><a href="<?php echo $addi . ($k + 1); ?>"><?php echo $t0; ?></a></li>
+                    <li><a href="<?php echo $addi . ($k + 1); ?>"><?php echo htmlspecialchars($t0, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false); ?></a></li>
 <?php
             }
         }

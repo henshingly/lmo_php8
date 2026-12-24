@@ -28,6 +28,23 @@ $xanzst = isset($_POST['xanzst']) ? $_POST['xanzst'] : 0;
 $xanzsp = isset($_POST['xanzsp']) ? $_POST['xanzsp'] : 0;
 $xteams = isset($_POST['xteams']) ? $_POST['xteams'] : 0;
 
+// Eingaben bereinigen: nur Text bzw. Zahlen zulassen, keine Pfade und keine Zeilenumbrüche (die Ligadatei ist zeilenweise aufgebaut)
+$xfile = is_string($xfile) ? preg_replace('~[^\p{L}\p{N}_.\- ]~u', '', $xfile) : '';
+$xfile = ltrim(str_replace('..', '.', (string)$xfile), '. ');
+$xfile = mb_substr((string)$xfile, 0, 28);
+$xtitel = is_string($xtitel) ? mb_substr(trim(preg_replace('~[\x00-\x1F\x7F]+~', ' ', $xtitel)), 0, 60) : '';
+$xtype = is_scalar($xtype) ? (string)$xtype : '';
+$xtype = $xtype === '1' ? '1' : ($xtype === '' ? '' : '0');
+$newpage = is_scalar($newpage) ? max(0, min(3, (int)$newpage)) : 0;
+$xanzst = is_scalar($xanzst) ? max(0, min(99, (int)$xanzst)) : 0;
+$xanzsp = is_scalar($xanzsp) ? max(0, min(99, (int)$xanzsp)) : 0;
+$xteams = is_scalar($xteams) ? max(0, min(99, (int)$xteams)) : 0;
+// Spielplan-Vorlage: nur 'none', 'random' oder eine .l98-Datei direkt im Ligaverzeichnis
+if (!is_string($xprogram) || ($xprogram !== 'none' && $xprogram !== 'random' && $xprogram !== '0' && $xprogram !== ''
+    && !($xprogram === $dirliga . basename($xprogram) && strtolower(substr($xprogram, -4)) == '.l98' && is_file(PATH_TO_LMO . '/' . $xprogram)))) {
+    $xprogram = 0;
+}
+
 if ($newpage == 0) {
     if ($xfile == '') {
         $xfile = 'noname';
@@ -221,8 +238,8 @@ if ($newpage < 3) {?>
               <input type="hidden" name="newpage" value="<?php echo($newpage + 1); ?>">
 <?php
     if ($newpage > 0) {?>
-              <input type="hidden" name="xfile" value="<?php echo $xfile; ?>">
-              <input type="hidden" name="xtitel" value="<?php echo $xtitel; ?>">
+              <input type="hidden" name="xfile" value="<?php echo htmlspecialchars($xfile, ENT_QUOTES, 'UTF-8'); ?>">
+              <input type="hidden" name="xtitel" value="<?php echo htmlspecialchars($xtitel, ENT_QUOTES, 'UTF-8'); ?>">
               <input type="hidden" name="xtype" value="<?php echo $xtype; ?>">
 <?php
     }
@@ -242,12 +259,12 @@ if ($newpage == 0) {?>
                 <tr>
                   <td width="20">&nbsp;</td>
                   <td class="nobr" align="right"><acronym title="<?php echo $text[245]; ?>"><?php echo $text[244]; ?></acronym></td>
-                  <td class="nobr" align="left"><acronym title="<?php echo $text[245]; ?>"><?php echo $dirliga; ?><input class="lmo-formular-input" type="text" name="xfile" size="28" maxlength="28" value="<?php echo $xfile; ?>" onChange="lmofilename()">.l98</acronym></td>
+                  <td class="nobr" align="left"><acronym title="<?php echo $text[245]; ?>"><?php echo $dirliga; ?><input class="lmo-formular-input" type="text" name="xfile" size="28" maxlength="28" value="<?php echo htmlspecialchars($xfile, ENT_QUOTES, 'UTF-8'); ?>" onChange="lmofilename()">.l98</acronym></td>
                 </tr>
                 <tr>
                   <td width="20">&nbsp;</td>
                   <td class="nobr" align="right"><acronym title="<?php echo $text[118]; ?>"><?php echo $text[113]; ?></acronym></td>
-                  <td class="nobr" align="left"><acronym title="<?php echo $text[118]; ?>"><input class="lmo-formular-input" type="text" name="xtitel" size="40" maxlength="60" value="<?php echo $xtitel; ?>" onChange="lmotitelname()"></acronym></td>
+                  <td class="nobr" align="left"><acronym title="<?php echo $text[118]; ?>"><input class="lmo-formular-input" type="text" name="xtitel" size="40" maxlength="60" value="<?php echo htmlspecialchars($xtitel, ENT_QUOTES, 'UTF-8'); ?>" onChange="lmotitelname()"></acronym></td>
                 </tr>
                 <tr>
                   <td width="20">&nbsp;</td>

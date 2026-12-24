@@ -694,3 +694,4 @@
 5073=(érvénytelenítve)
 5074=A bajnokságok könyvtára nem található (ellenőrizze a dirliga beállítást a cfg.txt fájlban):
 5075=A könyvtár nem létezik, a beállítás nem lett átvéve:
+5076=Érvénytelen biztonsági token. Kérjük, töltse újra az oldalt.
