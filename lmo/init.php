@@ -167,3 +167,18 @@ if (!function_exists('ini_get') || !ini_get('register_globals')) {
     @extract($_POST);
     @extract($_COOKIE);
 }
+
+// Diese Parameter sind immer Text. Als Array übergeben (z.B. ?file[]=1) würden sie PHP-Warnungen oder Abstürze auslösen,
+// deshalb Arrays durch einen leeren Text ersetzen (Variablen und $_GET/$_POST/$_REQUEST).
+foreach (['file', 'subdir', 'newpage', 'action', 'todo'] as $lmo_textparam) {
+    foreach ([&$_GET, &$_POST, &$_REQUEST] as &$lmo_quelle) {
+        if (isset($lmo_quelle[$lmo_textparam]) && is_array($lmo_quelle[$lmo_textparam])) {
+            $lmo_quelle[$lmo_textparam] = '';
+        }
+    }
+    unset($lmo_quelle);
+    if (isset($$lmo_textparam) && is_array($$lmo_textparam)) {
+        $$lmo_textparam = '';
+    }
+}
+unset($lmo_textparam);
