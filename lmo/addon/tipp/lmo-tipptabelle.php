@@ -36,6 +36,9 @@ if ($file != '' && $tipp_tipptabelle1 == 1) {
     if (!isset($tabtype)) {
         $tabtype = 0;
     }
+    if (isset($nick) && !is_string($nick)) {
+        unset($nick);  // z.B. ?nick[]=1
+    }
     if (!isset($nick)) {
         $nick = $_SESSION['lmotippername'];
     }
@@ -446,7 +449,7 @@ if ($tipp_wertverein == 1 && $tabtype == 0) { ?>
         $spv = -1;
         $ppv = -1;
         for ($x = 1; $x <= $anzteams; $x++) {
-            if (!isset($team)) {
+            if (!isset($team) || !is_array($team)) {
                 break;
             }
             $i = intval(substr($tab0[$x - 1], 25));

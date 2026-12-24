@@ -24,6 +24,13 @@ $todo = isset($_REQUEST['todo']) ? $_REQUEST['todo'] : '';
 $file = isset($_REQUEST['file']) ? $_REQUEST['file'] : '';
 
 if ($action == 'tipp') {
+    // Spieltag aus der URL vor dem Einlesen der Liga absichern (st=abc, st[]=1, st=-5, st=99999999999999999999)
+    if (isset($st)) {
+        $st = is_scalar($st) ? (int)$st : 0;
+        if ($st < 0) {
+            $st = 0;
+        }
+    }
     if ($file != '') {
         $addm = $_SERVER['PHP_SELF'] . '?file=' . $file . '&amp;action=';
     }
@@ -41,6 +48,10 @@ if ($action == 'tipp') {
         if (in_array($todo, ['edit', 'einsicht', 'tabelle', 'wert', 'fieber'], true) && (empty($file) || ($todo == 'tabelle' && !isset($anzteams))) && !($todo == 'wert' && isset($_REQUEST['all']) && $_REQUEST['all'] == 1)) {
             $todo = '';
         }
+    }
+    // nach dem Einlesen der Liga: Spieltag nicht groesser als die Anzahl der Spieltage
+    if (isset($st, $anzst) && $st > (int)$anzst) {
+        $st = (int)$anzst;
     }
     $me = ['0', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     $adda = $_SERVER['PHP_SELF'] . '?action=tipp&amp;todo=';

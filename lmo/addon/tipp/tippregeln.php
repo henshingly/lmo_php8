@@ -18,7 +18,7 @@
   *
   */
 
-require(__DIR__ . '/../../init.php');
+require_once(__DIR__ . '/../../init.php');
 $_SESSION['lmouserlang'] = isset($_GET['lmouserlang']) ? $_GET['lmouserlang'] : (isset($_SESSION['lmouserlang']) ? $_SESSION['lmouserlang'] : 'Deutsch');
 
 $lang = [

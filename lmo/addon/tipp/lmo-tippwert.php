@@ -82,6 +82,11 @@ if (!function_exists('lmoTippTrend')) {
 
 //$endtab        = isset($_REQUEST['endtab'])        ? $_REQUEST['endtab']                : '';
 $endtab = (int) $endtab; // an empty or non-numeric request value caused a TypeError in PHP 8
+if ($endtab < 0) {
+    $endtab = 0;
+} elseif (isset($anzst) && $endtab > (int)$anzst) {
+    $endtab = (int)$anzst;
+}
 if ($endtab == 0) {
     if (isset($anzst)) {
         $endtab = $anzst;
@@ -104,14 +109,14 @@ if ($all == 1) {
 } else {
     $st = $endtab;
 }
-$wertung = isset($_REQUEST['wertung']) ? $_REQUEST['wertung'] : 'einzel';
+$wertung = (isset($_REQUEST['wertung']) && in_array($_REQUEST['wertung'], ['einzel', 'team', 'verein', 'intern'], true)) ? $_REQUEST['wertung'] : 'einzel';
 $gewicht = isset($_REQUEST['gewicht']) ? $_REQUEST['gewicht'] : 'absolut';
 $stwertmodus = isset($_REQUEST['stwertmodus']) ? $_REQUEST['stwertmodus'] : 'bis';
 //$tipp_anzseite1 = isset($_REQUEST['tipp_anzseite1']) ? intval($_REQUEST['tipp_anzseite1']) : $tipp_anzseite1;
 $von = isset($_REQUEST['von']) ? intval($_REQUEST['von']) : 1;
 $start = isset($_REQUEST['start']) ? intval($_REQUEST['start']) : 1;
 $eigpos = isset($_REQUEST['eigpos']) ? intval($_REQUEST['eigpos']) : 1;
-$wertung = isset($_REQUEST['wertung']) ? $_REQUEST['wertung'] : 'einzel';
+$wertung = (isset($_REQUEST['wertung']) && in_array($_REQUEST['wertung'], ['einzel', 'team', 'verein', 'intern'], true)) ? $_REQUEST['wertung'] : 'einzel';
 
 if (($tabdat != '' && $stwertmodus == 'nur') || $all == 1) {
     $tipp_showstsiege = 0;

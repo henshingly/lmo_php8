@@ -118,34 +118,14 @@ if ($tipp_viewertipp == 1 && $viewermode == 1) {
             $btip = tippaenderbar($mterm[$i], $datum1[$i], $datum2[$i]);
             if ($btip == true) {
                 if ($tipp_jokertipp == 1 && isset($_POST['xjokerspiel_' . $liga[$i] . '_' . $spieltag[$i]])) {
-                    $jksp[$i] = trim($_POST['xjokerspiel_' . $liga[$i] . '_' . $spieltag[$i]]);
+                    $jksp[$i] = lmo_tipp_jokerwert($_POST['xjokerspiel_' . $liga[$i] . '_' . $spieltag[$i]]);
                     if ($tipp_jokertippaktiv[$i] > 0 && $tipp_jokertippaktiv[$i] < $now) {
                         $jksp[$i] = 0;
                     } // jokeranticheat
                 }
                 if ($tipp_tippmodus == 1) {
-                    $tippa[$i] = trim($_POST['xtippa' . $i]);
-                    if ($tippa[$i] == '' || $tippa[$i] < 0) {
-                        $tippa[$i] = -1;
-                    } elseif ($tippa[$i] == '_') {
-                        $tippa[$i] = -1;
-                    } else {
-                        $tippa[$i] = intval(trim($tippa[$i]));
-                        if ($tippa[$i] == '') {
-                            $tippa[$i] = '0';
-                        }
-                    }
-                    $tippb[$i] = trim($_POST['xtippb' . $i]);
-                    if ($tippb[$i] == '' || $tippb[$i] < 0) {
-                        $tippb[$i] = -1;
-                    } elseif ($tippb[$i] == '_') {
-                        $tippb[$i] = -1;
-                    } else {
-                        $tippb[$i] = intval(trim($tippb[$i]));
-                        if ($tippb[$i] == '') {
-                            $tippb[$i] = '0';
-                        }
-                    }
+                    $tippa[$i] = lmo_tipp_torwert($_POST['xtippa' . $i] ?? '');
+                    $tippb[$i] = lmo_tipp_torwert($_POST['xtippb' . $i] ?? '');
                 } elseif ($tipp_tippmodus == 0) {
                     if (!isset($_POST['xtipp' . $i])) {
                         $_POST['xtipp' . $i] = 0;

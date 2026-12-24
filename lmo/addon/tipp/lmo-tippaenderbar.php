@@ -17,6 +17,32 @@
   *
   */
 
+// Tore eines Tipps aus einer Eingabe: nur ganze Zahlen 0-9999 sind gueltig, alles andere ergibt -1 (kein Tipp)
+function lmo_tipp_torwert($wert)
+{
+    if (!is_string($wert) && !is_int($wert)) {
+        return -1;
+    }
+    $wert = trim((string)$wert);
+    if (!preg_match('/^[0-9]{1,4}$/', $wert)) {
+        return -1;
+    }
+    return (int)$wert;
+}
+
+// Jokerspiel aus einer Eingabe: leer = kein Joker, sonst nur Ziffern (bei $max > 0 hoechstens $max)
+function lmo_tipp_jokerwert($wert, $max = 0)
+{
+    if (!is_string($wert) && !is_int($wert)) {
+        return '';
+    }
+    $wert = trim((string)$wert);
+    if (!preg_match('/^[0-9]{1,4}$/', $wert) || ($max > 0 && (int)$wert > $max)) {
+        return '';
+    }
+    return (string)(int)$wert;
+}
+
 // Tipp noch änderbar oder nicht
 
 function tippaenderbar($mterm0, $datum1, $datum2)

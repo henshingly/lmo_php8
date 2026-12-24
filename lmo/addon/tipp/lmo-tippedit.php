@@ -22,6 +22,10 @@ if ($file != '') {
     $tipp_showzus = 0;
     require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tippcalcpkt.php');
     require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tippaenderbar.php');
+    // ungueltiger Spieltag (z.B. st=abc oder st=-1) -> aktueller Spieltag
+    if (!isset($st) || (int)$st < 1) {
+        $st = $stx;
+    }
     if (!isset($nlines)) {
         $nlines = [];
     }
@@ -35,7 +39,7 @@ if ($file != '') {
     }
     if ($save == 1) {
         if ($tipp_jokertipp == 1) {
-            $jksp = isset($_POST['xjokerspiel']) ? trim($_POST['xjokerspiel']) : '';
+            $jksp = isset($_POST['xjokerspiel']) ? lmo_tipp_jokerwert($_POST['xjokerspiel'], $lmtype == 0 ? $anzsp : 0) : '';
         }
         for ($i = 0; $i < $anzsp; $i++) {
             if ($lmtype == 0) {
@@ -43,27 +47,11 @@ if ($file != '') {
                 $btip = tippaenderbar($mterm[$st - 1][$i], $datum1[$st - 1], $datum2[$st - 1]);
                 if ($btip == true) {
                     if ($tipp_tippmodus == 1) {
-                        $goaltippa[$i] = trim($_POST['xtippa' . $i]);
-                        $goaltippb[$i] = trim($_POST['xtippb' . $i]);
-
-                        if ($goaltippa[$i] == '' || $goaltippa[$i] < 0 || $goaltippa[$i] == '_') {
+                        $goaltippa[$i] = lmo_tipp_torwert($_POST['xtippa' . $i] ?? '');
+                        $goaltippb[$i] = lmo_tipp_torwert($_POST['xtippb' . $i] ?? '');
+                        if ($goaltippa[$i] < 0 || $goaltippb[$i] < 0) {
                             $goaltippa[$i] = -1;
                             $goaltippb[$i] = -1;
-                        } else {
-                            $goaltippa[$i] = intval(trim($goaltippa[$i]));
-                            if ($goaltippa[$i] == '') {
-                                $goaltippa[$i] = '0';
-                            }
-                        }
-
-                        if ($goaltippb[$i] == '' || $goaltippb[$i] < 0 || $goaltippb[$i] == '_') {
-                            $goaltippa[$i] = -1;
-                            $goaltippb[$i] = -1;
-                        } else {
-                            $goaltippb[$i] = intval(trim($goaltippb[$i]));
-                            if ($goaltippb[$i] == '') {
-                                $goaltippb[$i] = '0';
-                            }
                         }
                     } elseif ($tipp_tippmodus == 0) {
                         if (!isset($_POST['xtipp' . $i])) {
@@ -90,26 +78,11 @@ if ($file != '') {
                     $btip = tippaenderbar($mterm[$st - 1][$i][$n], $datum1[$st - 1], $datum2[$st - 1]);
                     if ($btip == true) {
                         if ($tipp_tippmodus == 1) {
-                            $goaltippa[$i][$n] = trim($_POST['xtippa' . $i . $n]);
-                            $goaltippb[$i][$n] = trim($_POST['xtippb' . $i . $n]);
-
-                            if ($goaltippa[$i][$n] == '' || $goaltippa[$i][$n] < 0 || $goaltippa[$i][$n] == '_') {
+                            $goaltippa[$i][$n] = lmo_tipp_torwert($_POST['xtippa' . $i . $n] ?? '');
+                            $goaltippb[$i][$n] = lmo_tipp_torwert($_POST['xtippb' . $i . $n] ?? '');
+                            if ($goaltippa[$i][$n] < 0 || $goaltippb[$i][$n] < 0) {
                                 $goaltippa[$i][$n] = -1;
                                 $goaltippb[$i][$n] = -1;
-                            } else {
-                                $goaltippa[$i][$n] = intval(trim($goaltippa[$i][$n]));
-                                if ($goaltippa[$i][$n] == '') {
-                                    $goaltippa[$i][$n] = '0';
-                                }
-                            }
-                            if ($goaltippb[$i][$n] == '' || $goaltippb[$i][$n] < 0 || $goaltippb[$i][$n] == '_') {
-                                $goaltippa[$i][$n] = -1;
-                                $goaltippb[$i][$n] = -1;
-                            } else {
-                                $goaltippb[$i][$n] = intval(trim($goaltippb[$i][$n]));
-                                if ($goaltippb[$i][$n] == '') {
-                                    $goaltippb[$i][$n] = '0';
-                                }
                             }
                         } elseif ($tipp_tippmodus == 0) {
                             if (!isset($_POST['xtipp' . $i . $n])) {

@@ -134,3 +134,21 @@ if (isset($tipp_tippauthtxt)) {
     }
     unset($lmo_old_auth, $lmo_new_name, $lmo_new_auth, $lmo_tipp_cfg, $lmo_data, $lmo_cfg, $lmo_cfg_new, $lmo_cnt, $lmo_ok, $lmo_fix_cfg);
 }
+
+/**
+ * Zahlenwerte des Tippspiels absichern (z.B. wenn in config/tipp/cfg.txt von Hand ein Text statt einer Zahl steht).
+ */
+$lmo_tipp_zahlen = [
+    'einsichterst' => 1, 'tippBis' => 15, 'imvorraus' => -1, 'anzseite' => 30, 'anzseite1' => 30, 'viewertage' => 8,
+    'rergebnis' => 4, 'rtendenzdiff' => 3, 'rtendenz' => 2, 'rtor' => 1, 'rtendenztor' => 1, 'rtendenzremis' => 1, 'rremis' => 1,
+    'krit1' => 0, 'krit2' => 1, 'krit3' => 2, 'jokertippmulti' => 2, 'gtpunkte' => 0,
+];
+foreach ($lmo_tipp_zahlen as $lmo_tipp_key => $lmo_tipp_standard) {
+    if (isset(${'tipp_' . $lmo_tipp_key})) {
+        ${'tipp_' . $lmo_tipp_key} = is_numeric(${'tipp_' . $lmo_tipp_key}) ? (int)${'tipp_' . $lmo_tipp_key} : $lmo_tipp_standard;
+    }
+}
+if (isset($tipp_tippmodus) && $tipp_tippmodus != 0 && $tipp_tippmodus != 1) {
+    $tipp_tippmodus = 1;  // nur 0 (Tendenz) oder 1 (Ergebnis) sind gueltig
+}
+unset($lmo_tipp_zahlen, $lmo_tipp_key, $lmo_tipp_standard);

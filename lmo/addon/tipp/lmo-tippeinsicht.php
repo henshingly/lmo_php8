@@ -21,7 +21,7 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
     $tipp_showzus = 0;
     require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tippcalcpkt.php');
     require_once(PATH_TO_ADDONDIR . '/tipp/lmo-tippaenderbar.php');
-    if (!isset($st) || $st == '' || $st == 0) {
+    if (!isset($st) || $st == '' || (int)$st < 1) {
         $st = $stx;
     }
     require(PATH_TO_ADDONDIR . '/tipp/lmo-tippcalceinsicht.php');
