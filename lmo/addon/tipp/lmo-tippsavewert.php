@@ -60,7 +60,7 @@ if (!$auswertdatei) {
 flock($auswertdatei, 2);
 
 if (file_exists(PATH_TO_LMO . '/' . $dirliga . $file)) {
-    echo getMessage($text['tipp'][0] . ': ' . $text['tipp'][29] . ' <var>' . $liga . '</var> ' . $text['tipp'][65]);
+    echo getMessage($text['tipp'][0] . ': ' . $text['tipp'][29] . ' <var>' . htmlspecialchars($liga, ENT_QUOTES, 'UTF-8') . '</var> ' . $text['tipp'][65]);
     if ($todo != 'edit') {
         if ($st != 0) {
             $lmo_only_st = true;

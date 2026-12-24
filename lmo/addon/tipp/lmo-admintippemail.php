@@ -33,6 +33,23 @@ $tage = isset($_POST['tage']) ? $_POST['tage'] : 4;
 $liga1 = isset($_POST['liga1']) ? $_POST['liga1'] : [];
 $st1 = isset($_POST['st1']) ? $_POST['st1'] : [];
 
+// Eingaben auf die erwarteten Typen begrenzen (Arrays oder andere Typen aus der Anfrage würden die Verarbeitung abbrechen)
+foreach (['message', 'betreff', 'betreff1', 'tipp_textreminder1', 'adressat'] as $lmo_email_feld) {
+    if (!is_string(${$lmo_email_feld})) {
+        ${$lmo_email_feld} = '';
+    }
+}
+if ($betreff === '') {
+    $betreff = $text['tipp'][0];
+}
+foreach (['save', 'liganr', 'emailart', 'start', 'ende', 'tage'] as $lmo_email_feld) {
+    if (!is_scalar(${$lmo_email_feld})) {
+        ${$lmo_email_feld} = $lmo_email_feld == 'tage' ? 4 : ($lmo_email_feld == 'liganr' || $lmo_email_feld == 'emailart' ? -1 : 0);
+    }
+}
+$liga1 = is_array($liga1) ? array_filter($liga1, 'is_string') : [];
+$st1 = is_array($st1) ? array_filter($st1, 'is_scalar') : [];
+
 if ($save == 1) {
     if ($emailart == 1) {
         if ($liganr == 0) {

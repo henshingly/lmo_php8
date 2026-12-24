@@ -33,6 +33,11 @@ if ($_SESSION['lmouserok'] == 2) {
     $users = lmo_tipper_lines($pswfile);
     array_unshift($users, '');
 
+    // Löschen nur mit gültigem Sicherheits-Token (CSRF-Schutz)
+    if ($del != '' && !lmo_csrf_check($_REQUEST['token'] ?? null)) {
+        echo getMessage($text[5076], true);
+        $del = '';
+    }
     if ($del != '') {
         $gef = 0;
         for ($i = 1; $i < count($users) && $gef == 0; $i++) {
@@ -48,7 +53,7 @@ if ($_SESSION['lmouserok'] == 2) {
             $verz = opendir(substr(PATH_TO_ADDONDIR . '/tipp/' . $tipp_dirtipp, 0, -1));
             $dummy = [];
             while ($files = readdir($verz)) {
-                if (substr($files, -4 - strlen($userf3[0])) == $userf3[0] . '.tip') {
+                if (substr($files, -5 - strlen($userf3[0])) == '_' . $userf3[0] . '.tip') {
                     array_push($dummy, $files);
                 }
             }
@@ -84,7 +89,7 @@ if ($_SESSION['lmouserok'] == 2) {
           }
           $adds = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tippuser&amp;tipper_sort=';
           $added = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tippuseredit&amp;nick=';
-          $addd = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tippuser&amp;tipper_sort=' . $tipper_sort . '&amp;del='; ?>
+          $addd = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tippuser&amp;tipper_sort=' . $tipper_sort . '&amp;token=' . lmo_csrf_token() . '&amp;del='; ?>
       <thead>
         <tr>
           <th class="nobr" align="right"></th>
@@ -198,7 +203,7 @@ if ($_SESSION['lmouserok'] == 2) {
               echo date('d.m.Y H:i', $tab0[$x]['ltipp']);
           } ?></td>
           <td align="left"><a href='<?php echo $added . $tab0[$x]['nick']; ?>' onClick="return chklmolink();"><?php echo $text['tipp'][98]; ?></a></td>
-          <td align="left"><a href='<?php echo $addd . $tab0[$x]['nick']; ?>' onClick="return confirm('<?php echo $text[499]; ?>');"><img src="<?php echo URL_TO_IMGDIR; ?>/delete.svg" border="0" height="18" alt="<?php echo $text[82]; ?>"></a></td>
+          <td align="left"><a href='<?php echo $addd . rawurlencode((string)$tab0[$x]['nick']); ?>' onClick="return confirm('<?php echo $text[499]; ?>');"><img src="<?php echo URL_TO_IMGDIR; ?>/delete.svg" border="0" height="18" alt="<?php echo $text[82]; ?>"></a></td>
         </tr><?php
           }?>
         </tbody><?php

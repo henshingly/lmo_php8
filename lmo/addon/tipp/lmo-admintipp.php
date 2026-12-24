@@ -17,8 +17,12 @@
   *
   */
 
-$save = isset($_REQUEST['save']) ? $_REQUEST['save'] : 0;
-$liga = isset($_REQUEST['liga']) ? $_REQUEST['liga'] : '';
+$save = isset($_REQUEST['save']) && is_scalar($_REQUEST['save']) ? (int)$_REQUEST['save'] : 0;
+// Liganame: nur Text ohne Pfadanteile (wird in Dateinamen verwendet)
+$liga = isset($_REQUEST['liga']) && is_string($_REQUEST['liga']) ? $_REQUEST['liga'] : '';
+if ($liga !== '' && (strlen($liga) > 100 || preg_match('~[/\\\\\x00-\x1F]|\.\.~', $liga) === 1)) {
+    $liga = '';
+}
 
 // Automatische Sicherung vor der Auswertung (Einstellung im Sicherungsmanager)
 if ($save == 2 || $save == 4) {

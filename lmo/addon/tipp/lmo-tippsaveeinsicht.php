@@ -44,7 +44,7 @@ if (isset($_POST['liga'], $_POST['st']) && is_string($_POST['liga']) && is_strin
         }
         sort($lmo_rounds);
     } else {
-        $lmo_rounds = [$st];
+        $lmo_rounds = [(int) $st];
     }
     foreach ($lmo_rounds as $st) {
         $einsichtfile = PATH_TO_ADDONDIR . '/tipp/' . $tipp_dirtipp . 'einsicht/' . $liga . '_' . $st . '.ein';
@@ -80,7 +80,7 @@ if (isset($_POST['liga'], $_POST['st']) && is_string($_POST['liga']) && is_strin
                 exit;
             }
             flock($einsichtdatei, 2);
-            echo getMessage($text['tipp'][157] . ' ' . $liga . ' ' . $text['tipp'][65]);
+            echo getMessage($text['tipp'][157] . ' ' . htmlspecialchars($liga, ENT_QUOTES, 'UTF-8') . ' ' . $text['tipp'][65]);
 
             for ($k = 0; $k < $anztipper; $k++) {
                 // durchlaufe alle Tipper
