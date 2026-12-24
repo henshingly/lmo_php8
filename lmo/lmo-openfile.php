@@ -51,7 +51,7 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                                 break;
                             case 'Type':         $lmtype = stripslashes($wert);
                                 break;
-                            case 'Teams':        $anzteams = $wert;
+                            case 'Teams':        $anzteams = min(max((int)$wert, 0), 128);
                                 break;
                             case 'Actual':       if (!isset($st)) {
                                 $st = $wert;
@@ -95,9 +95,9 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                         }
                         if ($lmtype == 0) {
                             switch ($schl) {
-                                case 'Rounds':            $anzst = $wert;
+                                case 'Rounds':            $anzst = min(max((int)$wert, 0), 126);
                                     break;
-                                case 'Matches':           $anzsp = $wert;
+                                case 'Matches':           $anzsp = min(max((int)$wert, 0), 32);
                                     break;
                                 case 'Kegel':             $kegel = $wert;
                                     break;
@@ -566,6 +566,10 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                             switch ($op8) {
                                 case 'GA':
                                     $goala[$op3][$op4] = $dum[2];
+                                    // Keine Zahl (z. B. Text in einer defekten Ligadatei): kein Ergebnis
+                                    if ($goala[$op3][$op4] !== '' && !is_numeric($goala[$op3][$op4]) && $goala[$op3][$op4] !== '_') {
+                                        $goala[$op3][$op4] = '';
+                                    }
                                     if ($goala[$op3][$op4] == '') {
                                         $goala[$op3][$op4] = -1;
                                     } elseif ($goala[$op3][$op4] == '-1') {
@@ -577,6 +581,10 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                                     break;
                                 case 'GB':
                                     $goalb[$op3][$op4] = $dum[2];
+                                    // Keine Zahl (z. B. Text in einer defekten Ligadatei): kein Ergebnis
+                                    if ($goalb[$op3][$op4] !== '' && !is_numeric($goalb[$op3][$op4]) && $goalb[$op3][$op4] !== '_') {
+                                        $goalb[$op3][$op4] = '';
+                                    }
                                     if ($goalb[$op3][$op4] == '') {
                                         $goalb[$op3][$op4] = -1;
                                     } elseif ($goalb[$op3][$op4] == '-1') {

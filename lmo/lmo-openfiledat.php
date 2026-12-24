@@ -47,14 +47,14 @@ if ($file != '') {
                         $lmtype = 0;
                     }
                     if ($schl == 'Teams') {
-                        $anzteams = $wert;
+                        $anzteams = min(max((int)$wert, 0), 128); // Grenzen schützen vor defekten Ligadateien
                     }
                     if ($lmtype == 0) {
                         if ($schl == 'Rounds') {
-                            $anzst = $wert;
+                            $anzst = min(max((int)$wert, 0), 126);
                         }
                         if ($schl == 'Matches') {
-                            $anzsp = $wert;
+                            $anzsp = min(max((int)$wert, 0), 32);
                         }
                     }
                     if (!isset($st)) {

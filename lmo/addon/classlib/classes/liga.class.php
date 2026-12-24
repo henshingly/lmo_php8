@@ -605,9 +605,10 @@ class liga
             unset($iniData['Teams']);  // weg damit weil bekannt
             unset($iniData['Teamk']);  // weg damit weil bekannt
             unset($iniData['Teamm']);  // weg damit weil bekannt
-            if (isset($_GET['clibd']) && $_GET['clibd'] == 1) {
+            // Debug-Ausgabe nur für den Voll-Admin (gibt Dateipfade preis), Werte werden escaped
+            if (isset($_GET['clibd']) && $_GET['clibd'] == 1 && isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] == 2) {
                 echo '<pre>classlib ' . CLASSLIB_VERSION_NR
-                    . " loadFile($fileName) call from File " . $_SERVER['PHP_SELF'] . '<pre>';
+                    . ' loadFile(' . htmlspecialchars((string)$fileName, ENT_QUOTES, 'UTF-8') . ') call from File ' . htmlspecialchars((string)$_SERVER['PHP_SELF'], ENT_QUOTES, 'UTF-8') . '</pre>';
             }
             // Partien einlesen
             $rCounter = 1;
@@ -1129,7 +1130,8 @@ class liga
         foreach ($iniData as $sek => $keys) {
             fputs($datei, "[$sek]\n");
             foreach ($keys as $key => $val) {
-                fputs($datei, "$key=$val\n");
+                // Zeilenumbrüche im Wert würden zusätzliche Zeilen oder Abschnitte in die Datei schreiben
+                fputs($datei, str_replace(["\r", "\n", "\0"], ' ', (string)$key) . '=' . str_replace(["\r", "\n", "\0"], ' ', (string)$val) . "\n");
             }
             fputs($datei, "\n");
         }
