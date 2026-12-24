@@ -78,6 +78,40 @@ if (!defined('LMO_TIPPAUTH_GUARD')) {
 }
 
 /**
+ * Macht aus einer Eingabe einen Wert fuer ein Feld der Tipper-Datei (Felder durch | getrennt, ein Datensatz pro Zeile):
+ * keine Strings -> '', | und Steuerzeichen (auch Zeilenumbrueche) werden zu Leerzeichen, Laenge begrenzt.
+ */
+if (!function_exists('lmo_tipp_feld')) {
+    function lmo_tipp_feld($wert, $max = 100)
+    {
+        if (!is_string($wert)) {
+            return '';
+        }
+        $wert = trim(preg_replace('/[\x00-\x1F\x7F|]+/', ' ', $wert));
+        return mb_substr($wert, 0, $max);
+    }
+}
+
+/**
+ * Filtert die Ligenauswahl des Tippspiels: nur Strings, die als Teil eines Dateinamens ungefaehrlich sind.
+ */
+if (!function_exists('lmo_tipp_ligenliste')) {
+    function lmo_tipp_ligenliste($liste)
+    {
+        $ergebnis = [];
+        if (!is_array($liste)) {
+            return $ergebnis;
+        }
+        foreach ($liste as $wert) {
+            if (is_string($wert) && $wert !== '' && strlen($wert) <= 100 && !preg_match('~[/\\\\\x00-\x1F]|\.\.~', $wert)) {
+                $ergebnis[] = $wert;
+            }
+        }
+        return $ergebnis;
+    }
+}
+
+/**
  * Liefert die Zeilen der Tipper-Datei ohne die PHP-Schutzzeile
  * (wie file(), also mit Zeilenumbrüchen).
  */

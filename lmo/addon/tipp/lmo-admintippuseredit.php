@@ -18,32 +18,32 @@
   */
 
 $edit = false;
-if (isset($_POST['nick'])) {
+if (isset($_POST['nick']) && is_string($_POST['nick'])) {
     //Edited
-    $nick = trim($_POST['nick']);
-} elseif (isset($_GET['nick'])) {
+    $nick = lmo_tipp_feld($_POST['nick'], 32);
+} elseif (isset($_GET['nick']) && is_string($_GET['nick'])) {
     //toEdit
     $edit = true;
-    $nick = trim($_GET['nick']);
+    $nick = lmo_tipp_feld($_GET['nick'], 32);
 } else {
     $nick = '';
 }
 
-$xtipperpass = isset($_POST['xtipperpass']) ? trim($_POST['xtipperpass']) : '' ;
-$xtippervorname = isset($_POST['xtippervorname']) ? $_POST['xtippervorname'] : '';
-$xtippernachname = isset($_POST['xtippernachname']) ? $_POST['xtippernachname'] : '';
-$xtipperstrasse = isset($_POST['xtipperstrasse']) ? $_POST['xtipperstrasse'] : '';
-$xtipperplz = isset($_POST['xtipperplz']) ? $_POST['xtipperplz'] : '';
-$xtipperort = isset($_POST['xtipperort']) ? $_POST['xtipperort'] : '';
-$xtipperemail = isset($_POST['xtipperemail']) ? $_POST['xtipperemail'] : '';
+$xtipperpass = (isset($_POST['xtipperpass']) && is_string($_POST['xtipperpass'])) ? trim($_POST['xtipperpass']) : '';
+$xtippervorname = isset($_POST['xtippervorname']) ? lmo_tipp_feld($_POST['xtippervorname']) : '';
+$xtippernachname = isset($_POST['xtippernachname']) ? lmo_tipp_feld($_POST['xtippernachname']) : '';
+$xtipperstrasse = isset($_POST['xtipperstrasse']) ? lmo_tipp_feld($_POST['xtipperstrasse']) : '';
+$xtipperplz = isset($_POST['xtipperplz']) ? lmo_tipp_feld($_POST['xtipperplz']) : '';
+$xtipperort = isset($_POST['xtipperort']) ? lmo_tipp_feld($_POST['xtipperort']) : '';
+$xtipperemail = isset($_POST['xtipperemail']) ? lmo_tipp_feld($_POST['xtipperemail']) : '';
 $xfrei = isset($_POST['xfrei']) ? '5' : '';
 $xnews = isset($_POST['xnews']) ? '1' : '-1';
 $xremind = isset($_POST['xremind']) ? '1' : '-1';
-$xtippervereinradio = isset($_POST['xtippervereinradio']) ? $_POST['xtippervereinradio'] : '';
-$xtippervereinalt = isset($_POST['xtippervereinalt']) ? $_POST['xtippervereinalt'] : '';
-$xtippervereinneu = isset($_POST['xtippervereinneu']) ? $_POST['xtippervereinneu'] : '';
+$xtippervereinradio = (isset($_POST['xtippervereinradio']) && is_string($_POST['xtippervereinradio'])) ? $_POST['xtippervereinradio'] : '';
+$xtippervereinalt = isset($_POST['xtippervereinalt']) ? lmo_tipp_feld($_POST['xtippervereinalt']) : '';
+$xtippervereinneu = isset($_POST['xtippervereinneu']) ? lmo_tipp_feld($_POST['xtippervereinneu']) : '';
 $xtippersub = isset($_POST['xtippersub']) ? $_POST['xtippersub'] : '';
-$xtipperligen = isset($_POST['xtipperligen']) ? $_POST['xtipperligen'] : [];
+$xtipperligen = isset($_POST['xtipperligen']) ? lmo_tipp_ligenliste($_POST['xtipperligen']) : [];
 
 $newpage = isset($_REQUEST['newpage']) ? $_REQUEST['newpage'] : 0;
 $save = isset($_REQUEST['save']) ? $_REQUEST['save'] : 0;

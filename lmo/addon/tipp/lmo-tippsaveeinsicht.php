@@ -19,7 +19,7 @@
   */
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
-if ($_POST['liga'] != '' && $_POST['st'] != '') {
+if (isset($_POST['liga'], $_POST['st']) && is_string($_POST['liga']) && is_string($_POST['st']) && $_POST['liga'] != '' && $_POST['st'] != '') {
     $start = isset($_POST['start']) ? $_POST['start'] : 0;
     $ende = isset($_POST['ende']) ? $_POST['ende'] : $anztipper;
     $verz = opendir(PATH_TO_ADDONDIR . '/tipp/' . $tipp_dirtipp);

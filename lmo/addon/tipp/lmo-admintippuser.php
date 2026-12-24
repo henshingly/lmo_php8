@@ -18,7 +18,13 @@
   */
 
 $tipper_sort = isset($_REQUEST['tipper_sort']) ? $_REQUEST['tipper_sort'] : '';
+if (!is_string($tipper_sort) || !in_array($tipper_sort, ['id', 'nick', 'name', 'team', 'ltipp'], true)) {
+    $tipper_sort = '';
+}
 $del = isset($_REQUEST['del']) ? $_REQUEST['del'] : '';
+if (!is_string($del)) {
+    $del = '';
+}
 
 require_once(PATH_TO_LMO . '/lmo-admintest.php');
 if ($_SESSION['lmouserok'] == 2) {
@@ -72,8 +78,8 @@ if ($_SESSION['lmouserok'] == 2) {
       <table id="tipper" class="lmoInner" cellspacing="0" cellpadding="0" border="0">
 <?php
       if (count($users) > 1) {
-          $tipper_sort_direction = isset($_GET['tipper_sort_direction']) ? $_GET['tipper_sort_direction'] : 'asc';
-          if (!isset($_GET['tipper_sort'])) {
+          $tipper_sort_direction = (isset($_GET['tipper_sort_direction']) && $_GET['tipper_sort_direction'] === 'desc') ? 'desc' : 'asc';
+          if ($tipper_sort == '') {
               $tipper_sort = 'id';
           }
           $adds = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=tippuser&amp;tipper_sort=';
