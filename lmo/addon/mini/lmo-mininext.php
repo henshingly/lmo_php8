@@ -315,7 +315,7 @@ if (!file_exists($mini_cache_filename) ||
                 $template->setVariable('gTore', $paarung['partie']->gToreString());
                 $template->setVariable('where', $paarung['where']);
                 if (isset($paarung['match']) && strtolower($paarung['match']) != strtolower($team_b->name)) {
-                    $template->setVariable('matchingName', '<acronym title="' . $paarung['match'] . '">*</acronym>');
+                    $template->setVariable('matchingName', '<acronym title="' . htmlspecialchars($paarung['match'], ENT_QUOTES, 'UTF-8') . '">*</acronym>');
                 }
                 $valuate = $paarung['partie']->valuateGame();
                 if ($paarung['where'] == $text['mini'][13] && $valuate == 1) {
