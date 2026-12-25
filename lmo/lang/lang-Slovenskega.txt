@@ -695,3 +695,6 @@
 5074=Imenik lig ni bil najden (preverite nastavitev dirliga v cfg.txt):
 5075=Imenik ne obstaja, nastavitev ni bila prevzeta:
 5076=Neveljaven varnostni žeton. Ponovno naložite stran.
+5077=Manjkajoča liga
+5078=Če je zahtevana liga, ki ne obstaja (na primer prek stare povezave ali izbrisane lige), je obiskovalec preusmerjen na nazadnje spremenjeno ligo. Če je možnost izklopljena, ostane stran prazna.
+5079=Preusmeri na nazadnje spremenjeno ligo

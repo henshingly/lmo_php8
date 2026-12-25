@@ -17,6 +17,27 @@
   *
   */
 
+// Fehlende Liga (z.B. gelöscht oder alter Link einer Suchmaschine): auf die zuletzt geänderte Liga umleiten (Option "missingliga_redirect")
+if ($file != '' && (!isset($missingliga_redirect) || $missingliga_redirect == 1) && is_string($file) && strtolower(substr($file, -4)) == '.l98'
+    && strpos($file, '..') === false && !file_exists(PATH_TO_LMO . '/' . $dirliga . $file)) {
+    $lmo_newfile = lmo_latest_league_file($dirliga);
+    if ($lmo_newfile != '' && $lmo_newfile != $file) {
+        if (!headers_sent()) {
+            // alle Parameter der Anfrage behalten, nur die Liga austauschen und den Spieltag verwerfen
+            $lmo_query = $_GET;
+            $lmo_query['file'] = $lmo_newfile;
+            unset($lmo_query['st'], $lmo_query['endtab']);
+            header('Location: ' . $_SERVER['SCRIPT_NAME'] . '?' . http_build_query($lmo_query, '', '&', PHP_QUERY_RFC3986), true, 302);
+            exit;
+        }
+        // Es wurde schon etwas ausgegeben (Einbindung in eine andere Seite): die Liga direkt anzeigen
+        $file = $lmo_newfile;
+        $_REQUEST['file'] = $lmo_newfile;
+        unset($st, $_REQUEST['st']);
+    }
+    unset($lmo_newfile, $lmo_query);
+}
+
 $addm = $_SERVER['PHP_SELF'] . '?file=' . lmo_url_path($file) . '&amp;action=';
 if ($file != '') {
     require(PATH_TO_LMO . '/lmo-openfile.php');

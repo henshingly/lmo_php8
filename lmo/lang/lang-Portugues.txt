@@ -695,3 +695,6 @@
 5074=A pasta das ligas não foi encontrada (verifique a definição dirliga em cfg.txt):
 5075=A pasta não existe, a definição não foi aplicada:
 5076=Token de segurança inválido. Recarregue a página.
+5077=Liga inexistente
+5078=Se for pedida uma liga que não existe (por exemplo através de uma ligação antiga ou de uma liga eliminada), o visitante é redirecionado para a liga alterada mais recentemente. Se a opção estiver desativada, a página fica vazia.
+5079=Redirecionar para a liga alterada mais recentemente

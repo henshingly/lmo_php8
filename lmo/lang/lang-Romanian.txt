@@ -695,3 +695,6 @@
 5074=Directorul ligilor nu a fost găsit (verificați setarea dirliga din cfg.txt):
 5075=Directorul nu există, setarea nu a fost preluată:
 5076=Token de securitate nevalid. Reîncărcați pagina.
+5077=Ligă inexistentă
+5078=Dacă este solicitată o ligă care nu există (de exemplu printr-un link vechi sau o ligă ștearsă), vizitatorul este redirecționat către liga modificată cel mai recent. Dacă opțiunea este dezactivată, pagina rămâne goală.
+5079=Redirecționează către liga modificată cel mai recent

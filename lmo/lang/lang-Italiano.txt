@@ -695,3 +695,6 @@
 5074=La cartella dei campionati non è stata trovata (controllare l'impostazione dirliga in cfg.txt):
 5075=La cartella non esiste, l'impostazione non è stata applicata:
 5076=Token di sicurezza non valido. Ricaricare la pagina.
+5077=Campionato inesistente
+5078=Se viene richiesto un campionato che non esiste (ad es. tramite un vecchio link o un campionato eliminato), il visitatore viene reindirizzato al campionato modificato più di recente. Se l'opzione è disattivata, la pagina resta vuota.
+5079=Reindirizza al campionato modificato più di recente

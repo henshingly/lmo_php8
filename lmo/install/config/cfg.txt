@@ -127,6 +127,7 @@ svg_height_big=64
 darkmode_enabled=0
 darkmode_switch=1
 darkmode_default=auto
+missingliga_redirect=1
 lmo_dark_page_background1=
 lmo_dark_main_background1=#14171c
 lmo_dark_main_color1=#e2e5ea

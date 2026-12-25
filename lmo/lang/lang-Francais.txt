@@ -695,3 +695,6 @@
 5074=Le répertoire des ligues est introuvable (vérifiez le paramètre dirliga dans cfg.txt) :
 5075=Le répertoire n'existe pas, le paramètre n'a pas été appliqué :
 5076=Jeton de sécurité non valide. Veuillez recharger la page.
+5077=Ligue inexistante
+5078=Si une ligue qui n'existe pas est demandée (par exemple via un ancien lien ou une ligue supprimée), le visiteur est redirigé vers la ligue modifiée en dernier. Si l'option est désactivée, la page reste vide.
+5079=Rediriger vers la ligue modifiée en dernier

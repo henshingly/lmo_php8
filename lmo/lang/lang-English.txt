@@ -695,3 +695,6 @@
 5074=The league directory was not found (check the setting dirliga in cfg.txt):
 5075=The directory does not exist, the setting was not applied:
 5076=Invalid security token. Please reload the page.
+5077=Missing league
+5078=If a league is requested that does not exist (for example through an old link or a deleted league), the visitor is redirected to the most recently changed league. If the option is off, the page stays empty.
+5079=Redirect to the most recently changed league

@@ -170,6 +170,8 @@ if ($save == 1) {
             $cfgarray['darkmode_switch'] = $darkmode_switch;
             $darkmode_default = (isset($_POST['xdarkmode_default']) && in_array($_POST['xdarkmode_default'], ['auto', 'light', 'dark'], true)) ? $_POST['xdarkmode_default'] : 'auto';
             $cfgarray['darkmode_default'] = $darkmode_default;
+            $missingliga_redirect = isset($_POST['xmissingliga_redirect']) ? 1 : 0;
+            $cfgarray['missingliga_redirect'] = $missingliga_redirect;
             break;
     }
     require(PATH_TO_LMO . '/lmo-savecfg.php');
@@ -580,6 +582,12 @@ if ($show == 0) {?>
     } ?>
                     </select>
                   </td>
+                </tr>
+                <tr>
+                  <td class="nobr" align="right"><acronym title="<?php echo $text[5078]; ?>"><?php echo $text[5077]; ?></acronym></td>
+                  <td class="nobr" colspan="4"><input type="checkbox" class="lmo-formular-input" name="xmissingliga_redirect" onChange="dolmoedit()"<?php if ($missingliga_redirect == 1) {
+                      echo ' checked';
+                  }?>>&nbsp;<?php echo $text[5079]; ?></td>
                 </tr>
 <?php
 } elseif ($show == 3) {?>

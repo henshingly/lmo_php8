@@ -695,3 +695,6 @@
 5074=Adresář lig nebyl nalezen (zkontrolujte nastavení dirliga v souboru cfg.txt):
 5075=Adresář neexistuje, nastavení nebylo převzato:
 5076=Neplatný bezpečnostní token. Načtěte stránku znovu.
+5077=Chybějící liga
+5078=Pokud je požadována liga, která neexistuje (například přes starý odkaz nebo smazanou ligu), je návštěvník přesměrován na naposledy změněnou ligu. Je-li volba vypnutá, zůstane stránka prázdná.
+5079=Přesměrovat na naposledy změněnou ligu

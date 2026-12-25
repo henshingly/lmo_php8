@@ -112,6 +112,32 @@ if (!isset($_SESSION['lmouserfile'])) {
     $_SESSION['lmouserfile'] = '';
 }
 
+// Fehlende Liga: Dateiname (relativ zum Ligaverzeichnis) der Ligadatei, die zuletzt geändert wurde ('' wenn es keine gibt).
+// Wird für die Weiterleitung verwendet, wenn eine angeforderte Liga nicht (mehr) existiert.
+if (!function_exists('lmo_latest_league_file')) {
+    function lmo_latest_league_file($dirliga)
+    {
+        $basedir = rtrim(PATH_TO_LMO . '/' . $dirliga, '/');
+        if (!is_dir($basedir)) {
+            return '';
+        }
+        $latest = '';
+        $latesttime = -1;
+        try {
+            $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($basedir, FilesystemIterator::SKIP_DOTS));
+            foreach ($iterator as $fileinfo) {
+                if ($fileinfo->isFile() && strtolower($fileinfo->getExtension()) === 'l98' && $fileinfo->getMTime() > $latesttime) {
+                    $latesttime = $fileinfo->getMTime();
+                    $latest = substr(str_replace('\\', '/', $fileinfo->getPathname()), strlen($basedir) + 1);
+                }
+            }
+        } catch (Exception $e) {
+            return '';
+        }
+        return $latest;
+    }
+}
+
 // Sicherheits-Fix: Bereinigung des Parameters "subdir" (Unterverzeichnis der Ligadateien). Das frühere str_replace(array('../','./'), ...) war
 // umgehbar: z.B. wurde aus "...././/" wieder "../" (Verzeichniswechsel nach oben). Jetzt werden alle Pfadteile einzeln geprüft: leere Teile,
 // "." und ".." fallen weg, Backslashes und Nullbytes ebenso. Ergebnis ist immer '' oder ein relativer Pfad mit abschliessendem "/".

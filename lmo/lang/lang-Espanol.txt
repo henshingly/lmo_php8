@@ -695,3 +695,6 @@
 5074=No se encontró el directorio de ligas (compruebe el ajuste dirliga en cfg.txt):
 5075=El directorio no existe, el ajuste no se ha aplicado:
 5076=Token de seguridad no válido. Por favor, recargue la página.
+5077=Liga inexistente
+5078=Si se solicita una liga que no existe (por ejemplo por un enlace antiguo o una liga eliminada), el visitante es redirigido a la liga modificada más recientemente. Si la opción está desactivada, la página queda vacía.
+5079=Redirigir a la liga modificada más recientemente

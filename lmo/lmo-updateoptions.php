@@ -63,6 +63,10 @@ if (!isset($cfgarray['darkmode_default'])) {
     $cfgarray['darkmode_default'] = 'auto'; // Standard-Darstellung: auto (Systemeinstellung), light oder dark
     $darkmode_default = 'auto';
 }
+if (!isset($cfgarray['missingliga_redirect'])) {
+    $cfgarray['missingliga_redirect'] = 1;  // 1 = nicht vorhandene Liga: auf die zuletzt geänderte Liga umleiten
+    $missingliga_redirect = 1;
+}
 if (isset($cfgarray['einhinrueck'])) {
     unset($cfgarray['einhinrueck']);
 }

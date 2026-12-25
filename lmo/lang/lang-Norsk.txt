@@ -695,3 +695,6 @@
 5074=Ligamappen ble ikke funnet (kontroller innstillingen dirliga i cfg.txt):
 5075=Mappen finnes ikke, innstillingen ble ikke tatt i bruk:
 5076=Ugyldig sikkerhetstoken. Last inn siden på nytt.
+5077=Manglende liga
+5078=Hvis det blir bedt om en liga som ikke finnes (for eksempel via en gammel lenke eller en slettet liga), blir den besøkende videresendt til den sist endrede ligaen. Er valget av, forblir siden tom.
+5079=Videresend til den sist endrede ligaen

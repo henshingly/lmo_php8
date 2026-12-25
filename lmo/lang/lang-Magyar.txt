@@ -695,3 +695,6 @@
 5074=A bajnokságok könyvtára nem található (ellenőrizze a dirliga beállítást a cfg.txt fájlban):
 5075=A könyvtár nem létezik, a beállítás nem lett átvéve:
 5076=Érvénytelen biztonsági token. Kérjük, töltse újra az oldalt.
+5077=Hiányzó liga
+5078=Ha olyan ligát hívnak meg, amely nem létezik (például régi hivatkozáson vagy törölt ligán keresztül), a látogatót a legutóbb módosított ligára irányítja át a program. Ha a beállítás ki van kapcsolva, az oldal üres marad.
+5079=Átirányítás a legutóbb módosított ligára

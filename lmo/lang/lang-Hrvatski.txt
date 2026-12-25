@@ -695,3 +695,6 @@
 5074=Direktorij liga nije pronađen (provjerite postavku dirliga u cfg.txt):
 5075=Direktorij ne postoji, postavka nije preuzeta:
 5076=Nevažeći sigurnosni token. Ponovno učitajte stranicu.
+5077=Nepostojeća liga
+5078=Ako se zatraži liga koja ne postoji (na primjer preko stare poveznice ili obrisane lige), posjetitelj se preusmjerava na posljednje izmijenjenu ligu. Ako je opcija isključena, stranica ostaje prazna.
+5079=Preusmjeri na posljednje izmijenjenu ligu
