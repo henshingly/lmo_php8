@@ -189,7 +189,6 @@ _Hier hätten wir die Changelogs für 4.1.4._
 
 
 ### Removed
-* alte Dateien des Addons Limporter entfernt
 * `includes/Lite.php` and `includes/LiteOutput.php` (Cache_Lite): never included anywhere and not working with PHP 8 (removed function `set_magic_quotes_runtime`).
 
 
@@ -424,10 +423,6 @@ _Here we had the changelogs for 4.1.4._
 
 ### Deprecated
 * utf8_decode() removed (with PHP 8.2.xx deprecated) iconv() instead
-
-
-### Removed
-* Removed old files from the Limporter addon
 
 
 ### Fixed
