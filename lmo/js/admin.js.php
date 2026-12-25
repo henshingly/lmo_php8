@@ -11,20 +11,6 @@
 
 window.name = 'lmo3';
 
-// Images for the buttons of the number fields (used with lmoimg())
-var img0 = new Image();
-var img1 = new Image();
-var img2 = new Image();
-var img3 = new Image();
-var img4 = new Image();
-var img5 = new Image();
-img0.src = "<?php echo URL_TO_IMGDIR;?>/lmo-admin0.gif";
-img1.src = "<?php echo URL_TO_IMGDIR;?>/lmo-admin1.gif";
-img2.src = "<?php echo URL_TO_IMGDIR;?>/lmo-admin2.gif";
-img3.src = "<?php echo URL_TO_IMGDIR;?>/lmo-admin3.gif";
-img4.src = "<?php echo URL_TO_IMGDIR;?>/lmo-admin4.gif";
-img5.src = "<?php echo URL_TO_IMGDIR;?>/lmo-admin5.gif";
-
 // true as long as nothing was changed on the page
 var lmotest = true;
 
@@ -36,16 +22,6 @@ var lmotest = true;
  */
 function lmoByName(name) {
     return document.getElementsByName(name)[0];
-}
-
-/**
- * Changes the image of a button (mouse over / mouse out).
- *
- * @param {string} x   Name of the image without prefix "ximg"
- * @param {Image}  y   New image
- */
-function lmoimg(x, y) {
-    lmoByName('ximg' + x).src = y.src;
 }
 
 /**

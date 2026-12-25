@@ -488,7 +488,6 @@ foreach (['Gewonnen' => 1, 'Ungeschlagen' => 2, 'Unentschieden' => 3, 'Sieglos' 
 }
 
 span.colorpicker {
-  background-image:url("<?php echo URL_TO_IMGDIR; ?>/blank.gif");
   border:               1px solid #000;
   font-size:            15px;
   text-decoration:      none;
@@ -504,7 +503,9 @@ span.colorpicker {
 
 span.colorpicker.nocolor {
   display:              inline;
-  background-image:     url("<?php echo URL_TO_IMGDIR; ?>/transparent.gif");
+  background-image:     linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%), linear-gradient(45deg, #ccc 25%, #fff 25%, #fff 75%, #ccc 75%);
+  background-size:      8px 8px;
+  background-position:  0 0, 4px 4px;
   background-repeat:    repeat;
 }
 span.colorpicker.invalid {
@@ -520,6 +521,43 @@ span.colorpicker table {
   color:#000;
 }
 
+/* Symbole im Adminbereich (Pfeile, Kalender): eine SVG-Datei als Maske, die Farbe kommt per CSS (Hover: rot) */
+a.lmo-icon {
+  display:              inline-block;
+  vertical-align:       middle;
+  width:                9px;
+  height:               9px;
+  background-color:     #0000cc;
+  -webkit-mask-repeat:  no-repeat;
+  mask-repeat:          no-repeat;
+  -webkit-mask-position: center;
+  mask-position:        center;
+  -webkit-mask-size:    contain;
+  mask-size:            contain;
+}
+
+a.lmo-icon:hover,
+a.lmo-icon:focus {
+  background-color:     #cc0000;
+}
+
+a.lmo-icon-up {
+  -webkit-mask-image:   url("<?php echo URL_TO_IMGDIR; ?>/lmo-arrow-up.svg");
+  mask-image:           url("<?php echo URL_TO_IMGDIR; ?>/lmo-arrow-up.svg");
+}
+
+a.lmo-icon-down {
+  -webkit-mask-image:   url("<?php echo URL_TO_IMGDIR; ?>/lmo-arrow-down.svg");
+  mask-image:           url("<?php echo URL_TO_IMGDIR; ?>/lmo-arrow-down.svg");
+}
+
+a.lmo-icon-cal {
+  width:                14px;
+  height:               14px;
+  -webkit-mask-image:   url("<?php echo URL_TO_IMGDIR; ?>/lmo-calendar.svg");
+  mask-image:           url("<?php echo URL_TO_IMGDIR; ?>/lmo-calendar.svg");
+}
+
 .sortarrow {
   background-image:     url("<?php echo URL_TO_IMGDIR; ?>/blank.png");
   width:                11px;
@@ -532,12 +570,14 @@ span.colorpicker table {
 
 .sortarrow.descending {
   display:inline;
-  background-image:    url("<?php echo URL_TO_IMGDIR; ?>/downsimple.png");
+  background-image:    url("<?php echo URL_TO_IMGDIR; ?>/downsimple.svg");
+  background-size:     8px auto;
 }
 
 .sortarrow.ascending {
   display:inline;
-  background-image:    url("<?php echo URL_TO_IMGDIR; ?>/upsimple.png");
+  background-image:    url("<?php echo URL_TO_IMGDIR; ?>/upsimple.svg");
+  background-size:     8px auto;
 }
 a span.popup, a:link span.popup{
   display: none;

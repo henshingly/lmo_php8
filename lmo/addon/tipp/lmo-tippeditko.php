@@ -194,12 +194,12 @@ for ($n = 0; $n < $modus[$st - 1]; $n++) {
       <table cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td>
-            <script type="text/javascript">document.write('<a href="#" onclick="lmotorauf(\'a\',\'<?php echo $i . $n; ?>\',1);return false;" title="<?php echo $text['tipp'][243]; ?>" onMouseOver="lmoimg(\'<?php echo $i . $n; ?>a\',img1)" onMouseOut="lmoimg(\'<?php echo $i . $n; ?>a\',img0)"><img src="<?php echo URL_TO_IMGDIR; ?>/lmo-admin0.gif" name="ximg<?php echo $i . $n; ?>a" width="7" height="7" border="0"><\/a>')</script>
+            <script type="text/javascript">document.write('<a href="#" class="lmo-icon lmo-icon-up" onclick="lmotorauf(\'a\',\'<?php echo $i . $n; ?>\',1);return false;" title="<?php echo $text['tipp'][243]; ?>"><\/a>')</script>
           </td>
         </tr>
         <tr>
           <td>
-            <script type="text/javascript">document.write('<a href="#" onclick="lmotorauf(\'a\',\'<?php echo $i . $n; ?>\',-1);return false;" title="<?php echo $text['tipp'][243]; ?>" onMouseOver="lmoimg(\'<?php echo $i . $n; ?>b\',img3)" onMouseOut="lmoimg(\'<?php echo $i . $n; ?>b\',img2)"><img src="<?php echo URL_TO_IMGDIR; ?>/lmo-admin2.gif" name="ximg<?php echo $i . $n; ?>b" width="7" height="7" border="0"><\/a>')</script>
+            <script type="text/javascript">document.write('<a href="#" class="lmo-icon lmo-icon-down" onclick="lmotorauf(\'a\',\'<?php echo $i . $n; ?>\',-1);return false;" title="<?php echo $text['tipp'][243]; ?>"><\/a>')</script>
           </td>
         </tr>
       </table>
@@ -226,12 +226,12 @@ for ($n = 0; $n < $modus[$st - 1]; $n++) {
       <table cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td>
-            <script type="text/javascript">document.write('<a href="#" onclick="lmotorauf(\'b\',\'<?php echo $i . $n; ?>\',1);return false;" title="<?php echo $text['tipp'][244]; ?>" onMouseOver="lmoimg(\'<?php echo $i . $n; ?>f\',img1)" onMouseOut="lmoimg(\'<?php echo $i . $n; ?>f\',img0)"><img src="<?php echo URL_TO_IMGDIR; ?>/lmo-admin0.gif" name="ximg<?php echo $i . $n; ?>f" width="7" height="7" border="0"><\/a>')</script>
+            <script type="text/javascript">document.write('<a href="#" class="lmo-icon lmo-icon-up" onclick="lmotorauf(\'b\',\'<?php echo $i . $n; ?>\',1);return false;" title="<?php echo $text['tipp'][244]; ?>"><\/a>')</script>
           </td>
         </tr>
         <tr>
           <td>
-            <script type="text/javascript">document.write('<a href="#" onclick="lmotorauf(\'b\',\'<?php echo $i . $n; ?>\',-1);return false;" title="<?php echo $text['tipp'][244]; ?>" onMouseOver="lmoimg(\'<?php echo $i . $n; ?>d\',img3)" onMouseOut="lmoimg(\'<?php echo $i . $n; ?>d\',img2)"><img src="<?php echo URL_TO_IMGDIR; ?>/lmo-admin2.gif" name="ximg<?php echo $i . $n; ?>d" width="7" height="7" border="0"><\/a>')</script>
+            <script type="text/javascript">document.write('<a href="#" class="lmo-icon lmo-icon-down" onclick="lmotorauf(\'b\',\'<?php echo $i . $n; ?>\',-1);return false;" title="<?php echo $text['tipp'][244]; ?>"><\/a>')</script>
           </td>
         </tr>
       </table>

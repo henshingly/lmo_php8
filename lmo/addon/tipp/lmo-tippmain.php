@@ -69,19 +69,7 @@ if ($action == 'tipp') {
         $tipp_tipptabelle1 = 1;
     }
     if ($tipp_tippmodus == 1 && $todo == 'edit') {?>
-<script type="text/javascript"><?php
-    if ($tipp_pfeiltipp == 1) { ?>
-    img0 = new Image();
-    img0.src = "<?php echo URL_TO_IMGDIR?>/lmo-admin0.gif";
-    img1 = new Image();
-    img1.src = "<?php echo URL_TO_IMGDIR?>/lmo-admin1.gif";
-    img2 = new Image();
-    img2.src = "<?php echo URL_TO_IMGDIR?>/lmo-admin2.gif";
-    img3 = new Image();
-    img3.src = "<?php echo URL_TO_IMGDIR?>/lmo-admin3.gif";
-    function lmoimg(x,y) {
-      document.getElementsByName("ximg"+x)[0].src = y.src;
-    }<?php  }?>
+<script type="text/javascript">
   function lmotorclk(x,y,z) {
     if (document.all && !window.opera) {
       if (z==38) {lmotorauf(x,y,1);}

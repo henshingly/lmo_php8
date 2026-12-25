@@ -179,7 +179,9 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
                                 ?><a href="<?php
                                 echo $_SERVER['PHP_SELF'] . "?file=$file_url&amp;action=$action_url&amp;begin=0&amp;sort=$i&amp;direction=1&amp;team=$team_url";?>" title="<?php echo $text['spieler'][36] . ' ' . $spalten_h[$i] . ' ' . $text['spieler'][48] . ' ' . $text['spieler'][37];?>"><img title="<?php echo $text['spieler'][48];?>" border="0" src="<?php echo URL_TO_IMGDIR . '/downsimple.png';?>" width="10" alt="&or;"></a><?php
                             } //Anfang der Suche nach Bildern für die Spaltenüberschriften
-                if (file_exists(PATH_TO_IMGDIR . '/spieler/' . $spalten[$i] . '.png')) {
+                if (file_exists(PATH_TO_IMGDIR . '/spieler/' . $spalten[$i] . '.svg')) {
+                    echo '&nbsp;<acronym title="' . $spalten_h[$i] . '"><img border="0" src="' . URL_TO_IMGDIR . '/spieler/' . rawurlencode($spalten[$i]) . '.svg" alt="' . $spalten_h[$i] . '"></acronym>&nbsp;';
+                } elseif (file_exists(PATH_TO_IMGDIR . '/spieler/' . $spalten[$i] . '.png')) {
                     echo '&nbsp;<acronym title="' . $spalten_h[$i] . '"><img border="0" src="' . URL_TO_IMGDIR . '/spieler/' . rawurlencode($spalten[$i]) . '.png" alt="' . $spalten_h[$i] . '"></acronym>&nbsp;';
                 } elseif (file_exists(PATH_TO_IMGDIR . '/spieler/' . $spalten[$i] . '.gif')) {
                     echo '&nbsp;<acronym title="' . $spalten_h[$i] . '"><img border="0" src="' . URL_TO_IMGDIR . '/spieler/' . rawurlencode($spalten[$i]) . '.gif" alt="' . $spalten_h[$i] . '"></acronym>&nbsp;';
