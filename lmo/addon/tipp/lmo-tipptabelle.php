@@ -34,11 +34,14 @@ if ($file != '' && $tipp_tipptabelle1 == 1) {
     } else {
         $tabdat = $endtab . '. ' . $text[2];
     }
-    if (!isset($tabtype)) {
+    // Tabellenart aus der URL: nur 0 bis 4 erlaubt, sonst 0 (z.B. ?tabtype=1%22%3E...)
+    if (!isset($tabtype) || !is_scalar($tabtype) || !in_array((string)$tabtype, ['0', '1', '2', '3', '4'], true)) {
         $tabtype = 0;
     }
-    if (isset($nick) && !is_string($nick)) {
-        unset($nick);  // z.B. ?nick[]=1
+    $tabtype = (int)$tabtype;
+    // Tippername aus der URL: nur Text, keine Pfad- und Steuerzeichen (er wird in den Dateinamen der Tippdatei eingesetzt)
+    if (isset($nick) && (!is_string($nick) || strpos($nick, '..') !== false || preg_match('/[\x00-\x1f\/\\\\:*?"<>|]/', $nick))) {
+        unset($nick);  // z.B. ?nick[]=1 oder ?nick=../../x
     }
     if (!isset($nick)) {
         $nick = $_SESSION['lmotippername'];
@@ -105,11 +108,11 @@ if ($file != '' && $tipp_tipptabelle1 == 1) {
             $platz0[$x3] = $x + 1;
         }
         if ($tabdat == '') {
-            $addt1 = $_SERVER['PHP_SELF'] . '?action=tipp&amp;todo=tabelle&amp;file=' . $file . '&ampnick=' . $nick . '&amp;tabtype=';
+            $addt1 = $_SERVER['PHP_SELF'] . '?action=tipp&amp;todo=tabelle&amp;file=' . $file . '&amp;nick=' . rawurlencode($nick) . '&amp;tabtype=';
         } else {
-            $addt1 = $_SERVER['PHP_SELF'] . '?action=tipp&amp;todo=tabelle&amp;file=' . $file . '&amp;endtab=' . $endtab . '&amp;nick=' . $nick . '&amp;tabtype=';
+            $addt1 = $_SERVER['PHP_SELF'] . '?action=tipp&amp;todo=tabelle&amp;file=' . $file . '&amp;endtab=' . $endtab . '&amp;nick=' . rawurlencode($nick) . '&amp;tabtype=';
         }
-        $addr = $_SERVER['PHP_SELF'] . '?action=tipp&amp;todo=tabelle&amp;file=' . $file . '&amp;tabtype=' . $tabtype . '&amp;nick=' . $nick . '&amp;st=';
+        $addr = $_SERVER['PHP_SELF'] . '?action=tipp&amp;todo=tabelle&amp;file=' . $file . '&amp;tabtype=' . $tabtype . '&amp;nick=' . rawurlencode($nick) . '&amp;st=';
         $addt = $_SERVER['PHP_SELF'] . '?action=tipp&amp;todo=tabelle&amp;file=' . $file . '&amp;endtab=&amp;nick=';
         if ($minus == 2) {
             $dummy = ' colspan="3" align="center"';
@@ -142,7 +145,7 @@ if ($file != '' && $tipp_tipptabelle1 == 1) {
     <th class="nobr" align="center"><?php if ($nick == $_SESSION['lmotippername'] && $nick != '') {
         echo $text['tipp'][173];
     } elseif ($nick != '') {
-        echo $text['tipp'][181] . ' ' . $nick;
+        echo $text['tipp'][181] . ' ' . htmlspecialchars($nick, ENT_QUOTES, 'UTF-8');
     } else {
         echo $text['tipp'][184];
     } ?></th>
@@ -510,7 +513,7 @@ if ($tipp_wertverein == 1 && $tabtype == 0) { ?>
   <tr>
     <td class="lmoFooter" align="center"><?php
         if ($nick != $_SESSION['lmotippername'] && $_SESSION['lmotippername'] != '') {
-            echo '<a href="' . $addt . $_SESSION['lmotippername'] . '" title="' . $text['tipp'][173] . '">' . $text['tipp'][182] . '</a>';
+            echo '<a href="' . $addt . rawurlencode($_SESSION['lmotippername']) . '" title="' . $text['tipp'][173] . '">' . $text['tipp'][182] . '</a>';
         }
         echo '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
         if ($nick != '' && $tipp_tipptabelle == 1) {
