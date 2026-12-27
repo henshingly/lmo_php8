@@ -7,3 +7,7 @@
 007=missing
 008=optional, not loaded
 009=Component
+010=All requirements are met.
+011=%d requirement(s) not met.
+012=Note
+013=%d optional extension(s) not loaded.

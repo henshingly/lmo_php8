@@ -7,3 +7,7 @@
 007=ontbreekt
 008=optioneel, niet geladen
 009=Component
+010=Aan alle vereisten is voldaan.
+011=%d vereiste(n) niet vervuld.
+012=Opmerking
+013=%d optionele extensie(s) niet geladen.

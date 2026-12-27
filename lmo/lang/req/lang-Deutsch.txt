@@ -7,3 +7,7 @@
 007=fehlt
 008=optional, nicht geladen
 009=Komponente
+010=Alle Anforderungen sind erfüllt.
+011=%d Anforderung(en) nicht erfüllt.
+012=Hinweis
+013=%d optionale Erweiterung(en) nicht geladen.

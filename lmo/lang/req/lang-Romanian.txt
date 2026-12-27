@@ -7,3 +7,7 @@
 007=lipsește
 008=opțională, neîncărcată
 009=Componentă
+010=Toate cerințele sunt îndeplinite.
+011=%d cerință/cerințe neîndeplinită/neîndeplinite.
+012=Notă
+013=%d extensie/extensii opțională/opționale neîncărcată/neîncărcate.

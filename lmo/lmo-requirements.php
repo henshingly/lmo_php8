@@ -126,6 +126,10 @@ function lmo_requirements_text($n)
         7 => 'missing',
         8 => 'optional, not loaded',
         9 => 'Component',
+        10 => 'All requirements are met.',
+        11 => '%d requirement(s) not met.',
+        12 => 'Note',
+        13 => '%d optional extension(s) not loaded.',
     ];
     if (isset($text['req'][$n]) && $text['req'][$n] !== '') {
         return $text['req'][$n];
@@ -155,22 +159,49 @@ function lmo_requirements_errors()
 function lmo_requirements_table()
 {
     $items = lmo_requirements_collect();
+    $ok = '<span style="color:#080">&#10003; %s</span>';
+    $fail = '<b style="color:#c00">&#10007; %s</b>';
+    $warn = '<span style="color:#a60">&#9888; %s</span>';
     $rows = '';
+    $missing = 0;
+    $optionalMissing = 0;
     foreach ($items as $item) {
         $name = htmlspecialchars($item['name'] . ($item['version'] !== '' ? ' ' . $item['version'] : ''), ENT_QUOTES, 'UTF-8');
+        $part = '';
+        $itemOk = true;
         if ($item['php'] !== '') {
-            $rows .= '<tr><td>' . $name . '</td><td>PHP &ge; ' . htmlspecialchars($item['php']) . '</td><td>' . ($item['php_ok'] ? '<span style="color:#080">&#10003; ' . htmlspecialchars(PHP_VERSION) . '</span>' : '<b style="color:#c00">&#10007; ' . htmlspecialchars(PHP_VERSION) . '</b>') . '</td></tr>';
+            $part .= '<tr><td class="nobr">PHP &ge; ' . htmlspecialchars($item['php']) . '</td><td></td><td class="nobr">' . sprintf($item['php_ok'] ? $ok : $fail, htmlspecialchars(PHP_VERSION)) . '</td></tr>';
+            if (!$item['php_ok']) {
+                $itemOk = false;
+                $missing++;
+            }
         }
         foreach ($item['required'] as $ext => $loaded) {
-            $rows .= '<tr><td>' . $name . '</td><td>' . htmlspecialchars($ext) . '</td><td>' . ($loaded ? '<span style="color:#080">&#10003; ' . htmlspecialchars(lmo_requirements_text(6)) . '</span>' : '<b style="color:#c00">&#10007; ' . htmlspecialchars(lmo_requirements_text(7)) . '</b>') . '</td></tr>';
+            $part .= '<tr><td class="nobr">' . htmlspecialchars($ext) . '</td><td></td><td class="nobr">' . sprintf($loaded ? $ok : $fail, htmlspecialchars(lmo_requirements_text($loaded ? 6 : 7))) . '</td></tr>';
+            if (!$loaded) {
+                $itemOk = false;
+                $missing++;
+            }
         }
         foreach ($item['optional'] as $ext => $opt) {
-            $title = $opt['reason'] !== '' ? ' title="' . htmlspecialchars($opt['reason'], ENT_QUOTES, 'UTF-8') . '"' : '';
-            $rows .= '<tr><td>' . $name . '</td><td' . $title . '>' . htmlspecialchars($ext) . ($opt['reason'] !== '' ? ' <small>(' . htmlspecialchars($opt['reason']) . ')</small>' : '') . '</td><td>' . ($opt['loaded'] ? '<span style="color:#080">&#10003; ' . htmlspecialchars(lmo_requirements_text(6)) . '</span>' : '<span style="color:#a60">&#9888; ' . htmlspecialchars(lmo_requirements_text(8)) . '</span>') . '</td></tr>';
+            $reason = htmlspecialchars($opt['reason'], ENT_QUOTES, 'UTF-8');
+            $part .= '<tr><td class="nobr">' . htmlspecialchars($ext) . '</td><td><small>' . $reason . '</small></td><td class="nobr">' . sprintf($opt['loaded'] ? $ok : $warn, htmlspecialchars(lmo_requirements_text($opt['loaded'] ? 6 : 8))) . '</td></tr>';
+            if (!$opt['loaded']) {
+                $optionalMissing++;
+            }
         }
+        if ($part === '') {
+            continue;
+        }
+        // Kopfzeile je Komponente mit Gesamtstatus, darunter die einzelnen Anforderungen
+        $rows .= '<tr style="background:#e4e4f0"><td colspan="2"><b>' . $name . '</b></td><td class="nobr">' . ($itemOk ? sprintf($ok, '') : sprintf($fail, '')) . '</td></tr>' . $part;
     }
     if ($rows === '') {
         return '';
     }
-    return '<table cellspacing="0" cellpadding="3" border="0"><tr><th align="left">' . htmlspecialchars(lmo_requirements_text(9)) . '</th><th align="left">' . htmlspecialchars(lmo_requirements_text(4)) . '</th><th align="left">' . htmlspecialchars(lmo_requirements_text(5)) . '</th></tr>' . $rows . '</table>';
+    $summary = $missing == 0 ? sprintf($ok, htmlspecialchars(lmo_requirements_text(10))) : sprintf($fail, htmlspecialchars(sprintf(lmo_requirements_text(11), $missing)));
+    if ($optionalMissing > 0) {
+        $summary .= ' <span style="color:#a60">&#9888; ' . htmlspecialchars(sprintf(lmo_requirements_text(13), $optionalMissing)) . '</span>';
+    }
+    return '<p style="margin:4px 6px">' . $summary . '</p><table width="100%" cellspacing="0" cellpadding="3" border="0"><tr><th align="left">' . htmlspecialchars(lmo_requirements_text(4)) . '</th><th align="left">' . htmlspecialchars(lmo_requirements_text(12)) . '</th><th align="left">' . htmlspecialchars(lmo_requirements_text(5)) . '</th></tr>' . $rows . '</table>';
 }

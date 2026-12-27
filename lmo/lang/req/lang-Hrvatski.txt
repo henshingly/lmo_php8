@@ -7,3 +7,7 @@
 007=nedostaje
 008=neobavezno, nije učitana
 009=Komponenta
+010=Svi su zahtjevi ispunjeni.
+011=Neispunjeni zahtjevi: %d.
+012=Napomena
+013=Neučitana neobavezna proširenja: %d.

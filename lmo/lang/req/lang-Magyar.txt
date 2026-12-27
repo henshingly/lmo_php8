@@ -7,3 +7,7 @@
 007=hiányzik
 008=opcionális, nincs betöltve
 009=Összetevő
+010=Minden követelmény teljesül.
+011=%d követelmény nem teljesül.
+012=Megjegyzés
+013=%d opcionális bővítmény nincs betöltve.

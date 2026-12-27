@@ -7,3 +7,7 @@
 007=manquante
 008=facultative, non chargée
 009=Composant
+010=Toutes les exigences sont remplies.
+011=%d exigence(s) non remplie(s).
+012=Remarque
+013=%d extension(s) facultative(s) non chargée(s).

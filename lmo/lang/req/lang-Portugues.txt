@@ -7,3 +7,7 @@
 007=em falta
 008=opcional, não carregada
 009=Componente
+010=Todos os requisitos são cumpridos.
+011=%d requisito(s) não cumprido(s).
+012=Nota
+013=%d extensão(ões) opcional(ais) não carregada(s).

@@ -7,3 +7,7 @@
 007=mangler
 008=valgfri, ikke lastet
 009=Komponent
+010=Alle krav er oppfylt.
+011=%d krav er ikke oppfylt.
+012=Merknad
+013=%d valgfri(e) utvidelse(r) er ikke lastet.

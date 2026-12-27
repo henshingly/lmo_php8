@@ -7,3 +7,7 @@
 007=chybí
 008=volitelné, nenačteno
 009=Komponenta
+010=Všechny požadavky jsou splněny.
+011=Nesplněné požadavky: %d.
+012=Poznámka
+013=Nenačtená volitelná rozšíření: %d.
