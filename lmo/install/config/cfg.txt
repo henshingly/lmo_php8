@@ -13,6 +13,7 @@ aadr=local@domain.invalid
 liga_sort=file_date
 liga_sort_direction=desc
 einsavehtml=1
+einsavepdf=1
 einspieler=1
 eintippspiel=1
 einspielfrei=1

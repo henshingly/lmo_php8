@@ -698,3 +698,5 @@
 5077=Chybějící liga
 5078=Pokud je požadována liga, která neexistuje (například přes starý odkaz nebo smazanou ligu), je návštěvník přesměrován na naposledy změněnou ligu. Je-li volba vypnutá, zůstane stránka prázdná.
 5079=Přesměrovat na naposledy změněnou ligu
+5080=Odkazy PDF
+5081=Zobrazit tlačítka PDF (kolo, rozpis ligy, rozpis týmu)? Pouze s nainstalovaným doplňkem PDF.

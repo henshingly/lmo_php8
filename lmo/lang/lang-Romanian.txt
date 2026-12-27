@@ -698,3 +698,5 @@
 5077=Ligă inexistentă
 5078=Dacă este solicitată o ligă care nu există (de exemplu printr-un link vechi sau o ligă ștearsă), vizitatorul este redirecționat către liga modificată cel mai recent. Dacă opțiunea este dezactivată, pagina rămâne goală.
 5079=Redirecționează către liga modificată cel mai recent
+5080=Linkuri PDF
+5081=Se afișează butoanele PDF (etapă, calendarul ligii, calendarul echipei)? Doar cu addon-ul PDF instalat.

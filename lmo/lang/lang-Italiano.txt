@@ -698,3 +698,5 @@
 5077=Campionato inesistente
 5078=Se viene richiesto un campionato che non esiste (ad es. tramite un vecchio link o un campionato eliminato), il visitatore viene reindirizzato al campionato modificato più di recente. Se l'opzione è disattivata, la pagina resta vuota.
 5079=Reindirizza al campionato modificato più di recente
+5080=Link PDF
+5081=Mostrare i pulsanti PDF (giornata, calendario del campionato, calendario della squadra)? Solo con l'addon PDF installato.

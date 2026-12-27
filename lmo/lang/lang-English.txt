@@ -698,3 +698,5 @@
 5077=Missing league
 5078=If a league is requested that does not exist (for example through an old link or a deleted league), the visitor is redirected to the most recently changed league. If the option is off, the page stays empty.
 5079=Redirect to the most recently changed league
+5080=PDF links
+5081=Should the PDF buttons (matchday, league schedule, team schedule) be shown? Only with the PDF add-on installed.

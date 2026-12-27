@@ -698,3 +698,5 @@
 5077=Manglende liga
 5078=Hvis det blir bedt om en liga som ikke finnes (for eksempel via en gammel lenke eller en slettet liga), blir den besøkende videresendt til den sist endrede ligaen. Er valget av, forblir siden tom.
 5079=Videresend til den sist endrede ligaen
+5080=PDF-lenker
+5081=Skal PDF-knappene (kampdag, serieprogram, lagprogram) vises? Bare med PDF-tillegget installert.

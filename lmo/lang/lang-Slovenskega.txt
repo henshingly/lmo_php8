@@ -698,3 +698,5 @@
 5077=Manjkajoča liga
 5078=Če je zahtevana liga, ki ne obstaja (na primer prek stare povezave ali izbrisane lige), je obiskovalec preusmerjen na nazadnje spremenjeno ligo. Če je možnost izklopljena, ostane stran prazna.
 5079=Preusmeri na nazadnje spremenjeno ligo
+5080=Povezave PDF
+5081=Ali naj se prikažejo gumbi PDF (krog, razpored lige, razpored ekipe)? Samo z nameščenim dodatkom PDF.

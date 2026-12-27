@@ -698,3 +698,5 @@
 5077=Hiányzó liga
 5078=Ha olyan ligát hívnak meg, amely nem létezik (például régi hivatkozáson vagy törölt ligán keresztül), a látogatót a legutóbb módosított ligára irányítja át a program. Ha a beállítás ki van kapcsolva, az oldal üres marad.
 5079=Átirányítás a legutóbb módosított ligára
+5080=PDF-hivatkozások
+5081=Megjelenjenek a PDF-gombok (forduló, bajnoki menetrend, csapatmenetrend)? Csak telepített PDF-kiegészítővel.

@@ -698,3 +698,5 @@
 5077=Fehlende Liga
 5078=Wird eine Liga aufgerufen, die es nicht gibt (z. B. über einen alten Link oder eine gelöschte Liga), wird der Besucher auf die zuletzt geänderte Liga weitergeleitet. Ist die Option aus, bleibt die Seite leer.
 5079=Auf die zuletzt geänderte Liga umleiten
+5080=PDF-Links
+5081=Sollen die PDF-Schaltflächen (Spieltag, Ligaspielplan, Teamplan) angezeigt werden? Nur mit installiertem PDF-Addon.

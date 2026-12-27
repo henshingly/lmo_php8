@@ -698,3 +698,5 @@
 5077=Ontbrekende competitie
 5078=Wordt een competitie opgevraagd die niet bestaat (bijvoorbeeld via een oude link of een verwijderde competitie), dan wordt de bezoeker doorgestuurd naar de laatst gewijzigde competitie. Is de optie uit, dan blijft de pagina leeg.
 5079=Doorsturen naar de laatst gewijzigde competitie
+5080=PDF-links
+5081=Moeten de PDF-knoppen (speeldag, competitieschema, teamschema) getoond worden? Alleen met geïnstalleerde PDF-addon.

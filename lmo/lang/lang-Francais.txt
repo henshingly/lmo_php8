@@ -698,3 +698,5 @@
 5077=Ligue inexistante
 5078=Si une ligue qui n'existe pas est demandée (par exemple via un ancien lien ou une ligue supprimée), le visiteur est redirigé vers la ligue modifiée en dernier. Si l'option est désactivée, la page reste vide.
 5079=Rediriger vers la ligue modifiée en dernier
+5080=Liens PDF
+5081=Afficher les boutons PDF (journée, calendrier de la ligue, calendrier de l'équipe) ? Uniquement avec l'add-on PDF installé.

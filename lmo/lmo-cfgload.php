@@ -36,6 +36,10 @@ if (file_exists($cfgfile)) {
         }
     }
     unset($lmo_dirkey);
+    // PDF-Links (PDF-Addon) sind getrennt von der Druckansicht schaltbar; ohne Eintrag in der cfg.txt eingeschaltet
+    if (!isset($einsavepdf)) {
+        $einsavepdf = 1;
+    }
 } else {
     die($text['viewer'][55] . ': ' . $cfgfile . ' ' . $text['viewer'][56]);
     //Fehlerhandling hier rein

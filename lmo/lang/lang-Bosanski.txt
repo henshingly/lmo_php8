@@ -698,3 +698,5 @@
 5077=Nepostojeća liga
 5078=Ako se zatraži liga koja ne postoji (na primjer preko stare poveznice ili obrisane lige), posjetilac se preusmjerava na posljednje izmijenjenu ligu. Ako je opcija isključena, stranica ostaje prazna.
 5079=Preusmjeri na posljednje izmijenjenu ligu
+5080=PDF linkovi
+5081=Prikazati PDF dugmad (kolo, raspored lige, raspored ekipe)? Samo s instaliranim PDF dodatkom.

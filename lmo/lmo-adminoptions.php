@@ -151,6 +151,10 @@ if ($save == 1) {
             $archivlink = isset($_POST['xarchivlink']) ? 1 : 0;
             $calctime = isset($_POST['xcalctime']) ? 1 : 0;
             $einsavehtml = isset($_POST['xeinsavehtml']) ? 1 : 0;
+            if (file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-showmain2.inc.php')) { // PDF-Links nur schaltbar, wenn das PDF-Addon installiert ist
+                $einsavepdf = isset($_POST['xeinsavepdf']) ? 1 : 0;
+                $cfgarray['einsavepdf'] = $einsavepdf;
+            }
             $einsprachwahl = isset($_POST['xeinsprachwahl']) ? 1 : 0;
             $einspieler = isset($_POST['xeinspieler']) ? 1 : 0;
             $eintippspiel = isset($_POST['xeintippspiel']) ? 1 : 0;
@@ -536,7 +540,20 @@ if ($show == 0) {?>
                   <td class="nobr"><acronym title="<?php echo $text[488]; ?>"><?php echo $text[487]; ?></acronym></td>
                 </tr>
                 <tr>
+<?php
+if (file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-showmain2.inc.php')) {
+    ?>
+                  <td class="nobr" align="right"><acronym title="<?php echo $text[5081]; ?>"><?php echo $text[5080]; ?></acronym></td>
+                  <td class="nobr"><input type="checkbox" class="lmo-formular-input" name="xeinsavepdf" onChange="dolmoedit()"<?php if (!isset($einsavepdf) || $einsavepdf == 1) {
+                      echo ' checked';
+                  }?>></td>
+                  <td>&nbsp;</td>
+<?php
+} else {
+    ?>
                   <td colspan="3">&nbsp;</td>
+<?php
+}?>
                   <td class="nobr" align="right"><input type="checkbox" class="lmo-formular-input" name="xeinsprachwahl" onChange="dolmoedit()"<?php if ($einsprachwahl == 1) {
                       echo ' checked';
                   }?>></td>
