@@ -58,19 +58,18 @@ if ($lmtype == 0) {
         $wmlfile = @fopen(PATH_TO_LMO . '/' . $diroutput . basename($file) . '-sp.html', 'wb');   // false, wenn das Ausgabeverzeichnis fehlt
         ob_start();
         ?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-        "http://www.w3.org/TR/html4/loose.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="<?php echo $text[798]; ?>">
 <head>
   <title><?php echo $titel;?></title>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" >
+  <meta charset="utf-8">
   <style type="text/css">
     body {background:#fff; color:#000; font:10pt sans-serif;}
     caption, p, h1 {margin:3pt auto; text-align:center;}
     table {margin:auto; max-width:200mm;}
     #tabelle{border:1pt solid #000; border-radius:6px; margin:2pt auto;}
-    table table {border:1pt solid #000; margin:20pt 0 2pt; border-radius:6px; auto; width:100%;}
-    td {padding:10; white-space:nowrap;}
+    table table {border:1pt solid #000; margin:20pt 0 2pt; border-radius:6px; width:100%;}
+    td {padding:1px; white-space:nowrap;}
     th {border-bottom:1px solid #000;}
     h1 {font:14pt bolder;}
     caption {font-weight:bolder; white-space:nowrap;}

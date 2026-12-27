@@ -48,12 +48,12 @@ if (!file_exists(dirname(__FILE__) . '/config/init-parameters.php') || isset($_P
     // Ausgabe puffern: Der Login (Session-ID erneuern, Cookie) läuft erst nach dem HTML-Kopf, die Header dürfen bis dahin nicht gesendet sein
     ob_start();
     ?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-                "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <html lang="<?php echo $text[798]; ?>">
 <head>
 <title>LMO Admin</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
   <link type="text/css" rel="stylesheet" href="<?php echo URL_TO_LMO; ?>/lmo-style-nc.php">
   <style type="text/css">@import url("<?php echo URL_TO_LMO; ?>/lmo-style.php");</style>
 </head>

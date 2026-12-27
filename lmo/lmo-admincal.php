@@ -21,12 +21,11 @@ require(__DIR__ . '/init.php');
 isset($_GET['abs']) ? $abs = $_GET['abs'] : $abs = '';
 isset($_GET['feld']) ? $feld = $_GET['feld'] : $feld = '';
 ?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-                "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <html lang="<?php echo $text[798]; ?>">
 <head>
 <title>Pop-Up <?php echo $text[255]; ?></title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" >
+<meta charset="utf-8">
 <style type="text/css">
 body{font-size:81%;font-family:sans-serif;}
 table.caltab { font-size:91%;width:160px; border:1px solid grey; background-color:#ddd; padding:2px; margin:0;}

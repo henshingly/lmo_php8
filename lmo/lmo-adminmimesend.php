@@ -38,12 +38,12 @@ if ($ajax) {
 }
 ?>
 <?php if (!$ajax) {?>
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-                "http://www.w3.org/TR/html4/loose.dtd">
+<!DOCTYPE html>
 <html lang="<?php echo $text[798]; ?>">
 <head>
 <title>LMO Admin</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" >
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" type="text/css" href="<?php echo URL_TO_LMO; ?>/lmo-style.php">
 </head>
 <body>
