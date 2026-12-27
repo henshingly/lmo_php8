@@ -45,6 +45,8 @@ if (!file_exists(dirname(__FILE__) . '/config/init-parameters.php') || isset($_P
         $_SESSION['lmouserok'] = 0;
         $_SESSION['lmouserpass'] = '';
     }
+    // Ausgabe puffern: Der Login (Session-ID erneuern, Cookie) läuft erst nach dem HTML-Kopf, die Header dürfen bis dahin nicht gesendet sein
+    ob_start();
     ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
                 "http://www.w3.org/TR/html4/loose.dtd">
