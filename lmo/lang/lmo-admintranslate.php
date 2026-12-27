@@ -21,7 +21,8 @@
 
 session_start();
 // Strikte Session-Validierung
-if (!isset($_SESSION['lmouserok']) || $_SESSION['lmouserok'] !== 2) {
+// lmouserok kommt aus der Benutzerdatei als Text ("2"): nicht strikt mit der Zahl 2 vergleichen
+if (!isset($_SESSION['lmouserok']) || (int)$_SESSION['lmouserok'] !== 2) {
     http_response_code(403);
     die('<html><head><meta charset="UTF-8"><title>Access denied</title></head><body style="font-family: Arial; padding: 20px;"><h2>❌ Access denied</h2><p>Admin access required. <a href="../lmoadmin.php">→ to the admin page</a></p></body></html>');
 }
