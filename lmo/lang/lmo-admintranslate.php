@@ -31,7 +31,7 @@ header('Content-Type: text/html; charset=utf-8');
 mb_internal_encoding('UTF-8');
 
 $baseDir = __DIR__;  // Jetzt ist __DIR__ das /lang Verzeichnis
-$from_lang = 'Deutsch'; // Wähle die Basissprache aus
+$baseLangs = ['Deutsch', 'English']; // mögliche Grundsprachen (von hier wird übersetzt)
 $errorMsg = '';
 $successMsg = '';
 
@@ -73,7 +73,16 @@ $structure = getStructure($baseDir);
 
 // Validierung aller POST-Parameter
 $type = $_POST['type'] ?? 'main';
-$lang = $_POST['lang'] ?? 'lang-English.txt';
+
+// Grundsprache: Startsprache ist Deutsch, bei nicht deutschem Browser Englisch
+if (isset($_POST['from']) && in_array($_POST['from'], $baseLangs, true)) {
+    $from_lang = $_POST['from'];
+} else {
+    $browserLang = strtolower(substr(trim($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? ''), 0, 2));
+    $from_lang = ($browserLang === 'de' || $browserLang === '') ? 'Deutsch' : 'English';
+}
+// Zielsprache: beim Start die jeweils andere der beiden Grundsprachen (Ziel = Grundsprache bearbeitet die Datei selbst)
+$lang = $_POST['lang'] ?? ($from_lang === 'Deutsch' ? 'lang-English.txt' : 'lang-Deutsch.txt');
 $search = trim($_POST['search'] ?? '');
 $save = isset($_POST['save']);
 $data = ($save) ? ($_POST['t'] ?? []) : [];
@@ -151,14 +160,19 @@ if ($save && !empty($base_lang)) {
         $errorMsg = 'Error: File could not be opened for saving.';
     } else {
         try {
-            foreach ($base_lang as $key => $val) {
-                $v = isset($data[$key]) ? (string)$data[$key] : $val;
+            // Schlüssel der Grundsprache, danach weitere Schlüssel, die nur in der Zieldatei stehen (nichts geht verloren)
+            $saveKeys = $base_lang + array_diff_key($target_lang, $base_lang);
+            ksort($saveKeys);
+            foreach ($saveKeys as $key => $val) {
+                // Nicht gesendete Felder (z. B. durch die Suche ausgeblendet) behalten ihren bisherigen Wert
+                $v = isset($data[$key]) ? (string)$data[$key] : ($target_lang[$key] ?? $val);
 
                 // String-Input validieren
                 $v = str_replace(["\r\n", "\r", "\n"], '\n', $v);
                 $v = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $v); // Nur druckbare Zeichen
 
-                if (fwrite($fp, $key . '=' . $v . "\n") === false) {
+                // Schlüssel unter 100 dreistellig wie in den Sprachdateien (000=, 001=, ...)
+                if (fwrite($fp, sprintf('%03d', $key) . '=' . $v . "\n") === false) {
                     throw new Exception('Error writing to file.');
                 }
             }
@@ -279,7 +293,14 @@ foreach ($structure as $k => $v) {
     echo '                    <option value="' . htmlspecialchars($k) . '"' . $selected . '>Addon: ' . htmlspecialchars($k) . '</option>' . "\n";
 } ?>
                 </select>
-                <select name="lang" onchange="this.form.submit()">
+                <select name="from" onchange="this.form.submit()" title="Base language (translate from)">
+<?php
+foreach ($baseLangs as $bl) {
+    $selected = ($from_lang === $bl) ? ' selected' : '';
+    echo '                    <option value="' . htmlspecialchars($bl) . '"' . $selected . '>From: ' . htmlspecialchars($bl) . '</option>' . "\n";
+} ?>
+                </select>
+                <select name="lang" onchange="this.form.submit()" title="Language to translate into">
 <?php
 foreach ($structure[$type] ?? [] as $lf) {
     $name = str_replace(['lang-', '.txt'], '', $lf);
@@ -303,6 +324,12 @@ if (!empty($successMsg)) { ?>
 
         <div class="container">
 <?php
+if ($from_lang === 'English') { ?>
+            <div class="card info">
+                <p>ℹ️ <strong>Please note:</strong> The LMO was designed by German-speaking developers, so the <strong>German language file always has the correct and authoritative content</strong>. Parts of the English language files were created with machine translation and may be imprecise or wrong in places. If a text is unclear, please check it against the German original (select <em>From: Deutsch</em>).</p>
+            </div>
+<?php
+}
 if (empty($base_lang)) { ?>
             <div class="card info">
                 <p>⚠️ No translations found. Please check the file structure.</p>
