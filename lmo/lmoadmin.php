@@ -56,9 +56,10 @@ if (!file_exists(dirname(__FILE__) . '/config/init-parameters.php') || isset($_P
 <meta name="viewport" content="width=device-width, initial-scale=1">
   <link type="text/css" rel="stylesheet" href="<?php echo URL_TO_LMO; ?>/lmo-style-nc.php">
   <style type="text/css">@import url("<?php echo URL_TO_LMO; ?>/lmo-style.php");</style>
+  <style type="text/css">.lmo-admin-scroll { max-width: 100%; overflow-x: auto; }</style>
 </head>
 <body class="lmo-page">
-<div align="center">
+<div align="center" class="lmo-admin-scroll">
 <?php
         $action = 'admin';
     $array = [];
