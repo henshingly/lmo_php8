@@ -404,11 +404,12 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                 $hands = 0;
             }
             // Spieltag aus der URL absichern (z.B. durch Bots: st=404970874): immer eine Zahl, nicht größer als die Zahl der Spieltage.
-            // Negative Werte (-1/-2) und 0 werden vom Admin-Bereich und vom Tipp-Addon verwendet.
+            // Negative Werte und 0 werden vom Admin-Bereich und vom Tipp-Addon verwendet (-1 und -2 auch in der Besucheransicht).
+            // Nur im Admin-Bereich: -3 Anzeige, -4 Spielerstatistik, -10 Spieltage.
             $st = (int)$st;
             if ($st > $anzst) {
                 $st = (int)$anzst;
-            } elseif ($st < -2) {
+            } elseif ($st < -2 && !(isset($action) && $action == 'admin' && in_array($st, [-3, -4, -10], true))) {
                 $st = 1;
             }
             $teams = array_pad($array, $anzteams + 2, '');
