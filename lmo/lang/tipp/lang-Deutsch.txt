@@ -123,7 +123,7 @@
 122=TR
 123=Sp
 124=Punkte pro getipptes Spiel
-125=Prozent Spieltipp richtig
+125=Spieltipp richtig: in Prozent
 126=Strasse
 127=PLZ
 128=Wohnort

@@ -352,7 +352,7 @@ if ($tipp_showstsiege == 1) { ?>
           <th class="nobr" <?php echo $dummy; ?>>&nbsp;<acronym title="<?php if ($tipp_tippmodus == 1) {
               echo $text['tipp'][124];
           } else {
-              echo $text['tipp'][125] . '%';
+              echo $text['tipp'][125] . ' %';
           }?>"><?php if ($gewicht != 'relativ') {
               echo '<a href="' . $addt5 . 'relativ">';
           }
