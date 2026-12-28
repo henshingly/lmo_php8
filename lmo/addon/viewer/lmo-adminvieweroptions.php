@@ -450,7 +450,7 @@ if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] == 2) {
                         </td>
                       </tr>
                       <tr>
-                        <td><?php echo getMessage($text['viewer'][51], true);?></td>
+                        <td><div style="max-width: 36em; white-space: normal;"><?php echo getMessage($text['viewer'][51], true);?></div></td>
                       </tr>
                     </table>
                   </td>
