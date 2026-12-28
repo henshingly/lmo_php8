@@ -49,7 +49,7 @@
 048=Middels lengde
 049=Liga
 050=ikke funnet!
-051=Obs! Ikke alle typer knockout-runder støttes av seeren!
+051=Merk: I cuper vises bare kamper der begge lagene er klare. Runder uten fastsatte oppsett vises etter trekningen eller registreringen.
 052=Cachefaktor
 053=Etter å ha ringt seeren xx ganger, vil bufferen bli fornyet (jo flere besøk, jo høyere kan verdien være)
 054=Fremhev favorittlag

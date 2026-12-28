@@ -49,7 +49,7 @@
 048=Lungime medie
 049=Liga
 050=nu a fost gasit!
-051=Atentie! Nu toate tipurile de runde eliminatorii sunt acceptate de spectator!
+051=Notă: La turneele eliminatorii sunt afișate doar meciurile în care ambele echipe sunt stabilite. Rundele fără meciuri stabilite apar după tragerea la sorți sau introducere.
 052=Factor cache
 053=Dupa apelarea spectatorului de xx ori, memoria cache va fi reînnoita (cu cât mai multe vizite, cu atât valoarea poate fi mai mare)
 054=Eviden?ia?i echipa favorita

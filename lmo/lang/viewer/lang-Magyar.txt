@@ -49,7 +49,7 @@
 048=Közepes hosszúságú
 049=Liga
 050=nem található!
-051=Figyelem! Nem minden típusú kiütéses kört támogat a nézo!
+051=Megjegyzés: Kieséses bajnokságoknál csak azok a mérkőzések jelennek meg, amelyeknél mindkét csapat ismert. A még nem sorsolt fordulók a sorsolás, illetve a rögzítés után jelennek meg.
 052=Gyorsítótár tényezo
 053=A nézo xx felhívása után a gyorsítótár megújul (minél több a látogatás, annál magasabb lehet az érték)
 054=Kiemelje kedvenc csapatát

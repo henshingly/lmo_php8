@@ -49,7 +49,7 @@
 048=Longitud media
 049=Liga
 050=¡no encontrado!
-051=¡Atención! ¡No todos los tipos de rondas eliminatorias son compatibles con el espectador!
+051=Nota: En las eliminatorias solo se muestran los partidos con ambos equipos definidos. Las rondas sin emparejamientos definidos aparecen después del sorteo o de su introducción.
 052=Factor de caché
 053=Después de llamar al espectador xx veces, el caché se renovará (cuantas más visitas, mayor puede ser el valor)
 054=Destacar equipo favorito

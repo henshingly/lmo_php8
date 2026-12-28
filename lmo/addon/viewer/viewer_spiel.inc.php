@@ -112,7 +112,9 @@ foreach ($fav_team[$i] as $akt_team) {
         }//Ende Notiz
 
         //Anfang Tabelle verlinken
-        $table_link = URL_TO_LMO . '/lmo.php?file=' . rawurlencode($fav_liga[$i]) . '&amp;action=table&amp;st=' . $spieltag;
+        // KO-Ligen (Type >= 1) haben keine Tabelle: Der Link führt dort zur Runde (Ergebnisansicht)
+        $table_action = (isset($liga->options->keyValues['Type']) && (int)$liga->options->keyValues['Type'] >= 1) ? 'results' : 'table';
+        $table_link = URL_TO_LMO . '/lmo.php?file=' . rawurlencode($fav_liga[$i]) . '&amp;action=' . $table_action . '&amp;st=' . $spieltag;
         if ($multi_cfgarray['tabelle_verlinken'] == '1') {
             $tlink = '<a href="' . $table_link . '" target="_blank" title="' . $text['viewer'][35] . ' (' . $text['viewer'][33] . ')"><img src="' . viewer_html(URL_TO_IMGDIR . '/viewer/' . $multi_cfgarray['tabellensymbol']) . '" height="20" border="0" alt="#"></a>';
         } else {

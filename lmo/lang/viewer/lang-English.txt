@@ -49,7 +49,7 @@
 048=Short
 049=League
 050=not found!
-051=Attention! Not all types of KO tournaments are supported!
+051=Note: For KO tournaments, only games with both teams known are shown. Rounds without fixed pairings appear once they have been drawn or entered.
 052=Cache factor
 053=Cache will renewed after xx Viewer visits (Proposed: high value for high traffic sites)
 054=Highlight favourite team

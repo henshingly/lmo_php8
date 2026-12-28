@@ -49,7 +49,7 @@
 048=Mittellange
 049=Liga
 050=nicht gefunden!
-051=Achtung! Nicht alle Arten von KO-Runden werden vom Viewer unterstützt!
+051=Hinweis: Bei KO-Ligen werden nur Spiele angezeigt, bei denen beide Mannschaften feststehen. Runden ohne feststehende Paarungen erscheinen erst nach der Auslosung bzw. Eintragung.
 052=Cachefaktor
 053=Nach dem xx Aufrufen des Viewers wird der Cache erneuert (je mehr Besuche, destso höher kann der Wert sein)
 054=Lieblingsmannschaft hervorheben

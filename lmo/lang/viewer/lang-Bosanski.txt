@@ -49,7 +49,7 @@
 048=Srednja dužina
 049=Liga
 050=nije pronađeno!
-051=Opasnost! Gledatelj ne podržava sve vrste knock-out rundi!
+051=Napomena: Kod kup-takmičenja prikazuju se samo utakmice u kojima su oba tima poznata. Runde bez utvrđenih parova pojavljuju se nakon žrijebanja odnosno unosa.
 052=Faktor predmemorije
 053=Nakon xx posjeta pregledniku, predmemorija se obnavlja (što je više posjeta, to veća vrijednost može biti)
 054=Istaknite svoj omiljeni tim

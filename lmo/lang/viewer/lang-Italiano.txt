@@ -49,7 +49,7 @@
 048=Lunghezza media
 049=Lega
 050=non trovato!
-051=Attenzione! Non tutti i tipi di round a eliminazione diretta sono supportati dallo spettatore!
+051=Nota: Nei tornei a eliminazione diretta vengono mostrate solo le partite in cui entrambe le squadre sono definite. I turni senza accoppiamenti definiti compaiono dopo il sorteggio o l'inserimento.
 052=Fattore cache
 053=Dopo aver chiamato il visualizzatore xx volte, la cache verrà rinnovata (più visite, più alto potrà essere il valore)
 054=Evidenzia la squadra preferita

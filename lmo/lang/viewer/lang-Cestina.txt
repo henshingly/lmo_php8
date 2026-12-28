@@ -49,7 +49,7 @@
 048=Strední délka
 049=Liga
 050=nenalezeno!
-051=Pozor! Ne všechny typy vyrazovacích kol divák podporuje!
+051=Poznámka: U pohárových soutěží se zobrazují pouze zápasy, ve kterých jsou známa obě družstva. Kola bez stanovených dvojic se zobrazí po losování, resp. zadání.
 052=Faktor mezipameti
 053=Po xx zavolání prohlížece bude mezipamet obnovena (cím více návštev, tím vyšší muže být hodnota)
 054=Zvýraznete oblíbený tým

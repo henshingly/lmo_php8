@@ -49,7 +49,7 @@
 048=Srednja dolžina
 049=Liga
 050=ni najdeno!
-051=Nevarnost! Viewer ne podpira vseh vrst izločilnih krogov!
+051=Opomba: Pri pokalnih tekmovanjih so prikazane samo tekme, pri katerih sta znani obe ekipi. Krogi brez določenih parov se prikažejo po žrebu oziroma vnosu.
 052=Faktor predpomnilnika
 053=Po xx-kratnem klicu pregledovalnika se predpomnilnik obnovi (več kot je obiskov, višja je lahko vrednost)
 054=Označite svojo najljubšo ekipo

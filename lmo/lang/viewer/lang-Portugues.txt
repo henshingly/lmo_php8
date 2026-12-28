@@ -49,7 +49,7 @@
 048=Comprimento médio
 049=Liga
 050=não encontrado!
-051=Atenção! Nem todos os tipos de eliminatórias são suportados pelo espectador!
+051=Nota: Nas eliminatórias só são mostrados os jogos com as duas equipas definidas. As rondas sem emparelhamentos definidos aparecem após o sorteio ou a introdução.
 052=Factor de cache
 053=Após chamar o visualizador xx vezes, a cache será renovada (quanto mais visitas, maior poderá ser o valor)
 054=Destacar equipa favorita

@@ -49,7 +49,7 @@
 048=moyen
 049=Ligue
 050=pas trouvée!
-051=Attention! Pas toutes les formes de coupes sont assitées par l'extension LMO-Viewer!
+051=Remarque: Pour les coupes, seuls les matchs dont les deux équipes sont connues sont affichés. Les tours sans affiches définies apparaissent après le tirage ou la saisie.
 052=Facteur cache
 053=Après le x-ème appel du LMO-Viewer le cache sera actualisé (plus vous avez de visiteur, plus élever cette valeur pourra être)
 054=Mise en évidence de l'équipe préférée
