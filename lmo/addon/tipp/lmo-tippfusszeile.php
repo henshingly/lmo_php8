@@ -64,6 +64,9 @@ if ($todo == 'wert' || $todo == 'edit' || $todo == 'einsicht') {
         if ($tipp_rtor > 0) {
             echo $text['tipp'][224] . ': ' . $text['tipp'][37] . ': ' . $tipp_rtor . ' ' . $text['tipp'][38] . '&nbsp;&nbsp;&nbsp;<br>';
         }
+    } else {
+        echo '<strong>' . $text['tipp'][108] . ':</strong><br>'; // Punkteverteilung (Tippmodus Tendenz)
+        echo $text['tipp'][223] . ': ' . $text['tipp'][36] . ': ' . max(1, (int)$tipp_rtendenznur) . ' ' . $text['tipp'][38] . '&nbsp;&nbsp;&nbsp;<br>';
     }
     if ($tipp_rremis > 0) {
         echo $text['tipp'][225] . ': ' . $text['tipp'][192] . ': ' . $tipp_rremis . ' ' . $text['tipp'][38] . '&nbsp;&nbsp;&nbsp;<br>';

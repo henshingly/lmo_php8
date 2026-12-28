@@ -33,6 +33,11 @@ switch ($show) {
               intval($_POST['xrtor']) > 0 ? $tipp_rtor = $_POST['xrtor'] : $tipp_rtor = 0;
             isset($_POST['xrtendenztor']) ? $tipp_rtendenztor = $_POST['xrtendenztor'] : $tipp_rtendenztor = 0;
             isset($_POST['xrtendenzremis']) ? $tipp_rtendenzremis = $_POST['xrtendenzremis'] : $tipp_rtendenzremis = 0;
+        } else {
+            // Tippmodus Tendenz: Punkte für eine richtige Tendenz (mindestens 1)
+            isset($_POST['xrtendenznur']) &&
+              is_numeric($_POST['xrtendenznur']) &&
+              intval($_POST['xrtendenznur']) > 0 ? $tipp_rtendenznur = $_POST['xrtendenznur'] : $tipp_rtendenznur = 1;
         }
 
         isset($_POST['xrremis']) &&
@@ -158,7 +163,7 @@ switch ($show) {
 }
 
 // Werte aus dem Formular auf die erwarteten Typen bringen (Zahlen als ganze Zahlen, sonst Standardwert), bevor sie in die cfg.txt geschrieben werden
-foreach (['tippmodus', 'rergebnis', 'rtendenzdiff', 'rtendenz', 'rtor', 'rtendenztor', 'rtendenzremis', 'rremis', 'gtpunkte', 'tippBis', 'tipperimteam', 'imvorraus', 'jokertippmulti', 'viewertage', 'einsichterst', 'anzseite', 'anzseite1', 'krit1', 'krit2', 'krit3', 'tippohne', 'shownick', 'showname', 'showemail', 'showtendenzabs', 'showtendenzpro', 'showdurchschntipp'] as $lmo_tipp_opt) {
+foreach (['tippmodus', 'rergebnis', 'rtendenzdiff', 'rtendenz', 'rtor', 'rtendenztor', 'rtendenzremis', 'rtendenznur', 'rremis', 'gtpunkte', 'tippBis', 'tipperimteam', 'imvorraus', 'jokertippmulti', 'viewertage', 'einsichterst', 'anzseite', 'anzseite1', 'krit1', 'krit2', 'krit3', 'tippohne', 'shownick', 'showname', 'showemail', 'showtendenzabs', 'showtendenzpro', 'showdurchschntipp'] as $lmo_tipp_opt) {
     if (isset(${'tipp_' . $lmo_tipp_opt})) {
         $lmo_tipp_wert = ${'tipp_' . $lmo_tipp_opt};
         if (is_scalar($lmo_tipp_wert) && is_numeric($lmo_tipp_wert)) {
@@ -172,7 +177,7 @@ if (isset($tipp_tippmodus) && $tipp_tippmodus != 0 && $tipp_tippmodus != 1) {
     $tipp_tippmodus = 1;
 }
 // Obergrenzen für Seitengrößen und Tage, damit keine unsinnig großen Werte gespeichert werden
-foreach (['anzseite' => 1000, 'anzseite1' => 1000, 'viewertage' => 365, 'jokertippmulti' => 100, 'rergebnis' => 1000, 'rtendenzdiff' => 1000, 'rtendenz' => 1000, 'rtor' => 1000, 'rtendenztor' => 1000, 'rtendenzremis' => 1000, 'rremis' => 1000] as $lmo_tipp_opt => $lmo_tipp_max) {
+foreach (['anzseite' => 1000, 'anzseite1' => 1000, 'viewertage' => 365, 'jokertippmulti' => 100, 'rergebnis' => 1000, 'rtendenzdiff' => 1000, 'rtendenz' => 1000, 'rtor' => 1000, 'rtendenztor' => 1000, 'rtendenzremis' => 1000, 'rtendenznur' => 1000, 'rremis' => 1000] as $lmo_tipp_opt => $lmo_tipp_max) {
     if (isset(${'tipp_' . $lmo_tipp_opt}) && ${'tipp_' . $lmo_tipp_opt} > $lmo_tipp_max) {
         ${'tipp_' . $lmo_tipp_opt} = $lmo_tipp_max;
     }

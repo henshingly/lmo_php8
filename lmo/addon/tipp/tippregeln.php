@@ -57,6 +57,8 @@ $lang = [
     'ABS_2_text22' => 'Sollten <strong>ohne</strong> unsere Kenntnis einzelne Spiele vorgezogen werden, bitten wir das zu entschuldigen. Wir versuchen jedoch immer <strong>vor</strong> einem Spieltag alle veränderten Anstoßzeiten zu aktualisieren.',
     'ABS_3' => 'Spielwertung und Ligawertung',
     'ABS_3_text1' => 'Die Spielwertung (Punktverteilung)',
+    'ABS_3_tend' => 'Tendenz richtig',
+    'ABS_3_tendtext' => 'Im Tippmodus „Tendenz“ wird nur der Ausgang des Spiels getippt (Sieg der Heimmannschaft, Unentschieden oder Sieg der Gastmannschaft). Für jeden richtig getippten Spielausgang gibt es die angegebenen Punkte, das genaue Ergebnis spielt keine Rolle.',
     'ABS_3_text2' => 'Ergebnis richtig',
     'ABS_3_text2_0' => 'Punkt',
     'ABS_3_text2_1' => 'Punkte',
@@ -113,6 +115,8 @@ $lang = [
     'ABS_2_text22' => 'Should individual games be brought forward <strong>without</strong> our knowledge, we apologize for this. However, we always try to update all changed kick-off times <strong>before</strong> a matchday.',
     'ABS_3' => 'Game scoring and league standings',
     'ABS_3_text1' => 'Game scoring (Point distribution)',
+    'ABS_3_tend' => 'Tendency correct',
+    'ABS_3_tendtext' => 'In the "Tendency" prediction mode only the outcome of the match is predicted (home win, draw or away win). Each correctly predicted outcome earns the points shown; the exact score does not matter.',
     'ABS_3_text2' => 'Correct result',
     'ABS_3_text2_0' => 'Point',
     'ABS_3_text2_1' => 'Points',
@@ -169,6 +173,8 @@ $lang = [
     'ABS_2_text22' => 'Si certains matchs sont avancés <strong>sans</strong> que nous en soyons informés, nous vous prions de nous en excuser. Nous essayons toutefois de mettre à jour tous les horaires de coup d\'envoi modifiés <strong>avant</strong> chaque journée.',
     'ABS_3' => 'Évaluation du jeu et classement de la ligue',
     'ABS_3_text1' => 'Évaluation du jeu (distribution des points)',
+    'ABS_3_tend' => 'Tendance correcte',
+    'ABS_3_tendtext' => 'Dans le mode de pronostic « Tendance », on ne pronostique que l\'issue du match (victoire à domicile, match nul ou victoire à l\'extérieur). Chaque issue correctement pronostiquée rapporte les points indiqués ; le score exact n\'a pas d\'importance.',
     'ABS_3_text2' => 'Résultat correct',
     'ABS_3_text2_0' => 'Point',
     'ABS_3_text2_1' => 'Points',
@@ -225,6 +231,8 @@ $lang = [
     'ABS_2_text22' => 'Mochten er <strong>buiten</strong> onze medeweten wedstrijden worden vervroegd, dan vragen wij hiervoor uw begrip. We proberen echter altijd <strong>vóór</strong> een speelronde alle gewijzigde aanvangstijden bij te werken.',
     'ABS_3' => 'Puntentelling en competitieklassement',
     'ABS_3_text1' => 'De spelwaardering (puntentelling)',
+    'ABS_3_tend' => 'Tendens juist',
+    'ABS_3_tendtext' => 'In de voorspelmodus "Tendens" wordt alleen de uitslag van de wedstrijd voorspeld (thuiswinst, gelijkspel of uitwinst). Voor elke juist voorspelde uitkomst krijg je de getoonde punten; de exacte score telt niet mee.',
     'ABS_3_text2' => 'Uitslag correct',
     'ABS_3_text2_0' => 'Punt',
     'ABS_3_text2_1' => 'Punten',
@@ -281,6 +289,8 @@ $lang = [
     'ABS_2_text22' => 'Si se adelantan partidos <strong>sin</strong> nuestro conocimiento, pedimos disculpas. Sin embargo, siempre intentamos actualizar todos los horarios de inicio modificados <strong>antes</strong> de cada jornada.',
     'ABS_3' => 'Valoración del juego y de la liga',
     'ABS_3_text1' => 'Valoración del juego (distribución de puntos)',
+    'ABS_3_tend' => 'Tendencia correcta',
+    'ABS_3_tendtext' => 'En el modo de pronóstico «Tendencia» solo se pronostica el resultado del partido (victoria local, empate o victoria visitante). Cada resultado acertado otorga los puntos indicados; el marcador exacto no importa.',
     'ABS_3_text2' => 'Resultado correcto',
     'ABS_3_text2_0' => 'Punto',
     'ABS_3_text2_1' => 'Puntos',
@@ -337,6 +347,8 @@ $lang = [
     'ABS_2_text22' => 'Qualora alcune partite venissero anticipate <strong>senza</strong> la nostra conoscenza, ce ne scusiamo. Tuttavia, cerchiamo sempre di aggiornare tutti gli orari di inizio modificati <strong>prima</strong> di ogni giornata.',
     'ABS_3' => 'Valutazione del gioco e della lega',
     'ABS_3_text1' => 'Valutazione della partita (distribuzione dei punti)',
+    'ABS_3_tend' => 'Tendenza corretta',
+    'ABS_3_tendtext' => 'Nella modalità di pronostico «Tendenza» si pronostica solo l\'esito della partita (vittoria in casa, pareggio o vittoria in trasferta). Ogni esito indovinato vale i punti indicati; il risultato esatto non conta.',
     'ABS_3_text2' => 'Risultato esatto',
     'ABS_3_text2_0' => 'Punto',
     'ABS_3_text2_1' => 'Punti',
@@ -519,14 +531,15 @@ if ($tipp_jokertipp == 1) {?>
     <details>
         <summary><?php echo $lang[$userlang]['ABS_3']; ?></summary>
         <div class="accordion-content">
-            <p><?php echo $lang[$userlang]['ABS_3_text1'];?></p>
+            <p><?php echo $lang[$userlang]['ABS_3_text1'];?></p><?php
+if ($tipp_tippmodus == 1) {?>
             <div class="points-grid">
                 <div class="point-card">
                     <span class="unit"><?php if ($tipp_rergebnis > 1) {
                         echo $lang[$userlang]['ABS_3_text2_1'];
                     } else {
                         echo $lang[$userlang]['ABS_3_text2_0'];
-                    };?></span>
+                    }?></span>
                     <span class="value"><?php echo $tipp_rergebnis; ?></span>
                     <span class="label"><?php echo $lang[$userlang]['ABS_3_text2'];?></span>
                 </div>
@@ -557,7 +570,20 @@ if ($tipp_jokertipp == 1) {?>
                     <span class="value"><?php echo $tipp_rtor; ?></span>
                     <span class="label"><?php echo $lang[$userlang]['ABS_3_text5'];?></span>
                 </div><?php
-if ($tipp_jokertipp == 1) {?>
+} else {?>
+            <p><?php echo $lang[$userlang]['ABS_3_tendtext'];?></p>
+            <div class="points-grid">
+                <div class="point-card">
+                    <span class="unit"><?php if (max(1, (int)$tipp_rtendenznur) > 1) {
+                        echo $lang[$userlang]['ABS_3_text2_1'];
+                    } else {
+                        echo $lang[$userlang]['ABS_3_text2_0'];
+                    }?></span>
+                    <span class="value"><?php echo max(1, (int)$tipp_rtendenznur); ?></span>
+                    <span class="label"><?php echo $lang[$userlang]['ABS_3_tend'];?></span>
+                </div><?php
+}
+if ($tipp_rremis >= 1) {?>
                 <div class="point-card highlight">
                     <span class="unit"><?php if ($tipp_rremis > 1) {
                         echo $lang[$userlang]['ABS_3_text2_1'];
@@ -568,7 +594,7 @@ if ($tipp_jokertipp == 1) {?>
                     <span class="label"><?php echo $lang[$userlang]['ABS_3_text6_1'];?></span>
                 </div><?php
 }
-if ($tipp_rremis >= 1) {?>
+if ($tipp_jokertipp == 1) {?>
                 <div class="point-card highlight">
                     <span class="unit"><?php echo $lang[$userlang]['ABS_3_text2_2'];?></span>
                     <span class="value">x&nbsp;<?php echo $tipp_jokertippmulti; ?></span>

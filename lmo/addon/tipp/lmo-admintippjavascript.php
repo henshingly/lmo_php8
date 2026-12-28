@@ -13,27 +13,16 @@ function immerallechange() {
   }
 function moduschange() {
   lmotest=false;
-  if (document.getElementsByName("xtippmodus")[0].value==1) {
-    document.getElementsByName("xrergebnis")[0].disabled=false;
-    document.getElementsByName("xrtendenzdiff")[0].disabled=false;
-    document.getElementsByName("xrtendenz")[0].disabled=false;
-    document.getElementsByName("xrtor")[0].disabled=false;
-    document.getElementsByName("xrtendenztor")[0].disabled=false;
-    document.getElementsByName("xrtendenzremis")[0].disabled=false;
-    document.getElementsByName("xshowdurchschntipp")[0].disabled=false;
-    document.getElementsByName("xpfeiltipp")[0].disabled=false;
-    }
-  else {
-    document.getElementsByName("xrergebnis")[0].disabled=true;
-    document.getElementsByName("xrtendenzdiff")[0].disabled=true;
-    document.getElementsByName("xrtendenz")[0].disabled=true;
-    document.getElementsByName("xrtor")[0].disabled=true;
-    document.getElementsByName("xrtendenztor")[0].disabled=true;
-    document.getElementsByName("xrtendenzremis")[0].disabled=true;
-    document.getElementsByName("xshowdurchschntipp")[0].disabled=true;
-    document.getElementsByName("xpfeiltipp")[0].disabled=true;
+  // Die Felder liegen auf anderen Seiten der Optionen (und sind je nach Tippmodus gar nicht vorhanden): nur vorhandene Felder umschalten
+  var modus = document.getElementsByName("xtippmodus")[0];
+  var felder = ["xshowdurchschntipp", "xpfeiltipp"];
+  for (var i = 0; i < felder.length; i++) {
+    var feld = document.getElementsByName(felder[i])[0];
+    if (feld && modus) {
+      feld.disabled = (modus.value != 1);
     }
   }
+}
 
 function regelnchange() {
   lmotest=false;

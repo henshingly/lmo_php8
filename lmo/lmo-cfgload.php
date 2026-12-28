@@ -178,7 +178,7 @@ if (isset($tipp_tippauthtxt)) {
  */
 $lmo_tipp_zahlen = [
     'einsichterst' => 1, 'tippBis' => 15, 'imvorraus' => -1, 'anzseite' => 30, 'anzseite1' => 30, 'viewertage' => 8,
-    'rergebnis' => 4, 'rtendenzdiff' => 3, 'rtendenz' => 2, 'rtor' => 1, 'rtendenztor' => 1, 'rtendenzremis' => 1, 'rremis' => 1,
+    'rergebnis' => 4, 'rtendenzdiff' => 3, 'rtendenz' => 2, 'rtor' => 1, 'rtendenztor' => 1, 'rtendenzremis' => 1, 'rtendenznur' => 1, 'rremis' => 1,
     'krit1' => 0, 'krit2' => 1, 'krit3' => 2, 'jokertippmulti' => 2, 'gtpunkte' => 0,
 ];
 foreach ($lmo_tipp_zahlen as $lmo_tipp_key => $lmo_tipp_standard) {
@@ -188,6 +188,11 @@ foreach ($lmo_tipp_zahlen as $lmo_tipp_key => $lmo_tipp_standard) {
 }
 if (isset($tipp_tippmodus) && $tipp_tippmodus != 0 && $tipp_tippmodus != 1) {
     $tipp_tippmodus = 1;  // nur 0 (Tendenz) oder 1 (Ergebnis) sind gültig
+}
+// Punkte für eine richtige Tendenz im Tippmodus "Tendenz": fehlt der Schlüssel in einer älteren cfg.txt, gilt 1 (wie bisher) und wird beim nächsten Speichern mit eingetragen
+if (isset($cfgarray['tipp']) && is_array($cfgarray['tipp'])) {
+    $tipp_rtendenznur = (isset($tipp_rtendenznur) && is_numeric($tipp_rtendenznur) && (int)$tipp_rtendenznur > 0) ? (int)$tipp_rtendenznur : 1;
+    $cfgarray['tipp']['rtendenznur'] = $tipp_rtendenznur;
 }
 // Kontaktformular für Tipper (0 = aus, 1 = an): fehlt der Schlüssel in einer älteren cfg.txt, ist es an und wird beim nächsten Speichern mit eingetragen
 if (isset($cfgarray['tipp']) && is_array($cfgarray['tipp'])) {

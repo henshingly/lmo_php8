@@ -31,6 +31,7 @@ function tipppunkte($gta0, $gtb0, $ga0, $gb0, $msieg, $msp, $text0, $text1, $jks
     global $tipp_rtor;
     global $tipp_rtendenztor;
     global $tipp_rtendenzremis;
+    global $tipp_rtendenznur;
     global $tipp_rremis;
     global $tipp_gtpunkte;
     global $tipp_showzus;
@@ -182,18 +183,18 @@ function tipppunkte($gta0, $gtb0, $ga0, $gb0, $msieg, $msp, $text0, $text1, $jks
         if ($msieg == 0) {
             if ($msp == $text0 && $tipp_entscheidungnv == 1) {
                 if ($gtb0 == $gta0) {
-                    $punktespiel = 1;
+                    $punktespiel = max(1, (int)$tipp_rtendenznur);
                 } else {
                     $punktespiel = 0;
                 }
             } elseif ($msp == $text1 && $tipp_entscheidungie == 1) {
                 if ($gtb0 == $gta0) {
-                    $punktespiel = 1;
+                    $punktespiel = max(1, (int)$tipp_rtendenznur);
                 } else {
                     $punktespiel = 0;
                 }
             } elseif (($gtb0 > $gta0 && $gb0 > $ga0) || ($gtb0 < $gta0 && $gb0 < $ga0) || ($gtb0 == $gta0 && $gb0 == $ga0)) {
-                $punktespiel = 1;
+                $punktespiel = max(1, (int)$tipp_rtendenznur);
             } else {
                 $punktespiel = 0;
             }
@@ -203,21 +204,21 @@ function tipppunkte($gta0, $gtb0, $ga0, $gb0, $msieg, $msp, $text0, $text1, $jks
         } elseif ($msieg == 1) {
             // GT-Entscheidung
             if ($gtb0 - $gta0 < 0) {
-                $punktespiel = 1;
+                $punktespiel = max(1, (int)$tipp_rtendenznur);
             } else {
                 $punktespiel = 0;
             }
         } elseif ($msieg == 2) {
             // GT-Entscheidung
             if ($gtb0 - $gta0 > 0) {
-                $punktespiel = 1;
+                $punktespiel = max(1, (int)$tipp_rtendenznur);
             } else {
                 $punktespiel = 0;
             }
         } elseif ($msieg == 3) {
             // GT-Entscheidung beidseitiges Erg.
             if ($gtb0 - $gta0 == 0) {
-                $punktespiel = 1;
+                $punktespiel = max(1, (int)$tipp_rtendenznur);
             } else {
                 $punktespiel = 0;
             }

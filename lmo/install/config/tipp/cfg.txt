@@ -39,6 +39,7 @@ rtendenz=2
 rtor=1
 rtendenztor=1
 rtendenzremis=1
+rtendenznur=1
 rremis=1
 anzseite=30
 anzseite1=30

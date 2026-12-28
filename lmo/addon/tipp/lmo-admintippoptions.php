@@ -89,41 +89,33 @@ include(PATH_TO_ADDONDIR . '/tipp/lmo-admintippmenu.php');
             <td align="right"><?php echo $text['tipp'][39]; ?></td>
             <td align="left"><input class="lmo-formular-input" type="text" name="xdirtipp" size="20" maxlength="80" value="<?php echo $tipp_dirtipp; ?>" onChange="dolmoedit()"></td>
           </tr><?php  } elseif ($show == 2) {?>
+<?php
+    if ($tipp_tippmodus == 1) { ?>
           <tr>
             <td width="20">&nbsp;</td>
             <td align="right"><?php echo $text['tipp'][34]; ?></td>
-            <td align="left"><input class="lmo-formular-input" type="text" name="xrergebnis" size="5" maxlength="5" value="<?php echo $tipp_rergebnis; ?>" onChange="dolmoedit()"<?php if ($tipp_tippmodus == 0) {
-                echo ' disabled';
-            } ?>>&nbsp;<?php echo $text['tipp'][38]; ?></td>
+            <td align="left"><input class="lmo-formular-input" type="text" name="xrergebnis" size="5" maxlength="5" value="<?php echo $tipp_rergebnis; ?>" onChange="dolmoedit()">&nbsp;<?php echo $text['tipp'][38]; ?></td>
           </tr>
           <tr>
             <td width="20">&nbsp;</td>
             <td align="right"><?php echo $text['tipp'][35]; ?></td>
-            <td align="left"><input class="lmo-formular-input" type="text" name="xrtendenzdiff" size="5" maxlength="5" value="<?php echo $tipp_rtendenzdiff; ?>" onChange="dolmoedit()"<?php if ($tipp_tippmodus == 0) {
-                echo ' disabled';
-            } ?>>&nbsp;<?php echo $text['tipp'][38]; ?></td>
+            <td align="left"><input class="lmo-formular-input" type="text" name="xrtendenzdiff" size="5" maxlength="5" value="<?php echo $tipp_rtendenzdiff; ?>" onChange="dolmoedit()">&nbsp;<?php echo $text['tipp'][38]; ?></td>
           </tr>
           <tr>
             <td width="20">&nbsp;</td>
             <td align="right"><?php echo $text['tipp'][36]; ?></td>
-            <td align="left"><input class="lmo-formular-input" type="text" name="xrtendenz" size="5" maxlength="5" value="<?php echo $tipp_rtendenz; ?>" onChange="dolmoedit()"<?php if ($tipp_tippmodus == 0) {
-                echo ' disabled';
-            } ?>>&nbsp;<?php echo $text['tipp'][38]; ?></td>
+            <td align="left"><input class="lmo-formular-input" type="text" name="xrtendenz" size="5" maxlength="5" value="<?php echo $tipp_rtendenz; ?>" onChange="dolmoedit()">&nbsp;<?php echo $text['tipp'][38]; ?></td>
           </tr>
           <tr>
             <td width="20">&nbsp;</td>
             <td align="right"><?php echo $text['tipp'][37]; ?></td>
-            <td align="left"><input class="lmo-formular-input" type="text" name="xrtor" size="5" maxlength="5" value="<?php echo $tipp_rtor; ?>" onChange="dolmoedit()"<?php if ($tipp_tippmodus == 0) {
-                echo ' disabled';
-            } ?>>&nbsp;<?php echo $text['tipp'][38]; ?></td>
+            <td align="left"><input class="lmo-formular-input" type="text" name="xrtor" size="5" maxlength="5" value="<?php echo $tipp_rtor; ?>" onChange="dolmoedit()">&nbsp;<?php echo $text['tipp'][38]; ?></td>
           </tr>
           <tr>
             <td width="20">&nbsp;</td>
             <td align="right"><?php echo $text['tipp'][189]; ?></td>
             <td align="left">
-              <select name="xrtendenztor" onChange="dolmoedit()"<?php if ($tipp_tippmodus == 0) {
-                  echo ' disabled';
-              }?>>
+              <select name="xrtendenztor" onChange="dolmoedit()">
                 <option value="1"<?php if ($tipp_rtendenztor == 1) {
                     echo ' selected';
                 }?>><?php echo $text['tipp'][190]?></option>
@@ -137,9 +129,7 @@ include(PATH_TO_ADDONDIR . '/tipp/lmo-admintippmenu.php');
             <td width="20">&nbsp;</td>
             <td align="right"><?php echo $text['tipp'][193]; ?></td>
             <td align="left">
-              <select name="xrtendenzremis" onChange="dolmoedit()"<?php if ($tipp_tippmodus == 0) {
-                  echo ' disabled';
-              }?>>
+              <select name="xrtendenzremis" onChange="dolmoedit()">
                 <option value="1"<?php if ($tipp_rtendenzremis == 1) {
                     echo ' selected';
                 }?>><?php echo $text['tipp'][194]?></option>
@@ -149,6 +139,15 @@ include(PATH_TO_ADDONDIR . '/tipp/lmo-admintippmenu.php');
               </select>
             </td>
           </tr>
+<?php
+    } else { ?>
+          <tr>
+            <td width="20">&nbsp;</td>
+            <td align="right"><?php echo $text['tipp'][36]; ?></td>
+            <td align="left"><input class="lmo-formular-input" type="text" name="xrtendenznur" size="5" maxlength="5" value="<?php echo (int)$tipp_rtendenznur; ?>" onChange="dolmoedit()">&nbsp;<?php echo $text['tipp'][38]; ?></td>
+          </tr>
+<?php
+    } ?>
           <tr>
             <td width="20">&nbsp;</td>
             <td align="right"><?php echo $text['tipp'][192]; ?></td>
@@ -168,6 +167,8 @@ include(PATH_TO_ADDONDIR . '/tipp/lmo-admintippmenu.php');
                 echo ' checked';
             }?>></td>
           </tr>
+<?php
+    if ($tipp_tippmodus == 1) { ?>
           <tr>
             <td width="20">&nbsp;</td>
             <td align="right"><?php echo $text['tipp'][196]; ?></td>
@@ -184,7 +185,25 @@ include(PATH_TO_ADDONDIR . '/tipp/lmo-admintippmenu.php');
                 }?>><?php echo $text['tipp'][199]?></option>
               </select>
             </td>
-          </tr><?php  } elseif ($show == 3) {?>
+          </tr>
+<?php
+    } else { ?>
+          <tr>
+            <td width="20">&nbsp;</td>
+            <td align="right"><?php echo $text['tipp'][196]; ?></td>
+            <td align="left">
+              <select name="xgtpunkte" onChange="dolmoedit()">
+                <option value="1"<?php if ($tipp_gtpunkte != 2) {
+                    echo ' selected';
+                }?>><?php echo $text['tipp'][198]?></option>
+                <option value="2"<?php if ($tipp_gtpunkte == 2) {
+                    echo ' selected';
+                }?>><?php echo $text['tipp'][199]?></option>
+              </select>
+            </td>
+          </tr>
+<?php
+    } ?><?php  } elseif ($show == 3) {?>
           <tr>
             <td width="20">&nbsp;</td>
             <td align="right"><?php echo $text['tipp'][157]; ?></td>
