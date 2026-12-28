@@ -347,6 +347,30 @@ if ($file != '' && $tipp_tipptabelle1 == 1) {
 <?php
         } ?>
       </table>
+<?php
+        if ($tabtype == 0 && !empty($tablegend)) {
+            // Legende der Markierungen (wie in der Ligatabelle): nur die in dieser Liga verwendeten
+            $lmo_legende = [
+                ['Ch', 'lmoTabelleMeister', $champ != 0 ? 1 : 0, 451],
+                ['CL', 'lmoTabelleCleague', $anzcl, 452],
+                ['CK', 'lmoTabelleCleaguequali', $anzck, 453],
+                ['UC', 'lmoTabelleUefa', $anzuc, 454],
+                ['EC', 'lmoTabelleConference', $anzec ?? 0, 5036],
+                ['AR', 'lmoTabelleRelegation', $anzar, 455],
+                ['AB', 'lmoTabelleAbsteiger', $anzab, 456],
+            ];
+            $lmo_legende_html = '';
+            foreach ($lmo_legende as $lmo_l) {
+                if ($lmo_l[2] > 0) {
+                    $lmo_legende_name = (isset($markname[$lmo_l[0]]) && $markname[$lmo_l[0]] !== '') ? $markname[$lmo_l[0]] : $text[$lmo_l[3]];
+                    $lmo_legende_html .= '<span class="' . $lmo_l[1] . '" style="display:block;padding:1px 8px;margin:2px 6px;white-space:nowrap">' . htmlspecialchars($lmo_legende_name, ENT_QUOTES, 'UTF-8') . '</span>';
+                }
+            }
+            if ($lmo_legende_html !== '') { ?>
+      <div class="lmoFooter" style="text-align:left"><div style="display:inline-block"><?php echo $lmo_legende_html; ?></div></div>
+<?php
+            }
+        } ?>
     </td>
   </tr>
 </table>
