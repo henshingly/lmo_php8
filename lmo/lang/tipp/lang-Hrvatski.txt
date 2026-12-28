@@ -123,7 +123,7 @@
 122=TR
 123=Sp
 124=Bodovi po predviđenoj utakmici
-125=Procent Predviđanja točna
+125=Predviđanje točno: u postocima (%)
 126=Ulica
 127=Poštanski broj
 128=Mjesto boravka

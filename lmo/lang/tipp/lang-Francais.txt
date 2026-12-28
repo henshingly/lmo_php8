@@ -123,7 +123,7 @@
 122=TR
 123=M
 124=Points par pronostique
-125=Pourcentage de pronostiques corrects
+125=Pronostic correct : en pourcentage (%)
 126=Rue
 127=Code postal
 128=Ville

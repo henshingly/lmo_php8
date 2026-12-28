@@ -123,7 +123,7 @@
 122=TR
 123=kmp
 124=Poeng pr tippet kamp
-125=Prosent riktig tips
+125=Riktig tips: i prosent (%)
 126=Gate
 127=Postnr
 128=Poststed

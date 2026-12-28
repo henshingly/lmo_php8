@@ -123,7 +123,7 @@
 122=TR
 123=Sp
 124=Tocke na namigo za igro
-125=Odstotek namig pravilen
+125=Namig pravilen: v odstotkih (%)
 126=Ulica
 127=poštna številka
 128=Bivališce

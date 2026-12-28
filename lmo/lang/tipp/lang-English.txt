@@ -123,7 +123,7 @@
 122=TC
 123=MD
 124=Points per Predicted Match
-125=Procent Predictions Correct
+125=Prediction correct: in percent (%)
 126=Street
 127=ZIP
 128=Town

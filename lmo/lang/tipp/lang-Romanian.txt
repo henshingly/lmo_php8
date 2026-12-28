@@ -123,7 +123,7 @@
 122=TR
 123=J
 124=Puncte / joc
-125=Sfat de joc procentual corect
+125=Sfat de joc corect: în procente (%)
 126=Stradă
 127=Cod poștal
 128=Locul de reședință

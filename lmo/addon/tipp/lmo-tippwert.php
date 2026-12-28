@@ -352,7 +352,7 @@ if ($tipp_showstsiege == 1) { ?>
           <th class="nobr" <?php echo $dummy; ?>>&nbsp;<acronym title="<?php if ($tipp_tippmodus == 1) {
               echo $text['tipp'][124];
           } else {
-              echo $text['tipp'][125] . ' %';
+              echo $text['tipp'][125];
           }?>"><?php if ($gewicht != 'relativ') {
               echo '<a href="' . $addt5 . 'relativ">';
           }
@@ -615,6 +615,9 @@ for ($x = 1; $x <= $anztipper; $x++) {
                     echo $dummy;
                 }
                 echo $quotegesamt[$i];
+                if ($tipp_tippmodus == 0) {
+                    echo '&nbsp;%'; // im Tippmodus Tendenz ist die Quote ein Prozentwert (im Ergebnis-Modus: Punkte pro Spiel)
+                }
                 if ($gewicht == 'relativ') {
                     echo '</strong>';
                 } else {

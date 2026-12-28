@@ -123,7 +123,7 @@
 122=TR
 123=Záp
 124=Bodů na tipovaný zápas
-125=Procentuální úspěšnost tipování
+125=Správný tip: v procentech (%)
 126=Ulice
 127=PSČ
 128=Město

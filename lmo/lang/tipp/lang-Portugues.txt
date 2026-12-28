@@ -123,7 +123,7 @@
 122=TR
 123=Esp
 124=Pontos por jogo concedidos
-125=Percentagem de dicas de jogo corretas
+125=Dica de jogo correta: em percentagem (%)
 126=Rua
 127=CEP
 128=Residência

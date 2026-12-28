@@ -123,7 +123,7 @@
 122=TR
 123=Sp
 124=Punti per partita assegnati
-125=Percentuale di suggerimento per il gioco corretta
+125=Suggerimento per il gioco corretto: in percentuale (%)
 126=Via
 127=Codice postale
 128=Residenza

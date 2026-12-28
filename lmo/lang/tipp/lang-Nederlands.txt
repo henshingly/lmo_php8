@@ -123,7 +123,7 @@
 122=TC
 123=MD
 124=Punten per Voorspelde Wedstrijd
-125=Procent Correcte Voorspellingen
+125=Voorspelling juist: in procent (%)
 126=Straat
 127=Postcode
 128=Gemeente
