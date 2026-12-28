@@ -82,10 +82,10 @@ if (file_exists($auswertfile)) {
             $quote = 0;
             if ($spielegetippt[$a] != 0) {
                 if ($tipp_tippmodus == 1) {
-                    $quote = number_format($tipppunktegesamt[$a] / $spielegetippt[$a], 2, '.', ',');
+                    $quote = number_format($tipppunktegesamt[$a] / $spielegetippt[$a], 2, '.', '');
                 }
                 if ($tipp_tippmodus == 0) {
-                    $quote = number_format($tipppunktegesamt[$a] / $spielegetippt[$a] * 100, 2, '.', ',');
+                    $quote = number_format($tipppunktegesamt[$a] / $spielegetippt[$a] * 100, 2, '.', '');
                 }
                 $quote *= 100;
             }

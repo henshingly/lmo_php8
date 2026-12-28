@@ -114,7 +114,7 @@ if (($file != '') && ($subteams != '')) {
         $dtore1[$a] = $etore1[$a] - $atore1[$a];
         $quote1[$a] = 0;
         if ($spiele1[$a] != 0) {
-            $quote1[$a] = number_format($punkte1[$a] / $spiele1[$a], 2, '.', ',');
+            $quote1[$a] = number_format($punkte1[$a] / $spiele1[$a], 2, '.', '');
         }
         $quote1[$a] *= 100;
         for ($c = 0; $c < count($subteam); $c++) {

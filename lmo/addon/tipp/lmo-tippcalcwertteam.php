@@ -245,10 +245,10 @@ if (!file_exists($auswertfile)) {
         }
         if ($spielegetipptgesamt[$a] != 0) {
             if ($tipp_tippmodus == 1) {
-                $quotegesamt[$a] = number_format($tipppunktegesamt[$a] / $spielegetipptgesamt[$a], 2, '.', ',');
+                $quotegesamt[$a] = number_format($tipppunktegesamt[$a] / $spielegetipptgesamt[$a], 2, '.', '');
             }
             if ($tipp_tippmodus == 0) {
-                $quotegesamt[$a] = number_format($tipppunktegesamt[$a] / $spielegetipptgesamt[$a] * 100, 2, '.', ',');
+                $quotegesamt[$a] = number_format($tipppunktegesamt[$a] / $spielegetipptgesamt[$a] * 100, 2, '.', '');
             }
             $quotegesamt[$a] *= 100;
         }

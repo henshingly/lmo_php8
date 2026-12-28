@@ -149,7 +149,7 @@ if ($file != '') {
             $dtore[$a] = $etore[$a] - $atore[$a];
             $quote[$a] = 0;
             if ($spiele[$a] != 0) {
-                $quote[$a] = number_format($punkte[$a] / $spiele[$a], 2, '.', ',');
+                $quote[$a] = number_format($punkte[$a] / $spiele[$a], 2, '.', '');
             }
             $quote[$a] *= 100;
             if ($kegel == 0) {
