@@ -282,7 +282,76 @@ if ($tipp_anzseiten > 1) {
 } /* ende if ($tipp_anzseiten>1) */?>
   <tr>
     <td align="center">
-      <table class="lmoInner" cellspacing="0" cellpadding="0" border="0"><?php
+      <style>
+        .lmoTippwert {
+          border-collapse: collapse;
+        }
+        .lmoTippwert th {
+          background: color-mix(in srgb, currentColor 6%, transparent);
+          color: inherit;
+          font-weight: normal;
+          padding-top: 8px;
+          padding-bottom: 8px;
+          border: 0;
+        }
+        .lmoTippwert th a,
+        .lmoTippwert th acronym {
+          background: none;
+          color: inherit;
+        }
+        .lmoTippwert td {
+          padding-top: 7px;
+          padding-bottom: 7px;
+          border-bottom: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+        }
+        .lmoTippwert .lmoBalken {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          min-width: 110px;
+        }
+        .lmoTippwert .lmoBalkenSpur {
+          flex: 1;
+          height: 6px;
+          border-radius: 3px;
+          background: color-mix(in srgb, currentColor 12%, transparent);
+        }
+        .lmoTippwert .lmoBalkenFuell {
+          height: 6px;
+          border-radius: 3px;
+          background: #5dcaa5;
+        }
+        .lmoTippwert .lmoBalkenFuell.lmoBalkenTop {
+          background: #1d9e75;
+        }
+        .lmoTippwertBox {
+          max-width: 100%;
+          overflow-x: auto;
+        }
+        @media (max-width: 40em) {
+          .lmoTippwertBox {
+            max-width: calc(100vw - 4.5rem);
+          }
+          .lmoTippwert .lmoBalken {
+            min-width: 0;
+            justify-content: flex-end;
+          }
+          .lmoTippwert .lmoBalkenSpur {
+            display: none;
+          }
+        }
+      </style>
+<?php
+// größte Punktzahl: Bezugswert für die Länge der Balken
+$lmo_maxpunkte = 1;
+foreach ($tipppunktegesamt as $lmo_punkte) {
+    if (is_numeric($lmo_punkte) && (int)$lmo_punkte > $lmo_maxpunkte) {
+        $lmo_maxpunkte = (int)$lmo_punkte;
+    }
+}
+?>
+      <div class="lmoTippwertBox">
+      <table class="lmoInner lmoTippwert" cellspacing="0" cellpadding="0" border="0"><?php
 if ($all == 0) { ?>
         <caption class="nobr"><?php
   if ($stwertmodus == 'nur') {
@@ -625,7 +694,10 @@ for ($x = 1; $x <= $anztipper; $x++) {
                 }
                 echo '&nbsp;</td>';
 
+                // Punkte mit Balken (Länge im Verhältnis zur höchsten Punktzahl)
+                $lmo_balkenbreite = round((int)$tipppunktegesamt[$i] / $lmo_maxpunkte * 100);
                 echo '<td class="' . $dumm1 . '" align="right" style="padding-left:12px;border-left:1px solid rgba(0,0,0,0.2)">';
+                echo '<div class="lmoBalken"><div class="lmoBalkenSpur"><div class="lmoBalkenFuell' . ($x <= 3 ? ' lmoBalkenTop' : '') . '" style="width:' . $lmo_balkenbreite . '%"></div></div><span>';
                 if ($gewicht == 'absolut') {
                     echo '<strong>';
                 } else {
@@ -637,13 +709,14 @@ for ($x = 1; $x <= $anztipper; $x++) {
                 } else {
                     echo $dumm2;
                 }
-                echo '&nbsp;</td>';
+                echo '</span></div></td>';
             } /* ende if ($wertung!="intern" || $teamintern==$tipperteam[$i])*/
         } /* ende   if ($wertung=="team" || $tippernick[$i] != '')*/
     } /* ende   if (($x>=$start && $x<=$ende) || $i==$eigpos)*/
 } /* ende for ($x=1;$x<=$anztipper;$x++)*/?>
         </tr>
       </table>
+      </div>
     </td>
   </tr><?php if ($tipp_anzseiten > 1) { ?> 
   <tr>
