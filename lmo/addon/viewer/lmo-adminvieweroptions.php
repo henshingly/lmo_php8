@@ -491,7 +491,9 @@ if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] == 2) {
                 <tr>
                   <td class="nobr"><?php
                 $ges_teams = 0;
-        for ($i = 1; $i <= $ausgewaehlte_ligen; $i++) {
+        for ($ai = 1; $ai <= $ausgewaehlte_ligen; $ai++) {
+            // Nummer der angehakten Liga aus Schritt 2 (nicht die laufende Nummer der Auswahl)
+            $i = $ausgewaehlte_ligen_arr[$ai];
             $liga1 = new liga();
             if ($liga1->loadFile(PATH_TO_LMO . '/' . $dirliga . $ligenfile[$i]) == true) { // Ligenfile vorhanden??>
                     <table class=lmoInner cellspacing="0" cellpadding="0" border="0" width="100%">
