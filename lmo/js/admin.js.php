@@ -363,20 +363,89 @@ function ateamlmolink(adresse) {
 }
 
 /**
- * Opens the calendar to choose a date.
+ * Converts a date from the format DD.MM.YYYY (leading zeros optional) to YYYY-MM-DD.
+ *
+ * @param  {string} text   Date as typed into the field
+ * @return {string}        Date for an input of the type date, '' if the text is not a valid date
+ */
+function lmoDateToIso(text) {
+    const match = /^\s*(\d{1,2})\.(\d{1,2})\.(\d{4})\s*$/.exec(text);
+
+    if (match === null) {
+        return '';
+    }
+    const day = parseInt(match[1], 10);
+    const month = parseInt(match[2], 10);
+    const year = parseInt(match[3], 10);
+    const check = new Date(year, month - 1, day);
+
+    if (check.getFullYear() !== year || check.getMonth() !== month - 1 || check.getDate() !== day) {
+        return '';
+    }
+    return match[3] + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+}
+
+/**
+ * Opens the date picker of the browser to choose a date.
+ * The picker starts with the date of the field, otherwise with the start date of the matchday.
+ * Browsers without showPicker() get the old pop-up window.
  *
  * @param  {string} feld       Name of the field that receives the date
- * @param  {string} startdat   Date that is shown first
+ * @param  {string} startdat   Month that the pop-up window shows first (only used by the old pop-up)
  * @return {boolean}           false, so that the link is not followed
  */
 function opencal(feld, startdat) {
-    let url = "<?php echo URL_TO_LMO;?>/lmo-admincal.php?abs=lmoedit&feld=" + feld;
+    const field = document.getElementsByName(feld)[0];
 
-    if (startdat !== '') {
-        url += '&calshow=' + startdat;
+    if (!field || typeof HTMLInputElement.prototype.showPicker !== 'function') {
+        let url = "<?php echo URL_TO_LMO;?>/lmo-admincal.php?abs=lmoedit&feld=" + feld;
+
+        if (startdat !== '') {
+            url += '&calshow=' + startdat;
+        }
+        window.open(url, 'lmocalpop', 'width=220,height=200,resizable=yes,dependent=yes');
+        lmotest = false;
+        return false;
     }
-    window.open(url, 'lmocalpop', 'width=220,height=200,resizable=yes,dependent=yes');
-    lmotest = false;
+    const matchdayStart = document.getElementsByName('xdatum1')[0];
+    const picker = document.createElement('input');
+    const rect = field.getBoundingClientRect();
+
+    picker.type = 'date';
+    picker.value = lmoDateToIso(field.value) || (matchdayStart ? lmoDateToIso(matchdayStart.value) : '');
+    picker.tabIndex = -1;
+    picker.setAttribute('aria-hidden', 'true');
+    // invisible, but directly below the field, so that the picker opens there
+    picker.style.cssText = 'position:absolute;opacity:0;pointer-events:none;height:1px;border:0;padding:0;'
+        + 'left:' + (rect.left + window.scrollX) + 'px;top:' + (rect.bottom + window.scrollY) + 'px;width:' + Math.max(rect.width, 120) + 'px;';
+    document.body.appendChild(picker);
+
+    const close = function () {
+        if (picker.parentNode) {
+            picker.parentNode.removeChild(picker);
+        }
+    };
+
+    picker.addEventListener('change', function () {
+        const parts = picker.value.split('-');
+
+        if (parts.length === 3) {
+            field.value = parts[2] + '.' + parts[1] + '.' + parts[0];
+            // runs the onChange handler of the field (marks the page as changed)
+            field.dispatchEvent(new Event('change', {bubbles: true}));
+        }
+        close();
+    });
+    picker.addEventListener('cancel', close);
+    picker.addEventListener('blur', function () {
+        window.setTimeout(close, 200);
+    });
+    picker.focus();
+    try {
+        picker.showPicker();
+    } catch (e) {
+        close();
+    }
     return false;
 }
 
