@@ -133,11 +133,19 @@ if ($file != '' && $tipp_tippfieber == 1) {
           }
           $max = (int)$max < 1 ? 10 : (int)$max;
 
-          // Werte eines Tippers als Liste für Chart.js ('' = noch kein Wert -> Lücke)
-          $kurveWerte = static function (array $werte) use ($anzst): array {
+          // Werte eines Tippers als Liste für Chart.js ('' = noch kein Wert -> Lücke).
+          // Mit $nullFuellen (Punkte): Ab dem ersten gewerteten Spieltag des Tippers steht an gewerteten Spieltagen
+          // ohne Tipp oder ohne Punkte 0 statt einer Lücke, die Kurve läuft also durch.
+          $kurveWerte = static function (array $werte, int $idx = -1, bool $nullFuellen = false) use ($anzst, $tag_gewertet, $tipper_start): array {
               $out = [];
               for ($j = 0; $j < $anzst; $j++) {
-                  $out[] = (isset($werte[$j]) && $werte[$j] !== '') ? (int)$werte[$j] : null;
+                  if (isset($werte[$j]) && $werte[$j] !== '') {
+                      $out[] = (int)$werte[$j];
+                  } elseif ($nullFuellen && $idx >= 0 && !empty($tag_gewertet[$j]) && $j >= ($tipper_start[$idx] ?? PHP_INT_MAX)) {
+                      $out[] = 0;
+                  } else {
+                      $out[] = null;
+                  }
               }
               return $out;
           };
@@ -149,7 +157,7 @@ if ($file != '' && $tipp_tippfieber == 1) {
           foreach ($tipperListe as [$idx, $farbe, $farbeDunkel]) {
               $nick = $tippernick[$idx];
               if ($kurvenmodus == 1) {
-                  $kurven[] = ['label' => $nick, 'color' => $farbe, 'data' => $kurveWerte($tipppunkte[$idx])];
+                  $kurven[] = ['label' => $nick, 'color' => $farbe, 'data' => $kurveWerte($tipppunkte[$idx], (int)$idx, true)];
               } else {
                   if ($kurvenmodus < 4) {
                       $kurven[] = ['label' => $nick, 'color' => $farbe, 'data' => $kurveWerte($platz[$idx])];

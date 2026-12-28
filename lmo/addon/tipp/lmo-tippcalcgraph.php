@@ -169,6 +169,21 @@ if (!file_exists($auswertfile)) {
         }
     }
 
+    // Gewertete Spieltage (mindestens ein Tipper hat dort ein gewertetes Spiel getippt) und erster gewerteter Spieltag je Tipper:
+    // Ab dort läuft die Kurve auch an Spieltagen ohne Tipp oder ohne Punkte durch (0 Punkte, Platzierung weiter hinten)
+    $tag_gewertet = array_fill(0, max(1, (int)$anzst), false);
+    $tipper_start = array_fill(0, $anztipper + 1, PHP_INT_MAX);
+    for ($a = 0; $a < $anztipper; $a++) {
+        for ($j = 0; $j < $anzst; $j++) {
+            if ((int)$spielegetippt[$a][$j] > 0) {
+                $tag_gewertet[$j] = true;
+                if ($j < $tipper_start[$a]) {
+                    $tipper_start[$a] = $j;
+                }
+            }
+        }
+    }
+
     if ($kurvenmodus > 1 && $tipp_showstsiege == 1 && ($tipp_krit1 == 6 || $tipp_krit2 == 6 || $tipp_krit3 == 6)) {
         // Spieltagssieger ermitteln
         $stsiege = array_pad([], $anztipper + 1, '');
@@ -282,17 +297,17 @@ if (!file_exists($auswertfile)) {
                 }
                 if ($kurvenmodus > 2) {
                     if ($jyz > 0) {
-                        $tipppunktegesamt[$a][$jyz] += (int)$tipppunktegesamt[$a][$jyz - 1];
+                        $tipppunktegesamt[$a][$jyz] = (int)$tipppunktegesamt[$a][$jyz] + (int)$tipppunktegesamt[$a][$jyz - 1];
                         if ($tipp_showzus == 1) {
-                            $punkte1gesamt[$a][$jyz] += $punkte1gesamt[$a][$jyz - 1];
-                            $punkte2gesamt[$a][$jyz] += $punkte2gesamt[$a][$jyz - 1];
-                            $punkte3gesamt[$a][$jyz] += $punkte3gesamt[$a][$jyz - 1];
-                            $punkte6gesamt[$a][$jyz] += $punkte6gesamt[$a][$jyz - 1];
+                            $punkte1gesamt[$a][$jyz] = (int)$punkte1gesamt[$a][$jyz] + (int)$punkte1gesamt[$a][$jyz - 1];
+                            $punkte2gesamt[$a][$jyz] = (int)$punkte2gesamt[$a][$jyz] + (int)$punkte2gesamt[$a][$jyz - 1];
+                            $punkte3gesamt[$a][$jyz] = (int)$punkte3gesamt[$a][$jyz] + (int)$punkte3gesamt[$a][$jyz - 1];
+                            $punkte6gesamt[$a][$jyz] = (int)$punkte6gesamt[$a][$jyz] + (int)$punkte6gesamt[$a][$jyz - 1];
                         }
                         if ($kurvenmodus > 1 && $tipp_showstsiege == 1 && ($tipp_krit1 == 6 || $tipp_krit2 == 6 || $tipp_krit3 == 6)) {
-                            $stsiegegesamt[$a][$jyz] += $stsiegegesamt[$a][$jyz - 1];
+                            $stsiegegesamt[$a][$jyz] = (int)$stsiegegesamt[$a][$jyz] + (int)$stsiegegesamt[$a][$jyz - 1];
                         }
-                        $spielegetipptgesamt[$a][$jyz] += (int)$spielegetipptgesamt[$a][$jyz - 1];
+                        $spielegetipptgesamt[$a][$jyz] = (int)$spielegetipptgesamt[$a][$jyz] + (int)$spielegetipptgesamt[$a][$jyz - 1];
                     }
                     $tt = 50000000 + (int)$tipppunktegesamt[$a][$jyz];
                     for ($k = 1; $k <= 3; $k++) {
@@ -345,7 +360,7 @@ if (!file_exists($auswertfile)) {
                 if ($kurvenmodus < 4) {
                     $x3 = intval(substr($taba[$jyz][$x], -7));
                     $y = $x;
-                    if ($spielegetippt[$x3][$jyz] > 0) {
+                    if (!empty($tag_gewertet[$jyz]) && $jyz >= $tipper_start[$x3]) {
                         for (;
                             $y > 0;
                             $y--) {
@@ -369,7 +384,7 @@ if (!file_exists($auswertfile)) {
                 if ($kurvenmodus > 2) {
                     $x3 = intval(substr($tabb[$jyz][$x], -7));
                     $y = $x;
-                    if ($spielegetippt[$x3][$jyz] > 0) {
+                    if (!empty($tag_gewertet[$jyz]) && $jyz >= $tipper_start[$x3]) {
                         for (;
                             $y > 0;
                             $y--) {
