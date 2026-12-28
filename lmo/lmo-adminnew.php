@@ -39,9 +39,9 @@ $newpage = is_scalar($newpage) ? max(0, min(3, (int)$newpage)) : 0;
 $xanzst = is_scalar($xanzst) ? max(0, min(99, (int)$xanzst)) : 0;
 $xanzsp = is_scalar($xanzsp) ? max(0, min(99, (int)$xanzsp)) : 0;
 $xteams = is_scalar($xteams) ? max(0, min(99, (int)$xteams)) : 0;
-// Spielplan-Vorlage: nur 'none', 'random' oder eine .l98-Datei direkt im Ligaverzeichnis
+// Spielplan-Vorlage: nur 'none', 'random' oder eine .l98-Datei direkt im Ligaverzeichnis (die Auswahl liefert den vollständigen Pfad)
 if (!is_string($xprogram) || ($xprogram !== 'none' && $xprogram !== 'random' && $xprogram !== '0' && $xprogram !== ''
-    && !($xprogram === $dirliga . basename($xprogram) && strtolower(substr($xprogram, -4)) == '.l98' && is_file(PATH_TO_LMO . '/' . $xprogram)))) {
+    && !($xprogram === PATH_TO_LMO . '/' . $dirliga . basename($xprogram) && strtolower(substr($xprogram, -4)) == '.l98' && is_file($xprogram)))) {
     $xprogram = 0;
 }
 
