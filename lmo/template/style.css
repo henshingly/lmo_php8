@@ -4,6 +4,8 @@
   box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
 }
 .lmo-layout .lmo-header,
 .lmo-layout .lmo-ticker,
