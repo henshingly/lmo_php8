@@ -348,8 +348,8 @@ if ($tipp_showzus == 1) {
           <th class="nobr" align="right">&nbsp;<acronym title="<?php echo $text['tipp'][227]?>"><?php echo $text['tipp'][226]; /* JP */?></acronym>&nbsp;</th><?php  }
 } // ende if ($tipp_showzus==1)
 if ($tipp_showstsiege == 1) { ?>
-          <th class="nobr" align="right">&nbsp;<acronym title="<?php echo $text['tipp'][271]?>"><?php echo $text['tipp'][90]; /* GS */?></acronym>&nbsp;</th><?php }?>
-          <th class="nobr" <?php echo $dummy; ?>>&nbsp;<acronym title="<?php if ($tipp_tippmodus == 1) {
+          <th class="nobr" align="right" style="padding-left:12px;border-left:1px solid rgba(255,255,255,0.4)">&nbsp;<acronym title="<?php echo $text['tipp'][271]?>"><?php echo $text['tipp'][90]; /* GS */?></acronym>&nbsp;</th><?php }?>
+          <th class="nobr" align="right" style="padding-left:12px;border-left:1px solid rgba(255,255,255,0.4)">&nbsp;<acronym title="<?php if ($tipp_tippmodus == 1) {
               echo $text['tipp'][124];
           } else {
               echo $text['tipp'][125];
@@ -365,7 +365,7 @@ if ($gewicht != 'relativ') {
     echo '</a>';
 }         ?></acronym>&nbsp;
           </th>
-          <th class="nobr" <?php echo $dummy; ?>>&nbsp;<acronym title="<?php echo $text['tipp'][38]?>"><?php if ($gewicht != 'absolut') {
+          <th class="nobr" align="right" style="padding-left:12px;border-left:1px solid rgba(255,255,255,0.4)">&nbsp;<acronym title="<?php echo $text['tipp'][38]?>"><?php if ($gewicht != 'absolut') {
               echo '<a href="' . $addt5 . 'absolut" title="' . $text['tipp'][149] . '">';
           }
 if ($tipp_tippmodus == 1) {
@@ -605,10 +605,10 @@ for ($x = 1; $x <= $anztipper; $x++) {
                         $stsiege[$i] = '&nbsp;';
                     }?>
           
-          <td class="<?php echo $dumm1; ?>" align="right"><?php echo $dummy . $stsiege[$i] . $dumm2; ?>&nbsp;</td><?php      }
+          <td class="<?php echo $dumm1; ?>" align="right" style="padding-left:12px;border-left:1px solid rgba(0,0,0,0.2)"><?php echo $dummy . $stsiege[$i] . $dumm2; ?>&nbsp;</td><?php      }
 
                 $quotegesamt[$i] = number_format($quotegesamt[$i] / 100, 2, '.', ',');
-                echo '<td class="' . $dumm1 . '" align="right">';
+                echo '<td class="' . $dumm1 . '" align="right" style="padding-left:12px;border-left:1px solid rgba(0,0,0,0.2)">';
                 if ($gewicht == 'relativ') {
                     echo '<strong>';
                 } else {
@@ -625,7 +625,7 @@ for ($x = 1; $x <= $anztipper; $x++) {
                 }
                 echo '&nbsp;</td>';
 
-                echo '<td class="' . $dumm1 . '" align="right">';
+                echo '<td class="' . $dumm1 . '" align="right" style="padding-left:12px;border-left:1px solid rgba(0,0,0,0.2)">';
                 if ($gewicht == 'absolut') {
                     echo '<strong>';
                 } else {
