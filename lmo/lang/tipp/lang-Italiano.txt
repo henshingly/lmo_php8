@@ -410,3 +410,8 @@
 412=La pagina è scaduta. Invia di nuovo il modulo.
 413=Modulo di contatto per i partecipanti
 414=Mostra ai partecipanti connessi, sotto «Altro», un link a un modulo di contatto con l'amministratore (indirizzo dalle impostazioni dell'amministratore).
+415=Risultato esatto
+416=Tendenza corretta
+417=Un gol corretto
+418=Sbagliato
+419=Pronostico jolly

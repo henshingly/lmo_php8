@@ -410,3 +410,8 @@
 412=Stran je potekla. Obrazec pošljite znova.
 413=Kontaktni obrazec za tipere
 414=Prijavljenim tiperjem prikaže pod »Drugo« povezavo do kontaktnega obrazca za skrbnika (naslov iz skrbniških nastavitev).
+415=Rezultat pravilen
+416=Tendenca pravilna
+417=En zadetek pravilen
+418=Napačno
+419=Joker napoved

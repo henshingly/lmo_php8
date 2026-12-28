@@ -410,3 +410,8 @@
 412=Platnost stránky vypršela. Odešlete formulář znovu.
 413=Kontaktní formulář pro tipující
 414=Přihlášeným tipujícím zobrazí v části „Další úpravy“ odkaz na kontaktní formulář pro správce (adresa z nastavení správce).
+415=Výsledek správně
+416=Tendence správně
+417=Jeden gól správně
+418=Špatně
+419=Žolíkový tip

@@ -410,3 +410,8 @@
 412=A página expirou. Envia o formulário novamente.
 413=Formulário de contacto para participantes
 414=Mostra aos participantes com sessão iniciada, em «Outro», uma ligação para um formulário de contacto com o administrador (endereço das definições do administrador).
+415=Resultado certo
+416=Tendência certa
+417=Um golo certo
+418=Errado
+419=Palpite joker

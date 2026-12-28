@@ -410,3 +410,8 @@
 412=The page has expired. Please send the form again.
 413=Contact form for tippers
 414=Shows logged-in tippers a link to a contact form to the admin under "Other" (address from the admin settings).
+415=Result correct
+416=Tendency correct
+417=One goal correct
+418=Wrong
+419=Joker tip

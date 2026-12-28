@@ -411,3 +411,8 @@
 412=Die Seite ist abgelaufen. Bitte sende das Formular erneut.
 413=Kontaktformular für Tipper
 414=Zeigt angemeldeten Tippern unter „Sonstiges“ einen Link zu einem Kontaktformular an den Admin (Adresse aus den Admin-Einstellungen).
+415=Ergebnis richtig
+416=Tendenz richtig
+417=Ein Tor richtig
+418=Falsch
+419=Joker-Tipp

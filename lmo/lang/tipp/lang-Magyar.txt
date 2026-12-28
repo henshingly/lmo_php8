@@ -410,3 +410,8 @@
 412=Az oldal lejárt. Kérjük, küldje el újra az űrlapot.
 413=Kapcsolatfelvételi űrlap a tippelőknek
 414=A bejelentkezett tippelőknek az „Egyéb” alatt megjeleníti az adminisztrátornak szóló kapcsolatfelvételi űrlap hivatkozását (a cím az adminisztrátori beállításokból származik).
+415=Az eredmény helyes
+416=A tendencia helyes
+417=Egy gól helyes
+418=Hibás
+419=Joker tipp

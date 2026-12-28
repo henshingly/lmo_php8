@@ -410,3 +410,8 @@
 412=Stranica je istekla. Ponovno pošaljite obrazac.
 413=Kontaktni obrazac za tipere
 414=Prijavljenim tiperima prikazuje u odjeljku „Razno” poveznicu na kontaktni obrazac za administratora (adresa iz postavki administratora).
+415=Rezultat točan
+416=Tendencija točna
+417=Jedan gol točan
+418=Pogrešno
+419=Joker tip

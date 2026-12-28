@@ -410,3 +410,8 @@
 412=Pagina a expirat. Trimite din nou formularul.
 413=Formular de contact pentru participanți
 414=Afișează participanților autentificați, la „Setari”, un link către un formular de contact cu administratorul (adresa din setările administratorului).
+415=Rezultat corect
+416=Tendință corectă
+417=Un gol corect
+418=Greșit
+419=Pronostic joker

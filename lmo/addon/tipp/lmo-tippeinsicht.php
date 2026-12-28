@@ -49,6 +49,82 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
         $tipp_anzseite = 20;
     }?>
 
+<style>
+  .lmoTippEinsicht th,
+  .lmoTippEinsicht td {
+      padding: 3px 4px;
+  }
+  .lmoTippEinsicht .lmoTippName {
+      padding-right: 10px;
+  }
+  .lmoTippEinsicht .lmoTippErgebnis {
+      display: block;
+      font-weight: bold;
+  }
+  .lmoTippEinsicht .lmoTippEigene th,
+  .lmoTippEinsicht .lmoTippEigene td {
+      background: rgba(128, 128, 128, 0.15);
+  }
+  .lmoTippPille {
+      display: inline-block;
+      min-width: 2.8em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+  }
+  .lmoTippPille small {
+      opacity: 0.75;
+      background: none;
+      border: 0;
+      padding: 0;
+  }
+  .lmoTippErg {
+      background: rgba(46, 160, 67, 0.25);
+  }
+  .lmoTippTend {
+      background: rgba(230, 160, 20, 0.28);
+  }
+  .lmoTippTor {
+      background: rgba(56, 132, 255, 0.2);
+  }
+  .lmoTippFalsch {
+      color: #777;
+  }
+  .lmoTippJoker {
+      box-shadow: inset 0 0 0 2px #c0392b;
+  }
+  .lmoTippPunkte {
+      display: inline-block;
+      min-width: 1.8em;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: rgba(0, 0, 153, 0.9);
+      color: #fff;
+      font-weight: bold;
+      text-align: center;
+  }
+  .lmoTippEinsicht .lmoTippFuss th,
+  .lmoTippEinsicht .lmoTippFuss td {
+      font-size: 85%;
+      font-weight: normal;
+  }
+  .lmoTippEinsicht .lmoTippFuss td {
+      color: #666;
+  }
+  .lmoTippLegende {
+      margin: 0.6em 0 0.3em;
+      font-size: 85%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4em 1.2em;
+  }
+  .lmoTippLegende .lmoTippPille {
+      min-width: 0;
+      margin-right: 0.3em;
+  }
+</style>
 <table class="lmoInner" cellspacing="0" cellpadding="0" border="0">
   <caption><?php if ($_SESSION['lmotipperok'] == 5) {
       echo $_SESSION['lmotippername'];
@@ -104,7 +180,7 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
   </tr><?php  } /* ende if ($tipp_anzseiten>1) */?>
   <tr>
     <td class="lmoKreuz" align="center">
-      <table class="lmoInner" cellspacing="0" cellpadding="0" border="0"><?php  $tab1 = [''];
+      <table class="lmoInner lmoTippEinsicht" cellspacing="0" cellpadding="0" border="0"><?php  $tab1 = [''];
     $nw = 0;
     $ende = $start + $tipp_anzseite;
     if ($ende > $anztipper) {
@@ -123,8 +199,19 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
         } else {
             $anzmodus = $modus[$st - 1];
         }?>
-        <tr>
-          <th align="right" class="nobr"><?php
+        <tr<?php
+        $zeilenklasse = '';
+        if ($l >= $start && $l < $ende) {
+            if (isset($_SESSION['lmotipperok'], $_SESSION['lmotippername']) && $_SESSION['lmotipperok'] == 5 && $_SESSION['lmotippername'] == $tippernick[$k]) {
+                $zeilenklasse = 'lmoTippEigene';
+            }
+        } elseif ($l == $ende || $l == ($ende + 1)) {
+            $zeilenklasse = 'lmoTippFuss';
+        }
+        if ($zeilenklasse != '') {
+            echo ' class="' . $zeilenklasse . '"';
+        }?>>
+          <th align="right" class="nobr lmoTippName"><?php
         if ($l >= $start && $l < $ende) {
             if ($tipp_showname == 1) {
                 echo $tippername[$k];
@@ -187,7 +274,7 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
                             if ($mtipp[$st - 1][$i][$n] == 1) {
                                 echo "<acronym title='" . $text['tipp'][231] . "'><del>";
                             }
-                            echo applyFactor($goala[$st - 1][$i][$n], $goalfaktor) . ':' . applyFactor($goalb[$st - 1][$i][$n], $goalfaktor);
+                            echo '<span class="lmoTippErgebnis">' . applyFactor($goala[$st - 1][$i][$n], $goalfaktor) . ':' . applyFactor($goalb[$st - 1][$i][$n], $goalfaktor) . '</span>';
                             if ($mtipp[$st - 1][$i][$n] == 1) {
                                 echo '</del></acronym>';
                                 $nw = 1;
@@ -196,7 +283,7 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
                             if ($mtipp[$st - 1][$i] == 1) {
                                 echo "<acronym title='" . $text['tipp'][231] . "'><del>";
                             }
-                            echo applyFactor($goala[$st - 1][$i], $goalfaktor) . ':' . applyFactor($goalb[$st - 1][$i], $goalfaktor);
+                            echo '<span class="lmoTippErgebnis">' . applyFactor($goala[$st - 1][$i], $goalfaktor) . ':' . applyFactor($goalb[$st - 1][$i], $goalfaktor) . '</span>';
                             if ($mtipp[$st - 1][$i] == 1) {
                                 echo '</del></acronym>';
                                 $nw = 1;
@@ -253,13 +340,31 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
                                     $jkspfaktor = 1;
                                 }
                             }
+                            // Farbe der Tippanzeige: Ergebnis, Tor, Tendenz oder falsch
+                            $pillklasse = '';
+                            if ($punktespiel >= 0) {
+                                if ($tipp_tippmodus == 1) {
+                                    if ($punktespiel > 0 && ($punktespiel == $tipp_rergebnis * $jkspfaktor || $punktespiel == ($tipp_rergebnis + $tipp_rremis) * $jkspfaktor)) {
+                                        $pillklasse = 'lmoTippErg';
+                                    } elseif ($tipp_rtor > 0 && $punktespiel == $tipp_rtor * $jkspfaktor) {
+                                        $pillklasse = 'lmoTippTor';
+                                    } elseif ($punktespiel > 0) {
+                                        $pillklasse = 'lmoTippTend';
+                                    } else {
+                                        $pillklasse = 'lmoTippFalsch';
+                                    }
+                                } else {
+                                    $pillklasse = $punktespiel > 0 ? 'lmoTippTend' : 'lmoTippFalsch';
+                                }
+                                if ($jkspfaktor > 1) {
+                                    $pillklasse .= ' lmoTippJoker';
+                                }
+                            } elseif ($jkspfaktor > 1) {
+                                $pillklasse = 'lmoTippJoker';
+                            }?>
+          <td align="center" class="nobr"><span class="lmoTippPille <?php echo $pillklasse; ?>"><?php
                             if ($tipp_tippmodus == 1) {
                                 // Ergebnis-Tippmodus
-                                if ($punktespiel > $tipp_rtor * $jkspfaktor) {?>
-          <td align="center" class="lmoBackMarkierung nobr"><?php
-                                } else { ?>
-          <td align="center" class="nobr"><?php
-                                }
                                 $dummy1 = '';
                                 $dummy2 = '';
                                 $dummy3 = '';
@@ -270,9 +375,6 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
                                 } elseif ($punktespiel == $tipp_rtendenzdiff * $jkspfaktor || $punktespiel == ($tipp_rtendenzdiff + $tipp_rremis) * $jkspfaktor) {
                                     $dummy2 = '<strong>';
                                     $dummy3 = '</strong>';
-                                }
-                                if ($jkspfaktor > 1) {
-                                    echo "<em class='lmoFrontMarkierung'>";
                                 }
                                 if ($lmtype != 0) {
                                     if ($tipp_rtor > 0 && ($punktespiel == $tipp_rtor * $jkspfaktor || $punktespiel == ($tipp_rtendenz + $tipp_rtor) * $jkspfaktor)) {
@@ -297,10 +399,6 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
                                     }
                                     echo $dummy1 . $tippa[$k][$i] . $dummy2 . ':' . $dummy3 . $tippb[$k][$i] . $dummy4;
                                 }
-                                if ($jkspfaktor > 1) {
-                                    echo '</em>';
-                                }
-
                                 if ($punktespiel >= 0) {
                                     echo ' <small>' . $punktespiel . '</small>';
                                 } else {
@@ -309,14 +407,6 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
 
                             } else {
                                 // Tendenz-Modus
-                                if ($punktespiel > 0) {?>
-          <td align="center" class="lmoBackMarkierung nobr"><?php
-                                } else {?>
-          <td align="center" class="nobr"><?php
-                                }
-                                if ($jkspfaktor > 1) {
-                                    echo "<p class='lmoFrontMarkierung'>";
-                                }
                                 if ($lmtype != 0) {
                                     if ($tippa[$k][$i][$n] == '_' || $tippb[$k][$i][$n] == '_') {
                                         echo '_';
@@ -338,10 +428,8 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
                                         echo '2';
                                     }
                                 }
-                                if ($jkspfaktor > 1) {
-                                    echo '';
-                                }
                             }
+                            echo '</span>';
                             if ($punktespiel > 0) {
                                 $punktetipper += $punktespiel;
                             }
@@ -357,7 +445,7 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
           }?>
           </td><?php
                     } elseif ($l == ($ende + 1)) {?>
-          <td align="center" class="lmoLeer nobr"><strong><?php            if ($anztipper > 0 && $tipp_tippmodus == 1) {
+          <td align="center" class="lmoLeer nobr"><?php            if ($anztipper > 0 && $tipp_tippmodus == 1) {
               if ($lmtype == 0 && $btip[$i] == false) {
                   if ($anzgetippt[$i] > 0) {
                       if ($toregesa[$i] < 10 && $toregesb[$i] < 10) {
@@ -378,14 +466,14 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
                   }
               }
           }?>
-          </strong></td><?php
+          </td><?php
                     }
                 } // ende for ($n=0;$n<$anzmodus;$n++)
             }
         } /* ende for ($i=0;$i<$anzsp;$i++) */
 
         if ($l >= $start && $l < $ende) {?>
-          <td class="lmoFrontMarkierung" align="right"><?php echo $punktetipper?></td>
+          <td align="center"><span class="lmoTippPunkte"><?php echo $punktetipper?></span></td>
           <td class="nobr" align="left">&nbsp; <?php      if ($tipp_tipptabelle1 == 1 && $l >= $start && $l < $ende && $lmtype == 0) {?>
             <a href="<?php echo $addt . rawurlencode($tippernick[$k])?>" title="<?php echo $text['tipp'][181] . ' ' . $tippernick[$k]?>"><img src="<?php echo URL_TO_IMGDIR?>/tabelle.svg" border="0" width="10" height="12" alt="<?php echo $text['tipp'][172]?>"></a><?php
           }?>
@@ -401,7 +489,22 @@ if ($file != '' && $todo == 'einsicht' && $tipp_tippeinsicht == 1) {
         }?>
         </tr><?php
     } /* ende for ($l=$start-1;$l<=$ende;$l++) */?>
-      </table>
+      </table><?php
+    if ($anztipper > 0) {?>
+      <div class="lmoTippLegende"><?php
+        if ($tipp_tippmodus == 1) {?>
+        <span><span class="lmoTippPille lmoTippErg">2:1</span><?php echo $text['tipp'][415]; ?></span><?php
+            if ($tipp_rtor > 0) {?>
+        <span><span class="lmoTippPille lmoTippTor">2:1</span><?php echo $text['tipp'][417]; ?></span><?php
+            }
+        }?>
+        <span><span class="lmoTippPille lmoTippTend">2:1</span><?php echo $text['tipp'][416]; ?></span>
+        <span><span class="lmoTippPille lmoTippFalsch">2:1</span><?php echo $text['tipp'][418]; ?></span><?php
+        if ($tipp_jokertipp == 1) {?>
+        <span><span class="lmoTippPille lmoTippJoker">2:1</span><?php echo $text['tipp'][419]; ?></span><?php
+        }?>
+      </div><?php
+    }?>
     </td>
   </tr><?php if ($tipp_anzseiten > 1 && $tipp_anzseiten < 11) {?> 
   <tr>

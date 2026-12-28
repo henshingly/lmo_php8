@@ -410,3 +410,8 @@
 412=La page a expiré. Veuillez renvoyer le formulaire.
 413=Formulaire de contact pour les participants
 414=Affiche aux participants connectés, sous « OPTIONS », un lien vers un formulaire de contact avec l'administrateur (adresse issue des réglages de l'administrateur).
+415=Score exact
+416=Tendance correcte
+417=Un but correct
+418=Faux
+419=Pronostic joker

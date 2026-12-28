@@ -410,3 +410,8 @@
 412=De pagina is verlopen. Verzend het formulier opnieuw.
 413=Contactformulier voor deelnemers
 414=Toont aangemelde deelnemers onder "Ander" een link naar een contactformulier voor de beheerder (adres uit de beheerinstellingen).
+415=Uitslag juist
+416=Tendens juist
+417=Eén doelpunt juist
+418=Fout
+419=Jokertip

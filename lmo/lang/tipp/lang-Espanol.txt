@@ -410,3 +410,8 @@
 412=La página ha caducado. Envía el formulario de nuevo.
 413=Formulario de contacto para participantes
 414=Muestra a los participantes registrados, en «Otro», un enlace a un formulario de contacto con el administrador (dirección de los ajustes del administrador).
+415=Resultado correcto
+416=Tendencia correcta
+417=Un gol correcto
+418=Incorrecto
+419=Apuesta comodín
