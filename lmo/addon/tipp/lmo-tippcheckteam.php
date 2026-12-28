@@ -44,13 +44,13 @@ for ($i = 0; $i < count($dumma); $i++) {
         for ($j = 0; $j < $v && $gef == 0; $j++) {
             if ($team[$j] == $dummb1[5]) {
                 // Team schonmal gefunden
-                $tipperteam[$j]++;
+                $tipperteam[$j] = (int)($tipperteam[$j] ?? 0) + 1;
                 $gef = 1;
             }
         }
         if ($gef == 0) {
             $team[$v] = $dummb1[5];
-            $tipperteam[$v]++;
+            $tipperteam[$v] = (int)($tipperteam[$v] ?? 0) + 1;
             $v++;
         }
     }

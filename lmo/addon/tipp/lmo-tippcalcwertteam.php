@@ -136,22 +136,22 @@ if (!file_exists($auswertfile)) {
         } elseif (($stwertmodus == 'nur' && ($tabdat == '' || $op3 == $endtab - 1)) || ($stwertmodus == 'bis' && $op3 < $endtab)) {
             if ($t > -1 && $op3 > -1) {
                 if ($op4 == 'TP') {
-                    $tipppunkte[$t][$op3] += $dum[2];
+                    $tipppunkte[$t][$op3] += (int)$dum[2];
                 } elseif ($op4 == 'SG') {
                     $spielegetippt[$t][$op3] += (int)$dum[2];
                 } elseif ($tipp_showzus == 1) {
                     if ($op4 == 'P1') {
-                        $punkte1[$t][$op3] += $dum[2];
+                        $punkte1[$t][$op3] += (int)$dum[2];
                     } elseif ($op4 == 'P2') {
-                        $punkte2[$t][$op3] += $dum[2];
+                        $punkte2[$t][$op3] += (int)$dum[2];
                     } elseif ($op4 == 'P3') {
-                        $punkte3[$t][$op3] += $dum[2];
+                        $punkte3[$t][$op3] += (int)$dum[2];
                     } elseif ($op4 == 'P4') {
-                        $punkte4[$t][$op3] += $dum[2];
+                        $punkte4[$t][$op3] += (int)$dum[2];
                     } elseif ($op4 == 'P5') {
-                        $punkte5[$t][$op3] += $dum[2];
+                        $punkte5[$t][$op3] += (int)$dum[2];
                     } elseif ($op4 == 'P6') {
-                        $punkte6[$t][$op3] += $dum[2];
+                        $punkte6[$t][$op3] += (int)$dum[2];
                     }
                 }
             }

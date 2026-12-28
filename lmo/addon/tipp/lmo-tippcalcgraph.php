@@ -191,9 +191,9 @@ if (!file_exists($auswertfile)) {
             $stsiegegesamt = array_pad([], $anztipper + 1, '');
         }
         for ($a = 0; $a < $anztipper; $a++) {
-            $stsiege[$a] = array_pad([''], $anzst + 1, '');
+            $stsiege[$a] = array_pad([0], $anzst + 1, 0);
             if ($kurvenmodus > 2) {
-                $stsiegegesamt[$a] = array_pad([''], $anzst + 1, '');
+                $stsiegegesamt[$a] = array_pad([0], $anzst + 1, 0);
             }
         }
         $tab = array_pad([], $endtab, '');

@@ -104,7 +104,7 @@ if ($ftype != '') {
                 $t0 = $text[507] . $j;
             }
             if ($t2 == $text[370]) {
-                $anzst = strlen(decbin($t4 - 1));
+                $anzst = strlen(decbin((int)$t4 - 1));
             }
 
             $ftest = 0;
@@ -164,7 +164,7 @@ if ($ftype != '') {
                                                 if ($t2 == $text[2]) {
                                                     echo $y . '. ' . $text[2];
                                                 } else {
-                                                    $t5 = strlen(decbin($t4 - 1));
+                                                    $t5 = strlen(decbin((int)$t4 - 1));
                                                     if ($y == $t5) {
                                                         echo $text[374];
                                                     } elseif ($y == $t5 - 1) {
@@ -251,7 +251,7 @@ if ($ftype != '') {
                                                     echo $y . '. ' . $text[2];
                                                 } else {
                                                     // Runden
-                                                    $t5 = strlen(decbin($t4 - 1));
+                                                    $t5 = strlen(decbin((int)$t4 - 1));
                                                     if ($y == $t5) {
                                                         echo $text[374];
                                                     } elseif ($y == $t5 - 1) {

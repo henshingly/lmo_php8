@@ -84,7 +84,7 @@ if ($ftype != '') {
                 if ($t2 == $text[2]) {
                     $t3 = ' / ' . $t1 . '. ' . $t2;
                 } else {
-                    $t5 = strlen(decbin($t4 - 1));
+                    $t5 = strlen(decbin((int)$t4 - 1));
                     if ($t1 == $t5) {
                         $t3 = ' / ' . $text[374];
                     } elseif ($t1 == $t5 - 1) {

@@ -63,9 +63,9 @@ if (file_exists($auswertfile)) {
         $op4 = substr($dum[1], 0, 2);      // TP
         if ($op3 < $endtab) {
             if ($op4 == 'SG') {
-                $spielegetippt[$op1] += $dum[2];
+                $spielegetippt[$op1] += (int)$dum[2];
             } elseif ($op4 == 'TP') {
-                $tipppunktegesamt[$op1] += $dum[2];
+                $tipppunktegesamt[$op1] += (int)$dum[2];
             }
         }
     }

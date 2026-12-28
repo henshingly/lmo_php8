@@ -137,7 +137,7 @@ if ($file != '') {
                     if ($dum[2] != '') {
                         $dummy1 = strtotime(substr($dum[2], 0, 2) . ' ' . $me[intval(substr($dum[2], 3, 2))] . ' ' . substr($dum[2], 6, 4));
                         if ($tipp_tippohne == 1 && $deftime > 0) {
-                            $dummy1 = $dummy1 + substr($deftime, 0, 2) * 60 * 60 + substr($deftime, 3, 2) * 60;
+                            $dummy1 = $dummy1 + (int)substr($deftime, 0, 2) * 60 * 60 + (int)substr($deftime, 3, 2) * 60;
                         }
                         if ($dummy1 > -1) {
                             $dum[2] = date('d.m.Y', $dummy1);
@@ -151,7 +151,7 @@ if ($file != '') {
                     if ($dum[2] != '') {
                         $dummy2 = strtotime(substr($dum[2], 0, 2) . ' ' . $me[intval(substr($dum[2], 3, 2))] . ' ' . substr($dum[2], 6, 4));
                         if ($tipp_tippohne == 1 && $deftime > 0) {
-                            $dummy2 = $dummy2 + substr($deftime, 0, 2) * 60 * 60 + substr($deftime, 3, 2) * 60;
+                            $dummy2 = $dummy2 + (int)substr($deftime, 0, 2) * 60 * 60 + (int)substr($deftime, 3, 2) * 60;
                         }
                         if ($dummy2 > -1) {
                             $dum[2] = date('d.m.Y', $dummy2);
