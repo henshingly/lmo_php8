@@ -153,6 +153,26 @@ function HTML_bigSpielerIcon($spieler, $htmlParameter = '', $alternative_text = 
 }
 
 /**
+ * Returns HTML code for the icon of a column heading in the player statistics (img/spieler/<column>.<ext>)
+ * Looks for SVG first, then for the file types of config/classlib/cfg.txt (img_types), like the team and league icons.
+ *
+ * @param string $name Column name (file name without extension)
+ * @param string $title Text for the alt attribute
+ * @return string HTML code or an empty string if there is no icon
+ */
+function HTML_spielerSpaltenIcon($name, $title = '')
+{
+    $htmlParameter = 'border="0" alt="' . $title . '"';
+    foreach (array_merge(['.svg'], const_array(CLASSLIB_IMG_TYPES)) as $extension) {
+        $imgHTML = findImage($name, '/spieler/', $extension, $htmlParameter, '', 'small');
+        if ($imgHTML != '') {
+            return $imgHTML;
+        }
+    }
+    return '';
+}
+
+/**
  * Display height in pixels for SVG icons (config/cfg.txt: svg_height_small, svg_height_middle, svg_height_big)
  *
  * @param string $size small, middle or big
