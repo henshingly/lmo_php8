@@ -59,3 +59,4 @@
 058=Konfiguráció mentése
 059=Játékos statisztikák frissítése
 060=A játékosfotók magassága (képpont, 0: eredeti méret)
+061=Oszlop áthelyezése: húzd a fogantyút egérrel vagy ujjal, és engedd el az új helyen

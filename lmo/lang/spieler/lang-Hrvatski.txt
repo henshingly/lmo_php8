@@ -59,3 +59,4 @@
 058=Spremi konfiguraciju
 059=Ažuriraj statistiku igrača
 060=Visina fotografija igrača (pikseli, 0: izvorna veličina)
+061=Premjesti stupac: povuci ručku mišem ili prstom i otpusti je na novom mjestu

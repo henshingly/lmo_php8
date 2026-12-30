@@ -34,6 +34,35 @@ if (!function_exists('spieler_feld')) {
         return trim(mb_substr($wert, 0, $max));
     }
 }
+/** Schreibt die Konfiguration der Spielerstatistik (.cfg) mit den aktuell geladenen Werten. */
+if (!function_exists('spieler_config_schreiben')) {
+    function spieler_config_schreiben($configfile)
+    {
+        global $text, $spieler_standard_sortierung, $spieler_standard_richtung, $spieler_adminbereich_standard_sortierung,
+               $spieler_anzeige_pro_seite, $spieler_nullwerte_anzeigen, $spieler_foto_hoehe, $spieler_extra_sortierspalte,
+               $spieler_vereinsweise_anzeigen, $spieler_adminbereich_hilfsadmin_zulassen, $spieler_adminbereich_hilfsadmin_fuer_spalten,
+               $spieler_ligalink;
+        $filepointer = @fopen($configfile, 'w+b');
+        flock($filepointer, LOCK_EX);
+        stream_set_write_buffer($filepointer, 0);
+        fputs($filepointer, $text['spieler'][21] . '=' . $spieler_standard_sortierung . "\n");
+        fputs($filepointer, $text['spieler'][13] . '=' . $spieler_standard_richtung . "\n");
+        fputs($filepointer, $text['spieler'][40] . '=' . $spieler_adminbereich_standard_sortierung . "\n");
+        fputs($filepointer, $text['spieler'][22] . '=' . $spieler_anzeige_pro_seite . "\n");
+        fputs($filepointer, $text['spieler'][23] . '=' . $spieler_nullwerte_anzeigen . "\n");
+        fputs($filepointer, $text['spieler'][60] . '=' . $spieler_foto_hoehe . "\n");
+        fputs($filepointer, $text['spieler'][24] . '=' . $spieler_extra_sortierspalte . "\n");
+        fputs($filepointer, $text['spieler'][50] . '=' . $spieler_vereinsweise_anzeigen . "\n");
+        // Die Hilfsadmin-Rechte werden immer mitgeschrieben (nur der Voll-Admin kann sie ändern),
+        // sonst gehen sie beim Speichern durch einen Hilfsadmin verloren.
+        fputs($filepointer, $text['spieler'][31] . '=' . $spieler_adminbereich_hilfsadmin_zulassen . "\n");
+        fputs($filepointer, $text['spieler'][46] . '=' . $spieler_adminbereich_hilfsadmin_fuer_spalten . "\n");
+        fputs($filepointer, $text['spieler'][41] . '=' . $spieler_ligalink);
+        flock($filepointer, LOCK_UN);
+        fclose($filepointer);
+    }
+}
+
 /** Gibt einen Wert für die Ausgabe in HTML (auch in Attributen) zurück. */
 if (!function_exists('spieler_html')) {
     function spieler_html($wert)
@@ -358,6 +387,61 @@ if (isset($file) && $file != '') {
                     @touch(PATH_TO_LMO . '/' . $dirliga . $file);
                 }
                 break;
+            case 'movecolumn':  // Spalte verschieben (die erste Spalte "Name" bleibt immer vorne)
+                $spalte_von = (isset($_REQUEST['von']) && is_scalar($_REQUEST['von'])) ? (int)$_REQUEST['von'] : 0;
+                $spalte_nach = (isset($_REQUEST['nach']) && is_scalar($_REQUEST['nach'])) ? (int)$_REQUEST['nach'] : 0;
+                if ($spieler_spalten_erlaubt && $spalte_von >= 1 && $spalte_nach >= 1 && $spalte_von < $spaltenzahl
+                    && $spalte_nach < $spaltenzahl && $spalte_von != $spalte_nach) {
+                    $spalte_verschieben = function ($liste) use ($spalte_von, $spalte_nach) {
+                        $liste = array_values($liste);
+                        $element = array_splice($liste, $spalte_von, 1);
+                        array_splice($liste, $spalte_nach, 0, $element);
+                        return $liste;
+                    };
+                    // neue Nummer einer Spalte (für die gespeicherten Sortierspalten)
+                    $spalte_neu = function ($nummer) use ($spalte_von, $spalte_nach) {
+                        if ($nummer == $spalte_von) {
+                            return $spalte_nach;
+                        }
+                        if ($spalte_von < $spalte_nach && $nummer > $spalte_von && $nummer <= $spalte_nach) {
+                            return $nummer - 1;
+                        }
+                        if ($spalte_von > $spalte_nach && $nummer >= $spalte_nach && $nummer < $spalte_von) {
+                            return $nummer + 1;
+                        }
+                        return $nummer;
+                    };
+                    $spalten = $spalte_verschieben($spalten);
+                    $speicher_spalten = $spalte_verschieben($speicher_spalten);
+                    $formel = $spalte_verschieben($formel);
+                    if ($formel_ges > 0) {
+                        $formel_str = $spalte_verschieben($formel_str);
+                    }
+                    for ($i = 0; $i < $zeile; $i++) {
+                        $data[$i] = $spalte_verschieben(array_pad($data[$i], $spaltenzahl, '0'));
+                    }
+                    $filepointer = @fopen($filename, 'w+b');
+                    stream_set_write_buffer($filepointer, 0);
+                    fputs($filepointer, join('#', $speicher_spalten) . "\n");  // Spaltenbezeichner schreiben
+                    if ($formel_ges > 0) {
+                        fputs($filepointer, join('#', $formel_str) . "\n");
+                        formel_berechnen($formel, $formel_str, $spalten);
+                    }
+                    for ($i = 0; $i < $zeile; $i++) {
+                        fputs($filepointer, join('#', $data[$i]) . "\n");
+                    }
+                    fclose($filepointer);
+                    @touch(PATH_TO_LMO . '/' . $dirliga . $file);
+                    // gespeicherte Sortierspalten und die aktuelle Sortierung mit verschieben
+                    $spieler_sort = $spalte_neu((int)$spieler_sort);
+                    $standard_alt = [$spieler_standard_sortierung, $spieler_adminbereich_standard_sortierung];
+                    $spieler_standard_sortierung = $spalte_neu((int)$spieler_standard_sortierung);
+                    $spieler_adminbereich_standard_sortierung = $spalte_neu((int)$spieler_adminbereich_standard_sortierung);
+                    if ($standard_alt != [$spieler_standard_sortierung, $spieler_adminbereich_standard_sortierung]) {
+                        spieler_config_schreiben($configfile);
+                    }
+                }
+                break;
             case 'sortieren':
                 $filepointer = @fopen($filename, 'w+b');
                 stream_set_write_buffer($filepointer, 0);
@@ -405,24 +489,7 @@ if (isset($file) && $file != '') {
                 @touch(PATH_TO_LMO . '/' . $dirliga . $file);
                 break;
             case 'saveconfig':  // Konfiguration sichern
-                $filepointer = @fopen($configfile, 'w+b');
-                flock($filepointer, LOCK_EX);
-                stream_set_write_buffer($filepointer, 0);
-                fputs($filepointer, $text['spieler'][21] . '=' . $spieler_standard_sortierung . "\n");
-                fputs($filepointer, $text['spieler'][13] . '=' . $spieler_standard_richtung . "\n");
-                fputs($filepointer, $text['spieler'][40] . '=' . $spieler_adminbereich_standard_sortierung . "\n");
-                fputs($filepointer, $text['spieler'][22] . '=' . $spieler_anzeige_pro_seite . "\n");
-                fputs($filepointer, $text['spieler'][23] . '=' . $spieler_nullwerte_anzeigen . "\n");
-                fputs($filepointer, $text['spieler'][60] . '=' . $spieler_foto_hoehe . "\n");
-                fputs($filepointer, $text['spieler'][24] . '=' . $spieler_extra_sortierspalte . "\n");
-                fputs($filepointer, $text['spieler'][50] . '=' . $spieler_vereinsweise_anzeigen . "\n");
-                // Die Hilfsadmin-Rechte werden immer mitgeschrieben (nur der Voll-Admin kann sie ändern),
-                // sonst gehen sie beim Speichern durch einen Hilfsadmin verloren.
-                fputs($filepointer, $text['spieler'][31] . '=' . $spieler_adminbereich_hilfsadmin_zulassen . "\n");
-                fputs($filepointer, $text['spieler'][46] . '=' . $spieler_adminbereich_hilfsadmin_fuer_spalten . "\n");
-                fputs($filepointer, $text['spieler'][41] . '=' . $spieler_ligalink);
-                flock($filepointer, LOCK_UN);
-                fclose($filepointer);
+                spieler_config_schreiben($configfile);
                 break;
         }
         $addr = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;file=' . $file . '&amp;st=';
@@ -432,7 +499,92 @@ if (isset($file) && $file != '') {
             $data = array_reverse($data);
         }
         ?>
+      <style>
+        #stats th[data-spalte] .lmoStatDrag { display: inline-block; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; padding: 0 0.4em; margin-right: 0.2em; font-weight: bold; font-size: 1.2em; line-height: 1; color: #fff; background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+        #stats th.lmoStatDragging { opacity: 0.5; }
+        #stats th.lmoStatDropLinks { box-shadow: inset 4px 0 0 #ffd400; }
+        #stats th.lmoStatDropRechts { box-shadow: inset -4px 0 0 #ffd400; }
+      </style>
       <script type="text/javascript">
+        // Spalten verschieben: Griff (&harr;) im Spaltenkopf mit Maus oder Finger ziehen und an der neuen Stelle loslassen
+        document.addEventListener('DOMContentLoaded', function () {
+          var tabelle = document.getElementById('stats');
+          if (!tabelle) {
+            return;
+          }
+          var koepfe = tabelle.querySelectorAll('thead th');
+          var zug = null;
+          function zielSpalte(x) {
+            var ziel = 1;
+            for (var i = 1; i < koepfe.length; i++) {
+              if (x >= koepfe[i].getBoundingClientRect().left) {
+                ziel = i;
+              }
+            }
+            return ziel;
+          }
+          function markierungen(ziel) {
+            for (var i = 0; i < koepfe.length; i++) {
+              koepfe[i].classList.remove('lmoStatDropLinks', 'lmoStatDropRechts');
+            }
+            if (zug && ziel !== zug.von) {
+              koepfe[ziel].classList.add(ziel < zug.von ? 'lmoStatDropLinks' : 'lmoStatDropRechts');
+            }
+          }
+          function senden(von, nach) {
+            if (typeof chklmolink === 'function' && !chklmolink()) {
+              return;
+            }
+            var formular = document.createElement('form');
+            formular.method = 'post';
+            formular.action = <?php echo json_encode($_SERVER['PHP_SELF']);?>;
+            var felder = {option: 'movecolumn', von: von, nach: nach, todo: 'edit', st: <?php echo json_encode((string)(int)$st);?>, sort: <?php echo json_encode((string)$spieler_sort);?>, file: <?php echo json_encode((string)$file);?>};
+            for (var name in felder) {
+              var feld = document.createElement('input');
+              feld.type = 'hidden';
+              feld.name = name;
+              feld.value = felder[name];
+              formular.appendChild(feld);
+            }
+            document.body.appendChild(formular);
+            formular.submit();
+          }
+          tabelle.querySelectorAll('.lmoStatDrag').forEach(function (griff) {
+            griff.addEventListener('pointerdown', function (event) {
+              var kopf = griff.closest('th');
+              zug = {von: parseInt(kopf.getAttribute('data-spalte'), 10), kopf: kopf, ziel: null};
+              kopf.classList.add('lmoStatDragging');
+              griff.setPointerCapture(event.pointerId);
+              event.preventDefault();
+            });
+            griff.addEventListener('pointermove', function (event) {
+              if (zug) {
+                zug.ziel = zielSpalte(event.clientX);
+                markierungen(zug.ziel);
+              }
+            });
+            griff.addEventListener('pointerup', function (event) {
+              if (!zug) {
+                return;
+              }
+              var von = zug.von;
+              var nach = zielSpalte(event.clientX);
+              zug.kopf.classList.remove('lmoStatDragging');
+              markierungen(von);
+              zug = null;
+              if (nach !== von) {
+                senden(von, nach);
+              }
+            });
+            griff.addEventListener('pointercancel', function () {
+              if (zug) {
+                zug.kopf.classList.remove('lmoStatDragging');
+                markierungen(zug.von);
+                zug = null;
+              }
+            });
+          });
+        });
         function change(op,x) {
           var el=document.getElementsByName(x)[0];
           var a=el.value;
@@ -548,7 +700,12 @@ if (isset($file) && $file != '') {
 <?php
                 for ($i = 0; $i < $spaltenzahl; $i++) {
                     $stat_sort = $_SERVER['PHP_SELF'] . '?action=admin&amp;todo=edit&amp;st=-4&amp;sort=' . $i . '&amp;file=' . rawurlencode($file) . '&amp;sort_direction=';?>
-                    <th colspan="2" class="nobr" align="center">
+                    <th colspan="2" class="nobr" align="center"<?php if ($spieler_spalten_erlaubt && $i >= 1) { ?> data-spalte="<?php echo $i;?>"<?php } ?>>
+<?php
+                    if ($spieler_spalten_erlaubt && $i >= 1) { ?>
+                      <span class="lmoStatDrag" title="<?php echo spieler_html($text['spieler'][61]);?>">&harr;</span>
+<?php
+                    } ?>
                       <a href="<?php echo $stat_sort;?>asc" title="<?php echo $text[527] . ' ' . $text[526];?>" onClick="return chklmolink();"><img src="<?php echo URL_TO_IMGDIR;?>/upsimple.svg" width="10" border="0" alt="&and;"></a>
                       <input type="text" name="spalten<?php echo $i;?>" onChange="mark(this)" value="<?php echo spieler_html($spalten[$i]);?>" size="<?php echo max(1, mb_strlen($spalten[$i]));?>">
                       <a href="<?php echo $stat_sort;?>desc" title="<?php echo $text[528] . ' ' . $text[526];?>" onClick="return chklmolink();"><img src="<?php echo URL_TO_IMGDIR;?>/downsimple.svg" width="10" border="0" alt="&or;"></a>

@@ -59,3 +59,4 @@
 058=Save configuration
 059=Update Player Statistics
 060=Height of player photos (pixels, 0: original size)
+061=Move column: drag the handle with the mouse or finger and release it at the new position

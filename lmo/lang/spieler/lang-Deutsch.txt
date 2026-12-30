@@ -59,3 +59,4 @@
 058=Konfiguration speichern
 59=Spielerstatistik updaten
 060=Höhe der Spielerfotos (Pixel, 0: Originalgröße)
+061=Spalte verschieben: Griff mit der Maus oder dem Finger ziehen und an der neuen Stelle loslassen

@@ -59,3 +59,4 @@
 058=Lagre konfigurasjon
 059=Oppdater spillerstatistikk
 060=Høyde på spillerbilder (piksler, 0: originalstørrelse)
+061=Flytt kolonne: dra håndtaket med musen eller fingeren og slipp det på den nye plassen

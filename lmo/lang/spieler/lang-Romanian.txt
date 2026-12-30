@@ -59,3 +59,4 @@
 058=Salvați configurația
 059=Actualizează statisticile jucătorului
 060=Înălțimea fotografiilor jucătorilor (pixeli, 0: dimensiunea originală)
+061=Mutare coloană: trage mânerul cu mouse-ul sau cu degetul și eliberează-l în noua poziție

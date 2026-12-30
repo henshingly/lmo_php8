@@ -59,3 +59,4 @@
 058=Guardar configuración
 059=Actualizaciones de estadísticas de juego
 060=Altura de las fotos de los jugadores (píxeles, 0: tamaño original)
+061=Mover columna: arrastra el asa con el ratón o el dedo y suéltala en la nueva posición

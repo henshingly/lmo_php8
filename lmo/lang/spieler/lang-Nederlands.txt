@@ -59,3 +59,4 @@
 058=Configuratie opslaan
 059=Spelerstatistieken bijwerken
 060=Hoogte van de spelersfoto's (pixels, 0: originele grootte)
+061=Kolom verplaatsen: sleep het handvat met de muis of je vinger en laat los op de nieuwe plek
