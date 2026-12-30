@@ -260,7 +260,14 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
                     echo '
             <td' . $stat_class . ' align="left">';
                     $pos = array_search($data[$j1][$j2], $teamu);
-                    echo HTML_icon($data[$j1][$j2], 'teams', 'small') . str_replace(' ', '&nbsp;', $stat_h($data[$j1][$j2])) . '&nbsp;</td>';
+                    // Gibt es ein Vereinslogo, wird nur das Logo gezeigt (der Vereinsname steht im Tooltip), sonst der Vereinsname
+                    $vereinsname = $stat_h($data[$j1][$j2]);
+                    $vereinslogo = trim(HTML_icon($data[$j1][$j2], 'teams', 'small'));
+                    if ($vereinslogo != '') {
+                        echo str_replace('<img ', '<img alt="' . $vereinsname . '" title="' . $vereinsname . '" ', $vereinslogo) . '&nbsp;</td>';
+                    } else {
+                        echo str_replace(' ', '&nbsp;', $vereinsname) . '&nbsp;</td>';
+                    }
                     if (!empty($pos) && $teamu[$pos] != '' && $urlt == 1) {
                         echo '<a href="' . htmlspecialchars(lmo_team_url($teamu[$pos])) . '" target="_blank" title="' . $text[46] . '"><img border="0" width="11" src="' . URL_TO_IMGDIR . '/url.svg" alt="' . $spalten_h[$i] . '" title="' . $text[46] . '"></a></td>';
                     }
