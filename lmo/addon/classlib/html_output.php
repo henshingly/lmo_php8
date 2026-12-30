@@ -179,14 +179,19 @@ function HTML_spielerSpaltenIcon($name, $title = '')
  *
  * @param string $name Player name (file name without extension)
  * @param int|null $forceHeight Fixed display height in pixels (width follows the aspect ratio), null or 0 = original size
+ * @param string|null $url Receives the URL of the found image file (for a link to the full-size image)
  * @return string HTML code or an empty string if there is no photo
  */
-function HTML_spielerFoto($name, $forceHeight = null)
+function HTML_spielerFoto($name, $forceHeight = null, &$url = null)
 {
+    $url = '';
     foreach (['/spieler/', '/spieler/big/', '/spieler/small/'] as $folder) {
         foreach (array_merge(['.svg'], const_array(CLASSLIB_IMG_TYPES)) as $extension) {
             $imgHTML = findImage($name, $folder, $extension, '', '', 'small', $forceHeight);
             if ($imgHTML != '') {
+                if (preg_match("/src='([^']*)'/", $imgHTML, $match)) {
+                    $url = $match[1];
+                }
                 return $imgHTML;
             }
         }

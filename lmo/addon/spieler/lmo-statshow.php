@@ -245,7 +245,14 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
                     }?></strong></td>
             <td align="left" class="lmoBackMarkierung"><?php
                     //Spielerbild
-                    echo HTML_spielerFoto($data[$j1][$j2], $spieler_foto_hoehe) . '</td>';
+                    $spielerFoto = HTML_spielerFoto($data[$j1][$j2], $spieler_foto_hoehe, $spielerFotoUrl);
+                    if ($spielerFoto != '') {
+                        // Klick auf das Foto: Vergrößerung im Overlay (ohne JavaScript öffnet der Link das Bild direkt)
+                        $spielerFotoOverlay = true;
+                        $spielerFotoName = htmlspecialchars($data[$j1][$j2], ENT_QUOTES, 'UTF-8');
+                        $spielerFoto = '<a href="' . htmlspecialchars($spielerFotoUrl, ENT_QUOTES, 'UTF-8') . '" class="lmoSpielerFoto" data-name="' . $spielerFotoName . '" title="' . $spielerFotoName . '">' . trim($spielerFoto) . '</a>';
+                    }
+                    echo $spielerFoto . '</td>';
                 }
 
                 //Vereinslinks
@@ -324,6 +331,55 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
         }?>
   </tr>
 </table><?php
+    if (!empty($spielerFotoOverlay)) { ?>
+
+<style>
+.lmoSpielerFoto { cursor: zoom-in; }
+.lmoSpielerFotoOverlay { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6em; padding: 1em; box-sizing: border-box; background: rgba(0, 0, 0, 0.85); cursor: zoom-out; }
+.lmoSpielerFotoOverlay img { max-width: 92vw; max-height: 80vh; width: auto; height: auto; border-radius: 4px; box-shadow: 0 0 24px rgba(0, 0, 0, 0.6); }
+.lmoSpielerFotoOverlay span { font-family: Arial, Helvetica, sans-serif; color: #fff; font-size: 1.3em; font-weight: bold; text-align: center; }
+.lmoSpielerFotoOverlay button { position: absolute; top: 0.4em; right: 0.6em; border: 0; background: none; color: #fff; font-size: 2em; line-height: 1; cursor: pointer; }
+</style>
+<script>
+(function () {
+    var overlay = null;
+    function close() {
+        if (overlay) {
+            overlay.parentNode.removeChild(overlay);
+            overlay = null;
+        }
+    }
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest ? event.target.closest('a.lmoSpielerFoto') : null;
+        if (!link) {
+            return;
+        }
+        event.preventDefault();
+        close();
+        overlay = document.createElement('div');
+        overlay.className = 'lmoSpielerFotoOverlay';
+        var image = document.createElement('img');
+        image.src = link.href;
+        image.alt = link.getAttribute('data-name');
+        var name = document.createElement('span');
+        name.textContent = link.getAttribute('data-name');
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.innerHTML = '&times;';
+        overlay.appendChild(button);
+        overlay.appendChild(image);
+        overlay.appendChild(name);
+        overlay.addEventListener('click', close);
+        document.body.appendChild(overlay);
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            close();
+        }
+    });
+})();
+</script><?php
+    }
 } else {
     echo getMessage($text['spieler'][14], true);
 }
