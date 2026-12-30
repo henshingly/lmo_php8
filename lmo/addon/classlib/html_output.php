@@ -174,6 +174,27 @@ function HTML_spielerSpaltenIcon($name, $title = '')
 }
 
 /**
+ * Returns HTML code for the photo of a player in the player statistics
+ * Search order: img/spieler/, then img/spieler/big/, then img/spieler/small/ (SVG first, then the file types of img_types)
+ *
+ * @param string $name Player name (file name without extension)
+ * @param int|null $forceHeight Fixed display height in pixels (width follows the aspect ratio), null or 0 = original size
+ * @return string HTML code or an empty string if there is no photo
+ */
+function HTML_spielerFoto($name, $forceHeight = null)
+{
+    foreach (['/spieler/', '/spieler/big/', '/spieler/small/'] as $folder) {
+        foreach (array_merge(['.svg'], const_array(CLASSLIB_IMG_TYPES)) as $extension) {
+            $imgHTML = findImage($name, $folder, $extension, '', '', 'small', $forceHeight);
+            if ($imgHTML != '') {
+                return $imgHTML;
+            }
+        }
+    }
+    return '';
+}
+
+/**
  * Display height in pixels for SVG icons (config/cfg.txt: svg_height_small, svg_height_middle, svg_height_big)
  *
  * @param string $size small, middle or big

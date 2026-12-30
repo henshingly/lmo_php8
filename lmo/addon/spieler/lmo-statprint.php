@@ -177,7 +177,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
                         }
                     }
                 }?></strong></td>
-          <td align="center"<?php echo $class . '>' . HTML_icon($data[$j1][$j2], 'spieler', 'small', '', '', $spieler_foto_hoehe) . '</td>';  // Spielerbild
+          <td align="center"<?php echo $class . '>' . HTML_spielerFoto($data[$j1][$j2], $spieler_foto_hoehe) . '</td>';  // Spielerbild
             }
             if ($spalten[$j2] != $text['spieler'][32] && ($spalten[$j2] != $text['spieler'][25] || $team == '')) {
                 echo '
