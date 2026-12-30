@@ -253,7 +253,7 @@ if (isset($file) && $file != '') {
                     $data[$zeile][0] = $wert;
                     for ($i = 1; $i < $spaltenzahl; $i++) {
                         if ($zeile == 0) {
-                            if ($spalten[$i] == $text['spieler'][25] || $spalten[$i] == $text['spieler'][32]) {
+                            if (spieler_ist_vereinsspalte($spalten[$i]) || spieler_ist_linkspalte($spalten[$i])) {
                                 $data[0][$i] = $text['spieler'][43];
                                 $newplayer .= '#' . $text['spieler'][43];
                             } else {
@@ -317,10 +317,10 @@ if (isset($file) && $file != '') {
                     if (isset($_REQUEST['type']) && in_array($_REQUEST['type'], ['F', '0', $text['spieler'][43]], true)) {
                         $val = $_REQUEST['type'];
                     }
-                    if ($wert == $text['spieler'][25]) {
+                    if (spieler_ist_vereinsspalte($wert)) {
                         $val = $text['spieler'][43];
                     }
-                    if ($wert == $text['spieler'][32]) {
+                    if (spieler_ist_linkspalte($wert)) {
                         $val = $text['spieler'][43];
                     }
                     $filepointer = @fopen($filename, 'w+b');
@@ -776,7 +776,7 @@ if (isset($file) && $file != '') {
                     </td>
 <?php
                 } else {
-                    if ($spalten[$j2] == $text['spieler'][25]) {?>
+                    if (spieler_ist_vereinsspalte($spalten[$j2])) {?>
                     <td colspan="2" align="left">
                       <select name="data<?php echo $j1 . '|' . $j2;?>" size="1">
 <?php
@@ -906,7 +906,7 @@ if (isset($file) && $file != '') {
                   <td align="left" class="nobr"><?php echo $text['spieler'][50];?>: </td>
                   <td colspan="2" align="left"><input type="checkbox" name="vereinsweise_anzeigen" onClick="mark(this)" value="<?php echo $spieler_vereinsweise_anzeigen;?>"<?php if ($spieler_vereinsweise_anzeigen == 1) {
                       echo ' checked';
-                  } if (array_search($text['spieler'][25], $spalten) === false) {
+                  } if (spieler_vereinsspalte_suchen($spalten) === false) {
                       echo ' disabled';
                   } ?>></td>
                 </tr>

@@ -47,7 +47,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
             $formel = true;
             $spalten[$i] = substr($spalten[$i], 0, strlen($spalten[$i]) - 5);
         }
-        if ($spalten[$i] == $text['spieler'][25]) {
+        if (spieler_ist_vereinsspalte($spalten[$i])) {
             $vereinsspalte = $i;
         }
     }
@@ -55,7 +55,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
         fgetcsv($filepointer, separator: '#', escape: '');
     }  // Zeile mit Formeln
 
-    $linkspalte = array_search($text['spieler'][32], $spalten);  // Linkunterstützung aktiviert?
+    $linkspalte = spieler_linkspalte_suchen($spalten);  // Linkunterstützung aktiviert?
 
     // Parameter aus der URL und der Konfiguration absichern (Spalte, Richtung, Startposition)
     $sort = (int)$sort;
@@ -144,7 +144,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
           <th colspan="2"></th>
 <?php
     for ($i = 0; $i < $spaltenzahl; $i++) {
-        if ($spalten[$i] != $text['spieler'][32] && ($spalten[$i] != $text['spieler'][25] || $team == '')) { ?>
+        if (!spieler_ist_linkspalte($spalten[$i]) && (!spieler_ist_vereinsspalte($spalten[$i]) || $team == '')) { ?>
           <th class="nobr" align="center"><?php echo htmlspecialchars((string)$spalten[$i], ENT_QUOTES, 'UTF-8', false);?></th>
 <?php
         }
@@ -179,7 +179,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
                 }?></strong></td>
           <td align="center"<?php echo $class . '>' . HTML_spielerFoto($data[$j1][$j2], $spieler_foto_hoehe) . '</td>';  // Spielerbild
             }
-            if ($spalten[$j2] != $text['spieler'][32] && ($spalten[$j2] != $text['spieler'][25] || $team == '')) {
+            if (!spieler_ist_linkspalte($spalten[$j2]) && (!spieler_ist_vereinsspalte($spalten[$j2]) || $team == '')) {
                 echo '
           <td' . $class;
                 if (is_numeric($data[$j1][$j2])) {

@@ -22,6 +22,78 @@
  *
 */
 
+/**
+ * Spaltenbezeichnungen, die das Addon besonders behandelt (Text 25 = Verein, Text 32 = Spielerlink):
+ * Gültig ist die Bezeichnung in jeder Sprache, damit die Statistik auch dann funktioniert, wenn die Seite
+ * in einer anderen Sprache angezeigt wird als der, in der die Spalte angelegt wurde.
+ *
+ * @param int $nummer Nummer des Textes in lang/spieler/lang-*.txt
+ * @return string[]
+ */
+if (!function_exists('spieler_spaltennamen')) {
+    function spieler_spaltennamen($nummer)
+    {
+        global $text;
+        static $namen = [];
+        if (!isset($namen[$nummer])) {
+            $namen[$nummer] = [];
+            if (isset($text['spieler'][$nummer]) && $text['spieler'][$nummer] !== '') {
+                $namen[$nummer][] = $text['spieler'][$nummer];  // Sprache der aktuellen Ansicht
+            }
+            foreach (glob(PATH_TO_LANGDIR . '/spieler/lang-*.txt') ?: [] as $langdatei) {
+                foreach (@file($langdatei, FILE_IGNORE_NEW_LINES) ?: [] as $zeile) {
+                    if (preg_match('/^0*' . (int)$nummer . '=(.*)$/', $zeile, $treffer)) {
+                        $name = trim($treffer[1]);
+                        if ($name !== '' && !in_array($name, $namen[$nummer], true)) {
+                            $namen[$nummer][] = $name;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        return $namen[$nummer];
+    }
+}
+/** Ist das die Vereinsspalte (Bezeichnung in irgendeiner Sprache)? */
+if (!function_exists('spieler_ist_vereinsspalte')) {
+    function spieler_ist_vereinsspalte($name)
+    {
+        return in_array($name, spieler_spaltennamen(25), true);
+    }
+}
+/** Ist das die Spielerlink-Spalte (Bezeichnung in irgendeiner Sprache)? */
+if (!function_exists('spieler_ist_linkspalte')) {
+    function spieler_ist_linkspalte($name)
+    {
+        return in_array($name, spieler_spaltennamen(32), true);
+    }
+}
+/** Nummer der Spielerlink-Spalte oder false, wenn es keine gibt (wie array_search). */
+if (!function_exists('spieler_linkspalte_suchen')) {
+    function spieler_linkspalte_suchen($spalten)
+    {
+        foreach ($spalten as $nummer => $name) {
+            if (spieler_ist_linkspalte($name)) {
+                return $nummer;
+            }
+        }
+        return false;
+    }
+}
+/** Nummer der Vereinsspalte oder false, wenn es keine gibt (wie array_search). */
+if (!function_exists('spieler_vereinsspalte_suchen')) {
+    function spieler_vereinsspalte_suchen($spalten)
+    {
+        foreach ($spalten as $nummer => $name) {
+            if (spieler_ist_vereinsspalte($name)) {
+                return $nummer;
+            }
+        }
+        return false;
+    }
+}
+
 //Datei auslesen
 $filename = basename($file);
 $configfile = PATH_TO_ADDONDIR . '/spieler/stats/' . substr($filename, 0, strlen($filename) - 4) . '.cfg';

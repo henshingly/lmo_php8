@@ -43,7 +43,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
             $formel = true;
             $spalten[$i] = substr($spalten[$i], 0, strlen($spalten[$i]) - 5);
         }
-        if ($spalten[$i] == $text['spieler'][25]) {
+        if (spieler_ist_vereinsspalte($spalten[$i])) {
             $vereinsspalte = $i;
         }
     }
@@ -51,7 +51,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
         fgetcsv($filepointer, separator: '#', escape: '');
     }  // Zeile mit Formeln
 
-    $linkspalte = array_search($text['spieler'][32], $spalten);      // Linkunterstützung aktiviert?
+    $linkspalte = spieler_linkspalte_suchen($spalten);      // Linkunterstützung aktiviert?
 
     // Parameter aus der URL und der Konfiguration absichern (Spalte, Richtung, Startposition)
     $sort = (int)$sort;
@@ -172,7 +172,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
             <th></th>
 <?php
         for ($i = 0; $i < $spaltenzahl; $i++) {
-            if ($spalten[$i] != $text['spieler'][32]) {
+            if (!spieler_ist_linkspalte($spalten[$i])) {
                 ?>
             <th class="nobr" align="center"><?php
                             if ($spieler_extra_sortierspalte == 0) {
@@ -256,7 +256,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
                 }
 
                 //Vereinslinks
-                if ($spalten[$j2] == $text['spieler'][25]) {
+                if (spieler_ist_vereinsspalte($spalten[$j2])) {
                     echo '
             <td' . $stat_class . ' align="left">';
                     $pos = array_search($data[$j1][$j2], $teamu);
@@ -282,7 +282,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
                     echo '</td>';
 
                     //sonst. Spalten
-                } elseif ($spalten[$j2] != $text['spieler'][32]) {
+                } elseif (!spieler_ist_linkspalte($spalten[$j2])) {
                     if (is_numeric($data[$j1][$j2])) {
                         echo '
             <td' . $stat_class . ' align="center">';
