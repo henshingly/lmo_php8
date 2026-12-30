@@ -58,3 +58,4 @@
 057=Print All
 058=Save configuration
 059=Update Player Statistics
+060=Height of player photos (pixels, 0: original size)

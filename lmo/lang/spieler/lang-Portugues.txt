@@ -58,3 +58,4 @@
 057=Imprimir visão geral
 058=Guardar configuração
 059=Atualizar as estatísticas do jogador
+060=Altura das fotos dos jogadores (pixéis, 0: tamanho original)

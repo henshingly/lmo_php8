@@ -31,13 +31,14 @@
  * @param string $img_size (small, middle, big)
  * @param string $html HTML-Params
  * @param string $alternative_text
+ * @param int|null $forceHeight Fixed display height in pixels for all file types (width follows the aspect ratio), null = default size
  */
-function HTML_icon($img_name, $img_type, $img_size = 'small', $html = '', $alternative_text = '')
+function HTML_icon($img_name, $img_type, $img_size = 'small', $html = '', $alternative_text = '', $forceHeight = null)
 {
     $imgHTML = '';
     // SVG scales losslessly: one file in any size folder serves all sizes, requested size first
     foreach (array_unique([$img_size, 'big', 'middle', 'small']) as $size) {
-        if ($imgHTML = findImage($img_name, '/' . $img_type . '/' . $size . '/', '.svg', $html, $alternative_text, $img_size)) {
+        if ($imgHTML = findImage($img_name, '/' . $img_type . '/' . $size . '/', '.svg', $html, $alternative_text, $img_size, $forceHeight)) {
             if ($imgHTML !== $alternative_text) {
                 return $imgHTML;
             }
@@ -46,7 +47,7 @@ function HTML_icon($img_name, $img_type, $img_size = 'small', $html = '', $alter
     }
     $subFolder = '/' . $img_type . '/' . $img_size . '/';
     foreach (const_array(CLASSLIB_IMG_TYPES) as $extension) {
-        if ($imgHTML = findImage($img_name, $subFolder, $extension, $html, $alternative_text)) {
+        if ($imgHTML = findImage($img_name, $subFolder, $extension, $html, $alternative_text, null, $forceHeight)) {
             break;
         }
     }
@@ -194,9 +195,11 @@ function svgIconHeight($size)
  * @param string $imgType
  * @param string $htmlParameter
  * @param string $alternative_text
+ * @param string|null $displaySize small, middle or big (for the height of SVG icons)
+ * @param int|null $forceHeight Fixed display height in pixels (width follows the aspect ratio), null = default size
  * @return string
  */
-function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text = '', $displaySize = null)
+function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text = '', $displaySize = null, $forceHeight = null)
 {
     $key = str_replace('/', '', (string)$key);
     // Candidates: original name, name without special characters, and without trailing numbers/(A)/I
@@ -229,6 +232,10 @@ function findImage($key, $path, $imgType, $htmlParameter = '', $alternative_text
             continue;
         }
         $url = URL_TO_IMGDIR . $path . rawurlencode($candidate) . $imgType;
+        if ($forceHeight !== null && (int)$forceHeight > 0) {
+            // fixed display height for all file types, width follows the aspect ratio
+            return "<img src='" . $url . "' height='" . (int)$forceHeight . "' " . $htmlParameter . '> ';
+        }
         if (strtolower($imgType) === '.svg') {
             // getimagesize() cannot read SVG: scale by height, width follows the aspect ratio
             $height = svgIconHeight($displaySize ?? basename(rtrim($path, '/')));

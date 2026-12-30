@@ -58,3 +58,4 @@
 057=Print Alle
 058=Configuratie opslaan
 059=Spelerstatistieken bijwerken
+060=Hoogte van de spelersfoto's (pixels, 0: originele grootte)

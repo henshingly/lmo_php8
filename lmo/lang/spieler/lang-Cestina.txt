@@ -58,3 +58,4 @@
 057=Vytiskněte si celkový pohled
 058=Uložit konfiguraci
 059=Aktualizujte statistiky hráčů
+060=Výška fotografií hráčů (pixely, 0: původní velikost)

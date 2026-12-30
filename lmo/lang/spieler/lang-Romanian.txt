@@ -58,3 +58,4 @@
 057=Tipărește imaginea de ansamblu
 058=Salvați configurația
 059=Actualizează statisticile jucătorului
+060=Înălțimea fotografiilor jucătorilor (pixeli, 0: dimensiunea originală)

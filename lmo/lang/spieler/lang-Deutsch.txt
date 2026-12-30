@@ -58,3 +58,4 @@
 057=Gesamtansicht ausdrucken
 058=Konfiguration speichern
 59=Spielerstatistik updaten
+060=Höhe der Spielerfotos (Pixel, 0: Originalgröße)

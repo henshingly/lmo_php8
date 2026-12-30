@@ -245,7 +245,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
                     }?></strong></td>
             <td align="left" class="lmoBackMarkierung"><?php
                     //Spielerbild
-                    echo HTML_icon($data[$j1][$j2], 'spieler', 'small') . '</td>';
+                    echo HTML_icon($data[$j1][$j2], 'spieler', 'small', '', '', $spieler_foto_hoehe) . '</td>';
                 }
 
                 //Vereinslinks

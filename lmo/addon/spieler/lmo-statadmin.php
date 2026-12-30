@@ -103,6 +103,9 @@ if (isset($file) && $file != '') {
         if (isset($_REQUEST['anzeige_pro_seite']) && is_scalar($_REQUEST['anzeige_pro_seite'])) {
             $spieler_anzeige_pro_seite = max(0, min(1000, (int)$_REQUEST['anzeige_pro_seite']));
         }
+        if (isset($_REQUEST['foto_hoehe']) && is_scalar($_REQUEST['foto_hoehe'])) {
+            $spieler_foto_hoehe = max(0, min(500, (int)$_REQUEST['foto_hoehe']));
+        }
         if (isset($_REQUEST['nullwerte_anzeigen'])) {
             $spieler_nullwerte_anzeigen = 1;
         } else {
@@ -410,6 +413,7 @@ if (isset($file) && $file != '') {
                 fputs($filepointer, $text['spieler'][40] . '=' . $spieler_adminbereich_standard_sortierung . "\n");
                 fputs($filepointer, $text['spieler'][22] . '=' . $spieler_anzeige_pro_seite . "\n");
                 fputs($filepointer, $text['spieler'][23] . '=' . $spieler_nullwerte_anzeigen . "\n");
+                fputs($filepointer, $text['spieler'][60] . '=' . $spieler_foto_hoehe . "\n");
                 fputs($filepointer, $text['spieler'][24] . '=' . $spieler_extra_sortierspalte . "\n");
                 fputs($filepointer, $text['spieler'][50] . '=' . $spieler_vereinsweise_anzeigen . "\n");
                 // Die Hilfsadmin-Rechte werden immer mitgeschrieben (nur der Voll-Admin kann sie ändern),
@@ -748,6 +752,10 @@ if (isset($file) && $file != '') {
                   } if (array_search($text['spieler'][25], $spalten) === false) {
                       echo ' disabled';
                   } ?>></td>
+                </tr>
+                <tr>
+                  <td class="nobr"><?php echo $text['spieler'][60];?>: </td>
+                  <td colspan="2" align="left"><input type="text" name="foto_hoehe" value="<?php echo (int)$spieler_foto_hoehe;?>" size="4"></td>
                 </tr>
                 <tr>
                   <td class="nobr"><?php echo $text['spieler'][23];?>: </td>
