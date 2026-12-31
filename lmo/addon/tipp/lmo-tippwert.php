@@ -349,6 +349,10 @@ if ($tipp_anzseiten > 1) {
 <?php
 // größte Punktzahl: Bezugswert für die Länge der Balken
 $lmo_maxpunkte = 1;
+// Ohne Auswertungsdatei (noch keine Tipps/Wertung) gibt es die Punktezähler nicht
+if (!isset($tipppunktegesamt) || !is_array($tipppunktegesamt)) {
+    $tipppunktegesamt = [];
+}
 foreach ($tipppunktegesamt as $lmo_punkte) {
     if (is_numeric($lmo_punkte) && (int)$lmo_punkte > $lmo_maxpunkte) {
         $lmo_maxpunkte = (int)$lmo_punkte;
