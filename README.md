@@ -4,7 +4,7 @@
 [![download-badge](https://img.shields.io/github/downloads/liga-manager-online/lmo_core/total.svg?style=flat-square "Download status")](https://github.com/liga-manager-online/lmo_core/releases/latest "Download status")
 [![discussion](https://img.shields.io/github/discussions/liga-manager-online/lmo_core)](https://github.com/liga-manager-online/lmo_core/discussions)
 [![issues](https://img.shields.io/github/issues/liga-manager-online/lmo_core)](https://github.com/liga-manager-online/lmo_core/issues)
-[![Message](https://img.shields.io/badge/CHANGELOG-blue)](https://github.com/henshingly/LMO_PHP8/blob/master/changelog.md)
+[![Message](https://img.shields.io/badge/CHANGELOG-blue)](https://github.com/liga-manager-online/lmo_core/blob/main/changelog.md)
 [![Donate](https://img.shields.io/badge/-Buy%20me%20a%20coffee-brown.svg)](https://paypal.me/LMOforum)
 # (ENGLISH) Making Liga Manager Online (LMO) fit for PHP 8
 The aim of this project is to work together to ensure that the popular open-source league management system Liga Manager Online (LMO) runs fully on PHP 8.  

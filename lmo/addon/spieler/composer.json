@@ -1,5 +1,5 @@
 {
-    "name": "henshingly/lmo_php8-spieler",
+    "name": "liga-manager-online/lmo_core-spieler",
     "type": "lmo-addon",
     "description": "Player statistics for the LMO",
     "homepage": "https://github.com/liga-manager-online/lmo_core",

@@ -1,8 +1,8 @@
 {
-    "name": "henshingly\/lmo_php8",
+    "name": "liga-manager-online\/lmo_core",
     "type": "PHP-Script",
     "description": "The Liga Manager Online (LMO for short) is free software for managing sports leagues with tables on the Internet.",
-    "homepage": "https:\/\/github.com\/henshingly\/lmo_php8",
+    "homepage": "https:\/\/github.com\/liga-manager-online\/lmo_core",
     "version": "4.2.0_beta",
     "time": "2024-10-20",
     "keywords": [

@@ -1,5 +1,5 @@
 {
-    "name": "henshingly/lmo_php8-viewer",
+    "name": "liga-manager-online/lmo_core-viewer",
     "type": "lmo-addon",
     "description": "Viewer for embedding league data in other pages",
     "homepage": "https://github.com/liga-manager-online/lmo_core",

@@ -1,5 +1,5 @@
 {
-    "name": "henshingly/lmo_php8-tipp",
+    "name": "liga-manager-online/lmo_core-tipp",
     "type": "lmo-addon",
     "description": "Prediction game for the LMO",
     "homepage": "https://github.com/liga-manager-online/lmo_core",

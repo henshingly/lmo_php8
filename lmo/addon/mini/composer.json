@@ -1,5 +1,5 @@
 {
-    "name": "henshingly/lmo_php8-mini",
+    "name": "liga-manager-online/lmo_core-mini",
     "type": "lmo-addon",
     "description": "Mini tables and match boxes of the LMO",
     "homepage": "https://github.com/liga-manager-online/lmo_core",

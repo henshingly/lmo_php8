@@ -1,5 +1,5 @@
 {
-    "name": "henshingly/lmo_php8-classlib",
+    "name": "liga-manager-online/lmo_core-classlib",
     "type": "lmo-addon",
     "description": "Class library of the LMO (HTML output, images, templates)",
     "homepage": "https://github.com/liga-manager-online/lmo_core",

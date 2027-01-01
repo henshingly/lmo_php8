@@ -1,5 +1,5 @@
 {
-    "name": "henshingly/lmo_php8-ticker",
+    "name": "liga-manager-online/lmo_core-ticker",
     "type": "lmo-addon",
     "description": "Match ticker for the LMO",
     "homepage": "https://github.com/liga-manager-online/lmo_core",
