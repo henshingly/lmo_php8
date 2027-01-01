@@ -13,9 +13,20 @@
         }
     ],
     "require": {
-        "php": ">=8.2.0"
+        "php": ">=8.2.0",
+        "ext-mbstring": "*",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "ext-zip": "Tip backup as ZIP file"
     },
     "extra": {
-        "display-name": "Tippspiel"
+        "display-name": "Tippspiel",
+        "suggest-i18n": {
+            "ext-zip": {
+                "en": "Tip backup as ZIP file",
+                "de": "Tipp-Sicherung als ZIP-Datei"
+            }
+        }
     }
 }

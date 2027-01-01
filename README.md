@@ -32,7 +32,10 @@ Currently supported languages, also for the installation (_sorted alphabetically
 
 ### System requirement
 > [!IMPORTANT]
-> Web server with at least PHP 8.2 - maximum PHP 8.4
+> Web server with at least PHP 8.2 - maximum PHP 8.6
+
+> [!NOTE]
+> Tested under PHP 8.6. No errors were found, but that does not mean there are none. Please report errors in the forum or in the GitHub repository. Thank you!
 
 > [!NOTE]
 > PHP extensions: `mbstring`, `session` and `json` are required. Optional: `zip` (download of all leagues, zip attachments in e-mails) and `openssl` (SMTP with TLS/SSL). Add-ons may need more, see their READMEs.
@@ -72,7 +75,10 @@ Momentan unterstützte Sprachen, auch für die Installation (_alphabetisch sorti
 
 ### Systemvoraussetzung
 > [!IMPORTANT]
-> Webserver mit mindestens PHP 8.2  -  maximal PHP 8.4
+> Webserver mit mindestens PHP 8.2  -  maximal PHP 8.6
+
+> [!NOTE]
+> Getestet unter PHP 8.6. Es wurden keine Fehler gefunden, was aber nicht heißt, dass keine Fehler vorhanden sind. Fehler bitte im Forum oder in der GitHub-Repository melden/posten. Danke!
 
 > [!NOTE]
 > PHP-Erweiterungen: `mbstring`, `session` und `json` sind nötig. Optional: `zip` (Download aller Ligen, Zip-Anhänge im Mailversand) und `openssl` (SMTP mit TLS/SSL). Addons können weitere brauchen, siehe deren README.

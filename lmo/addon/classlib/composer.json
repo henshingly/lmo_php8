@@ -13,9 +13,21 @@
         }
     ],
     "require": {
-        "php": ">=8.2.0"
+        "php": ">=8.2.0",
+        "ext-mbstring": "*",
+        "ext-json": "*",
+        "ext-ctype": "*"
+    },
+    "suggest": {
+        "ext-gd": "Images in PDF files"
     },
     "extra": {
-        "display-name": "Classlib"
+        "display-name": "Classlib",
+        "suggest-i18n": {
+            "ext-gd": {
+                "en": "Images in PDF files",
+                "de": "Bilder in PDF-Dateien"
+            }
+        }
     }
 }
