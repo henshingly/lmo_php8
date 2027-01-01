@@ -2,7 +2,7 @@
     "name": "henshingly/lmo_php8-ticker",
     "type": "lmo-addon",
     "description": "Match ticker for the LMO",
-    "homepage": "https://github.com/henshingly/lmo_php8",
+    "homepage": "https://github.com/liga-manager-online/lmo_core",
     "version": "4.2.0",
     "license": "GPL-2.0-only",
     "authors": [

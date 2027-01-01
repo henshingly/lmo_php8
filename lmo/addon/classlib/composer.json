@@ -2,7 +2,7 @@
     "name": "henshingly/lmo_php8-classlib",
     "type": "lmo-addon",
     "description": "Class library of the LMO (HTML output, images, templates)",
-    "homepage": "https://github.com/henshingly/lmo_php8",
+    "homepage": "https://github.com/liga-manager-online/lmo_core",
     "version": "2.8.0",
     "license": "GPL-2.0-only",
     "authors": [

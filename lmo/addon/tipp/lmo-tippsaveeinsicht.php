@@ -2,7 +2,7 @@
 
 /** Liga Manager Online 4
   *
-  * https://github.com/henshingly/lmo_php8/
+  * https://github.com/liga-manager-online/lmo_core/
   *
   * This program is free software; you can redistribute it and/or
   * modify it under the terms of the GNU General Public License as
