@@ -102,12 +102,12 @@ if ($file != '') {
           <tr>
             <th style="text-align:left" colspan="4"><?php echo $st . '. ' . $text[2];?></th>
             <th style="text-align:left" width="2">&nbsp;</th>
-            <th style="text-align:center"><acronym title="<?php echo $text[63];?>"><?php echo $text[33];?></acronym></th>
-            <th style="text-align:center"><acronym title="<?php echo $text[199];?>"><?php echo $text[34];?></acronym></th><?php
+            <th style="text-align:center"><abbr title="<?php echo $text[63];?>"><?php echo $text[33];?></abbr></th>
+            <th style="text-align:center"><abbr title="<?php echo $text[199];?>"><?php echo $text[34];?></abbr></th><?php
     if ($hidr != 1) {?>
-            <th style="text-align:center"><acronym title="<?php echo $text[200];?>"><?php echo $text[35];?></acronym></th><?php
+            <th style="text-align:center"><abbr title="<?php echo $text[200];?>"><?php echo $text[35];?></abbr></th><?php
     }?>
-            <th style="text-align:center"><acronym title="<?php echo $text[201];?>"><?php echo $text[36];?></acronym></th><?php
+            <th style="text-align:center"><abbr title="<?php echo $text[201];?>"><?php echo $text[36];?></abbr></th><?php
     if ($tabpkt == 0) {?>
             <th>&nbsp;</th>
             <th <?php echo $dummy?>><?php echo $text[37]?></th><?php

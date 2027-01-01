@@ -46,7 +46,7 @@
 045=Ha még nincs bejelentkezve:
 046=Itt regisztrálhat a fogadási játékra
 047=Melyik csapathoz szeretnél tartozni?
-048=<acronym title="zárójelben: [Tipper a csapatban]">csatlakozás a meglévo csapathoz:</acronym>
+048=<abbr title="zárójelben: [Tipper a csapatban]">csatlakozás a meglévo csapathoz:</abbr>
 049=új csapatot talált:
 050=nincs
 051=Kérjük, válasszon

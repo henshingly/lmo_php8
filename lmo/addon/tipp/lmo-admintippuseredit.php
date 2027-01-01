@@ -255,7 +255,7 @@ if ($action == 'admin' && $todo == 'tippuseredit' && ($nick != '' || $save == -1
             <tr>
               <td align="right">&nbsp;<?php if ($save == count($users)) {
                   echo $text[308];
-              } else { ?><acronym title="<?php echo $text['tipp'][304]; ?>"><?php echo $text[308]; ?></acronym><?php } ?></td>
+              } else { ?><abbr title="<?php echo $text['tipp'][304]; ?>"><?php echo $text[308]; ?></abbr><?php } ?></td>
               <td align="left"><?php
         if ($save == count($users)) { ?>
                 <input class="lmo-formular-input" type="text" name="xtipperpass" value="<?php include(PATH_TO_LMO . '/lmo-adminuserpass.php');?>"><?php

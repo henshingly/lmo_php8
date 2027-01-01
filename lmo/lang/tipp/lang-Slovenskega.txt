@@ -46,7 +46,7 @@
 045=Ce še niste prijavljeni:
 046=Tukaj se lahko prijavite za igro stav
 047=Kateri ekipi bi želeli pripadati?
-048=<acronym title="v oklepajih: [Tipper v ekipi]">pridruži se obstojeci ekipi:</acronym>
+048=<abbr title="v oklepajih: [Tipper v ekipi]">pridruži se obstojeci ekipi:</abbr>
 049=našel novo ekipo:
 050=ni
 051=Prosimo izberite

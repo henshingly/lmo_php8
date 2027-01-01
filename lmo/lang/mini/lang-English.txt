@@ -1,4 +1,4 @@
-000=[<acronym title='lmo-mininext for LMO © Tim Schumacher/LMO-Group CLASSLIB_VERSION'>©</acronym>]
+000=[<abbr title='lmo-mininext for LMO © Tim Schumacher/LMO-Group CLASSLIB_VERSION'>©</abbr>]
 001=Next match
 002=Last match
 003=Match

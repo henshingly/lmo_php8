@@ -900,7 +900,7 @@ class liga
             // Mapping lmo_ligen-Spalten -> .l98-Options-Keys (siehe optionsSektion
             // Default-keyValues sowie lmo-openfile-db.php für dieselbe Zuordnung)
             $optionDetails = [
-                'Title' => "<acronym title='Liga Manager Online " . (defined('CLASSLIB_VERSION') ? CLASSLIB_VERSION : '') . "'>LMO</acronym>",
+                'Title' => "<abbr title='Liga Manager Online " . (defined('CLASSLIB_VERSION') ? CLASSLIB_VERSION : '') . "'>LMO</abbr>",
                 'Name' => $row['liga_name'],
                 'Type' => $lmtype,
                 'Teams' => (int)$row['anz_teams'],
@@ -1052,8 +1052,8 @@ class liga
                 }
             }
         }
-        // aktualisierte Optionen setzen <acronym title="Liga Manager Online">LMO</acronym>
-        $this->options->keyValues['Title'] = "<acronym title='Liga Manager Online " . CLASSLIB_VERSION . "'>LMO</acronym>";
+        // aktualisierte Optionen setzen <abbr title="Liga Manager Online">LMO</abbr>
+        $this->options->keyValues['Title'] = "<abbr title='Liga Manager Online " . CLASSLIB_VERSION . "'>LMO</abbr>";
         $this->options->keyValues['Matches'] = $maxSp;
         $this->options->keyValues['Actual'] = isset($aktSpTag) ? $aktSpTag : 1;
         foreach ($this->options->keyValues as $key => $value) {

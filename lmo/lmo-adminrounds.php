@@ -181,7 +181,7 @@ if (($file != '') && ($_SESSION['lmouserok'] == 2)) {
     ?>
         <tr>
             <th style="text-align:right" class="nobr" colspan="10">
-              <acronym title="<?php echo $text[114] ?>"><input class="lmo-formular-button" type="submit" name="spPlan" value="<?php echo $text[5009]; ?>"></acronym>&nbsp;&nbsp;&nbsp;
+              <abbr title="<?php echo $text[114] ?>"><input class="lmo-formular-button" type="submit" name="spPlan" value="<?php echo $text[5009]; ?>"></abbr>&nbsp;&nbsp;&nbsp;
             </th>
         </tr>
         </table>

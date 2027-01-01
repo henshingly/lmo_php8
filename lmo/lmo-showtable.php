@@ -75,14 +75,14 @@ if ($tabonres == 2) { ?>
     <th style="text-align:left" colspan="7"><?php if ($tabonres != 2) {
         echo $tabdat;
     } ?>&nbsp;</th>
-    <th style="text-align:center"><acronym title="<?php echo $text[63]; ?>"><?php echo $text[33]; ?></acronym></th>
-    <th class="lmo-sm-hide" style="text-align:center"><acronym title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></th>
+    <th style="text-align:center"><abbr title="<?php echo $text[63]; ?>"><?php echo $text[33]; ?></abbr></th>
+    <th class="lmo-sm-hide" style="text-align:center"><abbr title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></abbr></th>
 <?php
 if ($hidr != 1) { ?>
-    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><abbr title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></abbr></th>
 <?php
 } ?>
-    <th class="lmo-sm-hide" style="text-align:enter"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:enter"><abbr title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></abbr></th>
 <?php
 if ($tabpkt == 0) { ?>
     <th style="width:2px;">&nbsp;</th>
@@ -100,14 +100,14 @@ if ($tabpkt == 1) { ?>
 }
 if ($tabonres == 2) { ?>
     <th style="width:2px;">&nbsp;</th>
-    <th style="text-align:right"><acronym title="<?php echo $text[63]; ?>"><?php echo $text[33]; ?></acronym></th>
-    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></th>
+    <th style="text-align:right"><abbr title="<?php echo $text[63]; ?>"><?php echo $text[33]; ?></abbr></th>
+    <th class="lmo-sm-hide" style="text-align:right"><abbr title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></abbr></th>
 <?php
     if ($hidr != 1) { ?>
-    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><abbr title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></abbr></th>
 <?php
     } ?>
-    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><abbr title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></abbr></th>
 <?php
     if ($tabpkt == 0) { ?>
     <th style="width:2px;">&nbsp;</th>
@@ -124,14 +124,14 @@ if ($tabonres == 2) { ?>
 <?php
     } ?>
     <th style="width:2px;">&nbsp;</th>
-    <th style="text-align:right"><acronym title="<?php echo $text[63]; ?>"><?php echo $text[33]; ?></acronym></th>
-    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></th>
+    <th style="text-align:right"><abbr title="<?php echo $text[63]; ?>"><?php echo $text[33]; ?></abbr></th>
+    <th class="lmo-sm-hide" style="text-align:right"><abbr title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></abbr></th>
 <?php
     if ($hidr != 1) { ?>
-    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><abbr title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></abbr></th>
 <?php
     } ?>
-    <th class="lmo-sm-hide" style="text-align:right"><acronym title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></th>
+    <th class="lmo-sm-hide" style="text-align:right"><abbr title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></abbr></th>
 <?php
     if ($tabpkt == 0) { ?>
     <th style="width:2px;">&nbsp;</th>

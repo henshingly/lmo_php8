@@ -181,7 +181,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'rb')) {
                             } //Anfang der Suche nach Bildern für die Spaltenüberschriften
                 $spaltenIcon = HTML_spielerSpaltenIcon($spalten[$i], $spalten_h[$i]);
                 if ($spaltenIcon != '') {
-                    echo '&nbsp;<acronym title="' . $spalten_h[$i] . '">' . trim($spaltenIcon) . '</acronym>&nbsp;';
+                    echo '&nbsp;<abbr title="' . $spalten_h[$i] . '">' . trim($spaltenIcon) . '</abbr>&nbsp;';
                 } else {
                     echo '&nbsp;' . $spalten_h[$i] . '&nbsp;';
                 } //Ende der Suche nach Bildern für die Spaltenüberschriften

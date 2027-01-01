@@ -391,8 +391,8 @@ if ($file != '') {
     }
     if ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) { ?>
 
-                    <acronym title="<?php echo $text[105]; ?>"> <?php echo $text[3]; ?></acronym> <input class="lmo-formular-input" type="text" name="xdatum1" tabindex="01" size="10" maxlength="10" value="<?php echo $datum1[$st - 1]; ?>" onChange="dolmoedit()"> <script type="text/javascript">document.write('<a href="#" class="lmo-icon lmo-icon-cal" onclick="opencal(\'xdatum1\',\'<?php echo $dum1; ?>\')" title="<?php echo $text[139]; ?>"></a>');</script>
-                    <acronym title="<?php echo $text[106]; ?>"> <?php echo $text[4]; ?></acronym> <input class="lmo-formular-input" type="text" name="xdatum2" tabindex="02" size="10" maxlength="10" value="<?php echo $datum2[$st - 1]; ?>" onChange="dolmoedit()"> <script type="text/javascript">document.write('<a href="#" class="lmo-icon lmo-icon-cal" onclick="opencal(\'xdatum2\',\'<?php echo $dum2; ?>\')" title="<?php echo $text[139]; ?>"></a>');</script>
+                    <abbr title="<?php echo $text[105]; ?>"> <?php echo $text[3]; ?></abbr> <input class="lmo-formular-input" type="text" name="xdatum1" tabindex="01" size="10" maxlength="10" value="<?php echo $datum1[$st - 1]; ?>" onChange="dolmoedit()"> <script type="text/javascript">document.write('<a href="#" class="lmo-icon lmo-icon-cal" onclick="opencal(\'xdatum1\',\'<?php echo $dum1; ?>\')" title="<?php echo $text[139]; ?>"></a>');</script>
+                    <abbr title="<?php echo $text[106]; ?>"> <?php echo $text[4]; ?></abbr> <input class="lmo-formular-input" type="text" name="xdatum2" tabindex="02" size="10" maxlength="10" value="<?php echo $datum2[$st - 1]; ?>" onChange="dolmoedit()"> <script type="text/javascript">document.write('<a href="#" class="lmo-icon lmo-icon-cal" onclick="opencal(\'xdatum2\',\'<?php echo $dum2; ?>\')" title="<?php echo $text[139]; ?>"></a>');</script>
 <?php
     }?>
                   </th>
@@ -407,14 +407,14 @@ if ($file != '') {
 <?php
     }
     if ($lmtype == 0) { ?>
-                  <th style="text-align:center" class="nobr"><acronym title="<?php echo $text[213]; ?>"><img src="<?php echo URL_TO_IMGDIR; ?>/paragraph.svg" height="20" alt="<?php echo $text[217]; ?>"></acronym></th>
+                  <th style="text-align:center" class="nobr"><abbr title="<?php echo $text[213]; ?>"><img src="<?php echo URL_TO_IMGDIR; ?>/paragraph.svg" height="20" alt="<?php echo $text[217]; ?>"></abbr></th>
 <?php
     }?>
-                  <th style="text-align:center" class="nobr"><acronym title="<?php echo $text[112]; ?>"><img src="<?php echo URL_TO_IMGDIR; ?>/notiz.svg" height="20" alt="<?php echo $text[218]; ?>"></acronym></th>
-                  <th style="text-align:center" class="nobr"><acronym title="<?php echo $text[263]; ?>"><img src="<?php echo URL_TO_IMGDIR; ?>/spielbericht.svg" height="20" alt="<?php echo $text[262]; ?>"></acronym></th>
+                  <th style="text-align:center" class="nobr"><abbr title="<?php echo $text[112]; ?>"><img src="<?php echo URL_TO_IMGDIR; ?>/notiz.svg" height="20" alt="<?php echo $text[218]; ?>"></abbr></th>
+                  <th style="text-align:center" class="nobr"><abbr title="<?php echo $text[263]; ?>"><img src="<?php echo URL_TO_IMGDIR; ?>/spielbericht.svg" height="20" alt="<?php echo $text[262]; ?>"></abbr></th>
 <?php
     if ($_SESSION['lmouserok'] == 2 && $ftest0 == 1) { ?>
-                  <th style="text-align:center" class="nobr"><acronym title="<?php echo $text['tipp'][57]; ?>"><?php echo $text['tipp'][57]; ?></acronym></th>
+                  <th style="text-align:center" class="nobr"><abbr title="<?php echo $text['tipp'][57]; ?>"><?php echo $text['tipp'][57]; ?></abbr></th>
 <?php
     }?>
                 </tr>
@@ -982,7 +982,7 @@ if ($file != '') {
                 </tr>
                 <tr>
                   <td class="nobr" colspan="<?php echo $breite; ?>" align="center">
-                    <acronym title="<?php echo $text[192]; ?>"><?php echo $text[191]; ?></acronym>
+                    <abbr title="<?php echo $text[192]; ?>"><?php echo $text[191]; ?></abbr>
                     <select class="lmo-formular-input" name="xstx" onChange="dolmoedit()" tabindex="<?php echo $i; ?>013">
 <?php
     for ($y = 0; $y <= $anzst; $y++) {
@@ -1010,7 +1010,7 @@ if ($file != '') {
                 </tr>
                 <tr>
                   <td colspan="<?php echo $breite; ?>" align="center">
-                    <acronym title="<?php echo $text[208]; ?>"><?php echo $text[207]; ?></acronym>
+                    <abbr title="<?php echo $text[208]; ?>"><?php echo $text[207]; ?></abbr>
                     <select tabindex="<?php echo $i; ?>014" class="lmo-formular-input" name="xnticker" onChange="dolmoedit()">
                       <option value="1"<?php if ($nticker == 1) {
                           echo ' selected';
@@ -1023,7 +1023,7 @@ if ($file != '') {
                 </tr>
                 <tr>
                   <td colspan="<?php echo $breite; ?>" align="center">
-                    <acronym title="<?php echo $text[210]; ?>"><?php echo $text[999]; ?>: </acronym><textarea tabindex="<?php echo $i; ?>015" class="lmo-formular-input" name="xnlines" cols="50" rows="4" onChange="dolmoedit()"><?php if (count($nlines) > 0) {
+                    <abbr title="<?php echo $text[210]; ?>"><?php echo $text[999]; ?>: </abbr><textarea tabindex="<?php echo $i; ?>015" class="lmo-formular-input" name="xnlines" cols="50" rows="4" onChange="dolmoedit()"><?php if (count($nlines) > 0) {
                         foreach ($nlines as $y) {
                             echo $y . "\n";
                         }

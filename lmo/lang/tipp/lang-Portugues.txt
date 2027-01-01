@@ -46,7 +46,7 @@
 045=Se ainda não está ligado:
 046=Aqui pode inscrever-se no jogo de apostas
 047=A que equipa gostaria de pertencer?
-048=<acronym title="entre parêntesis rectos: [Tipper na equipa]">juntar-se à equipa existente:</acronym>
+048=<abbr title="entre parêntesis rectos: [Tipper na equipa]">juntar-se à equipa existente:</abbr>
 049=encontrou uma nova equipa:
 050=nenhum
 051=Por favor selecione

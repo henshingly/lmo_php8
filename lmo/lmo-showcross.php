@@ -65,16 +65,16 @@ for ($i = 0; $i <= ($anzteams + 1); $i++) {
         }
         if ($j == $anzteams + 1 && $i > 0 && $i <= $anzteams || $i == $anzteams + 1 && $j > 0 && $j <= $anzteams) {
             $teams[$j] = str_replace("'", '´', $teams[$j]); //an attribute value literal can occur in an attribute specification list only after a VI delimiter because Team names with an apostrophe inside
-            echo "<acronym title='" . $teams[$j] . "'>";
+            echo "<abbr title='" . $teams[$j] . "'>";
             echo HTML_icon($teams[$j], 'teams', 'small', " alt='$teamk[$j]'");
-            echo '</acronym>';
+            echo '</abbr>';
 
         }
         if ($j == $anzteams + 1 && $i > 0 && $i <= $anzteams) {
             $teams[$i] = str_replace("'", '´', $teams[$i]); //an attribute value literal can occur in an attribute specification list only after a VI delimiter because Team names with an apostrophe inside
-            echo "<acronym title='" . $teams[$i] . "'>";
+            echo "<abbr title='" . $teams[$i] . "'>";
             echo HTML_icon($teams[$i], 'teams', 'small', " alt='$teamk[$i]'");
-            echo '</acronym>';
+            echo '</abbr>';
         }
 
         if (($i > 0) && ($i <= $anzteams) && ($j > 0) && ($j <= $anzteams) && ($j != $i)) {

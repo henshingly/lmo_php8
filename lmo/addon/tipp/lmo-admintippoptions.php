@@ -220,7 +220,7 @@ include(PATH_TO_ADDONDIR . '/tipp/lmo-admintippmenu.php');
           </tr>
           <tr>
             <td width="20">&nbsp;</td>
-            <td align="right"><acronym title="<?php echo $text['tipp'][414]; ?>"><?php echo $text['tipp'][413]; ?></acronym></td>
+            <td align="right"><abbr title="<?php echo $text['tipp'][414]; ?>"><?php echo $text['tipp'][413]; ?></abbr></td>
             <td align="left"><input type="checkbox" name="xkontakt" onClick="dolmoedit()"<?php if (!isset($tipp_kontakt) || $tipp_kontakt == 1) {
                 echo ' checked';
             }?>></td>

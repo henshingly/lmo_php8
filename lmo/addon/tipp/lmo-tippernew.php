@@ -268,7 +268,7 @@ if ($newpage != 1) { ?>
     if ($tipp_freischaltcode == 1) { ?>
           <tr>
             <td width="20">&nbsp;</td>
-            <td align="right"><acronym title="<?php echo $text['tipp'][300]; ?>"><?php echo '&nbsp;' . $text['tipp'][16] . '&nbsp;' . $text['tipp'][19]; ?></acronym></td>
+            <td align="right"><abbr title="<?php echo $text['tipp'][300]; ?>"><?php echo '&nbsp;' . $text['tipp'][16] . '&nbsp;' . $text['tipp'][19]; ?></abbr></td>
             <td align="left"><input class="lmo-formular-input" type="text" name="xtipperemail2" size="25" maxlength="64" value="<?php echo $xtipperemail2; ?>"></td>
           </tr>
 <?php

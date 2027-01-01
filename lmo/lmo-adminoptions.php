@@ -225,7 +225,7 @@ if (isset($dirliga_fehler)) {
 <?php
 if ($show == 0) {?>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[506]; ?>"><?php echo $text[505]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[506]; ?>"><?php echo $text[505]; ?></abbr></td>
                   <td class="nobr" colspan="4">
                     <select class="lmo-formular-input" name="xdeflang" onchange="dolmoedit()">
 <?php
@@ -242,7 +242,7 @@ if ($show == 0) {?>
 <?php
     if (version_compare(PHP_VERSION, '5.1.0') >= 0) { ?>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[575]; ?>"><?php echo $text[574]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[575]; ?>"><?php echo $text[574]; ?></abbr></td>
                   <td class="nobr" colspan="4">
                     <select class="lmo-formular-input" name="xtimezone" onchange="dolmoedit()">
 <?php
@@ -265,15 +265,15 @@ if ($show == 0) {?>
 <?php
     }?>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[222]; ?>"><?php echo $text[221]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[222]; ?>"><?php echo $text[221]; ?></abbr></td>
                   <td class="nobr" colspan="4"><input class="lmo-formular-input" type="text" name="xdirliga" size="20" maxlength="80" value="<?php echo $dirliga; ?>" onChange="dolmoedit()"></td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[240]; ?>"><?php echo $text[239]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[240]; ?>"><?php echo $text[239]; ?></abbr></td>
                   <td class="nobr" colspan="4"><input class="lmo-formular-input" type="text" name="xdeftime" size="5" maxlength="5" value="<?php echo $deftime; ?>" onChange="dolmoedit()"></td>
                 </tr>
                 <tr>
-                  <td class="nobr" rowspan="2" align="right"><acronym title="<?php echo $text[256]; ?>"><?php echo $text[257]; ?></acronym>&nbsp;</td>
+                  <td class="nobr" rowspan="2" align="right"><abbr title="<?php echo $text[256]; ?>"><?php echo $text[257]; ?></abbr>&nbsp;</td>
                   <td class="nobr" align="left">
                     <input type="radio" name="xdefdateselect" value="1" checked>
                     <select class="lmo-formular-input" name="xdefdateformat" onChange="dolmoedit();document.getElementsByName('xdefdateselect')[0].checked=true;">
@@ -320,7 +320,7 @@ if ($show == 0) {?>
                   </td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[344]; ?>"><?php echo $text[343]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[344]; ?>"><?php echo $text[343]; ?></abbr></td>
                  <td class="nobr" colspan="4"><input class="lmo-formular-input" type="text" name="xadr" size="40" maxlength="128" value="<?php echo $aadr; ?>" onChange="dolmoedit()"></td>
                 </tr>
 <?php
@@ -378,7 +378,7 @@ if ($show == 0) {?>
                   <td class="nobr" colspan="4"><input class="lmo-formular-input" type="text" name="smtp_username" size="40" maxlength="255" value="<?php echo $smtp_h($smtp_form['username']); ?>" onChange="dolmoedit()" autocomplete="off"></td>
                 </tr>
                 <tr class="smtp-row"<?php echo $smtp_style; ?>>
-                  <td class="nobr" align="right"><acronym title="<?php echo $smtp_h($text['smtp'][29]); ?>"><?php echo $text['smtp'][11]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $smtp_h($text['smtp'][29]); ?>"><?php echo $text['smtp'][11]; ?></abbr></td>
                   <td class="nobr" colspan="4"><input class="lmo-formular-input" type="password" name="smtp_password" size="40" maxlength="255" value="" onChange="dolmoedit()" autocomplete="new-password"></td>
                 </tr>
 <?php
@@ -397,11 +397,11 @@ if ($show == 0) {?>
 <?php
         }?>
                 <tr class="smtp-row"<?php echo $smtp_style; ?>>
-                  <td class="nobr" align="right"><acronym title="<?php echo $smtp_h($text['smtp'][13]); ?>"><?php echo $text['smtp'][12]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $smtp_h($text['smtp'][13]); ?>"><?php echo $text['smtp'][12]; ?></abbr></td>
                   <td class="nobr" colspan="4"><input class="lmo-formular-input" type="text" name="smtp_from" size="40" maxlength="128" value="<?php echo $smtp_h($smtp_form['from']); ?>" onChange="dolmoedit()"></td>
                 </tr>
                 <tr class="smtp-row"<?php echo $smtp_style; ?>>
-                  <td class="nobr" align="right"><acronym title="<?php echo $smtp_h($text['smtp'][32]); ?>"><?php echo $text['smtp'][31]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $smtp_h($text['smtp'][32]); ?>"><?php echo $text['smtp'][31]; ?></abbr></td>
                   <td class="nobr" colspan="4"><input class="lmo-formular-input" type="text" name="smtp_from_name" size="40" maxlength="128" value="<?php echo $smtp_h($smtp_form['from_name']); ?>" onChange="dolmoedit()"></td>
                 </tr>
                 <tr class="smtp-row"<?php echo $smtp_style; ?>>
@@ -440,7 +440,7 @@ if ($show == 0) {?>
 <?php
     }?>
                 <tr>
-                  <td class="nobr" align="right" rowspan="2"><acronym title="<?php echo $text[532]; ?>"><?php echo $text[533]; ?></acronym></td>
+                  <td class="nobr" align="right" rowspan="2"><abbr title="<?php echo $text[532]; ?>"><?php echo $text[533]; ?></abbr></td>
                   <td class="nobr" colspan="2" rowspan="2">
                     <select class="lmo-formular-input" name="xliga_sort" onChange="dolmoedit()">
                       <option value="liga_name"<?php if ($liga_sort == 'liga_name') {
@@ -465,7 +465,7 @@ if ($show == 0) {?>
                 </tr><?php
 } elseif ($show == 1) {?>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[228]; ?>"><?php echo $text[227]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[228]; ?>"><?php echo $text[227]; ?></abbr></td>
                   <td class="nobr" colspan="4">
                     <select class="lmo-formular-input" name="xtabpkt" onChange="dolmoedit()">
                       <option value="0"<?php if ($tabpkt == 0) {
@@ -478,7 +478,7 @@ if ($show == 0) {?>
                   </td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[232]; ?>"><?php echo $text[231]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[232]; ?>"><?php echo $text[231]; ?></abbr></td>
                   <td class="nobr" colspan="4">
                     <select class="lmo-formular-input" name="xtabonres" onChange="dolmoedit()">
                       <option value="0"<?php if ($tabonres == 0) {
@@ -496,7 +496,7 @@ if ($show == 0) {?>
 <?php
 } elseif ($show == 2) {?>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[390]; ?>"><?php echo $text[389]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[390]; ?>"><?php echo $text[389]; ?></abbr></td>
                   <td class="nobr"><input type="checkbox" class="lmo-formular-input" name="xbacklink" onChange="dolmoedit()"<?php if ($backlink == 1) {
                       echo ' checked';
                   }?>></td>
@@ -504,10 +504,10 @@ if ($show == 0) {?>
                   <td class="nobr" align="right"><input type="checkbox" class="lmo-formular-input" name="xarchivlink" onChange="dolmoedit()"<?php if ($archivlink == 1) {
                       echo ' checked';
                   }?>></td>
-                  <td class="nobr"><acronym title="<?php echo $text[510]; ?>"><?php echo $text[509]; ?></acronym></td>
+                  <td class="nobr"><abbr title="<?php echo $text[510]; ?>"><?php echo $text[509]; ?></abbr></td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[473]; ?>"><?php echo $text[472]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[473]; ?>"><?php echo $text[472]; ?></abbr></td>
                   <td class="nobr"><input type="checkbox" class="lmo-formular-input" name="xcalctime" onChange="dolmoedit()"<?php if ($calctime == 1) {
                       echo ' checked';
                   }?>></td>
@@ -515,10 +515,10 @@ if ($show == 0) {?>
                   <td class="nobr" align="right"><input type="checkbox" class="lmo-formular-input" name="xeinsavehtml" onChange="dolmoedit()"<?php if ($einsavehtml == 1) {
                       echo ' checked';
                   }?>></td>
-                  <td class="nobr"><acronym title="<?php echo $text[484]; ?>"><?php echo $text[483]; ?></acronym></td>
+                  <td class="nobr"><abbr title="<?php echo $text[484]; ?>"><?php echo $text[483]; ?></abbr></td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[486]; ?>"><?php echo $text[485]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[486]; ?>"><?php echo $text[485]; ?></abbr></td>
                   <td class="nobr"><input type="checkbox" class="lmo-formular-input" name="xeinspieler" onChange="dolmoedit()"<?php if ($einspieler == 1) {
                       echo ' checked';
                   }?>></td>
@@ -526,10 +526,10 @@ if ($show == 0) {?>
                   <td class="nobr" align="right"><input type="checkbox" class="lmo-formular-input" name="xeinzustats" onChange="dolmoedit()"<?php if ($einzustats == 1) {
                       echo ' checked';
                   }?>></td>
-                  <td class="nobr"><acronym title="<?php echo $text[496]; ?>"><?php echo $text[495]; ?></acronym></td>
+                  <td class="nobr"><abbr title="<?php echo $text[496]; ?>"><?php echo $text[495]; ?></abbr></td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[535]; ?>"><?php echo $text[534]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[535]; ?>"><?php echo $text[534]; ?></abbr></td>
                   <td class="nobr"><input type="checkbox" class="lmo-formular-input" name="xeinspielfrei" onChange="dolmoedit()"<?php if ($einspielfrei == 1) {
                       echo ' checked';
                   }?>></td>
@@ -537,13 +537,13 @@ if ($show == 0) {?>
                   <td class="nobr" align="right"><input type="checkbox" class="lmo-formular-input" name="xeintippspiel" onChange="dolmoedit()"<?php if ($eintippspiel == 1) {
                       echo ' checked';
                   }?>></td>
-                  <td class="nobr"><acronym title="<?php echo $text[488]; ?>"><?php echo $text[487]; ?></acronym></td>
+                  <td class="nobr"><abbr title="<?php echo $text[488]; ?>"><?php echo $text[487]; ?></abbr></td>
                 </tr>
                 <tr>
 <?php
 if (file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-showmain2.inc.php')) {
     ?>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[5081]; ?>"><?php echo $text[5080]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[5081]; ?>"><?php echo $text[5080]; ?></abbr></td>
                   <td class="nobr"><input type="checkbox" class="lmo-formular-input" name="xeinsavepdf" onChange="dolmoedit()"<?php if (!isset($einsavepdf) || $einsavepdf == 1) {
                       echo ' checked';
                   }?>></td>
@@ -557,10 +557,10 @@ if (file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-showmain2.inc.php')) {
                   <td class="nobr" align="right"><input type="checkbox" class="lmo-formular-input" name="xeinsprachwahl" onChange="dolmoedit()"<?php if ($einsprachwahl == 1) {
                       echo ' checked';
                   }?>></td>
-                  <td class="nobr"><acronym title="<?php echo $text[520]; ?>"><?php echo $text[519]; ?></acronym></td>
+                  <td class="nobr"><abbr title="<?php echo $text[520]; ?>"><?php echo $text[519]; ?></abbr></td>
                 </tr>
                 <tr>
-                  <td class="nobr" rowspan="2" align="right"><acronym title="<?php echo $text[490]; ?>"><?php echo $text[489]; ?></acronym></td>
+                  <td class="nobr" rowspan="2" align="right"><abbr title="<?php echo $text[490]; ?>"><?php echo $text[489]; ?></abbr></td>
                   <td class="nobr" colspan="4"><input type="checkbox" class="lmo-formular-input" name="xeinzutoretab" onChange="dolmoedit()"<?php if ($einzutoretab == 1) {
                       echo ' checked';
                   }?>>&nbsp;<?php echo $text[491]; ?></td>
@@ -571,14 +571,14 @@ if (file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-showmain2.inc.php')) {
                   }?>>&nbsp;<?php echo $text[492]; ?></td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[5016]; ?>"><?php echo $text[5015]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[5016]; ?>"><?php echo $text[5015]; ?></abbr></td>
                   <td class="nobr" colspan="4"><?php
     foreach (['small' => 5017, 'middle' => 5018, 'big' => 5019] as $svg_size => $svg_label) {
         echo htmlspecialchars($text[$svg_label]) . ' <input type="text" class="lmo-formular-input" name="xsvg_height_' . $svg_size . '" size="3" maxlength="4" value="' . (int) ${'svg_height_' . $svg_size} . '" onChange="dolmoedit()">&nbsp;&nbsp;';
     } ?></td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[5021]; ?>"><?php echo $text[5020]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[5021]; ?>"><?php echo $text[5020]; ?></abbr></td>
                   <td class="nobr" colspan="4"><input type="checkbox" class="lmo-formular-input" name="xdarkmode_enabled" onChange="dolmoedit()"<?php if ($darkmode_enabled == 1) {
                       echo ' checked';
                   }?>>&nbsp;<?php echo $text[5022]; ?></td>
@@ -590,7 +590,7 @@ if (file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-showmain2.inc.php')) {
                   }?>>&nbsp;<?php echo $text[5029]; ?></td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[5023]; ?>"><?php echo $text[5028]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[5023]; ?>"><?php echo $text[5028]; ?></abbr></td>
                   <td class="nobr" colspan="4">
                     <select class="lmo-formular-input" name="xdarkmode_default" onchange="dolmoedit()">
 <?php
@@ -601,7 +601,7 @@ if (file_exists(PATH_TO_ADDONDIR . '/pdf/lmo-showmain2.inc.php')) {
                   </td>
                 </tr>
                 <tr>
-                  <td class="nobr" align="right"><acronym title="<?php echo $text[5078]; ?>"><?php echo $text[5077]; ?></acronym></td>
+                  <td class="nobr" align="right"><abbr title="<?php echo $text[5078]; ?>"><?php echo $text[5077]; ?></abbr></td>
                   <td class="nobr" colspan="4"><input type="checkbox" class="lmo-formular-input" name="xmissingliga_redirect" onChange="dolmoedit()"<?php if ($missingliga_redirect == 1) {
                       echo ' checked';
                   }?>>&nbsp;<?php echo $text[5079]; ?></td>

@@ -160,7 +160,7 @@ if ($action == 'tipp') {
 <?php
                 } ?>
           <tr>
-            <td align="right"><acronym title="<?php echo $text[307]; ?>"><?php echo '&nbsp;' . $text['tipp'][23]; ?></acronym></td>
+            <td align="right"><abbr title="<?php echo $text[307]; ?>"><?php echo '&nbsp;' . $text['tipp'][23]; ?></abbr></td>
             <td align="left"><input class="lmo-formular-input" type="text" name="xtippername" size="16" maxlength="32" value="<?php echo $_SESSION['lmotippername']; ?>"></td>
           </tr>
 <?php
@@ -173,7 +173,7 @@ if ($action == 'tipp') {
 <?php
                 } ?>
           <tr>
-            <td align="right"><acronym title="<?php echo $text[309]; ?>"><?php echo '&nbsp;' . $text[308]; ?></acronym></td>
+            <td align="right"><abbr title="<?php echo $text[309]; ?>"><?php echo '&nbsp;' . $text[308]; ?></abbr></td>
             <td align="left"><input class="lmo-formular-input" type="password" name="xtipperpass" size="16" maxlength="32" value=""></td>
           </tr>
           <tr>
@@ -261,7 +261,7 @@ if ($action == 'tipp') {
 <?php
                 } ?>
           <tr>
-            <td align="right"><acronym title="<?php echo $text[307]; ?>"><?php echo '&nbsp;' . $text['tipp'][23] . '&nbsp;' . $text['tipp'][218] . '&nbsp;' . $text['tipp'][219]; ?></acronym></td>
+            <td align="right"><abbr title="<?php echo $text[307]; ?>"><?php echo '&nbsp;' . $text['tipp'][23] . '&nbsp;' . $text['tipp'][218] . '&nbsp;' . $text['tipp'][219]; ?></abbr></td>
             <td align="left"><input class="lmo-formular-input" type="text" name="xtippername2" size="16" maxlength="32" value="<?php echo(isset($xtippername2) && is_string($xtippername2) ? $xtippername2 : ''); ?>"></td>
           </tr>
           <tr>

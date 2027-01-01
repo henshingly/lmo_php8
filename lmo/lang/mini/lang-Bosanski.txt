@@ -1,4 +1,4 @@
-000=[<acronym title='lmo-mininext for LMO © Tim Schumacher/LMO-Group CLASSLIB_VERSION'>©</acronym>]
+000=[<abbr title='lmo-mininext for LMO © Tim Schumacher/LMO-Group CLASSLIB_VERSION'>©</abbr>]
 001=Sljedeća igra (kolo)
 002=Zadnja utakmica sezone
 003=Raspored parovi

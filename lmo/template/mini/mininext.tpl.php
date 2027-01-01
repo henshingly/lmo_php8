@@ -26,7 +26,7 @@
 .nextgame .result {font-weight:bold;font-size:160%;font-variant-numeric:tabular-nums;}
 .nextgame ul {margin:1em 0;padding:0;list-style:none;}
 .nextgame caption {background:var(--n-kopf);border-bottom:2px solid var(--n-akzent);color:inherit;font-weight:bold;margin-bottom:0.3em;padding:0.3em 0.5em;}
-.nextgame abbr, .nextgame acronym {cursor:help;border-bottom:1px dotted;color:inherit;text-decoration:none;}
+.nextgame abbr {cursor:help;border-bottom:1px dotted;color:inherit;text-decoration:none;}
 .nextgame small {font-size:11px;}
 </style>
 <div class="lmo-embed" style="max-width:100%;overflow-x:auto"><table class="nextgame">

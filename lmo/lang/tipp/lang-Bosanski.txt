@@ -46,7 +46,7 @@
 045=Ako još niste prijavljeni:
 046=Ovdje se možete prijaviti za igru ​​klađenja
 047=Kojoj momčadi biste voljeli pripadati?
-048=<acronym title="u zagradama: [Tipper u timu]">pridruži se postojećem timu:</acronym>
+048=<abbr title="u zagradama: [Tipper u timu]">pridruži se postojećem timu:</abbr>
 049=Napravi novi tim:
 050=Nijedan
 051=Molimo izaberite

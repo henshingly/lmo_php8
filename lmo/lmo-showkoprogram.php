@@ -30,7 +30,7 @@ if ($file != '') {
     for ($i = 1; $i <= floor($anzteams / 2); $i++) { ?>
         <tr>
           <td align="right">
-            <acronym title="<?php echo $text[23] . ' ' . $teams[$i]; ?>">
+            <abbr title="<?php echo $text[23] . ' ' . $teams[$i]; ?>">
 <?php
         if ($i != $selteam) { ?>
               <a href="<?php echo $addp . $i; ?>" ><?php echo $teamk[$i]; ?></a>
@@ -38,7 +38,7 @@ if ($file != '') {
         } else {
             echo $teamk[$i];
         } ?>
-            </acronym>
+            </abbr>
           </td>
           <td>&nbsp;<?php echo HTML_icon($teams[$i], 'teams', 'small', ' alt=""'); ?>&nbsp;</td>
         </tr>
@@ -122,8 +122,8 @@ if ($file != '') {
                             if (is_numeric($mterm[$j][$i][$n])) {
                                 $dt = new DateTime();
                                 $dt->setTimeStamp((int)$mterm[$j][$i][$n]);
-                                $dumn1 = '<acronym title="' . strtr($dt->format($datf), $trans_lang) . '">';
-                                $dumn2 = '</acronym>';
+                                $dumn1 = '<abbr title="' . strtr($dt->format($datf), $trans_lang) . '">';
+                                $dumn2 = '</abbr>';
                             } else {
                                 $dumn1 = '';
                                 $dumn2 = '';
@@ -182,14 +182,14 @@ if ($file != '') {
         <tr>
           <td>&nbsp;<?php echo HTML_icon($teams[$i], 'teams', 'small', ' alt=""'); ?></td>
           <td align="left">
-            <acronym title="<?php echo $text[23] . ' ' . $teams[$i]; ?>">
+            <abbr title="<?php echo $text[23] . ' ' . $teams[$i]; ?>">
 <?php
         if ($i != $selteam) { ?>
             <a href="<?php echo $addp . $i; ?>"><?php echo $teamk[$i]; ?></a>
 <?php
         } else {
             echo $teamk[$i];
-        }?></acronym>
+        }?></abbr>
           </td>
         </tr><?php
     }?>

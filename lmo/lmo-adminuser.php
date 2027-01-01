@@ -213,12 +213,12 @@ if ($_SESSION['lmouserok'] == 2) {
                       echo ' checked';
                   } ?> <?php if ($lmo_admin[2] == 2) {
                       echo ' disabled';
-                  } ?>><acronym title="<?php echo $text[560]; ?>"><?php echo $text[559]; ?></acronym></td>
+                  } ?>><abbr title="<?php echo $text[560]; ?>"><?php echo $text[559]; ?></abbr></td>
                 </tr>
 <?php
             if ($lmo_admin[2] == 1) { ?>
                 <tr>
-                  <th colspan="3"><acronym title="<?php echo $text[398]; ?>"><?php echo $text[397]; ?></acronym></th>
+                  <th colspan="3"><abbr title="<?php echo $text[398]; ?>"><?php echo $text[397]; ?></abbr></th>
                 </tr>
 <?php
                 $helfer_ligen = explode(',', $lmo_admin_data[$testshow][3]);
@@ -238,7 +238,7 @@ if ($_SESSION['lmouserok'] == 2) {
             } ?>
                 <tr>
                   <td>&nbsp;</td>
-                  <td align="center"><acronym title="<?php echo $text[327]; ?>"><input class="lmo-formular-button" type="submit" value="<?php echo $text[329]; ?>"></acronym></td>
+                  <td align="center"><abbr title="<?php echo $text[327]; ?>"><input class="lmo-formular-button" type="submit" value="<?php echo $text[329]; ?>"></abbr></td>
 <?php
             if ($testshow != 0) { ?>
                   <td align="right"><a href="<?php echo $_SERVER['PHP_SELF']; ?>?action=admin&amp;todo=user&amp;del=<?php echo $show; ?>&amp;token=<?php echo lmo_csrf_token(); ?>" onclick="return confirm('<?php echo $text[499]; ?>');"><img border="0" height="18" src="<?php echo URL_TO_IMGDIR; ?>/delete.svg" alt="<?php echo $text[82]; ?>" title="<?php echo $text[328]; ?>"></a></td>

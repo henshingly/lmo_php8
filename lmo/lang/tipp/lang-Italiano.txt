@@ -46,7 +46,7 @@
 045=Se non hai ancora effettuato l'accesso:
 046=Qui puoi iscriverti al gioco delle scommesse
 047=A quale squadra vorresti appartenere?
-048=<acronym title="tra parentesi: [Ribaltabile nel team]">unisciti al team esistente:</acronym>
+048=<abbr title="tra parentesi: [Ribaltabile nel team]">unisciti al team esistente:</abbr>
 049=trovato una nuova squadra:
 050=nessuno
 051=Seleziona

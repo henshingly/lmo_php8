@@ -30,7 +30,7 @@ if (!defined('VIEWER_VERSION_NR')) {
     define('VIEWER_VERSION_NR', lmo_addon_version('viewer', '4.2.0'));
 }
 if (!defined('VIEWER_VERSION')) {
-    define('VIEWER_VERSION', '[<acronym title="Viewer ' . VIEWER_VERSION_NR . ' © LMO-Group">©</acronym>]');
+    define('VIEWER_VERSION', '[<abbr title="Viewer ' . VIEWER_VERSION_NR . ' © LMO-Group">©</abbr>]');
 }
 
 require_once(PATH_TO_ADDONDIR . '/viewer/viewer_functions.php');

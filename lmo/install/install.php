@@ -122,7 +122,7 @@ $lang = [
         'CLEAN_FAIL' => 'Der Ordner <code>install</code> konnte nicht gelöscht werden. Bitte löschen Sie ihn selbst per FTP oder Dateimanager.',
         'STEP4_TEXT3' => 'Bitte löschen Sie jetzt unbedingt den Ordner <code>install</code> vom Server oder geben Sie dem Ordner chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Link zum <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Link zum <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Link zum Adminbereich:</strong> <a href="%s">%s</a> <small>(Standardlogin ist <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Link zur Benutzeranleitung:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -186,7 +186,7 @@ $lang = [
         'CLEAN_FAIL' => 'The folder <code>install</code> could not be deleted. Please delete it yourself via FTP or your file manager.',
         'STEP4_TEXT3' => 'Please delete the folder <code>install</code> or chmod it to 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Link to <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Link to <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Link to admin area:</strong> <a href="%s">%s</a> <small>(Login is <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Link to Help:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -250,7 +250,7 @@ $lang = [
         'CLEAN_FAIL' => 'Le répertoire <code>install</code> n\'a pas pu être supprimé. Veuillez le supprimer vous-même par FTP ou avec le gestionnaire de fichiers.',
         'STEP4_TEXT3' => 'Veuillez supprimer à tout prix le répertoire <code>install</code> de votre serveur ou bien lui donner les droits d\accès chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Le <acronym title="Liga Manager Online">LMO</acronym>:</strong> <code><a href="%s">%s</a></code>
+            <li><strong>Le <abbr title="Liga Manager Online">LMO</abbr>:</strong> <code><a href="%s">%s</a></code>
             <li><strong>Le secteur d\'administration:</strong> <code><a href="%s">%s</a></code> (L\'indentifiant par défaut est <kbd>admin</kbd>/<kbd>lmo</kbd>)
             <li><strong>Description d\'utlisation:</strong> <code><a href="%s">%s</a></code>
             </ul>',
@@ -314,7 +314,7 @@ $lang = [
         'CLEAN_FAIL' => 'No se pudo eliminar la carpeta <code>install</code>. Elimínela usted mismo por FTP o con el administrador de archivos.',
         'STEP4_TEXT3' => 'Por favor elimine el archivo <code>install.php</code> o cambie los permisos chmod a 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Enlace a <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Enlace a <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Enlace al área de administración:</strong> <a href="%s">%s</a> <small>(El login por defecto es <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Enlace a la guía del usuario:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -374,7 +374,7 @@ $lang = [
         'CLEAN_FAIL' => 'Non è stato possibile eliminare la cartella <code>install</code>. Eliminala tu stesso tramite FTP o il gestore di file.',
         'STEP4_TEXT3' => 'Ora elimina assolutamente la cartella <code>install</code> dal server oppure imposta i suoi permessi su chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Link a <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Link a <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Link all\'area di amministrazione:</strong> <a href="%s">%s</a> <small>(Accesso predefinito: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Link alla guida:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -434,7 +434,7 @@ $lang = [
         'CLEAN_FAIL' => 'De map <code>install</code> kon niet worden verwijderd. Verwijder hem zelf via FTP of de bestandsbeheerder.',
         'STEP4_TEXT3' => 'Verwijder nu in elk geval de map <code>install</code> van de server of geef de map chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Link naar <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Link naar <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Link naar het beheergedeelte:</strong> <a href="%s">%s</a> <small>(Standaardlogin: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Link naar de help:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -494,7 +494,7 @@ $lang = [
         'CLEAN_FAIL' => 'Não foi possível eliminar a pasta <code>install</code>. Elimine-a por FTP ou com o gestor de ficheiros.',
         'STEP4_TEXT3' => 'Elimine agora sem falta a pasta <code>install</code> do servidor ou defina as permissões da pasta para chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Ligação ao <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Ligação ao <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Ligação à área de administração:</strong> <a href="%s">%s</a> <small>(Acesso predefinido: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Ligação à ajuda:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -554,7 +554,7 @@ $lang = [
         'CLEAN_FAIL' => 'Mappen <code>install</code> kunne ikke slettes. Slett den selv via FTP eller filbehandleren.',
         'STEP4_TEXT3' => 'Du må nå slette mappen <code>install</code> fra serveren eller gi mappen chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Lenke til <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Lenke til <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Lenke til administrasjonsområdet:</strong> <a href="%s">%s</a> <small>(Standardinnlogging: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Lenke til hjelpen:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -614,7 +614,7 @@ $lang = [
         'CLEAN_FAIL' => 'Az <code>install</code> mappát nem sikerült törölni. Törölje saját maga FTP-n vagy fájlkezelővel.',
         'STEP4_TEXT3' => 'Most feltétlenül törölje az <code>install</code> mappát a szerverről, vagy állítsa a jogosultságát chmod 000 értékre.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Hivatkozás: <acronym title="Liga Manager Online">LMO</acronym></strong> <a href="%s">%s</a></li>
+            <li><strong>Hivatkozás: <abbr title="Liga Manager Online">LMO</abbr></strong> <a href="%s">%s</a></li>
             <li><strong>Hivatkozás az adminisztrációs területre:</strong> <a href="%s">%s</a> <small>(Alapértelmezett belépés: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Hivatkozás a súgóra:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -674,7 +674,7 @@ $lang = [
         'CLEAN_FAIL' => 'Složku <code>install</code> se nepodařilo smazat. Smažte ji prosím sami přes FTP nebo správce souborů.',
         'STEP4_TEXT3' => 'Nyní bezpodmínečně smažte složku <code>install</code> ze serveru nebo jí nastavte chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Odkaz na <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Odkaz na <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Odkaz do administrace:</strong> <a href="%s">%s</a> <small>(Výchozí přihlášení: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Odkaz na nápovědu:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -734,7 +734,7 @@ $lang = [
         'CLEAN_FAIL' => 'Dosarul <code>install</code> nu a putut fi șters. Ștergeți-l dumneavoastră prin FTP sau cu managerul de fișiere.',
         'STEP4_TEXT3' => 'Acum ștergeți neapărat dosarul <code>install</code> de pe server sau setați-i chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Link către <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Link către <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Link către zona de administrare:</strong> <a href="%s">%s</a> <small>(Autentificare implicită: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Link către ajutor:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -794,7 +794,7 @@ $lang = [
         'CLEAN_FAIL' => 'Mapu <code>install</code> nije bilo moguće izbrisati. Izbrišite je sami putem FTP-a ili upravitelja datoteka.',
         'STEP4_TEXT3' => 'Sada obavezno izbrišite mapu <code>install</code> s poslužitelja ili joj postavite chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Poveznica na <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Poveznica na <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Poveznica na administraciju:</strong> <a href="%s">%s</a> <small>(Zadana prijava: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Poveznica na pomoć:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -854,7 +854,7 @@ $lang = [
         'CLEAN_FAIL' => 'Folder <code>install</code> nije bilo moguće izbrisati. Izbrišite ga sami putem FTP-a ili programa za upravljanje fajlovima.',
         'STEP4_TEXT3' => 'Sada obavezno izbrišite folder <code>install</code> sa servera ili mu postavite chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Link na <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Link na <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Link na administraciju:</strong> <a href="%s">%s</a> <small>(Zadana prijava: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Link na pomoć:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -914,7 +914,7 @@ $lang = [
         'CLEAN_FAIL' => 'Mape <code>install</code> ni bilo mogoče izbrisati. Izbrišite jo sami prek FTP ali upravitelja datotek.',
         'STEP4_TEXT3' => 'Zdaj obvezno izbrišite mapo <code>install</code> s strežnika ali ji nastavite chmod 000.',
         'STEP4_TEXT4' => '<ul class="attention">
-            <li><strong>Povezava do <acronym title="Liga Manager Online">LMO</acronym>:</strong> <a href="%s">%s</a></li>
+            <li><strong>Povezava do <abbr title="Liga Manager Online">LMO</abbr>:</strong> <a href="%s">%s</a></li>
             <li><strong>Povezava do skrbniškega območja:</strong> <a href="%s">%s</a> <small>(Privzeta prijava: <kbd>admin</kbd> / <kbd>lmo</kbd>)</small></li>
             <li><strong>Povezava do pomoči:</strong> <a href="%s">%s</a></li>
             </ul>',
@@ -1266,7 +1266,7 @@ if ($lmo_install_step == 3 || ($lmo_install_step == 4 && isset($_POST['path'])))
         <style type="text/css">
             @media all {
                 body         {    max-width:60em;margin: 0.5em auto;padding:0 0.9em;font-size:85%;background-color: #ffffff;color: #000000;font-family:Tahoma, Verdana, sans-serif;border:1px solid #999;-moz-border-radius:8px;}
-                acronym    {    cursor:help;border-bottom:1px dotted;}
+                abbr    {    cursor:help;border-bottom:1px dotted;}
                 table        {    margin:auto;}
                 em             {    font-style:normal;font-weight:bold;color:#080;}
                 img            {    border:0;}

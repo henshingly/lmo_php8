@@ -330,11 +330,11 @@ function lmo_design_ko_leagues($leagues)
 function lmo_design_groups()
 {
     global $text;
-    $bgfg = '<acronym title="' . $text[425] . '">' . $text[424] . '</acronym>,&nbsp;<acronym title="' . $text[433] . '">' . $text[442] . '</acronym>';
-    $bg = '<acronym title="' . $text[425] . '">' . $text[424] . '</acronym>';
-    $fg = '<acronym title="' . $text[433] . '">' . $text[442] . '</acronym>';
-    $border = '<acronym title="' . $text[427] . '">' . $text[426] . '</acronym>';
-    $font = '<acronym title="' . $text[429] . '">' . $text[428] . '</acronym>';
+    $bgfg = '<abbr title="' . $text[425] . '">' . $text[424] . '</abbr>,&nbsp;<abbr title="' . $text[433] . '">' . $text[442] . '</abbr>';
+    $bg = '<abbr title="' . $text[425] . '">' . $text[424] . '</abbr>';
+    $fg = '<abbr title="' . $text[433] . '">' . $text[442] . '</abbr>';
+    $border = '<abbr title="' . $text[427] . '">' . $text[426] . '</abbr>';
+    $font = '<abbr title="' . $text[429] . '">' . $text[428] . '</abbr>';
     $size = $text[430];
     $g = [];
     foreach (['main' => 423, 'middle' => 436] as $p => $title) {
@@ -364,11 +364,11 @@ function lmo_design_groups()
     }
     $g['inner'] = ['title' => $text[441], 'rows' => [
         ['c', ['inner_background1', 'inner_color1'], $bgfg],
-        ['c', ['inner_background2', 'inner_color2'], '<acronym title="' . $text[443] . '">' . $text[503] . '</acronym>: ' . $bgfg],
-        ['c', ['inner_background3', 'inner_color3'], '<acronym title="' . $text[445] . '">' . $text[541] . '</acronym>: ' . $bgfg],
+        ['c', ['inner_background2', 'inner_color2'], '<abbr title="' . $text[443] . '">' . $text[503] . '</abbr>: ' . $bgfg],
+        ['c', ['inner_background3', 'inner_color3'], '<abbr title="' . $text[445] . '">' . $text[541] . '</abbr>: ' . $bgfg],
         ['t', 'inner_border1', 25, 25, $border],
         ['t', 'inner_fontfamily1', 50, 25, $font],
-        ['t', 'inner_fontsize1', 6, 6, '<acronym title="' . $text[438] . '">' . $text[437] . '</acronym>'],
+        ['t', 'inner_fontsize1', 6, 6, '<abbr title="' . $text[438] . '">' . $text[437] . '</abbr>'],
     ]];
     array_unshift(
         $g['main']['rows'],
@@ -393,12 +393,12 @@ function lmo_design_groups()
         ['c', ['kreuzkal_background1'], $text[503] . ': ' . $bg],
         ['c', ['kreuzkal_background2'], $text[463] . ': ' . $bg],
         ['c', ['kreuzkal_color1'], $text[466] . ': ' . $fg],
-        ['t', 'kreuz_fontsize1', 6, 6, '<acronym title="' . $text[438] . '">' . $text[14] . ': ' . $text[437] . '</acronym>'],
+        ['t', 'kreuz_fontsize1', 6, 6, '<abbr title="' . $text[438] . '">' . $text[14] . ': ' . $text[437] . '</abbr>'],
         ['h', $text[133]],
         ['c', ['fieber_color1'], $text[281] . ' 1: ' . $fg],
         ['c', ['fieber_color2'], $text[281] . ' 2: ' . $fg],
         ['h', $text[538]],
-        ['t', 'footer_fontsize1', 6, 6, '<acronym title="' . $text[435] . '">' . $text[430] . '</acronym>'],
+        ['t', 'footer_fontsize1', 6, 6, '<abbr title="' . $text[435] . '">' . $text[430] . '</abbr>'],
         ['h', $text[563]],
         ['f', 'main_underline1', $text[423]],
         ['f', 'middle_underline1', $text[436]],
