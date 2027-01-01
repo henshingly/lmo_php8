@@ -1,11 +1,11 @@
 # Liga Manager Online (classic design) Change Log (german)
 __Alle wesentlichen Änderungen am PHP Script des LMO werden in dieser Datei dokumentiert.__
 
-## [Unveröffentlicht] - YYYY-MM-DD
-
-_Hier schreiben wir Changelog Hinweise der nächsten Version._
+## [4.2.0] - 2027-01-01
 
 ### Added
+* Optionen > Anzeigen/Darstellung: eigener Schalter "PDF-Links" (`einsavepdf`) für die PDF-Schaltflächen des PDF-Addons (Spieltag, Ligaspielplan, Teamplan). Er erscheint nur bei installiertem PDF-Addon (ab Version 4.0.1) und ist unabhängig von der "Druckansicht"; bisher verschwanden die PDF-Schaltflächen zusammen mit der Druckansicht. Ohne Eintrag in der `cfg.txt` sind die PDF-Links eingeschaltet. Neue Texte 5080/5081 in allen 14 Sprachdateien (Übersetzungen nicht von Muttersprachlern geprüft).
+* Grafiken: Die letzten GIF-Grafiken sind durch skalierbare SVG-Grafiken ersetzt. Die Pfeile (Zahlenfelder, Tipps) und das Kalender-Symbol im Adminbereich bestehen aus je einer SVG-Datei (`lmo-arrow-up.svg`, `lmo-arrow-down.svg`, `lmo-calendar.svg`), die Farbe und der Hover-Effekt kommen per CSS (`a.lmo-icon` in `lmo-style.php`); das JavaScript zum Austauschen der Bilder entfällt. Die Symbole der Spielerstatistik (`img/spieler/*.svg`) werden vor `.png` und `.gif` gesucht; eigene Symbole in diesen Formaten funktionieren weiterhin. Das Karomuster der Farbauswahl ("keine Farbe") und die Sortierpfeile werden per CSS bzw. SVG dargestellt.
 * Designeditor:
   * Ligastatistik: Die Serien (Gewonnen, Ungeschlagen, Unentschieden, Sieglos, Verloren) haben eigene Farben, die im Designeditor (Reiter "Tabelle", Bereich "Serien in der Ligastatistik" und im Reiter "Dunkel") eingestellt werden. Sie sind nicht mehr an die Tabellenmarkierungen gekoppelt (neue CSS-Klassen `lmoSerieGewonnen`, `lmoSerieUngeschlagen`, `lmoSerieUnentschieden`, `lmoSerieSieglos`, `lmoSerieVerloren`, Variablen `lmo_serie_background1-5`, `lmo_serie_color1-5`). Bei bestehenden Installationen werden beim ersten Aufruf die bisherigen Tabellenfarben übernommen, das Aussehen bleibt also zunächst unverändert. Die Live-Vorschau des Designeditors hat dafür die neue Ansicht "Ligastatistik" (springt beim Anklicken eines Serien-Farbfeldes automatisch dorthin, Klick auf eine Serien-Zelle öffnet das passende Farbfeld).
   * Der Seitenhintergrund lässt sich einstellen (Reiter "Äußerer Rahmen", `lmo_page_background1`, und Reiter "Dunkel", `lmo_dark_page_background1`). Leer = wie bisher. Die Farbe gilt nur für eigene Seiten des LMO (Templates `*-komplett.tpl.php` und Adminbereich, `<body class="lmo-page">`), nicht für Seiten, die den LMO einbinden. Eigene Komplett-Templates brauchen dafür die Klasse `lmo-page` am `<body>`.
@@ -32,7 +32,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
   * Die Wertung der ganzen Saison zeigt jetzt Pfeile für die Platzänderung seit dem letzten Spieltag (bisher nur bei gewähltem Spieltag) (`lmo-tippwert.php`).
   * Tipp-Einsichten lassen sich im Adminbereich auch für „Alle Spieltage“ erstellen (z. B. nach dem Wiederherstellen der Tipperdaten).
 * Tooltip für Spielberichte und Notizen (Mouseover, automatische Positionierung am Fensterrand) in Ergebnissen, Spielplan, KO-Ansicht und Tippseiten.
-* Neues Übersetzungstool `lang/lmo-admintranslate.php` (ersetzt `lang/translate.php`).
+* Neues Übersetzungstool `lang/lmo-admintranslate.php` (ersetzt `lang/translate.php`). Die Grundsprache (von hier wird übersetzt) ist wählbar: Deutsch oder Englisch. Startsprache ist Deutsch, bei einem nicht deutschen Browser Englisch. Bei englischer Grundsprache weist ein Hinweis darauf hin, dass die deutsche Sprachdatei den maßgeblichen Inhalt hat und Teile der englischen Dateien maschinell übersetzt wurden.
 * Sprachen und Sprachdateien:
   * Neue Sprachdateien für Viewer (7), Spielerstatistik (4) und Tippspiel (4), u. a. Italienisch, Ungarisch, Portugiesisch und Slowenisch. Sprachtexte zu "Tipps nachtragen" in `lang/tipp/` (14 Sprachen).
   * Die Seitensprache wird als ISO-Code im `<html lang>` ausgegeben. Ligatyp-Hinweis nennt jetzt Dart und Volleyball.
@@ -41,8 +41,18 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
   * Teamvergleich-Addon: Der Kern enthält jetzt die Anbindung (Liga-Option `stats`, Schalter in den Grundeinstellungen, Adminmenü-Punkt und `todo=stats`). Sie ist nur aktiv, wenn `addon/stats/` vorhanden ist; das Addon muss keine Kerndateien mehr ersetzen. Auch im Tippspiel (Tipp-Viewer, Ligaansicht) erscheint das Symbol.
   * Vereinsplan-Addon: Der Kern enthält jetzt die Anbindung (Adminmenü-Punkt, `todo=vereinsplanoptions`, Abschnitt im Formular der Liga-Bearbeitung und Planerstellung beim Speichern einer Liga). Sie ist nur aktiv, wenn `addon/vereinsplan/` vorhanden ist; das Addon (ab Version 1.4.0) läuft mit PHP 8 und muss keine Kerndateien mehr ersetzen.
 * Responsive Ausgabe für Desktop, Tablet und Smartphone: Die Templates `lmo-standard.tpl.php` und `lmo-standard-komplett.tpl.php` sind auf HTML5 umgestellt (Klassen `lmo-layout`, `lmo-header`, `lmo-nav`, `lmo-content`, `lmo-footer`). Tabelle, Ergebnisse, Spielplan, Kalender, Kreuztabelle, KO-Ansichten, Ligastatistik, Fieberkurve, Tippspiel und Spielerstatistik passen sich an die Bildschirmbreite an (Umbrüche, Ausblenden weniger wichtiger Spalten, seitlich scrollende Tabellen). Die Farben aus dem Designeditor bleiben erhalten, die Layout-Regeln stehen in `template/style.css`. Wird der LMO in eine eigene Seite eingebunden, muss deren `<head>` `<meta name="viewport" content="width=device-width, initial-scale=1">` enthalten.
+* Fehlende Liga: Wird eine Liga aufgerufen, die es nicht gibt (gelöschte Liga, alter Link einer Suchmaschine), werden Besucher jetzt per Weiterleitung (302) auf die zuletzt geänderte Liga geleitet statt auf eine leere Seite. Die übrigen Parameter der Anfrage bleiben erhalten, nur der Spieltag entfällt. Wurde die Seite schon ausgegeben (Einbindung in eine andere Seite), wird die Liga direkt angezeigt. Unter Optionen abschaltbar (`missingliga_redirect`, Standard: an).
+* Grafiken: Neuer Dateityp WebP (`.webp`) für Team-, Liga- und Spieler-Icons. Er ist in der Standardliste der Installation (`install/config/classlib/cfg.txt`, `img_types`) enthalten; bestehende Installationen tragen `.webp` selbst in `config/classlib/cfg.txt` ein.
+* Spieler-Addon: Die Icons der Spaltenüberschriften (`img/spieler/<Spalte>`) werden jetzt zentral über die Classlib gesucht (`HTML_spielerSpaltenIcon()`): SVG zuerst, dann die Dateitypen aus `img_types` (bisher fest SVG, PNG, GIF). SVG-Icons haben dort die Höhe der Option `svg_height_small`.
+* Spieler-Addon: Neue Option "Höhe der Spielerfotos" (Text 060, 14 Sprachen) in der Konfiguration der Spielerstatistik. Die Fotos werden zuerst in `img/spieler/`, dann in `img/spieler/big/` und zuletzt in `img/spieler/small/` gesucht (neue Funktion `HTML_spielerFoto()`) und alle mit derselben Höhe angezeigt (Standard 64 Pixel, `0` = Originalgröße), die Breite folgt automatisch dem Seitenverhältnis. Gilt für Ansicht und Druckansicht und für alle Dateitypen. `HTML_icon()` und `findImage()` haben dafür den optionalen Parameter `$forceHeight`.
+* Spielerstatistik: Ein Klick auf ein Spielerfoto öffnet es vergrößert in einem Overlay mit dem Spielernamen darunter (Schließen per Klick, Esc oder Kreuz). Ohne JavaScript öffnet der Link das Bild direkt. `HTML_spielerFoto()` liefert dafür optional die Bild-URL.
+* Spielerstatistik, Adminbereich: Die Spalten lassen sich jetzt per Maus oder Finger verschieben. Das Symbol ↔ im Spaltenkopf anfassen, die Spalte an die neue Stelle ziehen und loslassen (neuer Text 061, 14 Sprachen). Die erste Spalte (Name) bleibt vorn. Spaltenüberschriften, Formeln, Spielerdaten und die gespeicherten Vorsortierungen (User und Admin) werden mit verschoben. Gilt auch für Hilfsadmins mit dem Recht "Hilfsadmin (Spalten)". Besucher sehen nur die neue Reihenfolge und können sie nicht ändern.
 
 ### Changed
+* Datumsauswahl in der Liga-Bearbeitung (Spieltagsdatum und Anstoßdatum): Das Kalender-Symbol öffnet jetzt den Datumswähler des Browsers direkt am Feld statt eines Popup-Fensters. Er startet mit dem Datum des Feldes, bei leerem Feld mit dem Startdatum des Spieltags, und trägt das Datum im Format TT.MM.JJJJ ein (das Feld gilt danach als geändert). Browser ohne `showPicker()` verwenden weiter das alte Popup `lmo-admincal.php`.
+* Admin-Bereich: `lmoadmin.php`, `lmo-admincal.php` und `lmo-adminmimesend.php` verwenden jetzt HTML5 (`<!DOCTYPE html>`, `<meta charset>`; in `lmoadmin.php` und `lmo-adminmimesend.php` zusätzlich `viewport`) statt HTML 4.01 Transitional. Breite Admin-Seiten (z.B. Spiele bearbeiten) scrollen auf schmalen Bildschirmen im Seitenbereich statt die ganze Seite abzuschneiden (`lmoadmin.php`, Klasse `lmo-admin-scroll`). Der Browser rendert damit im Standardmodus; Tabellenzeilen im Admin sind dadurch etwas höher (Zeilenhöhe aus dem Stylesheet wirkt jetzt auch in Tabellen).
+* Druckseiten (`lmo-savehtml.php`, `lmo-savehtml1.php`, Links "Aktuellen Spieltag drucken" und "Ligaspielplan drucken"): HTML5 statt HTML 4.01, `lang`-Attribut ergänzt, ungültige CSS-Angaben (`padding:10` ohne Einheit, loses `auto;`) bereinigt. Das Aussehen und der Seitenumfang beim Drucken bleiben gleich.
+* Optionen > PHP-Anforderungen: übersichtlicher. Eine Zusammenfassung oben (alle erfüllt / Anzahl nicht erfüllter Anforderungen / nicht geladene optionale Erweiterungen), die Anforderungen sind je Komponente unter einer Kopfzeile mit Gesamtstatus gruppiert (der Komponentenname wiederholt sich nicht mehr in jeder Zeile), Hinweise stehen in einer eigenen Spalte. Neue Texte 010–013 in `lang/req` (14 Sprachen; Übersetzungen nicht von Muttersprachlern geprüft).
 * JavaScript, Stylesheets und Bibliotheken:
   * JavaScript des Adminbereichs (`js/admin.js.php`) und des Viewer-Addons (`js/viewer.js`) neu geschrieben (modernes JavaScript, gleiche Funktionsnamen). Die Pfeiltasten-Steuerung der Zahlenfelder, die nur im alten Internet Explorer funktionierte, entfällt. In `lmofilename()` werden jetzt alle Backslashes eines Windows-Pfads berücksichtigt.
   * Tabellensortierung (`js/sortable/sortabletable.js`, `js/sortable/limSortFunctions.js`, genutzt in der Ligaliste und in der Tipper-Verwaltung) neu geschrieben (modernes JavaScript, gleiche Schnittstelle, gleiche Sortierarten, gleiches Aussehen). Der alte Code von 2003/2004 mit Unterstützung für den Internet Explorer ist entfernt.
@@ -94,6 +104,25 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * Spielerstatistik: Sortierrichtung ist wählbar. Viewer-Addon auf Version 4.1.1.
 * Mini-Addon: HTML-Titel angepasst, der Rückfall auf das Template `standard.tpl.php` entfällt.
 * `gpl.txt` heißt jetzt `license.txt`; `.htaccess` angepasst. Copyright 1997-2026.
+* Tippspiel-Tabelle: Die Legende unter der Tabelle (Grundeinstellung "Legende unter der Tabelle anzeigen") wird jetzt auch in der Tipp-Tabelle ("so würde die Tabelle mit Deinen Tipps aussehen") angezeigt (`addon/tipp/lmo-tipptabelle.php`).
+* Tippspiel, Tippmodus "Tendenz": Die Optionen unter "Punkteverteilung" zeigen nur noch die passenden Felder (Punkte für richtige Tendenz, Bonus für Unentschieden, n. V./i. E., grüner Tisch) statt der ausgegrauten Ergebnis-Felder. Neue Einstellung `rtendenznur` (Punkte für eine richtige Tendenz, Vorgabe 1 wie bisher; fehlt sie in einer älteren `config/tipp/cfg.txt`, gilt 1). Die Wertung (`lmo-tippcalcpkt.php`) und die Fußzeile (`lmo-tippfusszeile.php`) verwenden den Wert. Die Tippregeln (`tippregeln.php`) zeigen im Tendenz-Modus nur die Karte "Tendenz richtig" mit einem erklärenden Text (Deutsch, English, Français, Nederlands, Español, Italiano; die Übersetzungen sind nicht von Muttersprachlern geprüft).
+* Tippregeln: Die Karten "Bonus für richtigen Unentschieden-Tipp" und "Jokermultiplikator" waren vertauscht (jeweils von der anderen Einstellung abhängig). Der Bonus wird jetzt bei Bonus > 0 gezeigt, der Joker bei aktiviertem Jokertipp.
+* Tippspiel-Optionen: JavaScript-Fehler beim Wechsel des Tippmodus behoben (`moduschange()` griff auf Felder anderer Seiten zu).
+* Installationsvorlage `install/config/tipp/cfg.txt`: Die Vorgaben "Bonus für richtigen Unentschieden-Tipp" (`rremis`) sowie "bei Entscheidung n. V./i. E. Unentschieden-Tipp richtig" (`entscheidungnv`, `entscheidungie`) sind bei Neuinstallationen aus (0).
+* Tippspiel-Sprachdateien: Text 125 (Spalte "%" der Tipp-Wertung) lautet jetzt "Spieltipp richtig: in Prozent (%)"; in den 13 anderen Sprachen angepasst, `lmo-tippwert.php` hängt kein " %" mehr an (Übersetzungen nicht von Muttersprachlern geprüft).
+* Tippspiel, Wertung im Tippmodus "Tendenz": Die Spalte "Sp%" zeigt hinter dem Wert ein Prozentzeichen (z. B. "34.19 %"); im Ergebnis-Modus (Punkte pro Spiel) bleibt sie ohne (`addon/tipp/lmo-tippwert.php`).
+* Tippspiel, Wertung: Die Spalten "GS", "Sp%"/"SpØ" und "TR" sind durch einen größeren Abstand und eine feine Trennlinie voneinander abgesetzt, die Zahlen bleiben rechtsbündig (`addon/tipp/lmo-tippwert.php`).
+* Tippspiel, Wertung (Punktestand): Neues Design der Tabelle. Hellere Kopfzeile ohne Farbfläche, feine Trennlinien statt Rahmen, und die Punkte werden zusätzlich als Balken im Verhältnis zur höchsten Punktzahl dargestellt (die Plätze 1 bis 3 mit kräftigerem Balken). Die Hervorhebungen der Plätze (Meister, CL usw.) bleiben erhalten. Auf dem Smartphone passt die Tabelle in die Breite (Balken ausgeblendet, sonst seitlich scrollbar). Gilt auch für die Teamwertung (`addon/tipp/lmo-tippwert.php`).
+* Tippspiel, Tippeinsicht: Neues Design. Die Tipps stehen in farbigen Feldern (grün = Ergebnis richtig, blau = ein Tor richtig, gelb = Tendenz richtig, grau = falsch, roter Rahmen = Joker-Tipp), die Punkte als Badge, die eigene Zeile ist hervorgehoben und die Fußzeilen "getippte Tendenzen" und "Ø-Tipp" sind dezenter. Unter der Tabelle erklärt eine Legende die Farben (neue Sprachtexte 415-419 in allen 14 Tippspiel-Sprachdateien, Übersetzungen nicht von Muttersprachlern geprüft).
+* Tippspiel, Wertung (Punktestand): Alle Spalten (außer Platz, Trend und Name) sind jetzt durch eine feine Trennlinie voneinander abgegrenzt, nicht mehr nur GS, Sp% und TR.
+* Viewer: Bei KO-Ligen führt das Tabellensymbol jeder Spielzeile jetzt zur Runde (Ergebnisansicht), da es für Pokalligen keine Tabelle gibt. Der Hinweis zu KO-Runden in Schritt 2 der Viewer-Konfiguration (`lang/viewer/`, Text 051, 14 Sprachen) ist entschärft: Es werden nur Spiele mit feststehenden Mannschaften angezeigt, Runden ohne Paarungen erscheinen nach der Auslosung bzw. Eintragung.
+* Spielerstatistik: Gibt es ein Vereinslogo, zeigt die Spalte "Verein" nur noch das Logo (der Vereinsname steht im Tooltip), wie im alten Addon. Ohne Logo erscheint weiter der Vereinsname.
+* Ligalogos (`img/liga/`): Neue zentrale Suche `HTML_ligaIcon()` in `addon/classlib/html_output.php`. Sie probiert zuerst den Dateinamen der Ligadatei (ohne `.l98`) und danach den Liganamen ohne Saison (z. B. `1FussballBundesliga.svg`), jeweils mit den üblichen Schreibweisen. Ligaliste, Mini-Addon und Vereinsplan nutzen dieselbe Suche. Im Mini-Addon wurde bisher der Dateiname mit `.l98` gesucht, Logos nach dem Dateinamen wurden dort nicht gefunden.
+* Sprachauswahl (Flaggen) im Adminbereich und in der Besucheransicht: Die Flaggen werden jetzt alphabetisch von A bis Z nach den Sprachdateien (`lang/lang-*.txt`) ausgegeben. Bisher bestimmte die Reihenfolge des Dateisystems die Ausgabe, sie konnte deshalb je nach Server unterschiedlich sein.
+* Versionsnummern der Addons: Einzige Quelle ist jetzt das Feld `version` in der `composer.json` des Addons. Neue Funktion `lmo_addon_version()` (`addon/classlib/functions.php`) liest sie. Die Kern-Addons classlib (2.8.0), mini, spieler, ticker, tipp und viewer (je 4.2.0) haben dafür eine eigene `composer.json` bekommen und erscheinen dadurch auch unter Administration › Optionen › PHP-Voraussetzungen. `CLASSLIB_VERSION_NR` und `VIEWER_VERSION_NR` lesen ihre Nummer aus der `composer.json`, statt sie im Code festzuschreiben.
+* Getestet unter PHP 8.6 (inklusive PHPMailer). Es wurden keine Fehler gefunden, was aber nicht heißt, dass keine Fehler vorhanden sind. Fehler bitte im Forum oder in der GitHub-Repository melden.
+* Addons: Die `composer.json` von classlib, spieler, tipp, viewer und History nennen jetzt auch die benötigten PHP-Erweiterungen (`mbstring`, `json`, `ctype`; optional `gd` und `zip`), sie werden unter Administration › Optionen › PHP-Voraussetzungen angezeigt.
+* HTML: Das veraltete Element `<acronym>` (in HTML5 entfernt) ist überall durch `<abbr>` ersetzt (Kern, Addons, Sprachdateien, Vorlagen und die zugehörigen CSS-Regeln). Die Anzeige bleibt gleich.
 
 ### Deprecated
 
@@ -101,6 +130,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * `js/jquery.marquee.min.js` (ersetzt durch `js/ticker.js`).
 * `lmo-adminjavascript.php` entfernt (ungenutzte alte Kopie von `js/admin.js.php`).
 * Installer: Die vier Bilder zum Setzen der Rechte im FTP-Programm (`install/img/*_manual_chmod.png`, rund 280 KB) entfallen. Die Erklärung als Text bleibt.
+* Ungenutzte Bilder in `img/`: `manual_chmod.png`, `manual_copy.png`, `plus.svg`, `minus.svg`.
 * Alte GD-Fieberkurven:
   * `addon/tipp/lmo-tipppaintgraph.php`: GD-Grafik der Tipper-Fieberkurve, ersetzt durch Chart.js in `lmo-tippfieber.php`.
   * `lmo-paintgraph.php`: alte GD-Fieberkurve der Liga, wurde seit der Umstellung auf Chart.js (`lmo-showgraph.php`) nicht mehr aufgerufen.
@@ -108,6 +138,11 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * `includes/Lite.php` und `includes/LiteOutput.php` (Cache_Lite): wurden nirgends eingebunden und laufen mit PHP 8 nicht (entfernte Funktion `set_magic_quotes_runtime`).
 
 ### Fixed
+* Adminbereich: Auf den Seiten Spielerstatistik (`st=-4`), Spieltage (`st=-10`) und Anzeige (`st=-3`) wurde der Spieltag auf 1 zurückgesetzt. Dadurch war im Untermenü weiterhin "Ergebnisse" als aktiv markiert, und Formulare wie das "+" beim Spieler hinzufügen sprangen danach zur Ergebniseingabe zurück. Die Werte sind im Admin-Bereich wieder erlaubt, in der Besucheransicht werden sie weiterhin auf 1 gesetzt.
+* Neue Liga erstellen: Der Spielplan einer vorhandenen Liga wurde als Vorlage nicht übernommen (die Prüfung der Auswahl erwartete einen relativen statt des vollständigen Pfads). Die Vorlage wird wieder übernommen, der Zufalls-Spielplan war nicht betroffen.
+* Translation-Tool (`lang/lmo-admintranslate.php`): Auch als angemeldeter Voll-Admin kam "Access denied", weil die Admin-Stufe aus der Session als Text ("2") strikt mit der Zahl 2 verglichen wurde. Die Stufe wird jetzt als Zahl geprüft; Zugriff haben weiterhin nur Voll-Admins.
+* Translation-Tool: Beim Speichern behalten Einträge, die nicht im Formular gesendet wurden (z. B. durch die Suche ausgeblendet), ihre bisherige Übersetzung und werden nicht mehr mit dem Text der Grundsprache überschrieben. Schlüssel, die nur in der Zieldatei stehen, gehen nicht verloren; die Schlüssel unter 100 werden wieder dreistellig (`000=`) geschrieben.
+* Anmeldung im Admin-Bereich: Die Warnung `session_regenerate_id(): Session ID cannot be regenerated after headers have already been sent` im PHP-Log nach jedem Login ist behoben. `lmoadmin.php` puffert die Ausgabe jetzt, damit die Session-ID beim Login (Schutz vor Session-Fixation) wirklich erneuert wird.
 * PHP 8.4: Die veraltete Einstellung `session.use_trans_sid` (Anmeldung ohne Cookies) wird ab PHP 8.4 nicht mehr gesetzt. Nimmt der Browser keine Cookies an, bleibt die Anmeldung im Admin-Bereich nicht erhalten. Statt eines stillen Fehlschlags erscheint jetzt ein Hinweis auf der Anmeldeseite (in allen 14 Sprachen).
 * Ungültige Eingaben und Ligen:
   * Ungültiger Spieltag in der URL (z.B. `st=404970874` von Bots) führte bei `action=results` zu einem Fatal Error in `lmo-showrestab.php`. `st` wird jetzt beim Einlesen der Liga in eine Zahl umgewandelt und auf die Zahl der Spieltage begrenzt (Werte 0, -1 und -2 bleiben für Admin-Bereich und Tipp-Addon erlaubt); zusätzlich prüft `lmo-showrestab.php` den Eintrag, bevor darauf zugegriffen wird.
@@ -134,6 +169,13 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
 * Hilfe: Der Parameter des Mini-Addons heißt `mini_template` (in allen 5 Hilfesprachen berichtigt).
 * Adminbereich: `todo=pdfoptions` ohne installiertes PDF-Addon bricht nicht mehr mit einem Fatal Error ab (`lmo-adminmain.php`).
 * KO-Spielplan: Warnungen "Undefined variable $dumn1/$dumn2", wenn die Spieltermine nicht angezeigt werden (`lmo-showkoprogram.php`).
+* Tippspiel-Fieberkurve: Hat ein Tipper an einem Spieltag keinen Tipp abgegeben, läuft die Kurve "Punktzahl Spieltag" jetzt mit 0 Punkten durch, statt unterbrochen zu werden. In der Platzierung (Spieltagswertung und Σ) wird der Tipper an diesem Spieltag mit 0 Punkten eingeordnet. Zukünftige, noch nicht gewertete Spieltage bleiben leer (`addon/tipp/lmo-tippfieber.php`, `lmo-tippcalcgraph.php`).
+* Tippspiel-Fieberkurve: Fatal Error "Unsupported operand types: string + int" in den Ansichten mit Gesamtplatzierung (Σ), wenn ein Tipper einen Spieltag ohne Tipp hat (`addon/tipp/lmo-tippcalcgraph.php`).
+* Tippspiel, PHP 8 Rechenwege: Zähler und Summen werden nicht mehr mit leeren Strings berechnet (TypeError bzw. Deprecated "Increment on non-alphanumeric string"). Betrifft die Tipp-Tabelle mit Untergruppen (`lmo-tippcalctable1.php`), die Spieltagssieger in den Fieberkurven (`lmo-tippcalcgraph.php`), die Teamzähler (`lmo-tippcheckteam.php`, `lmo-tippnewteams.php`) sowie Integer-Casts bei Werten aus den Auswertungsdateien (`lmo-tippcalcwert.php`, `lmo-tippcalcwertteam.php`, `lmo-tippcalcwertverein.php`, `lmo-tippdir.php`, `lmo-tippnewdir.php`, `lmo-tippopenfileviewer.php`). `lmo-tippcalcwert.php`: Warnung bei nicht angemeldetem Besucher behoben.
+* Tippspiel, Wertung: Warnung "A non-numeric value encountered" (`lmo-tippcalcwert.php` Zeile 252) und falsche Sortierung/Anzeige, wenn die Quote (Prozent bzw. Punkte pro Spiel) 1000 oder mehr beträgt, z. B. bei Auswertungen aus einem anderen Tippmodus. Die Quote wurde mit Tausendertrennzeichen formatiert ("1,200.00") und danach weiterberechnet (`lmo-tippcalcwert.php`, `lmo-tippcalcwertteam.php`, `lmo-tippcalcwertverein.php`, `lmo-tippcalctable.php`, `lmo-tippcalctable1.php`).
+* Viewer-Konfiguration: In Schritt 3 wurden die Mannschaften der falschen Liga angezeigt, wenn in Schritt 2 nicht die erste Liga der Liste ausgewählt wurde (es wurde die laufende Nummer der Auswahl statt der angehakten Liga verwendet).
+* Spielerstatistik: Die Spalten „Verein" und „Spielerlink" werden jetzt unabhängig von der Anzeigesprache erkannt (Bezeichnung in jeder vorhandenen Sprache gültig). Bisher funktionierten Vereinswappen, Dropdown und Spielerlinks nur, wenn die Seite in der Sprache angezeigt wurde, in der die Spalte angelegt wurde.
+* Tippspiel, Wertung: Warnungen `Undefined variable $tipppunktegesamt` und `foreach() argument must be of type array|object, null given` (`lmo-tippwert.php`), wenn für die Liga noch keine Auswertungsdatei existiert. Die Punktebalken der neuen Wertungstabelle werden jetzt nur berechnet, wenn Punktzahlen vorhanden sind.
 
 ### Security
 * Der Installer ist nach der Installation gesperrt (nur in der laufenden Installation oder für den angemeldeten Voll-Admin erreichbar); Pfad und URL werden geprüft und beim Schreiben von `config/init-parameters.php` korrekt maskiert.
@@ -155,6 +197,7 @@ _Hier schreiben wir Changelog Hinweise der nächsten Version._
   * Liga-Dateien: Beim Speichern werden Zeilenumbrüche und Steuerzeichen aus Werten entfernt (keine Einschleusung von Zeilen oder Abschnitten in `.l98`-Dateien). Beim Lesen werden Anzahl Teams, Runden und Spiele begrenzt und nicht numerische Tore als "kein Ergebnis" behandelt (beschädigte Dateien können den Server nicht mehr überlasten).
   * Admin-Optionen, Grunddaten, Ergebnisse, Teams und Spieltagsverschiebung prüfen alle Eingaben serverseitig (Zeit, Zeitzone, Sprache, Sortierung, Zahlenbereiche); Ausgaben werden maskiert.
   * Tippspiel: Ligenauswahl der Tipper wird gefiltert (Pfad-Traversal bei "Neue/Löschen Ligen"), Fieberkurve und Admin-Seiten prüfen Parameter, das Löschen eines Tippers entfernt nur noch dessen eigene Tippdateien.
+  * Tippspiel-Tabelle: Die URL-Parameter `nick` und `tabtype` werden geprüft (kein Skript-Code in den Links, kein Pfad im Tippernamen, `tabtype` nur 0 bis 4); der Tippername wird in den Links URL-kodiert und in der Überschrift maskiert. Tippfehler `&ampnick` korrigiert.
   * Classlib: `?clibd=1` (Debugausgabe) nur noch für den Voll-Admin; `writeFile()` entfernt Zeilenumbrüche aus Schlüsseln und Werten.
   * Addons: Viewer (4.2.0), Ticker, Spielerstatistik und Mini-Addons maskieren Ausgaben und prüfen Parameter.
 * Tippspiel-Registrierungsmail: Der Login-Link enthält das Passwort nicht mehr (steht nur im Mailtext); das Login-Formular füllt das Passwortfeld nicht mehr vor.
@@ -194,11 +237,11 @@ _Hier hätten wir die Changelogs für 4.1.4._
 
 ### Fixed
 * Team comparison addon: the results view (`lmo-showresults.php`) loaded the include file of the schedule, so the team names were missing in the link. It now loads `lmo-showresults.inc.php`.
-* Fehler in der Ligastatistik [gefixt](https://github.com/henshingly/lmo_php8/issues/18). Thx DwB
-* null-Zugriff vermeiden [#9](https://github.com/henshingly/lmo_php8/pull/9) (thx tombrain)
-* Vermeinden von outOfIndex-Zugriff in liga.class mit Handsortierung [#10](https://github.com/henshingly/lmo_php8/pull/10) (thx tombrain)
-* Message für Tipp-Reminder wird als 0 vorbelegt. [#12](https://github.com/henshingly/lmo_php8/pull/12)
-* PHP-Warnings im Addon Tippspiel [#13](https://github.com/henshingly/lmo_php8/issues/13) >>thx [DwB](https://github.com/babbisch)
+* Fehler in der Ligastatistik [gefixt](https://github.com/liga-manager-online/lmo_core/issues/18). Thx DwB
+* null-Zugriff vermeiden [#9](https://github.com/liga-manager-online/lmo_core/pull/9) (thx tombrain)
+* Vermeinden von outOfIndex-Zugriff in liga.class mit Handsortierung [#10](https://github.com/liga-manager-online/lmo_core/pull/10) (thx tombrain)
+* Message für Tipp-Reminder wird als 0 vorbelegt. [#12](https://github.com/liga-manager-online/lmo_core/pull/12)
+* PHP-Warnings im Addon Tippspiel [#13](https://github.com/liga-manager-online/lmo_core/issues/13) >>thx [DwB](https://github.com/babbisch)
 * Fehler, wenn Passwörter Sonderzeichen wie '@!$' enthalten und diese dann in cfg-Dateien gespeichert werden (z.B. in einem FTP Zugang eines Addons). >>thx [DwB](https://github.com/babbisch)
 * diverse Fehler im Addon Tippspiel gefixt (Dank an alle Helfer)
 * Help: the parameter of the mini addon is called `mini_template` (corrected in all 5 help languages).
@@ -241,11 +284,10 @@ Wenn ich Sie mir alle gemerkt hätte, deswegen nur ein Auszug_
 # League Manager Online (classic design) Change Log (english)
 __All significant changes to the LMO PHP script are documented in this file.__
 
-## [Unreleased] - YYYY-MM-DD
-
-_Here we write changelog notes for the next version._
+## [4.2.0] - 2027-01-01
 
 ### Added
+* Graphics: The last GIF graphics have been replaced by scalable SVG graphics. The arrows (number fields, tips) and the calendar icon in the admin area each use a single SVG file (`lmo-arrow-up.svg`, `lmo-arrow-down.svg`, `lmo-calendar.svg`); colour and hover effect are done with CSS (`a.lmo-icon` in `lmo-style.php`), the JavaScript for swapping images is no longer needed. The player statistics icons (`img/spieler/*.svg`) are looked up before `.png` and `.gif`; custom icons in those formats still work. The checkerboard of the colour picker ("no colour") and the sort arrows are rendered with CSS or SVG.
 * E-mail sending:
   * On connection or login errors the test mail message clearly names the settings to check (new text `033` in `lang/smtp/`, 14 languages).
   * Sending emails via SMTP: New ‘Email Sending’ section in the options (full admin only) with server, port, encryption (none/STARTTLS/SSL), username, password and sender address, as well as a ‘Send test email’ button. The password is stored in encrypted form in `config/smtp/`; a message appears when accessed via HTTP. Language files in `lang/smtp/` (14 languages).
@@ -281,6 +323,7 @@ _Here we write changelog notes for the next version._
   * Team comparison add-on: the core now contains the connection (league option `stats`, switch in the basic settings, admin menu item and `todo=stats`). Only active if `addon/stats/` exists; the add-on no longer has to replace core files. The symbol also appears in the prediction game (tip viewer, league view).
   * Club schedule add-on: the core now contains the connection (admin menu item, `todo=vereinsplanoptions`, section in the league edit form and schedule creation when saving a league). Only active if `addon/vereinsplan/` exists; the add-on (from version 1.4.0) runs with PHP 8 and no longer has to replace core files.
 * Responsive output for desktop, tablet and smartphone: the templates `lmo-standard.tpl.php` and `lmo-standard-komplett.tpl.php` are converted to HTML5 (classes `lmo-layout`, `lmo-header`, `lmo-nav`, `lmo-content`, `lmo-footer`). Table, results, schedule, calendar, cross table, KO views, league statistics, fever curve, prediction game and player statistics adapt to the screen width (line breaks, hiding less important columns, horizontally scrolling tables). The colours from the design editor are kept, the layout rules are in `template/style.css`. If the LMO is embedded in a custom page, its `<head>` must contain `<meta name="viewport" content="width=device-width, initial-scale=1">`.
+* Missing league: if a league is requested that does not exist (deleted league, old link from a search engine), visitors are now redirected (302) to the most recently changed league instead of seeing an empty page. All other parameters of the request are kept, only the matchday is dropped. If the page was already sent (embedded in another page), the league is shown directly. Can be switched off in Options (`missingliga_redirect`, default on).
 
 ### Changed
 * JavaScript, stylesheets and libraries:
@@ -343,6 +386,7 @@ _Here we write changelog notes for the next version._
   * `lmo-adminjavascript.php` removed (unused old copy of `js/admin.js.php`).
 * No longer needed: `includes/FTP.php`, `includes/Socket.php`, `install/addon/tipp/lmo-tippauth.txt`, `addon/classlib/classes/pdf/` (old ezPDF library), `css/bootstrap.min.css`, `js/bootstrap.min.js`, `lang/translate.php`, `js/colorpicker.js` (no longer used by the new design editor), the images `*_manual_copy.png`, `help/media/attention.gif` and the old GIF/PNG icons.
 * Installer: the four images showing how to set permissions in the FTP program (`install/img/*_manual_chmod.png`, about 280 KB) are removed. The explanation remains as text.
+* Unused images in `img/`: `manual_chmod.png`, `manual_copy.png`, `plus.svg`, `minus.svg`.
 * Old GD fever curves:
   * `addon/tipp/lmo-tipppaintgraph.php`: GD graphic of the tipper fever curve, replaced by Chart.js in `lmo-tippfieber.php`.
   * `lmo-paintgraph.php`: old GD fever curve of the league, no longer called since the switch to Chart.js (`lmo-showgraph.php`).
@@ -396,6 +440,7 @@ _Here we write changelog notes for the next version._
   * League files: line breaks and control characters are removed from values when saving (no injection of lines or sections into `.l98` files). When reading, the number of teams, rounds and matches is limited and non-numeric goals are treated as "no result" (damaged files can no longer overload the server).
   * Admin options, basic data, results, teams and round moving validate all input on the server (time, time zone, language, sorting, number ranges); output is escaped.
   * Tip game: the tippers' league selection is filtered (path traversal in "new/delete leagues"), the fever curve and admin pages validate parameters, deleting a tipper only removes that tipper's own tip files.
+  * Tip table: the URL parameters `nick` and `tabtype` are validated (no script code in the links, no path in the tipper name, `tabtype` only 0 to 4); the tipper name is URL-encoded in the links and escaped in the heading. Typo `&ampnick` fixed.
   * Classlib: `?clibd=1` (debug output) only for the full admin; `writeFile()` removes line breaks from keys and values.
   * Addons: Viewer (4.2.0), Ticker, player statistics and mini addons escape output and validate parameters.
 * Tip game registration mail: the login link no longer contains the password (it is only in the mail text); the login form no longer pre-fills the password field.
@@ -426,11 +471,11 @@ _Here we had the changelogs for 4.1.4._
 
 
 ### Fixed
-* Bug in league statistics [fixed](https://github.com/henshingly/lmo_php8/issues/18). Thx DwB
-* avoid null access [#9](https://github.com/henshingly/lmo_php8/pull/9) (thx tombrain)
-* Avoid outOfIndex access in liga.class with hand sorting [#10](https://github.com/henshingly/lmo_php8/pull/10) (thx tombrain)
-* Message for tip reminder is preset as 0. [#12](https://github.com/henshingly/lmo_php8/pull/12)
-* PHP warnings in the addon betting game [#13](https://github.com/henshingly/lmo_php8/issues/13) >>thx [DwB](https://github.com/babbisch)
+* Bug in league statistics [fixed](https://github.com/liga-manager-online/lmo_core/issues/18). Thx DwB
+* avoid null access [#9](https://github.com/liga-manager-online/lmo_core/pull/9) (thx tombrain)
+* Avoid outOfIndex access in liga.class with hand sorting [#10](https://github.com/liga-manager-online/lmo_core/pull/10) (thx tombrain)
+* Message for tip reminder is preset as 0. [#12](https://github.com/liga-manager-online/lmo_core/pull/12)
+* PHP warnings in the addon betting game [#13](https://github.com/liga-manager-online/lmo_core/issues/13) >>thx [DwB](https://github.com/babbisch)
 * Error when passwords contain special characters like '@!$' and these are then saved in cfg files (e.g. in an FTP access of an addon). >>thx [DwB](https://github.com/babbisch)
 * various errors in the addon betting game fixed (thanks to all helpers)
 
