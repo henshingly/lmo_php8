@@ -1,0 +1,21 @@
+{
+    "name": "henshingly/lmo_php8-classlib",
+    "type": "lmo-addon",
+    "description": "Class library of the LMO (HTML output, images, templates)",
+    "homepage": "https://github.com/henshingly/lmo_php8",
+    "version": "2.8.0",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Henshingly",
+            "homepage": "https://www.vest-sport.de",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.2.0"
+    },
+    "extra": {
+        "display-name": "Classlib"
+    }
+}

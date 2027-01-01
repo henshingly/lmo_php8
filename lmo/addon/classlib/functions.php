@@ -16,6 +16,29 @@
  * @param constant string
  * @return array
  */
+/**
+ * Version of an addon from its composer.json (single source for all version numbers).
+ *
+ * @param string $addon    directory name in addon/, e.g. "viewer"
+ * @param string $fallback returned if there is no composer.json or no version
+ * @return string
+ */
+function lmo_addon_version($addon, $fallback = '')
+{
+    static $cache = [];
+    if (!isset($cache[$addon])) {
+        $cache[$addon] = '';
+        $file = PATH_TO_ADDONDIR . '/' . basename((string)$addon) . '/composer.json';
+        if (is_file($file)) {
+            $json = json_decode((string)@file_get_contents($file), true);
+            if (is_array($json) && isset($json['version']) && is_string($json['version'])) {
+                $cache[$addon] = $json['version'];
+            }
+        }
+    }
+    return $cache[$addon] !== '' ? $cache[$addon] : $fallback;
+}
+
 function const_array($constant)
 {
     $array = explode(',', $constant);

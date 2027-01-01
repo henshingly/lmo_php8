@@ -3,6 +3,10 @@ Addons:
 - Ein Verzeichnis = Ein Addon
 - Wenn benötigt eine Konfigurationsdatei /config/[Addonname]/cfg.txt (Format wie cfg.txt im in /config)
 - Wenn benötigt eine Datei /lang/[Addonname]/lang-[LMO-Sprache].txt erstellen
+- Eine composer.json im Addon-Ordner (addon/[Addonname]/composer.json) mit "name", "version" (X.X.X) und
+  "extra": {"display-name": "..."}. Sie ist die einzige Quelle der Versionsnummer: Der LMO zeigt sie
+  unter Administration > Optionen > PHP-Voraussetzungen an, im Code liefert lmo_addon_version('[Addonname]')
+  dieselbe Nummer (keine zweite Nummer im Code pflegen).
 - An den Anfang der Startdatei(en) des Addons diese Zeile einfügen
 
   require(dirname(__FILE__).'/../../init.php');

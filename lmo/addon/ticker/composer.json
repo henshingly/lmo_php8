@@ -1,0 +1,21 @@
+{
+    "name": "henshingly/lmo_php8-ticker",
+    "type": "lmo-addon",
+    "description": "Match ticker for the LMO",
+    "homepage": "https://github.com/henshingly/lmo_php8",
+    "version": "4.2.0",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Henshingly",
+            "homepage": "https://www.vest-sport.de",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.2.0"
+    },
+    "extra": {
+        "display-name": "Ticker"
+    }
+}

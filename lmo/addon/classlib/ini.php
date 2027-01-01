@@ -45,7 +45,7 @@ if (!defined('LMO_VERSION')) {
     define('LMO_VERSION', LMO_VERSION_NR);
 }
 if (!defined('CLASSLIB_VERSION_NR')) {
-    define('CLASSLIB_VERSION_NR', '2.8');
+    define('CLASSLIB_VERSION_NR', lmo_addon_version('classlib', '2.8.0'));
 }
 if (!defined('CLASSLIB_VERSION')) {
     define('CLASSLIB_VERSION', '(classlib&nbsp;' . CLASSLIB_VERSION_NR . ')');

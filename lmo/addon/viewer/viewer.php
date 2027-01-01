@@ -18,14 +18,6 @@
   *
   */
 
-if (!defined('VIEWER_VERSION_NR')) {
-    define('VIEWER_VERSION_NR', '4.2.0');
-}
-
-if (!defined('VIEWER_VERSION')) {
-    define('VIEWER_VERSION', '[<acronym title="Viewer ' . VIEWER_VERSION_NR . ' © LMO-Group">©</acronym>]');
-}
-
 // Den vom aufrufenden Script gesetzten Namen merken, bevor init.php die URL-Parameter in Variablen umwandelt.
 // Sonst könnte jeder Besucher per ?multi=… eine andere Viewer-Konfiguration aufrufen.
 $viewer_multi_aufrufer = isset($multi) && is_string($multi) ? $multi : null;
@@ -33,6 +25,14 @@ $viewer_league_aufrufer = isset($viewer_league) && is_string($viewer_league) ? $
 
 require(__DIR__ . '/../../init.php');
 require_once(PATH_TO_ADDONDIR . '/classlib/ini.php');
+
+if (!defined('VIEWER_VERSION_NR')) {
+    define('VIEWER_VERSION_NR', lmo_addon_version('viewer', '4.2.0'));
+}
+if (!defined('VIEWER_VERSION')) {
+    define('VIEWER_VERSION', '[<acronym title="Viewer ' . VIEWER_VERSION_NR . ' © LMO-Group">©</acronym>]');
+}
+
 require_once(PATH_TO_ADDONDIR . '/viewer/viewer_functions.php');
 
 // init.php wandelt URL-Parameter in Variablen um und könnte so die Sprachtexte ($text) überschreiben: neu laden

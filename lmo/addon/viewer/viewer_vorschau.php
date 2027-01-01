@@ -27,14 +27,16 @@
  *   viewer_vorschau.php?alle=1                       Übersicht aller Templates
  */
 
+require(__DIR__ . '/../../init.php');
+require_once(PATH_TO_ADDONDIR . '/classlib/ini.php');
+
 if (!defined('VIEWER_VERSION_NR')) {
-    define('VIEWER_VERSION_NR', '4.2.0');
+    define('VIEWER_VERSION_NR', lmo_addon_version('viewer', '4.2.0'));
 }
 if (!defined('VIEWER_VERSION')) {
     define('VIEWER_VERSION', '[<acronym title="Viewer ' . VIEWER_VERSION_NR . ' © LMO-Group">©</acronym>]');
 }
 
-require(__DIR__ . '/../../init.php');
 require_once(PATH_TO_ADDONDIR . '/viewer/viewer_functions.php');
 
 if (!isset($_SESSION['lmouserok']) || $_SESSION['lmouserok'] != 2) {
