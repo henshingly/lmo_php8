@@ -268,9 +268,9 @@ if (empty($CacheOutput)) {
                 $template->parseCurrentBlock();
             }
         }
-        $template->setVariable('LigaBild', HTML_icon(basename($m_liga), 'liga', 'small'));
-        $template->setVariable('LigaBildMiddle', HTML_icon(basename($m_liga), 'liga', 'middle'));
-        $template->setVariable('LigaBildBig', HTML_icon(basename($m_liga), 'liga', 'big'));
+        $template->setVariable('LigaBild', HTML_ligaIcon($m_liga, $liga->name, 'small'));
+        $template->setVariable('LigaBildMiddle', HTML_ligaIcon($m_liga, $liga->name, 'middle'));
+        $template->setVariable('LigaBildBig', HTML_ligaIcon($m_liga, $liga->name, 'big'));
         $template->setVariable('ligaDatum', $text['mini'][14] . ': ' . $liga->ligaDatumAsString('d.m.Y'));
         $template->setVariable('URL_TO_LMO', URL_TO_LMO);
         $template->setVariable('URL_TO_TEMPLATEDIR', URL_TO_TEMPLATEDIR . '/mini/');

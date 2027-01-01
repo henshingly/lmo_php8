@@ -107,6 +107,54 @@ function HTML_smallLigaIcon($ligaFile, $htmlParameter = '', $alternative_text = 
 }
 
 /**
+ * League name without season, used as second search name for league logos:
+ * "1. Fussball Bundesliga 2026/27" => "1. Fussball Bundesliga"
+ * (the file search in HTML_icon() then also finds 1FussballBundesliga.svg)
+ *
+ * @param string $ligaName
+ * @return string
+ */
+function ligaNameOhneSaison($ligaName)
+{
+    $ligaName = (string)$ligaName;
+    if (!preg_match('//u', $ligaName)) { // league file in ISO-8859-1
+        $ligaName = mb_convert_encoding($ligaName, 'UTF-8', 'ISO-8859-1');
+    }
+    $ligaName = html_entity_decode($ligaName, ENT_QUOTES, 'UTF-8');
+    $name = preg_replace('/\b\d{4}\s*[\/\-]\s*\d{2,4}\b|\b\d{2}\s*[\/\-]\s*\d{2}\b|\b(19|20)\d{2}\b/', '', $ligaName);
+    return trim(preg_replace('/\s+/', ' ', $name), " \t-_/");
+}
+
+/**
+ * Returns HTML code for a league logo from img/liga/<size>/ (central search for all add-ons).
+ * Search order: 1. file name of the league file (without .l98), 2. league name without season.
+ * Without a logo the alternative text is returned.
+ *
+ * @param string $ligaFile file name of the league file, e.g. "1l_2026-27.l98" (a path is ignored)
+ * @param string $ligaName league name, e.g. "1. Fussball Bundesliga 2026/27" (optional)
+ * @param string $img_size small, middle or big
+ * @param string $htmlParameter additional attributes for the img tag, e.g. "alt='Bundesliga'"
+ * @param string $alternative_text returned if no logo exists
+ * @return string
+ */
+function HTML_ligaIcon($ligaFile, $ligaName = '', $img_size = 'small', $htmlParameter = '', $alternative_text = '')
+{
+    $fileName = basename((string)$ligaFile);
+    $dot = strrpos($fileName, '.');
+    $keys = [$dot === false ? $fileName : substr($fileName, 0, $dot), ligaNameOhneSaison($ligaName)];
+    foreach (array_unique($keys) as $key) {
+        if ($key === '') {
+            continue;
+        }
+        $img = HTML_icon($key, 'liga', $img_size);
+        if (strncmp($img, '<img ', 5) === 0) {
+            return trim($htmlParameter) === '' ? $img : '<img ' . trim($htmlParameter) . ' ' . substr($img, 5);
+        }
+    }
+    return $alternative_text;
+}
+
+/**
  * Returns HTML code for a big league logo (if  available in img/liga/big)
  * Deprecated! Use HTML_icon() instead
  *

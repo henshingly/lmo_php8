@@ -185,7 +185,7 @@ if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] > 0) { ?>
 <?php
 foreach ($ligadatei as $liga) { ?>
     <tr onMouseOver="this.className='lmoBackMarkierung';" onMouseOut="this.className=''">
-      <td class="nobr" align="center"><?php echo HTML_icon(strBeforChar(basename($liga['file_name']), '.'), 'liga', 'small', 'alt=""', '');?></td>
+      <td class="nobr" align="center"><?php echo HTML_ligaIcon($liga['file_name'], $liga['liga_name'], 'small', 'alt=""');?></td>
       <td class="nobr" align="left"><a href="<?php echo $addi . lmo_url_path($subdir . $liga['file_name']); ?>"><?php echo htmlspecialchars($liga['liga_name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false); ?></a></td>
 <?php
     if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] > 0) { ?>
