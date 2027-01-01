@@ -242,26 +242,34 @@ function getLangSelector()
     $output_sprachauswahl = '';
     $border = '0';
 
+    // Languages from the lang files, sorted alphabetically A-Z (readdir() order depends on the file system)
+    $langs = [];
     $handle = opendir(PATH_TO_LANGDIR);
     while (false !== ($f = readdir($handle))) {
         if (preg_match('/^lang-?(.*)?\.txt$/', $f, $lang) > 0) {
             if ($lang[1] == '') {
+                closedir($handle);
                 return '';
             }
-            if ($lang[1] != $_SESSION['lmouserlang']) {
-                $border = '1mm';
-                $imgfile = URL_TO_IMGDIR . '/' . $lang[1] . '.svg';
-                $output_sprachauswahl .= '
-           <a href="' . $_SERVER['PHP_SELF'] . '?' . htmlentities(preg_replace('/&?lmouserlang=.+?\b/', '', $_SERVER['QUERY_STRING'])) . '&amp;lmouserlang=' . $lang[1] . '" title="' . $lang[1] . '"><img src="' . $imgfile . '" height="16" style="margin-right:' . $border . '" title="' . $lang[1] . '" alt="' . $lang[1] . '"></a>';
-            } else {
-                $imgfile = URL_TO_IMGDIR . '/' . $lang[1] . '.selected.svg';
-                $output_sprachauswahl .= '
-          <img src="' . $imgfile . '" height="16" border="' . $border . '" title="' . $lang[1] . '" alt="' . $lang[1] . '">';
-            }
+            $langs[] = $lang[1];
+        }
+    }
+    closedir($handle);
+    sort($langs, SORT_NATURAL | SORT_FLAG_CASE);
+
+    foreach ($langs as $langName) {
+        if ($langName != $_SESSION['lmouserlang']) {
+            $border = '1mm';
+            $imgfile = URL_TO_IMGDIR . '/' . $langName . '.svg';
+            $output_sprachauswahl .= '
+           <a href="' . $_SERVER['PHP_SELF'] . '?' . htmlentities(preg_replace('/&?lmouserlang=.+?\b/', '', $_SERVER['QUERY_STRING'])) . '&amp;lmouserlang=' . $langName . '" title="' . $langName . '"><img src="' . $imgfile . '" height="16" style="margin-right:' . $border . '" title="' . $langName . '" alt="' . $langName . '"></a>';
+        } else {
+            $imgfile = URL_TO_IMGDIR . '/' . $langName . '.selected.svg';
+            $output_sprachauswahl .= '
+          <img src="' . $imgfile . '" height="16" border="' . $border . '" title="' . $langName . '" alt="' . $langName . '">';
         }
         $border = '0';
     }
-    closedir($handle);
     if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] == 2) {
         $output_sprachauswahl .= ' >> <a href="' . URL_TO_LMO . '/lang/lmo-admintranslate.php" class="lmo-lang-edit" title="' . htmlspecialchars($GLOBALS['text'][573]) . '">';
         $output_sprachauswahl .= '<img src="' . URL_TO_IMGDIR . '/pencil.svg" height="20" alt="Edit">';
