@@ -10,7 +10,7 @@
 The aim of this project is to work together to ensure that the popular open-source league management system Liga Manager Online (LMO) runs fully on PHP 8.  
 After the original project on the old website (<a target="_blank" href="https://www.liga-manager-online.de/">www.liga-manager-online.de</a>) was officially discontinued, the PHP script is now actively continued as a free, ad-free open-source project. The new central point of contact – including current downloads, documentation, the forum and the new generation LMOnext – can be found here:  
 <a target="_blank" href="https://www.liga-manager-online.org/lmo/">https://www.liga-manager-online.org/lmo/</a>  
-Here we work together to modernize the code for modern server environments, fix compatibility problems and keep the system running in the long term. Any help with testing and development is welcome!
+Here we work together to adapt the code to modern server environments, fix compatibility problems and keep the system running in the long term. Any help with testing and development is welcome!
 ## Description of the LMO
 With this script you can offer your visitors a great results service for your favorite leagues. The best part is that all league management takes place directly on the server. So all you have to worry about is the results and your visitors will immediately receive the latest tables, statistics and more. This is really super convenient because it means you no longer have to deal with third-party software and also saves a lot of time that you would otherwise have to spend on exports and uploads.
 
@@ -53,7 +53,7 @@ That is why the **LMO** is still available [here](https://www.liga-manager-onlin
 Ziel dieses Projekts ist es, gemeinsam die volle Lauffähigkeit der beliebten Open-Source-Ligaverwaltung Liga Manager Online (LMO) unter PHP 8 sicherzustellen.  
 Nachdem das ursprüngliche Projekt auf der alten Webseite (<a target="_blank" href="https://www.liga-manager-online.de/">www.liga-manager-online.de</a>) offiziell eingestellt wurde, wird das PHP Script inzwischen aktiv als kostenloses, werbefreies Open-Source-Projekt weitergeführt. Die neue zentrale Anlaufstelle – inklusive aktueller Downloads, Dokumentation, Forum und der neuen Generation LMOnext – findest du hier:  
 <a target="_blank" href="https://www.liga-manager-online.org/lmo/">https://www.liga-manager-online.org/lmo/</a>  
-Hier arbeiten wir zusammen daran, den Code für moderne Serverumgebungen zu modernisieren, Kompatibilitätsprobleme zu beheben und das System langfristig lauffähig zu halten. Jede Unterstützung beim Testen und Entwickeln ist willkommen!
+Hier arbeiten wir zusammen daran, den Code an moderne Serverumgebungen anzupassen, Kompatibilitätsprobleme zu beheben und das System langfristig lauffähig zu halten. Jede Unterstützung beim Testen und Entwickeln ist willkommen!
 ## Beschreibung des LMO's
 Mit diesem Skript kannst du deinen Besuchern einen tollen Ergebnisdienst über deine Lieblingsligen anbieten. Das Beste daran ist, dass die gesamte Verwaltung der Ligen direkt auf dem Server abläuft. Du musst dich also nur noch um die Ergebnisse kümmern und deine Besucher erhalten sofort die aktuellen Tabellen, Statistiken und mehr. Das ist wirklich super praktisch, denn so musst du dich nicht mehr mit Fremdsoftware befassen und sparst dir auch noch viel Zeit, die du sonst für Exporte und Uploads aufwenden müsstest.
 
