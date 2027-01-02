@@ -1,5 +1,5 @@
 [![LMO für PHP 8](https://www.liga-manager-online.org/forum_files/md/logo.svg)](https://www.liga-manager-online.org/forum)  
-[![GitHub release](https://img.shields.io/github/release/liga-manager-online/lmo_core?include_prereleases=&sort=semver&color=blue)](https://github.com/liga-manager-online/lmo_core/releases/)
+[![GitHub release](https://img.shields.io/github/v/release/liga-manager-online/lmo_core?color=blue)](https://github.com/liga-manager-online/lmo_core/releases/)
 [![commits](https://img.shields.io/github/commits-since/liga-manager-online/lmo_core/latest)](https://github.com/liga-manager-online/lmo_core/commits/main/)
 [![download-badge](https://img.shields.io/github/downloads/liga-manager-online/lmo_core/total.svg?style=flat-square "Download status")](https://github.com/liga-manager-online/lmo_core/releases/latest "Download status")
 [![discussion](https://img.shields.io/github/discussions/liga-manager-online/lmo_core)](https://github.com/liga-manager-online/lmo_core/discussions)
@@ -41,12 +41,22 @@ Currently supported languages, also for the installation (_sorted alphabetically
 > PHP extensions: `mbstring`, `session` and `json` are required. Optional: `zip` (download of all leagues, zip attachments in e-mails) and `openssl` (SMTP with TLS/SSL). Add-ons may need more, see their READMEs.
 
 > [!NOTE]
-Before copying over an existing LMO, make a backup first! For an update, upload the **complete new LMO including the `install` folder** and run the update installation (`install/install.php`, started automatically when you open the admin area). It is required for every update.
+> Before copying over an existing LMO, make a backup first! For an update, upload the **complete new LMO including the `install` folder** and run the update installation (`install/install.php`, started automatically when you open the admin area). It is required for every update.
 
-As Joker has now removed the forum from the LMO project page (due to the General Data Protection Regulation, GDPR), I am offering a support forum for this LMO on my website (https://www.liga-manager-online.org/forum/).  
-Joker has not only removed the forum software, but also the entire content of the website. He has also stated that the “**Liga Manager Online**” project has come to an end.  
-However, I do not want this online management tool to be forgotten, or simply to no longer be supported by current web servers.  
-That is why the **LMO** is still available [here](https://www.liga-manager-online.org/lmo/) for download and updates.
+### Add-ons
+
+Extensions for the LMO, each in its own repository:
+
+- [PDF add-on](https://github.com/liga-manager-online/lmo_addon_pdf) - PDF output of schedules and tables
+- [Team comparison](https://github.com/liga-manager-online/lmo_addon_teamvergleich) - previous meetings of two teams for every match
+- [Club schedule](https://github.com/liga-manager-online/lmo_addon_vereinsplan) - overall schedule of your club from all leagues
+- [ICS calendar](https://github.com/liga-manager-online/lmo_addon_ics-calendar) - calendar file or calendar subscription for a team
+- [History](https://github.com/liga-manager-online/lmo_addon_history) - history table from several seasons
+- [Dart and volleyball patch](https://github.com/liga-manager-online/lmo_patch_dart_volleyball) - extends the LMO with the sports volleyball and dart
+
+Help for the LMO and the add-ons: https://liga-manager-online.github.io/
+
+The original project website was discontinued. The **LMO** is continued here and is available [for download](https://www.liga-manager-online.org/lmo/). Support is offered in the forum: https://www.liga-manager-online.org/forum/
 
 --------------------------------------------------------------------------------------------------------
 # (DEUTSCH) Liga Manager Online (LMO) fit für PHP 8 machen
@@ -84,9 +94,19 @@ Momentan unterstützte Sprachen, auch für die Installation (_alphabetisch sorti
 > PHP-Erweiterungen: `mbstring`, `session` und `json` sind nötig. Optional: `zip` (Download aller Ligen, Zip-Anhänge im Mailversand) und `openssl` (SMTP mit TLS/SSL). Addons können weitere brauchen, siehe deren README.
 
 > [!NOTE]
-Vor dem Drüberkopieren über einen vorhandenen LMO mache zuerst eine Sicherung! Für ein Update lädst du den **kompletten neuen LMO einschließlich des Ordners `install`** hoch und führst die Update-Installation (`install/install.php`, wird beim Aufruf des Adminbereichs automatisch angeboten) durch. Sie ist bei jedem Update erforderlich.
+> Vor dem Drüberkopieren über einen vorhandenen LMO mache zuerst eine Sicherung! Für ein Update lädst du den **kompletten neuen LMO einschließlich des Ordners `install`** hoch und führst die Update-Installation (`install/install.php`, wird beim Aufruf des Adminbereichs automatisch angeboten) durch. Sie ist bei jedem Update erforderlich.
 
-Da Joker das Forum nun von der LMO-Projektseite entfernt hat (aufgrund der Datenschutz-Grundverordnung, DSGVO), biete ich auf meiner Website (https://www.liga-manager-online.org/forum/) ein Support-Forum für dieses LMO an.  
-Joker hat ja nun nicht nur die Forensoftware entfernt, sondern auch den gesamten Inhalt der Website. Außerdem hat er erklärt, dass das Projekt „**Liga Manager Online**“ beendet sei.  
-Ich möchte jedoch nicht, dass dieses Online-Management-Tool in Vergessenheit gerät, oder einfach nicht mehr von den aktuellen Webservern unterstützt wird.  
-Deshalb steht der **LMO** weiterhin [hier](https://www.liga-manager-online.org/lmo/) zum Download und für Updates zur Verfügung.
+### Addons
+
+Erweiterungen für den LMO, jeweils in einem eigenen Repository:
+
+- [PDF-Addon](https://github.com/liga-manager-online/lmo_addon_pdf) - PDF-Ausgabe von Spielplänen und Tabellen
+- [Teamvergleich](https://github.com/liga-manager-online/lmo_addon_teamvergleich) - bisherige Begegnungen zweier Mannschaften bei jeder Partie
+- [Vereinsplan](https://github.com/liga-manager-online/lmo_addon_vereinsplan) - Gesamtspielplan deines Vereins aus allen Ligen
+- [ICS-Kalender](https://github.com/liga-manager-online/lmo_addon_ics-calendar) - Kalenderdatei oder Kalender-Abo für eine Mannschaft
+- [History](https://github.com/liga-manager-online/lmo_addon_history) - History-Tabelle aus mehreren Spielzeiten
+- [Dart- und Volleyball-Patch](https://github.com/liga-manager-online/lmo_patch_dart_volleyball) - erweitert den LMO um die Sportarten Volleyball und Dart
+
+Hilfe zum LMO und zu den Addons: https://liga-manager-online.github.io/
+
+Die ursprüngliche Projektseite wurde eingestellt. Der **LMO** wird hier weitergeführt und steht [zum Download](https://www.liga-manager-online.org/lmo/) bereit. Support gibt es im Forum: https://www.liga-manager-online.org/forum/
