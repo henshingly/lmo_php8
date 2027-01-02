@@ -2,7 +2,7 @@
 /** Translationtool for the
   * Clone of the Liga Managers Online 4
   *
-  * Copyright (c) 2026 Dietmar Kersting
+  * Copyright (c) 2027 Dietmar Kersting
   * https://github.com/liga-manager-online/lmo_core
   *
   * This program is free software: you can redistribute it and/or modify
@@ -370,7 +370,7 @@ if (empty($base_lang)) { ?>
     } ?>
             <div class="card info">
                 <div class="key">
-                    Translationtool for LMO – Copyright © 2026 Dietmar Kersting<br>
+                    Translationtool for LMO – Copyright © 2027 Dietmar Kersting<br>
                     → <a href="../lmoadmin.php">to the Admin Panel of your LMO</a><br>
                     → <a href="https://www.liga-manager-online.org/">to the Homepage of the LMO Clone</a>
                 </div>
