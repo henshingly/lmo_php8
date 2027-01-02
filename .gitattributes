@@ -2,3 +2,4 @@
 /* export-ignore
 /lmo -export-ignore
 /lmo/** -export-ignore
+/lmo/addon/classlib/doc export-ignore
