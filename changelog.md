@@ -1,7 +1,7 @@
 # Liga Manager Online (classic design) Change Log (german)
 __Alle wesentlichen Änderungen am PHP Script des LMO werden in dieser Datei dokumentiert.__
 
-## [4.2.0] - 2027-01-01
+## [4.2.0] - 2027-01-02
 
 ### Added
 * Optionen > Anzeigen/Darstellung: eigener Schalter "PDF-Links" (`einsavepdf`) für die PDF-Schaltflächen des PDF-Addons (Spieltag, Ligaspielplan, Teamplan). Er erscheint nur bei installiertem PDF-Addon (ab Version 4.0.1) und ist unabhängig von der "Druckansicht"; bisher verschwanden die PDF-Schaltflächen zusammen mit der Druckansicht. Ohne Eintrag in der `cfg.txt` sind die PDF-Links eingeschaltet. Neue Texte 5080/5081 in allen 14 Sprachdateien (Übersetzungen nicht von Muttersprachlern geprüft).
@@ -284,7 +284,7 @@ Wenn ich Sie mir alle gemerkt hätte, deswegen nur ein Auszug_
 # League Manager Online (classic design) Change Log (english)
 __All significant changes to the LMO PHP script are documented in this file.__
 
-## [4.2.0] - 2027-01-01
+## [4.2.0] - 2027-01-02
 
 ### Added
 * Graphics: The last GIF graphics have been replaced by scalable SVG graphics. The arrows (number fields, tips) and the calendar icon in the admin area each use a single SVG file (`lmo-arrow-up.svg`, `lmo-arrow-down.svg`, `lmo-calendar.svg`); colour and hover effect are done with CSS (`a.lmo-icon` in `lmo-style.php`), the JavaScript for swapping images is no longer needed. The player statistics icons (`img/spieler/*.svg`) are looked up before `.png` and `.gif`; custom icons in those formats still work. The checkerboard of the colour picker ("no colour") and the sort arrows are rendered with CSS or SVG.
